@@ -441,19 +441,17 @@ vec4 feline(vec2 fc){
   if (e < 1.3) L = .72;
   return vec4(dith(L, fc), 1.);
 }
-float paper(vec2 fc, vec4 r, sampler2D tx, float L, inout float cut){
+float paper(vec2 fc, vec4 r, float L, inout float cut){
   vec2 a = r.xy, b = r.zw;
   vec2 so = fc + vec2(-5., 7.);
-  if (so.x > a.x && so.x < b.x && so.y > a.y && so.y < b.y) L *= .35;
+  if (so.x > a.x && so.x < b.x && so.y > a.y && so.y < b.y) {
+    L *= .35;
+    // a shadow falling on a print already in colour is drawn as dithered black dots
+    if (cut > .5 && bay(fc) < .55) { cut = 0.; L = 0.; }
+  }
   if (fc.x > a.x - 1. && fc.x < b.x + 1. && fc.y > a.y - 1. && fc.y < b.y + 1.) {
-    cut = 0.;
-    if (fc.x < a.x || fc.x > b.x || fc.y < a.y || fc.y > b.y) L = .74;
-    else {
-      cut = 1.;
-      vec2 uv = (fc - a) / (b - a);
-      float l = dot(texture2D(tx, vec2(uv.x, 1. - uv.y)).rgb, vec3(.299, .587, .114));
-      L = clamp((l - .5) * 1.15 + .5, 0., 1.);
-    }
+    if (fc.x < a.x || fc.x > b.x || fc.y < a.y || fc.y > b.y) { cut = 0.; L = .74; }
+    else cut = 1.;
   }
   return L;
 }
@@ -464,10 +462,10 @@ vec4 shotPanel(vec2 fc){
   float es = min(uR.x * .42, uR.y * .44);
   float L = felineL((fc - vec2(es * .62)) / es) * .5;
   float cut = 0.;
-  L = paper(fc, uRect, uShot, L, cut);
-  L = paper(fc, uRect2, uShot2, L, cut);
-  // on hover the dither dissolves and the real site shows through in colour
-  if (cut > .5 && bay(fc) + .03 < uH * 1.08) return vec4(0.);
+  L = paper(fc, uRect, L, cut);
+  L = paper(fc, uRect2, L, cut);
+  // inside the prints the canvas stays clear: the screenshots underneath show in full colour
+  if (cut > .5) return vec4(0.);
   if (e < 1.3) L = .72;
   return vec4(dith(L, fc), 1.);
 }
@@ -1255,11 +1253,11 @@ async function boot() {
   const fontsP = (D.fonts ? Promise.race([Promise.all([D.fonts.load('800 40px Archivo'), D.fonts.load('400 16px Archivo')]), sleep(3500)]) : Promise.resolve()).then(() => { st.f = 1; setT(); });
   const T0 = window.TEX || {};
   let imgs = [];
-  try { imgs = await Promise.all([loadImg(T0.col).then(i => { st.c = 1; setT(); return i; }), loadImg(T0.gear).then(i => { st.g = 1; setT(); return i; }), loadImg(T0.shot), loadImg(T0.shot2)]); }
+  try { imgs = await Promise.all([loadImg(T0.col).then(i => { st.c = 1; setT(); return i; }), loadImg(T0.gear).then(i => { st.g = 1; setT(); return i; }), ]); }
   catch (e) { imgs = []; }
   await fontsP; st.f = st.c = st.g = 1; setT();
   $$('.shot').forEach(im => { im.src = (im.classList.contains('shot2') ? T0.shot2 : T0.shot) || ''; });
-  if (E) { try { if (imgs[0]) E.tex(0, imgs[0]); if (imgs[1]) E.tex(1, imgs[1]); if (imgs[2]) E.tex(3, imgs[2]); if (imgs[3]) E.tex(4, imgs[3]); } catch (e) { /* texture refused: the shader still draws the eye */ } E.tex(2, glyphAtlas()); E.prog('eye'); }
+  if (E) { try { if (imgs[0]) E.tex(0, imgs[0]); if (imgs[1]) E.tex(1, imgs[1]); } catch (e) { /* texture refused: the shader still draws the eye */ } E.tex(2, glyphAtlas()); E.prog('eye'); }
   else if (T0.col) stage.style.backgroundImage = `url(${T0.col})`;
   build();
   loader.onDone = {
