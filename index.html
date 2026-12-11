@@ -181,16 +181,16 @@ html.js #loader{display:block}
   <div class="works-pin">
     <div class="works-head">
       <h2 class="px" id="works-h" data-text="Lavori"><span class="t">Lavori</span></h2>
-      <p>Una selezione di progetti: dal sito per un'associazione sportiva agli strumenti costruiti su misura.</p>
+      <p>Una selezione di progetti: dal sito di un'associazione sportiva al gestionale che ci lavora dietro, fino agli strumenti costruiti su misura.</p>
     </div>
     <div class="works-track" id="track">
       <article class="work">
         <div class="work-art" data-eye="2" data-seed=".21"><canvas class="pix" aria-hidden="true"></canvas></div>
-        <div><h3 class="px" data-text="ASD Puma"><span class="t">ASD Puma</span></h3><p class="kind">Sito web, design e SEO</p><p>Il sito dell'associazione, progettato e sviluppato da zero: chiaro da telefono, veloce da caricare e pensato per farsi trovare su Google.</p></div>
+        <div><h3 class="px" data-text="ASD Puma"><span class="t">ASD Puma</span></h3><p class="kind">Sito web, CMS e SEO</p><p>Il sito dell'associazione sportiva di Corsico: corsi di pattinaggio, campus estivo, calcolatore dei prezzi e prenotazione della prova gratuita con i posti contati in tempo reale. Testi e foto si cambiano da Sanity, e ogni pagina esce già pronta per Google.</p></div>
       </article>
       <article class="work">
         <div class="work-art" data-obj="6" data-seed=".63"><canvas class="pix" aria-hidden="true"></canvas></div>
-        <div><h3 class="px" data-text="CRM su misura"><span class="t">CRM su misura</span></h3><p class="kind">Gestionale web</p><p>Un CRM costruito intorno al modo di lavorare del cliente: contatti, trattative e promemoria in un unico posto, da qualsiasi dispositivo.</p></div>
+        <div><h3 class="px" data-text="Segreteria ASD Puma"><span class="t">Segreteria ASD Puma</span></h3><p class="kind">CRM e gestionale web</p><p>Il gestionale dietro il sito: prove gratuite, richieste e iscrizioni in un posto solo, la stessa famiglia riconosciuta da telefono o email e l'email con l'importo da pagare già calcolato. Gira su Cloudflare, protetto da Cloudflare Access.</p></div>
       </article>
       <article class="work">
         <div class="work-art" data-obj="7" data-seed=".37"><canvas class="pix" aria-hidden="true"></canvas></div>
@@ -241,7 +241,6 @@ html.js #loader{display:block}
 .mail:hover .pix,.mail:focus-visible .pix{filter:none}
 .copy{display:inline-flex;align-items:center;min-height:44px;margin-top:22px;padding:0 18px;border:2px solid var(--w);background:none;color:var(--w);font:600 15px/1 Archivo,sans-serif;font-stretch:110%}
 .copy:hover{background:var(--w);color:var(--k)}
-.note{margin-top:14px;font-size:13px;color:var(--c2)}
 .eye-mini{position:relative;width:clamp(170px,22vw,340px);aspect-ratio:1}
 .eye-mini canvas{position:absolute;left:0;top:0}
 @media (max-width:820px){.contact{grid-template-columns:1fr}.eye-mini{order:-1;width:min(60vw,260px)}}
@@ -250,10 +249,8 @@ html.js #loader{display:block}
   <div>
     <h2 class="px" id="ct-h" data-text="Hai un progetto?|Parliamone."><span class="t">Hai un progetto?<br>Parliamone.</span></h2>
     <p class="contact-txt">Scrivimi due righe su cosa ti serve: ti rispondo con una proposta chiara su tempi e costi.</p>
-    <!-- Sostituisci l'indirizzo qui e nella costante MAIL dello script -->
-    <a class="mail px" id="mail" href="mailto:ciao@robertmusin.it" data-text="ciao@robertmusin.it"><span class="t">ciao@robertmusin.it</span></a>
+    <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
     <div><button class="copy" id="copy" type="button">Copia indirizzo</button></div>
-    <p class="note">Indirizzo email di esempio, da sostituire con quello vero.</p>
   </div>
   <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
@@ -286,7 +283,7 @@ const D = document, RT = D.documentElement;
 const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FINE = matchMedia('(hover: hover) and (pointer: fine)').matches;
-const MAIL = 'ciao@robertmusin.it';
+const MAIL = 'info@robertmusin.dev';
 const PAL = ['#000000', '#1c1c1c', '#5f5f5f', '#b4b4b4', '#fdfdfd'];
 const PALV = [[0, 0, 0], [28, 28, 28], [95, 95, 95], [180, 180, 180], [253, 253, 253]];
 const SP = 12;
