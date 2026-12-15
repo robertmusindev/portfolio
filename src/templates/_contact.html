@@ -1,0 +1,14 @@
+{% set ct = cta if cta is defined and cta else site.contact %}
+<section class="contact" id="contatti" aria-labelledby="ct-h">
+  <div class="contact-main">
+    <h2 class="px" id="ct-h" data-text="{{ ct.title }}"><span class="t">{{ ct.title | replace('|', ' ') }}</span></h2>
+    <p class="contact-txt">{{ ct.text }}</p>
+    <a class="mail px" id="mail" href="mailto:{{ site.email }}" data-text="{{ site.email }}"><span class="t">{{ site.email }}</span></a>
+    <div class="contact-actions">
+      <button class="btn btn-line copy" id="copy" type="button" data-done="{{ site.contact['copied'] }}">{{ site.contact['copy'] }}</button>
+      <a class="btn btn-line" href="{{ site.github }}" rel="me noopener" target="_blank">GitHub</a>
+    </div>
+    <p class="avail">{{ site.availability }}</p>
+  </div>
+  <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
+</section>

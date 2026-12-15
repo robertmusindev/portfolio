@@ -1,0 +1,23 @@
+{
+  "name": "Robert Musin",
+  "role": "Web developer e designer",
+  "url": "https://robertmusin.dev/",
+  "email": "info@robertmusin.dev",
+  "github": "https://github.com/robertmusindev",
+  "piva": "",
+  "year": 2026,
+  "availability": "Disponibile per nuovi progetti e collaborazioni.",
+  "nav": [
+    {"label": "Lavori", "href": "", "frag": "#lavori"},
+    {"label": "Servizi", "href": "", "frag": "#servizi"},
+    {"label": "Metodo", "href": "", "frag": "#metodo"},
+    {"label": "Chi sono", "href": "", "frag": "#chi-sono"}
+  ],
+  "cta": "Contattami",
+  "contact": {
+    "title": "Hai un progetto?|Parliamone.",
+    "text": "Scrivimi due righe su cosa ti serve: ti rispondo con una proposta chiara su tempi e costi.",
+    "copy": "Copia indirizzo",
+    "copied": "Indirizzo copiato"
+  }
+}

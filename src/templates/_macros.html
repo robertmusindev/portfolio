@@ -1,0 +1,19 @@
+{# titolo in pixel: il testo vero resta nel DOM per lettori di schermo e motori di ricerca #}
+{% macro ph(tag, text, id=None, cls='') -%}
+<{{ tag }} class="px{{ ' ' ~ cls if cls }}"{% if id %} id="{{ id }}"{% endif %} data-text="{{ text }}"><span class="t">{{ text | replace('|', ' ') }}</span></{{ tag }}>
+{%- endmacro %}
+
+{% macro shot(im, img, cls='shot', sizes='(max-width: 900px) 88vw, 46vw', lazy=True) -%}
+<img class="{{ cls }}" src="{{ img(im.src ~ '-800.webp') }}" srcset="{{ img(im.src ~ '-800.webp') }} 800w, {{ img(im.src ~ '-1600.webp') }} 1600w" sizes="{{ sizes }}" width="{{ im.w }}" height="{{ im.h }}" alt="{{ im.alt }}"{% if lazy %} loading="lazy"{% endif %} decoding="async">
+{%- endmacro %}
+
+{% macro work_art(w, img) -%}
+{% set c = w.card %}
+{% if c.view == 'eye' %}
+<div class="work-art" data-eye="{{ c.k }}" data-seed="{{ c.seed }}" data-ar1="{{ (w.images[0].w / w.images[0].h) | round(4) }}" data-ar2="{{ (w.images[1].w / w.images[1].h) | round(4) }}">{{ shot(w.images[0], img) }}{{ shot(w.images[1], img, 'shot shot2') }}<canvas class="pix" aria-hidden="true"></canvas></div>
+{% elif c.view == 'print' %}
+<div class="work-art" data-obj="{{ c.obj }}" data-seed="{{ c.seed }}" data-print="1" data-ar1="{{ (w.images[0].w / w.images[0].h) | round(4) }}"{% if w.images | length > 1 and c.pair %} data-ar2="{{ (w.images[1].w / w.images[1].h) | round(4) }}"{% endif %}>{{ shot(w.images[0], img) }}{% if w.images | length > 1 and c.pair %}{{ shot(w.images[1], img, 'shot shot2') }}{% endif %}<canvas class="pix" aria-hidden="true"></canvas></div>
+{% else %}
+<div class="work-art" data-obj="{{ c.obj }}" data-seed="{{ c.seed }}"><canvas class="pix" aria-hidden="true"></canvas></div>
+{% endif %}
+{%- endmacro %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ph, shot %}
+{% block main %}
+<nav class="crumbs" aria-label="Sei qui">
+  <ol><li><a href="{{ link('') }}">Home</a></li><li><a href="{{ link('', '#lavori') }}">Lavori</a></li><li aria-current="page">{{ w.name }}</li></ol>
+</nav>
+<section class="p-hero w-hero" aria-labelledby="p-h">
+  <div class="p-hero-txt">
+    <p class="kind">{{ w.kind }}</p>
+    {{ ph('h1', w.name, 'p-h') }}
+    <p class="lead">{{ w.hero.lead }}</p>
+    <div class="hero-cta">
+      {% if w.link %}<a class="btn btn-fill" href="{{ w.link }}" target="_blank" rel="noopener">Visita il sito<span class="sr">, si apre in una nuova scheda</span></a>{% endif %}
+      <a class="btn btn-line" href="#contatti">Parliamo del tuo progetto</a>
+    </div>
+  </div>
+  <dl class="w-meta">
+    {% if svc %}<div><dt>Servizi</dt><dd>{% for s in svc %}<a href="{{ link('servizi/' ~ s.slug ~ '/') }}">{{ s.name }}</a>{% endfor %}</dd></div>{% endif %}
+    <div><dt>Strumenti</dt><dd>{{ w.stack | join(', ') }}</dd></div>
+  </dl>
+</section>
+
+{% for im in w.images %}
+{% if loop.first %}
+<figure class="w-print" data-obj="{{ w.card.obj or 6 }}" data-seed="{{ w.card.seed }}" data-print="1" data-ar1="{{ (im.w / im.h) | round(4) }}" style="aspect-ratio:{{ (im.w / im.h * 0.9) | round(3) }}">
+  {{ shot(im, img, 'shot', '(max-width: 900px) 92vw, 80vw', False) }}
+  <canvas class="pix" aria-hidden="true"></canvas>
+</figure>
+{% endif %}
+{% endfor %}
+
+<section class="p-sec w-ctx" aria-labelledby="ctx-h">
+  {{ ph('h2', w.context.title, 'ctx-h') }}
+  <div class="prose">{% for t in w.context.text %}<p>{{ t }}</p>{% endfor %}</div>
+</section>
+
+<section class="p-sec w-did" aria-labelledby="did-h">
+  {{ ph('h2', w.did.title, 'did-h') }}
+  <dl class="inc">{% for it in w.did['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}</dl>
+</section>
+
+{% for im in w.images[1:] %}
+<figure class="w-print w-print-2" data-obj="{{ w.card.obj2 or 3 }}" data-seed=".{{ loop.index }}9" data-print="1" data-ar1="{{ (im.w / im.h) | round(4) }}" style="aspect-ratio:{{ (im.w / im.h * 0.9) | round(3) }}">
+  {{ shot(im, img, 'shot', '(max-width: 900px) 92vw, 80vw') }}
+  <canvas class="pix" aria-hidden="true"></canvas>
+</figure>
+{% endfor %}
+
+{% if w.result %}
+<section class="p-sec w-res" aria-labelledby="res-h">
+  {{ ph('h2', w.result.title, 'res-h') }}
+  <div class="prose">{% for t in w.result.text %}<p>{{ t }}</p>{% endfor %}</div>
+</section>
+{% endif %}
+
+<nav class="w-next" aria-label="Prossimo progetto">
+  <a href="{{ link('lavori/' ~ next.slug ~ '/') }}">
+    <span class="w-next-l">Prossimo progetto</span>
+    {{ ph('span', next.name, None, 'w-next-n') }}
+  </a>
+</nav>
+{% endblock %}

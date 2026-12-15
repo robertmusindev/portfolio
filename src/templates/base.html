@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+{% if page.noindex %}
+<meta name="robots" content="noindex">
+{% else %}
+<link rel="canonical" href="{{ page.url }}">
+{% endif %}
+<meta name="author" content="{{ site.name }}">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="{{ 'article' if page.kind == 'work' else 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="{{ page.og_share or page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ page.url }}">
+<meta property="og:image" content="{{ page.og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ page.og_alt or page.title }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">
+<link rel="manifest" href="{{ root }}site.webmanifest">
+<link rel="preload" href="{{ root }}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+{% for block in ld %}
+<script type="application/ld+json">{{ block | tojson_ld | safe }}</script>
+{% endfor %}
+</head>
+<body class="pg-{{ page.kind }}">
+<a class="skip" href="#main">Vai al contenuto</a>
+<canvas id="grid" class="pix" aria-hidden="true"></canvas>
+{% if page.loader %}
+<div id="loader" role="status"><canvas class="pix" aria-hidden="true"></canvas><span class="sr">Caricamento in corso</span></div>
+{% endif %}
+<header class="nav" id="nav">
+  <a class="logo px" href="{{ link('') }}" data-text="ROBERT|MUSIN" aria-label="Robert Musin, vai alla home"><span class="t">ROBERT MUSIN</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Menu principale">
+    {% for n in site.nav %}
+    <a href="{{ link(n.href, n.frag) }}">{{ n.label }}</a>
+    {% endfor %}
+    <a class="nav-cta" href="{{ '#contatti' if page.kind != 'error' else 'mailto:' ~ site.email }}">{{ site.cta }}</a>
+  </nav>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+{% if page.kind != 'error' %}
+{% include '_contact.html' %}
+{% endif %}
+</main>
+{% include '_footer.html' %}
+<div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
+<script src="{{ asset('assets/js/tex.js') }}" defer></script>
+<script src="{{ asset('assets/js/lenis.min.js') }}" defer></script>
+<script src="{{ asset('assets/js/site.js') }}" defer></script>
+</body>
+</html>

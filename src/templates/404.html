@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ph %}
+{% block main %}
+<section class="nf" aria-labelledby="nf-h">
+  <div class="nf-eye" id="nf-eye" aria-hidden="true"><canvas class="pix"></canvas></div>
+  {{ ph('h1', 'Pagina|non trovata', 'nf-h') }}
+  <p class="lead">L'indirizzo che hai aperto non esiste o è stato spostato. Da qui puoi tornare alla home o scrivermi.</p>
+  <div class="hero-cta"><a class="btn btn-fill" href="{{ link('') }}">Torna alla home</a><a class="btn btn-line" href="mailto:{{ site.email }}">Scrivimi</a></div>
+</section>
+{% endblock %}

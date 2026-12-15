@@ -1,0 +1,54 @@
+{
+  "slug": "siti-web",
+  "order": 1,
+  "name": "Sviluppo siti web",
+  "short": "Siti e web app veloci, scritti su misura e pubblicati su infrastrutture moderne come Cloudflare.",
+  "obj": 2,
+  "k": 0,
+  "seo": {
+    "title": "Sviluppo siti web su misura · Robert Musin",
+    "description": "Siti e web app scritti su misura: veloci, facili da aggiornare e pronti per Google. Dal primo schizzo alla messa online, con un solo referente.",
+    "og_title": "Sviluppo|siti web",
+    "og_sub": "Siti e web app su misura, veloci e pronti per Google."
+  },
+  "hero": {
+    "h1": "Sviluppo siti web su misura",
+    "lead": "Scrivo siti e web app partendo da quello che devono fare per te: farti trovare, raccogliere richieste, vendere un corso, prenotare una prova. Niente temi pesanti, solo il codice che serve."
+  },
+  "for": {
+    "title": "Per chi è",
+    "items": [
+      "Attività e professionisti che vogliono un sito che porti contatti veri.",
+      "Associazioni e scuole con corsi, orari, iscrizioni e moduli da gestire.",
+      "Aziende che hanno bisogno di una web app interna o di un'area riservata.",
+      "Creativi che vogliono un portfolio che si aggiorna senza chiamare nessuno."
+    ]
+  },
+  "includes": {
+    "title": "Cosa include",
+    "items": [
+      {"t": "Codice su misura", "d": "Pagine scritte per il tuo progetto con React, Vite o HTML puro, a seconda di cosa serve."},
+      {"t": "Pannello per i contenuti", "d": "Se ti serve, un CMS come Sanity per cambiare testi, foto e prezzi da solo."},
+      {"t": "Moduli e funzioni", "d": "Contatti, prenotazioni, calcolatori di prezzo, email automatiche in segreteria."},
+      {"t": "Pubblicazione", "d": "Messa online su Cloudflare, dominio, certificato e controllo delle prestazioni."},
+      {"t": "SEO tecnica di base", "d": "Indirizzi chiari, titoli, sitemap, anteprime social e dati strutturati."},
+      {"t": "Assistenza", "d": "Dopo il lancio resto disponibile per modifiche e nuove funzioni."}
+    ]
+  },
+  "process": {
+    "title": "Come funziona",
+    "steps": [
+      {"t": "Chiamata", "d": "Mi racconti l'attività e cosa deve fare il sito."},
+      {"t": "Proposta", "d": "Ti mando struttura, preventivo e calendario scritti."},
+      {"t": "Design", "d": "Vediamo le schermate e le sistemiamo insieme."},
+      {"t": "Sviluppo", "d": "Scrivo il codice e ti mando un'anteprima da provare."},
+      {"t": "Online", "d": "Pubblico, controllo tutto e ti spiego come aggiornarlo."}
+    ]
+  },
+  "related": ["asd-puma", "klen-projects"],
+  "faq": [
+    {"q": "Usi WordPress?", "a": "Di solito no: scrivo il sito su misura, così resta leggero e veloce. Se ti serve cambiare i contenuti da solo, lo collego a un CMS come Sanity."},
+    {"q": "Il sito sarà mio?", "a": "Sì: dominio, codice e contenuti restano tuoi."}
+  ],
+  "cta": {"title": "Ti serve un sito?", "text": "Raccontami cosa deve fare e per chi è: ti rispondo con una proposta chiara."}
+}

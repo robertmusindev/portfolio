@@ -1,0 +1,38 @@
+{
+  "slug": "asd-puma",
+  "order": 1,
+  "name": "ASD Puma",
+  "kind": "Sito web, CMS e SEO",
+  "link": "https://asdpuma.com",
+  "summary": "Il sito dell'associazione sportiva di Corsico: corsi di pattinaggio, campus estivo, calcolatore dei prezzi e prenotazione della prova gratuita con i posti contati in tempo reale. Testi e foto si cambiano da Sanity, e ogni pagina esce già pronta per Google.",
+  "card": {"view": "eye", "k": 3, "seed": 0.21},
+  "images": [
+    {"src": "assets/img/lavori/asd-puma-home", "w": 1568, "h": 714, "alt": "Home page del sito di ASD Puma: corsi di pattinaggio artistico, roller freestyle e ginnastica dolce"},
+    {"src": "assets/img/lavori/asd-puma-prova-gratuita", "w": 1896, "h": 890, "alt": "Pagina della prova gratuita di ASD Puma, con i posti disponibili per ogni corso"}
+  ],
+  "seo": {
+    "title": "ASD Puma: sito web per associazione sportiva · Robert Musin",
+    "description": "Il sito di ASD Puma, associazione sportiva di Corsico: corsi, prezzario, campus estivo e prova gratuita con posti in tempo reale. Contenuti gestiti da Sanity.",
+    "og_title": "ASD Puma",
+    "og_sub": "Sito web, CMS e SEO per un'associazione sportiva di Corsico."
+  },
+  "hero": {
+    "lead": "Il sito di un'associazione sportiva di Corsico, Milano: corsi, prezzi, campus estivo e una prova gratuita che si prenota con i posti contati in tempo reale."
+  },
+  "context": {
+    "title": "Il punto di partenza",
+    "text": ["ASD Puma organizza corsi di pattinaggio artistico a rotelle, Roller Free Style, ginnastica dolce, G.A.G. e un campus estivo. Le famiglie cercavano orari, prezzi e modi per provare un corso, e la segreteria riceveva richieste da più parti."]
+  },
+  "did": {
+    "title": "Cosa ho fatto",
+    "items": [
+      {"t": "Undici pagine con un indirizzo ciascuna", "d": "Corsi, prezzario, galleria, campus estivo e contatti: ogni pagina ha titolo, descrizione e anteprima social proprie, generate durante la build insieme alla sitemap."},
+      {"t": "Prova gratuita con i posti contati", "d": "Le famiglie scelgono corso e turno e vedono subito quanti posti restano."},
+      {"t": "Calcolatore dei prezzi", "d": "Si sceglie il corso e si ottiene il costo, con la richiesta che parte già compilata."},
+      {"t": "Contenuti da Sanity", "d": "Testi, foto, corsi, prezzi e contatti si cambiano da un pannello, con una guida in PDF per la segreteria."},
+      {"t": "Moduli sicuri", "d": "Quattro moduli inviano email in segreteria tramite una funzione Cloudflare e Resend: l'indirizzo di destinazione non passa mai dal browser."}
+    ]
+  },
+  "stack": ["React 19", "TypeScript", "Vite", "Tailwind CSS v4", "Sanity", "Cloudflare Pages e Functions", "Resend"],
+  "services": ["siti-web", "seo"]
+}

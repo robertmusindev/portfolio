@@ -1,0 +1,31 @@
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="foot-logo" href="{{ link('') }}">Robert Musin</a>
+      <p>{{ site.role }}. {{ site.availability }}</p>
+    </div>
+    <nav class="foot-col" aria-label="Servizi">
+      <h2>Servizi</h2>
+      <ul>
+        {% for s in services %}<li><a href="{{ link('servizi/' ~ s.slug ~ '/') }}">{{ s.name }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Lavori">
+      <h2>Lavori</h2>
+      <ul>
+        {% for w in work_pages %}<li><a href="{{ link('lavori/' ~ w.slug ~ '/') }}">{{ w.name }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+    <div class="foot-col">
+      <h2>Contatti</h2>
+      <ul>
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><a href="{{ site.github }}" rel="me noopener" target="_blank">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© {{ site.year }} {{ site.name }}{% if site.piva %} · P.IVA {{ site.piva }}{% endif %}</span>
+    <a href="#main" class="to-top">Torna su</a>
+  </div>
+</footer>
