@@ -28,28 +28,40 @@ addEventListener('blur', () => RT.classList.remove('moved'));
 /* ---------------- dot grid (fixed, reacts to the cursor) ---------------- */
 const grid = (() => {
   const cv = $('#grid'), x = cv.getContext('2d');
-  let w = 0, h = 0, lx = -1e9, ly = -1e9;
+  let w = 0, h = 0, lx = -1e9, ly = -1e9, pz = null;
   function fit() { w = Math.ceil(VW / P) + 1; h = Math.ceil(VH / P) + 1; cv.width = w; cv.height = h; cv.style.width = w * P + 'px'; cv.style.height = h * P + 'px'; draw(true); }
   function draw(force) {
     const mx = mouse.x / P, my = mouse.y / P;
     if (!force && Math.abs(mx - lx) < .4 && Math.abs(my - ly) < .4) return;
     lx = mx; ly = my; x.clearRect(0, 0, w, h);
     const Rr = FINE && !RM && mouse.real ? 30 : 0, lit = [[], [], []];
+    // the ring: radius grows fast then slows, its band thins as it goes
+    const k = pz ? Math.min(1, pz.t / 1.15) : 0, ringR = pz ? (1 - Math.pow(1 - k, 3)) * Math.hypot(w, h) * .62 : 0, band = 6 + 10 * (1 - k);
     for (let j = 0; j < h; j += SP) for (let i = 0; i < w; i += SP) {
       let px = i, py = j, lv = 0;
+      if (pz) {
+        const dx = i - pz.x, dy = j - pz.y, d = Math.hypot(dx, dy), e = Math.abs(d - ringR);
+        if (e < band) {
+          const f = 1 - e / band;
+          if (d > .01) { px = Math.round(i + dx / d * f * 3); py = Math.round(j + dy / d * f * 3); }
+          lv = f > .55 ? 2 : (f > BAY[((j / SP) & 3) * 4 + ((i / SP) & 3)] / 16 ? 1 : 0);
+        }
+      }
       if (Rr) {
         const dx = i - mx, dy = j - my, d = Math.hypot(dx, dy);
         if (d < Rr) {
           const f = 1 - d / Rr, push = f * f * 5;
           if (d > .01) { px = Math.round(i + dx / d * push); py = Math.round(j + dy / d * push); }
-          lv = f > .66 ? 2 : (f > BAY[((j / SP) & 3) * 4 + ((i / SP) & 3)] / 16 * .95 ? 1 : 0);
+          lv = Math.max(lv, f > .66 ? 2 : (f > BAY[((j / SP) & 3) * 4 + ((i / SP) & 3)] / 16 * .95 ? 1 : 0));
         }
       }
       lit[lv].push(px, py);
     }
     for (let k = 0; k < 3; k++) { x.fillStyle = PAL[2 + k]; const a = lit[k]; for (let n = 0; n < a.length; n += 2) x.fillRect(a[n], a[n + 1], 1, 1); }
   }
-  return { fit, draw };
+  function pulse(cx, cy) { if (!RM) pz = { x: cx / P, y: cy / P, t: 0 }; }
+  function step(dt) { if (!pz) return; pz.t += dt; if (pz.t > 1.2) pz = null; draw(true); }
+  return { fit, draw, pulse, step };
 })();
 
 /* ---------------- shaders ---------------- */
@@ -906,6 +918,7 @@ const loader = (() => {
 
 /* ---------------- page state ---------------- */
 const PAGE = D.body.className.replace('pg-', '');
+let pV = -1, snapArm = true, wDone = true, wTexts = [];
 let vel = 0, lastY = scrollY, hero = null, stageView = null, introT = 0, introOn = false, act = -1, worksMax = 0, ready = false;
 const burstS = { t: 2, a: 0 };
 const introSec = $('#top'), heroEl = $('#hero'), frameEl = $('#frame'), stage = $('#stage'), nav = $('#nav');
@@ -935,11 +948,52 @@ function frameRect() {
 }
 const lerp = (a, b, t) => a + (b - a) * t;
 
+// the works wait hidden inside the pupil; when the dive ends they arrive: a ring of dots opens, the title decodes, the prints are pasted down one after another
+function worksIn(instant) {
+  wDone = true;
+  worksSec.classList.remove('pre');
+  if (instant || RM) { wTexts.forEach(t => t.el.classList.add('rv')); return; }
+  worksSec.classList.add('go');
+  grid.pulse(VW / 2, VH / 2);
+  const cards = $$('.work', worksSec).filter(c => { const r = c.getBoundingClientRect(); return r.left < VW && r.top < VH * 1.4; });
+  const head = $('.works-head .px', worksSec);
+  if (head && head.__pt) { head.classList.add('rv'); head.__pt.burst(1.2); }
+  cards.forEach((c, i) => {
+    c.style.setProperty('--i', i);
+    const t = $('.work-txt .px', c);
+    if (t && t.__pt) setTimeout(() => { t.classList.add('rv'); t.__pt.burst(.9); }, 520 + i * 160);
+  });
+  wTexts.forEach(t => { if (!cards.some(c => c.contains(t.el)) && t.el !== head) t.el.classList.add('rv'); });
+  clearTimeout(worksIn.t); worksIn.t = setTimeout(() => worksSec.classList.remove('go'), 2600);
+}
+function worksOut() {
+  wDone = false; snapArm = true;
+  worksSec.classList.remove('go'); worksSec.classList.add('pre');
+  wTexts.forEach(t => t.el.classList.remove('rv'));
+}
+
 function update(dt) {
   const y = scrollY, dy = y - lastY; lastY = y; vel = vel * .82 + dy * .18;
   if (hero) {
     const r = introSec.getBoundingClientRect();
-    const p = RM ? 0 : clamp(-r.top / Math.max(1, r.height - VH), 0, 1);
+    const pT = RM ? 0 : clamp(-r.top / Math.max(1, r.height - VH), 0, 1);
+    // the dive follows the scroll with a short lag and a speed limit: a fast flick still plays the whole zoom, at least 2.4 s from start to end
+    if (pV < 0 || (pT >= 1 && r.bottom <= 0)) pV = pT;  // first frame, or jumped far past the intro: nothing to watch, no catch-up
+    else { const lim = dt / 2.4, d = (pT - pV) * (1 - Math.exp(-dt * 4)); pV += clamp(d, -lim * 1.6, lim); if (Math.abs(pT - pV) < .0004) pV = pT; }
+    const p = pV;
+    // with a mouse, once the dive is under way the page carries you through the pupil and stops on the works
+    if (lenis && FINE && !RM && worksSec) {
+      if (pT < .1) snapArm = true;
+      if (snapArm && dy > 0 && pT > .3 && pT < .97) {
+        snapArm = false;
+        lenis.scrollTo(worksSec.offsetTop, { duration: 1.8, lock: true, easing: t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2 });
+      }
+    }
+    if (worksSec) {
+      const tall = VH > 2400;  // a window taller than any screen (a renderer that stretches the page): nothing to scroll through, the works are simply shown
+      if (!wDone && (tall || (pV >= .76 && worksSec.getBoundingClientRect().top <= VH * .2))) worksIn(tall || frameN < 3 || r.bottom <= 0);  // the pupil has swallowed the screen and the page has arrived: no dead black frames
+      else if (wDone && !tall && pV < .7 && !RM) worksOut();
+    }
     // the print grows to fill the screen, then the eye pulls us into the pupil and opens on the dot grid
     const ex = ss(.1, .5, p), S = clamp((p - .14) / .62, 0, 1);
     hero.u.S = S;
@@ -960,12 +1014,6 @@ function update(dt) {
     const eo = RM ? 1 : Math.round((1 - clamp((S - .8) / .17, 0, 1)) * 6) / 6;
     const hide = !RM && (eo <= 0 || r.bottom <= 0);
     stage.style.opacity = String(eo);
-    // Lavori waits inside the pupil: it overlaps the end of the dive and comes up out of the dark as the pupil opens
-    if (worksSec) {
-      const wo = RM ? 1 : Math.round(clamp((S - .66) / .16, 0, 1) * 6) / 6;
-      worksSec.style.opacity = String(wo);
-      worksSec.style.pointerEvents = wo < .5 ? 'none' : '';
-    }
     stage.style.visibility = hide ? 'hidden' : 'visible';
     hero.gate = !hide;
     for (const f of floaters) {
@@ -1040,6 +1088,7 @@ function loop(now) {
   if (!loader.done) loader.frame(dt);
   if (ready) {
     update(dt);
+    grid.step(dt);
     if (mouse.moved) { grid.draw(false); mouse.moved = false; }
     frameN++;
     for (const v of views) {
@@ -1139,6 +1188,14 @@ function build() {
     new PixelText($('.role', heroEl), { instant: true, hoverG: .5 });
   }
   $$('main h1.px, main .w-h1>.px, main h2.px, .works h3.px, .rel h3.px, .w-next-n').forEach(el => { if (!el.closest('.hero')) new PixelText(el, el.closest('h1') ? { instant: true } : {}); });
+  // the works stay hidden in the pupil until the dive ends; their titles are revealed by worksIn, not by scrolling
+  if (worksSec && !RM) {
+    wTexts = $$('.px', worksSec).map(el => el.__pt).filter(Boolean);
+    wTexts.forEach(t => { t.o.manual = true; t.el.classList.remove('rv'); });
+    wDone = false; worksSec.classList.add('pre');
+    // keyboard: tabbing into the hidden works shows them at once
+    worksSec.addEventListener('focusin', () => { if (!wDone) { pV = 1; worksIn(true); } });
+  }
   svcTexts = $$('.svc-list h3').map(el => new PixelText(el, { dim: VW > 820 }));
   $$('.mq .px').forEach(el => new PixelText(el, { nowrap: true, instant: true }));
   const mail = $('#mail'); if (mail) new PixelText(mail, { shrink: true, nowrap: true, tight: true, hoverG: .7 });
