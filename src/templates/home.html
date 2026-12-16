@@ -82,10 +82,6 @@
   </div>
 </section>
 
-<div class="strip" aria-hidden="true">
-  {% for sv in services %}<div class="strip-o" data-obj="{{ sv.obj }}" data-k="{{ sv.k }}" data-seed=".{{ loop.index }}3"><canvas class="pix"></canvas></div>{% endfor %}
-</div>
-
 <section class="method" id="metodo" aria-labelledby="met-h">
   {{ ph('h2', home.method.title, 'met-h') }}
   <p class="sec-intro">{{ home.method.intro }}</p>
