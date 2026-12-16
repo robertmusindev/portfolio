@@ -1089,7 +1089,7 @@ function build() {
     new PixelText($('.wordmark', heroEl), { fit: true, instant: true, decay: .9, hoverG: .6, scale: P * 2 });
     new PixelText($('.role', heroEl), { instant: true, hoverG: .5 });
   }
-  $$('main h1.px, main h2.px, .works h3.px, .rel h3.px, .w-next-n').forEach(el => { if (!el.closest('.hero')) new PixelText(el, el.tagName === 'H1' ? { instant: true } : {}); });
+  $$('main h1.px, main .w-h1>.px, main h2.px, .works h3.px, .rel h3.px, .w-next-n').forEach(el => { if (!el.closest('.hero')) new PixelText(el, el.closest('h1') ? { instant: true } : {}); });
   svcTexts = $$('.svc-list h3').map(el => new PixelText(el, { dim: VW > 820 }));
   $$('.mq .px').forEach(el => new PixelText(el, { nowrap: true, instant: true }));
   const mail = $('#mail'); if (mail) new PixelText(mail, { shrink: true, nowrap: true, tight: true, hoverG: .7 });

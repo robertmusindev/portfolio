@@ -396,7 +396,7 @@ html:not(.js) .work{width:auto;grid-template-columns:1fr}
 
 /* titolo dei casi studio: il nome in pixel, sotto cosa è */
 .w-h1{font-weight:800}
-.w-h1 .px{font-size:clamp(44px,6.2vw,96px)}
+.w-h1 .px{display:block;font-size:clamp(44px,6.2vw,96px)}
 .w-h1-sub{display:block;margin-top:14px;font-size:clamp(20px,1.9vw,30px);font-weight:700;font-stretch:112%;line-height:1.25;color:var(--c3);max-width:26ch;background:#000}
 /* link dentro i testi */
 .ilink{color:var(--w);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
