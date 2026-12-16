@@ -426,7 +426,11 @@ html:not(.js) .work{width:auto;grid-template-columns:1fr}
   .contact-actions .tlink{margin:6px 0 0;align-self:flex-start}
   .eye-mini{display:none}
   .mail{font-size:clamp(20px,5.6vw,72px)}
-  .svc-list li{padding:32px 0}
+  .svc-list li{padding:28px 0;display:grid;grid-template-columns:minmax(0,1fr) 104px;column-gap:8px;align-items:center}
+  .svc-list .svc-obj{grid-column:2;grid-row:1;width:116px;margin:-14px -14px -14px 0}
+  .svc-list li p{margin-top:12px}
+  .svc-list h3{grid-column:1;grid-row:1}
+  .svc-list li p,.svc-list li .tlink{grid-column:1/-1;justify-self:start}
   .about-art{display:none}
   .foot-grid{grid-template-columns:1fr 1fr}
   .foot-col:last-child{grid-column:1/-1}
