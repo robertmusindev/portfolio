@@ -780,6 +780,8 @@ class PixelText {
     this.c.width = W; this.c.height = H; this.c.style.width = W * s + 'px'; this.c.style.height = H * s + 'px';
     this.c.style.marginLeft = this.o.center ? 'auto' : -pad * s + 'px';
     if (this.o.center) this.c.style.marginRight = 'auto';
+    // tight: the box ends where the letters end, so an underline is as long as the word
+    else if (this.o.tight) this.c.style.marginRight = -(pad + 2) * s + 'px';
     this.c.style.marginTop = this.c.style.marginBottom = -pad * s + 'px';
     this.draw();
   }
@@ -1090,7 +1092,7 @@ function build() {
   $$('main h1.px, main h2.px, .works h3.px, .rel h3.px, .w-next-n').forEach(el => { if (!el.closest('.hero')) new PixelText(el, el.tagName === 'H1' ? { instant: true } : {}); });
   svcTexts = $$('.svc-list h3').map(el => new PixelText(el, { dim: VW > 820 }));
   $$('.mq .px').forEach(el => new PixelText(el, { nowrap: true, instant: true }));
-  const mail = $('#mail'); if (mail) new PixelText(mail, { shrink: true, nowrap: true, hoverG: .7 });
+  const mail = $('#mail'); if (mail) new PixelText(mail, { shrink: true, nowrap: true, tight: true, hoverG: .7 });
   // views
   if (stage) { hero = new View(stage, 'eye', { k: 0, seed: .37, full: true, hoverable: false }); hero.u.I = 0; }
   const ss0 = $('#svc-stage'); if (ss0) stageView = new View(ss0, 'o2', { seed: .5, hoverable: false });
