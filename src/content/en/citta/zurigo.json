@@ -1,0 +1,68 @@
+{
+  "slug": "zurich",
+  "city": "Zurich",
+  "city_alt": "Zürich",
+  "seo": {
+    "title": "Web developer and designer in Zurich | Robert Musin",
+    "description": "Web developer and designer for Zurich companies: multilingual websites, e-commerce and business software, with francs, TWINT and the new Swiss privacy law.",
+    "og_title": "Web developer|in Zurich",
+    "og_sub": "Multilingual websites, e-commerce and business software for companies in Zurich."
+  },
+  "hero": {
+    "h1": "Web developer in Zurich",
+    "h1_sub": "multilingual websites, online shops and business software",
+    "lead": "I work with companies and businesses in Zurich, including those in the Italian community: custom websites, online shops and business software, in Italian and English, and in German with a translator. We meet in Zurich whenever needed."
+  },
+  "how": {
+    "title": "How we work together",
+    "text": [
+      "Our first meeting can be in Zurich or on a video call, in Italian or English. Afterwards I send you a written quote, with what it includes and the dates.",
+      "I work from Introbio, in the province of Lecco, in the same time zone as you, so I reply during your working hours. Previews and test versions come as links you can look at whenever you like, and we meet at the key stages."
+    ]
+  },
+  "services_title": "What I can do for your company",
+  "notes": {
+    "title": "Good to know for a website in Zurich",
+    "items": [
+      {
+        "t": "Languages",
+        "d": "In Zurich people search mostly in German and English. The site can have one version per language, each with its own address and linked to the others, so Google shows the right one. The German copy is prepared by a professional translator."
+      },
+      {
+        "t": "Privacy and nFADP",
+        "d": "In Switzerland, the revised Federal Act on Data Protection (nFADP) has applied since 1 September 2023; if the site also targets people living in the EU, the GDPR applies too. I set up forms and analytics to comply with both; your adviser writes the privacy notice."
+      },
+      {
+        "t": "Francs and TWINT",
+        "d": "An online shop can show prices in francs and accept TWINT, the most widely used Swiss payment app, through Stripe or Shopify. See the [e-commerce](services/ecommerce/) page."
+      },
+      {
+        "t": "Domain",
+        "d": "For a Swiss audience a .ch domain inspires trust; if you also work in Italy, we can consider a single domain with a folder for each language. I take care of registration and setup."
+      }
+    ]
+  },
+  "works_title": "Selected work",
+  "faq": [
+    {
+      "q": "Can we meet in Zurich?",
+      "a": "Yes, for the first meeting and the key stages. We handle the rest on video calls, in the same time zone."
+    },
+    {
+      "q": "Do you work in German?",
+      "a": "With clients I work in Italian and English. The site can also be in German: a professional translates the copy and I publish it, checking that the layout copes with the longer words."
+    },
+    {
+      "q": "Will the site be ready for Google in Switzerland?",
+      "a": "Yes: linked pages for each language, titles written for how people search in Zurich and business details Google can read. The details are on the [SEO](services/seo/) page."
+    },
+    {
+      "q": "Do you also work with Italian companies?",
+      "a": "Yes. I work from Introbio, in the province of Lecco, and have many clients in [Milan](milan/)."
+    }
+  ],
+  "cta": {
+    "title": "Got a project|in Zurich?",
+    "text": "Write to me in Italian or English: what you do and what you need. I'll reply myself and, if you like, we'll set up a meeting in Zurich or a video call."
+  }
+}

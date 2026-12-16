@@ -25,6 +25,7 @@ Dopo il primo lancio: aggiungi il sito a Google Search Console e invia `https://
   - il passo "Dopo" del metodo ("resto raggiungibile per modifiche e nuove funzioni");
   - nel caso studio del portfolio la frase sul punteggio pieno di Lighthouse, vera oggi: va ricontrollata dopo ogni modifica;
   - in Chi sono, la frase sugli strumenti di intelligenza artificiale (Claude Code).
+- **Inglese.** La versione in `/en/` è tradotta da zero: rileggila una volta, soprattutto Chi sono e le domande frequenti. I testi stanno in `src/content/en/`.
 - **GitHub.** Nel profilo e nel repository metti `https://robertmusin.dev` come sito.
 
 ## Cambiare i testi

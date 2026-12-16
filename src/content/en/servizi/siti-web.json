@@ -1,0 +1,117 @@
+{
+  "slug": "websites",
+  "name": "Websites and web apps",
+  "tag": "Fast, custom-built, ready for Google",
+  "short": "Custom-built websites and web apps that load fast and are easy to update, with forms, bookings and calculators where needed.",
+  "seo": {
+    "title": "Website development in Zurich and Milan | Robert Musin",
+    "description": "Custom websites and web apps for companies in Zurich and Milan: fast, multilingual when needed, hosted on Cloudflare and easy to update with a CMS.",
+    "og_title": "Custom|websites",
+    "og_sub": "Fast websites and web apps, easy to update and ready for Google."
+  },
+  "hero": {
+    "h1": "Custom websites and web apps",
+    "lead": "A website should do something for you: help people find you, collect enquiries, take bookings. I build it from there, with the code it needs and nothing more, and put it live on Cloudflare."
+  },
+  "for": {
+    "title": "Who a custom website is for",
+    "items": [
+      "Businesses and professionals who want their website to bring in enquiries, not just to be seen.",
+      "Associations and schools with courses, timetables, prices and registrations to keep up to date.",
+      "Companies that need a web app: a calculator, a private area, an archive you can search in the browser.",
+      "Creatives who want a portfolio they can update themselves, without calling a developer every time."
+    ]
+  },
+  "includes": {
+    "title": "What your new website includes",
+    "items": [
+      {
+        "t": "Code written for you",
+        "d": "No ready-made template to adapt: only the pages and features you need, so the site stays light and loads quickly."
+      },
+      {
+        "t": "Content you can change",
+        "d": "I connect a CMS such as Sanity, a control panel for your content: text, photos and prices can be updated without touching the code."
+      },
+      {
+        "t": "Forms, bookings, calculators",
+        "d": "Contact requests, trial sessions people can book with places counted in real time, a calculator that shows the price before anyone writes to you, as on [ASD Puma's website](work/asd-puma/)."
+      },
+      {
+        "t": "Emails sent from the server",
+        "d": "The address that receives your forms never appears in the page code, so nobody can lift it from there to send you spam."
+      },
+      {
+        "t": "Live on Cloudflare",
+        "d": "I publish the site, connect the domain and enable the security certificate, the one behind the padlock next to the address."
+      },
+      {
+        "t": "Ready for Google",
+        "d": "Every page starts with its own web address, title and description, plus a sitemap, the list of all your pages. If you want to go further, there's [SEO](services/seo/)."
+      }
+    ]
+  },
+  "local": {
+    "title": "Websites for Milan and Zurich",
+    "text": [
+      "For a business in Milan, the site speaks Italian and follows the GDPR. In Zurich it often needs English or German too, and visitor data falls under the revised Swiss Federal Act on Data Protection (nFADP), in force since 1 September 2023. Your adviser writes the privacy notice; I publish it and set up forms and analytics to match.",
+      "I set up the languages from the start, with a separate web address for each version, so Google shows everyone the right one. We meet in person in Milan or Zurich, or on a video call, and previews come as links you can try on your phone and computer."
+    ]
+  },
+  "process": {
+    "title": "How your site takes shape",
+    "steps": [
+      {
+        "t": "Goals",
+        "d": "You tell me about your business and what the website needs to achieve."
+      },
+      {
+        "t": "Structure",
+        "d": "Together we decide the pages, content and features to include in the quote."
+      },
+      {
+        "t": "Design",
+        "d": "You see the screens and we refine them together before any code is written."
+      },
+      {
+        "t": "Build",
+        "d": "I write the code and send you a preview to try, on your phone too."
+      },
+      {
+        "t": "Launch",
+        "d": "I publish the site, double-check everything and show you how to update the content."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "How much does a custom website cost?",
+      "a": "It depends on how many pages you need, the features (forms, bookings, calculators), the CMS and who prepares the copy and photos. Once I understand the project, I send you a written quote listing everything it includes."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "It varies with the number of pages and features, but the timeline often depends on the copy and photos: until they're ready, the site can't go live. We set the dates together before we start."
+    },
+    {
+      "q": "Do you use WordPress?",
+      "a": "Usually not. I build the site from scratch, so it contains only what it needs and doesn't depend on themes and plugins that have to be kept up to date. If you want to change the content yourself, I connect a CMS such as Sanity."
+    },
+    {
+      "q": "Will I be able to update the site myself?",
+      "a": "Yes, if you need to. With a CMS you change text, photos and prices from a panel designed for people who don't code. For ASD Puma's office staff I also wrote a PDF guide."
+    },
+    {
+      "q": "What's the difference between a website and a web app?",
+      "a": "A website presents and informs. A web app works with data: bookings, calculations, records. They often go together, like ASD Puma's website and the admin system that receives its enquiries."
+    },
+    {
+      "q": "Will the site work well on phones?",
+      "a": "Yes. Before launch I test it on phones, tablets and computers, and I adjust it until it reads and works well on all of them."
+    }
+  ],
+  "cta": {
+    "title": "What should|your site do?",
+    "text": "Tell me what you do and what you'd like the website to do for you. A few lines are enough: we'll work out the rest together."
+  },
+  "service_type": "Website development"
+}

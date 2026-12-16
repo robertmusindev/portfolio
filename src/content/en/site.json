@@ -1,0 +1,77 @@
+{
+  "role": "Web developer and designer",
+  "availability": "Available for new projects in Milan, in Zurich and online.",
+  "nav": [
+    {
+      "label": "Work",
+      "frag": "#work"
+    },
+    {
+      "label": "Services",
+      "frag": "#services"
+    },
+    {
+      "label": "Process",
+      "frag": "#process"
+    },
+    {
+      "label": "About",
+      "frag": "#about"
+    }
+  ],
+  "cta": "Get in touch",
+  "contact": {
+    "title": "What do you|want to build?",
+    "text": "A couple of lines about what you do and what you need will do. I'll reply myself, with a few questions to understand the project better.",
+    "copy": "Copy address",
+    "copied": "Address copied"
+  },
+  "base": "I work from Introbio, in the province of Lecco, for clients in Milan and Zurich.",
+  "ui": {
+    "id": {
+      "works": "work",
+      "services": "services",
+      "method": "process",
+      "about": "about",
+      "faq": "faq",
+      "contact": "contact",
+      "related": "related-work"
+    },
+    "skip": "Skip to content",
+    "loading": "Loading",
+    "home_label": "Robert Musin, go to the home page",
+    "nav_label": "Main menu",
+    "menu": "Menu",
+    "close": "Close",
+    "all_services": "All services at a glance",
+    "lang_label": "EN",
+    "lang_name": "English version",
+    "crumbs": "You are here",
+    "home": "Home",
+    "services": "Services",
+    "works": "Work",
+    "where": "Where I work",
+    "contacts": "Contact",
+    "to_top": "Back to top",
+    "vat": "VAT no.",
+    "recent": "Recent work",
+    "personal": "Personal projects",
+    "read_case": "Read the case study",
+    "visit": "Visit the website",
+    "new_tab": "opens in a new tab",
+    "see_service": "See the service",
+    "write": "Get in touch",
+    "see_works": "See my work",
+    "related": "Related work",
+    "faq": "Common questions",
+    "other_services": "Other services",
+    "talk": "Let's talk about your project",
+    "tools": "Tools",
+    "code": "Code",
+    "online_at": "Live at",
+    "next": "Next project",
+    "see_project": "See the project",
+    "email_me": "Send me an email",
+    "copy_fail": "Copy failed: please select the text"
+  }
+}

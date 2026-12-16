@@ -1,0 +1,67 @@
+{
+  "slug": "milan",
+  "city": "Milan",
+  "seo": {
+    "title": "Web developer and designer in Milan | Robert Musin",
+    "description": "Web developer and designer for companies in Milan: custom websites, e-commerce, business software and automation. We meet in Milan or on a video call.",
+    "og_title": "Web developer|in Milan",
+    "og_sub": "Custom websites, e-commerce, business software and automation for companies in Milan."
+  },
+  "hero": {
+    "h1": "Web developer in Milan",
+    "h1_sub": "custom websites, e-commerce and business software",
+    "lead": "I work with businesses, professional firms and companies in Milan: I design the website, online shop or management system, build it and put it live. I'm based in Introbio, in Valsassina, and we meet in Milan whenever needed."
+  },
+  "how": {
+    "title": "How we work together",
+    "text": [
+      "Our first meeting can be in Milan, at your office, or on a video call: you tell me about your business and what the project needs to achieve. Then I send you a written quote, with what it includes and the dates.",
+      "While the work is under way you get previews to try on your phone and computer, and we meet or talk at every key stage. The person who answers you is the same one who designs the screens and writes the code."
+    ]
+  },
+  "services_title": "What I can do for your business",
+  "notes": {
+    "title": "Good to know for a website in Milan",
+    "items": [
+      {
+        "t": "Privacy and cookies",
+        "d": "An Italian website follows the GDPR and the Italian Data Protection Authority's cookie guidelines. If they aren't needed, I don't add profiling cookies, so the banner stays simple or isn't needed at all. Your adviser writes the privacy notice; I link it to forms and analytics."
+      },
+      {
+        "t": "Accessibility",
+        "d": "Since 28 June 2025 the European Accessibility Act has required online shops and many digital consumer services to be accessible; microenterprises are exempt. Either way, I build pages that are readable, usable with a keyboard and have the right alt text."
+      },
+      {
+        "t": "Multiple languages",
+        "d": "Many Milan companies also work with clients abroad: the site can launch in Italian and English, with a separate address for each language, so Google shows everyone the right version."
+      },
+      {
+        "t": "Speed",
+        "d": "I publish on Cloudflare, which serves pages from data centres close to whoever opens them: the site loads quickly on phones too, which is where most visits come from."
+      }
+    ]
+  },
+  "works_title": "Selected work",
+  "faq": [
+    {
+      "q": "Can we meet in Milan?",
+      "a": "Yes. I come to Milan for the first meeting and the key stages; we handle the rest on video calls, so nobody wastes time travelling."
+    },
+    {
+      "q": "Do you also work with companies outside Milan?",
+      "a": "Yes. I work from Introbio, in the province of Lecco, with clients in Lombardy, in [Zurich](zurich/) and elsewhere. Milan is the city I work in most."
+    },
+    {
+      "q": "How much does a website for a Milan business cost?",
+      "a": "It depends on what it needs to do, not on the city: the number of pages, features and languages, and who prepares the copy and photos. After our first meeting I send you a written quote."
+    },
+    {
+      "q": "Do you also handle local SEO?",
+      "a": "Yes: titles, copy and data for Google written for people searching in Milan, with one page for each service. You'll find the details on the [SEO](services/seo/) page."
+    }
+  ],
+  "cta": {
+    "title": "Got a project|in Milan?",
+    "text": "Send me a couple of lines on what you do and what you need. I'll reply myself and, if you like, we'll set up a meeting in Milan or a video call."
+  }
+}

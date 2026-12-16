@@ -1,0 +1,73 @@
+{
+  "slug": "portfolio-webgl",
+  "name": "WebGL portfolio",
+  "kind": "Personal portfolio and graphics engine",
+  "link_label": "See the code on GitHub",
+  "summary": "A WebGL dithering engine written from scratch, with no graphics libraries. The eye, the 3D objects and the collage paper are redrawn in a halftone pattern in real time as you scroll, in five shades of grey.",
+  "images": [
+    {
+      "alt": "The first screen of this site: the name Robert Musin in pixels, the introduction, the buttons and the halftone eye inside a torn print"
+    },
+    {
+      "alt": "The services section: a halftone 3D magnifying glass next to the list, with the active service highlighted"
+    }
+  ],
+  "seo": {
+    "title": "WebGL portfolio with dithering | Robert Musin",
+    "description": "How this portfolio is built: hand-written WebGL shaders, raymarched 3D objects and five-tone dithering, with lightweight pages that are ready for Google.",
+    "og_title": "My|portfolio",
+    "og_sub": "A WebGL dithering engine written from scratch, with no graphics libraries."
+  },
+  "hero": {
+    "lead": "My portfolio is also a technical project: all the graphics are computed by the browser in real time and reduced to five shades of grey with a halftone pattern, like old prints. Only the screenshots of my work stay in colour."
+  },
+  "context": {
+    "title": "The idea",
+    "text": [
+      "I wanted a site you'd recognise at a glance, without stock photos or a theme you've seen before. The style comes from print: collage, halftones, torn edges.",
+      "The risk was ending up with a slow showcase that was hard to read. That's why the graphics and the content are kept separate: the text stays real text, for readers and for Google, and the visuals are layered on top."
+    ]
+  },
+  "did": {
+    "title": "Under the hood",
+    "items": [
+      {
+        "t": "A hand-written halftone",
+        "d": "A GLSL shader reduces each scene to five tones with a 4×4 Bayer matrix, the same technique used by old printers."
+      },
+      {
+        "t": "3D objects without models",
+        "d": "The coin, keys, magnifying glass, gears and other objects are described with formulas (raymarching), not 3D files to download."
+      },
+      {
+        "t": "One engine for the whole page",
+        "d": "A single WebGL context draws every scene at low resolution, and only while it's on screen, so it stays light on phones."
+      },
+      {
+        "t": "Pixel headings, real text",
+        "d": "The headings are drawn on canvas, but the text stays in the page for screen readers and for Google."
+      },
+      {
+        "t": "Generated, lightweight pages",
+        "d": "A Python script builds the pages, the structured data, the sitemap and the images for social media. Fonts and libraries are bundled with the site: no external services, no cookies."
+      },
+      {
+        "t": "Respect for people who prefer less motion",
+        "d": "With the system's “reduce motion” setting on, the animations stop and all the content is visible straight away."
+      }
+    ]
+  },
+  "result": {
+    "title": "The result",
+    "text": [
+      "A portfolio that sticks in the mind and reads well: accessibility, best practices and SEO all get full marks in Lighthouse's automated checks. The code is public on GitHub, so anyone who's curious can see how it's made."
+    ]
+  },
+  "stack": [
+    "HTML, CSS and JavaScript",
+    "WebGL and GLSL",
+    "Python and Jinja",
+    "Lenis"
+  ],
+  "h1_sub": "dithering written from scratch"
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "asd-puma",
+  "kind": "Website, CMS and SEO",
+  "summary": "For a sports club: pages for the courses and the summer camp, a price calculator and a free trial that can be booked online, with places counted in real time. Text, photos and rates are changed from the CMS, without touching the code.",
+  "images": [
+    {
+      "alt": "Home page of ASD Puma's website: the menu, the free trial button and the cards for the artistic skating, roller and gentle exercise courses"
+    },
+    {
+      "alt": "The free trial page on ASD Puma's website: choosing a course and the booking form"
+    }
+  ],
+  "seo": {
+    "title": "ASD Puma, website for a sports club | Robert Musin",
+    "description": "ASD Puma's website: 11 pages, a price calculator, a free trial with places counted in real time and a CMS the club uses to update text and prices itself.",
+    "og_sub": "Website, CMS and SEO for an amateur sports club."
+  },
+  "hero": {
+    "lead": "The website of an amateur sports club: courses, prices, a summer camp and a free trial that can be booked online, with places counted in real time."
+  },
+  "context": {
+    "title": "A club with many courses",
+    "text": [
+      "ASD Puma is an amateur sports club in Corsico, in the province of Milan. It runs courses in artistic roller skating, Roller Free Style, gentle exercise and G.A.G. (legs, abs and glutes), plus a summer camp.",
+      "With such a wide range, the website had to explain courses and prices clearly, let people try a course without a round of phone calls, and stay easy for the office staff to update without a developer."
+    ]
+  },
+  "did": {
+    "title": "What I did",
+    "items": [
+      {
+        "t": "Eleven pages, each with its own address",
+        "d": "Courses, price list, gallery, summer camp, contact and the rest: every page can be opened and shared with its own link."
+      },
+      {
+        "t": "Free trial with limited places",
+        "d": "Places update in real time: you choose a course and book the trial with a form."
+      },
+      {
+        "t": "Price calculator",
+        "d": "Visitors work out for themselves how much they'll spend and, if they like, send the request to the office straight from there."
+      },
+      {
+        "t": "Content editable from the CMS",
+        "d": "Text, photos, courses, prices, contact details and titles for Google are changed in Sanity, without touching the code. I wrote a PDF guide for the office staff."
+      },
+      {
+        "t": "Four secure forms",
+        "d": "Contact, camp registration, calculator request and free trial. Emails are sent from the server with Resend, and the address that receives them never passes through the browser."
+      },
+      {
+        "t": "Ready for Google",
+        "d": "Every time the site is published, one HTML file per page is generated, with the title and description already in it, along with the sitemap for Google."
+      }
+    ]
+  },
+  "result": {
+    "title": "What it makes possible today",
+    "text": [
+      "Families find courses and prices on clear pages, work out what they'll spend and book the free trial themselves, at any time of day.",
+      "The office staff change a price or a photo on their own and find the requests in the [admin system I built behind the site](work/asd-puma-admin/), ASD Puma Admin."
+    ]
+  },
+  "stack": [
+    "React 19",
+    "TypeScript",
+    "Vite",
+    "Tailwind CSS v4",
+    "Sanity",
+    "Cloudflare Pages and Pages Functions",
+    "Resend"
+  ],
+  "cta": {
+    "title": "Do you run|courses too?",
+    "text": "Courses, timetables, prices and registrations: if you need something similar, tell me how you manage them today."
+  },
+  "h1_sub": "a sports club's website"
+}
