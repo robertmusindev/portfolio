@@ -824,7 +824,7 @@ const loader = (() => {
     if (done) return;
     t += dt; prog += (target.v - prog) * (1 - Math.exp(-dt * 5));
     if (phase === 0 && target.v >= 1 && prog > .97 && t > .7) phase = 1;
-    if (phase === 1) out += dt / .95;
+    if (phase === 1) { out += dt / .95; if (cb && !cb.started) { cb.started = true; cb.start(); } }
     x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
     const cx = w / 2, cy = h / 2, R = Math.min(w, h) * .34, rot = t * .4 + ss(0, .45, out) * 2.2;
     const arc = phase === 0 ? .04 + prog * .82 : .86 + .14 * ss(0, .3, out);
@@ -852,7 +852,6 @@ const loader = (() => {
       x.globalCompositeOperation = 'destination-out';
       x.fillStyle = x.createPattern(pats[lv], 'repeat'); x.fillRect(0, 0, w, h);
       x.globalCompositeOperation = 'source-over';
-      if (cb && !cb.started) { cb.started = true; cb.start(); }
     }
     if (out >= 1) { done = true; el.remove(); if (cb) cb.end(); }
   }
@@ -924,7 +923,7 @@ function update(dt) {
     }
     nav.classList.toggle('solid', scrollY > 10);
   } else if (nav) nav.classList.toggle('solid', scrollY > 8);
-  if (introOn && introT < 1) { introT = Math.min(1, introT + dt / 1.7); if (hero) hero.u.I = ss(0, 1, introT); }
+  if (introOn && introT < 1) { introT = Math.min(1, introT + dt / 1.4); if (hero) hero.u.I = ss(0, 1, introT); }
   // services: the item at the centre of the screen drives the big object
   if (svcItems.length && stageView) {
     let best = 0, bd = 1e9;
