@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=e4fe76e2">
+<link rel="stylesheet" href="assets/css/site.css?v=4ad0b46e">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -187,6 +187,7 @@
     <a href="./#servizi">Servizi</a>
     <a href="./#metodo">Metodo</a>
     <a href="./#chi-sono">Chi sono</a>
+    <span class="menu-extra"><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></span>
     <a class="nav-cta" href="#contatti">Scrivimi</a>
   </nav>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
@@ -217,11 +218,10 @@
       <div class="frame" id="frame" role="img" aria-label="Un grande occhio in bianco e nero, disegnato a retino, che segue il cursore dentro una stampa incollata su un collage di carta"></div>
     </div>
     <div class="floaters" aria-hidden="true">
-      <div class="fl b" style="left:31%;top:52%;width:clamp(110px,12vw,230px)" data-sp="1.5" data-obj="1"><canvas class="pix"></canvas></div>
-      <div class="fl b" style="left:50%;top:76%;width:clamp(90px,8vw,160px)" data-sp="2.2" data-obj="10" data-k="4"><canvas class="pix"></canvas></div>
-      <div class="fl f" style="left:91%;top:27%;width:clamp(80px,8vw,150px)" data-sp="2.6" data-obj="0" data-k="0" data-x=".8"><canvas class="pix"></canvas></div>
-      <div class="fl f" style="left:86%;top:76%;width:clamp(100px,11vw,210px)" data-sp="1.9" data-obj="3"><canvas class="pix"></canvas></div>
-      <div class="fl b" style="left:52%;top:8%;width:clamp(80px,8vw,160px)" data-sp="2.4" data-obj="11"><canvas class="pix"></canvas></div>
+      <div class="fl b" style="left:43%;top:48%;width:clamp(90px,9vw,170px)" data-sp="1.5" data-obj="1"><canvas class="pix"></canvas></div>
+      <div class="fl b" style="left:49%;top:78%;width:clamp(70px,6vw,120px)" data-sp="2.2" data-obj="10" data-k="4"><canvas class="pix"></canvas></div>
+      <div class="fl f" style="left:91%;top:84%;width:clamp(80px,8vw,150px)" data-sp="1.9" data-obj="3"><canvas class="pix"></canvas></div>
+      <div class="fl f" style="left:52%;top:30%;width:clamp(60px,5vw,100px)" data-sp="2.6" data-obj="0" data-k="0" data-x=".8"><canvas class="pix"></canvas></div>
     </div>
   </div>
 </section>
@@ -231,6 +231,7 @@
     <div class="works-head">
       <h2 class="px" id="works-h" data-text="Lavori"><span class="t">Lavori</span></h2>
       <p>Nei casi studio racconto cosa serviva, cosa ho costruito e cosa permette di fare oggi. In fondo c&#39;è anche questo sito, che si disegna mentre scorri.</p>
+      <div class="wbar" aria-hidden="true"><span class="wline"><i id="wprog"></i></span><span class="wmarks"><i></i><i></i><i></i><i></i><i></i></span></div>
     </div>
     <div class="works-track" id="track">
       <article class="work">
@@ -332,12 +333,8 @@
   </div>
 </section>
 
-<div class="band" aria-hidden="true">
-  <div class="band-in" id="mq">
-    <div class="mq"><span class="px" data-text="Siti web"></span><i></i><span class="px" data-text="Web design"></span><i></i><span class="px" data-text="SEO"></span><i></i><span class="px" data-text="Gestionali"></span><i></i><span class="px" data-text="Automazioni"></span><i></i></div>
-    <div class="mq"><span class="px" data-text="Siti web"></span><i></i><span class="px" data-text="Web design"></span><i></i><span class="px" data-text="SEO"></span><i></i><span class="px" data-text="Gestionali"></span><i></i><span class="px" data-text="Automazioni"></span><i></i></div>
-  </div>
-</div>
+<div class="strip" aria-hidden="true">
+<div class="strip-o" data-obj="2" data-k="0" data-seed=".13"><canvas class="pix"></canvas></div><div class="strip-o" data-obj="3" data-k="0" data-seed=".23"><canvas class="pix"></canvas></div><div class="strip-o" data-obj="4" data-k="0" data-seed=".33"><canvas class="pix"></canvas></div><div class="strip-o" data-obj="6" data-k="0" data-seed=".43"><canvas class="pix"></canvas></div><div class="strip-o" data-obj="5" data-k="0" data-seed=".53"><canvas class="pix"></canvas></div></div>
 
 <section class="method" id="metodo" aria-labelledby="met-h">
   <h2 class="px" id="met-h" data-text="Come lavoro"><span class="t">Come lavoro</span></h2>
@@ -399,10 +396,10 @@
     <p class="contact-txt">Bastano due righe su cosa fai e cosa ti serve. Ti rispondo io, con qualche domanda per capire meglio il progetto.</p>
     <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
     <div class="contact-actions">
+      <a class="btn btn-fill" href="mailto:info@robertmusin.dev">Scrivimi una email</a>
       <button class="btn btn-line copy" id="copy" type="button" data-done="Indirizzo copiato">Copia indirizzo</button>
-      <a class="btn btn-line" href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a>
+      <a class="tlink ext" href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, si apre in una nuova scheda</span></a>
     </div>
-    <p class="avail">Disponibile per nuovi progetti e collaborazioni.</p>
   </div>
   <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section></main>
@@ -437,6 +434,6 @@
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="assets/js/tex.js?v=e469974f" defer></script>
 <script src="assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="assets/js/site.js?v=974f225c" defer></script>
+<script src="assets/js/site.js?v=4735f8a1" defer></script>
 </body>
 </html>

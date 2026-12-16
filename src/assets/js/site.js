@@ -20,7 +20,7 @@ if (FINE) RT.classList.add('fine');
 RT.style.setProperty('--px', P + 'px');
 
 const mouse = { x: VW * .5, y: VH * .42, moved: true };
-addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; }, { passive: true });
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; if (e.pointerType === 'mouse') RT.classList.add('moved'); }, { passive: true });
 
 /* ---------------- dot grid (fixed, reacts to the cursor) ---------------- */
 const grid = (() => {
@@ -175,6 +175,17 @@ vec4 feline(vec2 fc){
   if (e < 1.3) L = .72;
   return vec4(dith(L, fc), 1.);
 }
+vec4 paperPanel(vec2 fc){
+  // a sheet of grey card with the screenshot printed on it, edges torn
+  float e = edgeD(fc) - tornN(fc);
+  if (e < 0.) return vec4(0.);
+  float L = .09 + .15 * fbm(fc * .03 + uSeed * 7.) + .05 * vn(fc * .45 + 3.);
+  float cut = 0.;
+  L = paper(fc, uRect, L, cut);
+  if (cut > .5) return bay(fc) + .02 < uI * 1.08 ? vec4(0.) : vec4(dith(.9, fc), 1.);
+  if (e < 1.3) L = .72;
+  return vec4(dith(L, fc), 1.);
+}
 vec4 shotPanel(vec2 fc){
   float e = edgeD(fc) - tornN(fc);
   if (e < 0.) return vec4(0.);
@@ -195,6 +206,7 @@ void main(){
   vec2 Rs = uR;
   float asp = Rs.x / Rs.y;
   float mode = uK;
+  if (mode > 3.5) { gl_FragColor = paperPanel(fc); return; }
   if (mode > 2.5) { gl_FragColor = shotPanel(fc); return; }
   if (mode > 1.5) { gl_FragColor = feline(fc); return; }
   // home hero: the whole scene lives inside uRect, a print with torn edges; uRect2.x says how torn (0 once it fills the screen)
@@ -731,14 +743,20 @@ class PixelText {
     let fs = Math.max(6, Math.round(parseFloat(cs.fontSize) / s));
     const m = this.x;
     this.font(m, fs);
-    const maxW = this.o.nowrap ? 1e9 : Math.max(24, Math.floor(this.el.clientWidth / s));
-    if (this.o.fit) { const w0 = Math.max(...this.text.split('|').map(l => m.measureText(l).width)); fs = Math.max(6, Math.floor(fs * maxW / w0 * .985)); this.font(m, fs); }
-    if (this.o.shrink) { const w0 = m.measureText(this.text).width; if (w0 > maxW) { fs = Math.max(6, Math.floor(fs * maxW / w0)); this.font(m, fs); } }
-    const lines = [];
-    for (const para of this.text.split('|')) {
-      let line = '';
-      for (const w of para.split(' ')) { const tt = line ? line + ' ' + w : w; if (line && m.measureText(tt).width > maxW) { lines.push(line); line = w; } else line = tt; }
-      lines.push(line);
+    // the drawing never gets wider than its box: the box of the parent for one-line titles
+    const room = Math.max(24, Math.floor((this.o.nowrap ? this.el.parentElement.clientWidth : this.el.clientWidth) / s) - 8);
+    const maxW = this.o.nowrap ? 1e9 : room;
+    if (this.o.fit) { const w0 = Math.max(...this.text.split('|').map(l => m.measureText(l).width)); fs = Math.max(6, fs * room / w0 * .996); this.font(m, fs); }
+    if (this.o.shrink || this.o.nowrap) { const w0 = Math.max(...this.text.split('|').map(l => m.measureText(l).width)); if (w0 > room) { fs = Math.max(6, fs * room / w0); this.font(m, fs); } }
+    // a single long word must fit too
+    if (!this.o.nowrap) { const ww = Math.max(...this.text.split(/[ |]/).map(w => m.measureText(w).width)); if (ww > room) { fs = Math.max(6, fs * room / ww); this.font(m, fs); } }
+    const wrap = lim => { const out = []; for (const para of this.text.split('|')) { let line = ''; for (const w of para.split(' ')) { const tt = line ? line + ' ' + w : w; if (line && m.measureText(tt).width > lim) { out.push(line); line = w; } else line = tt; } out.push(line); } return out; };
+    let lines = wrap(maxW);
+    // balanced lines: the narrowest width that keeps the same number of lines, so no word is left alone
+    if (!this.o.nowrap && !this.o.fit && lines.length > 1) {
+      let lo = maxW * .4, hi = maxW;
+      for (let i = 0; i < 14; i++) { const mid = (lo + hi) / 2; if (wrap(mid).length > lines.length) lo = mid; else hi = mid; }
+      lines = wrap(hi);
     }
     const mt = m.measureText('ÀÉMgjpq');
     const asc = Math.ceil(mt.actualBoundingBoxAscent || fs * .92), dsc = Math.ceil(mt.actualBoundingBoxDescent || fs * .24);
@@ -852,6 +870,7 @@ const svcItems = $$('#svc-list li');
 const worksSec = $('#lavori.works'), track = $('#track');
 const stepsEl = $('#steps'), fuse = $('#fuse'), stepLis = $$('#steps li');
 const mq = $('#mq');
+const wprog = $('#wprog'), wmarks = $$('.wmarks i'); let wprogW = 0;
 const floaters = [];
 let svcTexts = [], logoT = null, mqX = 0, mqDir = 1;
 const lenis = (!RM && window.Lenis) ? new window.Lenis({ lerp: .09, smoothWheel: true, wheelMultiplier: .95 }) : null;
@@ -862,7 +881,8 @@ function layoutWorks() {
   if (!worksSec || !track) return;
   if (VW <= 900 || RM) { worksSec.style.height = ''; worksMax = 0; track.style.transform = ''; return; }
   worksMax = Math.max(0, track.scrollWidth - VW);
-  worksSec.style.height = (worksMax + VH) + 'px';
+  if (wprog) wprogW = wprog.parentElement.clientWidth;
+  worksSec.style.height = (worksMax * .62 + VH) + 'px';
 }
 
 // the eye sits in its frame until the dive: frame rect in canvas pixels, origin at the bottom left
@@ -878,7 +898,7 @@ function update(dt) {
     const r = introSec.getBoundingClientRect();
     const p = RM ? 0 : clamp(-r.top / Math.max(1, r.height - VH), 0, 1);
     // the print grows to fill the screen, then the eye pulls us into the pupil and opens on the dot grid
-    const ex = ss(0, .5, p), S = clamp((p - .1) / .9, 0, 1);
+    const ex = ss(.1, .5, p), S = clamp((p - .14) / .78, 0, 1);
     hero.u.S = S;
     const fr = frameRect(), W = hero.w, H = hero.h;
     hero.rect = [lerp(fr[0], 0, ex), lerp(fr[1], 0, ex), lerp(fr[2], W, ex), lerp(fr[3], H, ex)].map(Math.round);
@@ -889,9 +909,9 @@ function update(dt) {
     burstS.a *= Math.exp(-dt * 3.2);
     hero.u.G = RM ? 0 : Math.max(burstS.a * .4 * (1 - ex), ss(.44, .7, S) * .7 * (1 - ss(.76, .86, S)));
     hero.u.H = RM ? 0 : Math.max(burstS.a * (1 - ex), ss(.12, .6, S));
-    const fade = 1 - ss(0, .26, p);
+    const fade = 1 - ss(.14, .38, p);
     heroEl.style.opacity = fade.toFixed(3);
-    heroEl.style.transform = `translate3d(0,${(-p * 120).toFixed(1)}px,0)`;
+    heroEl.style.transform = `translate3d(0,${(-ss(.1, .5, p) * 90).toFixed(1)}px,0)`;
     heroEl.style.visibility = fade < .01 ? 'hidden' : 'visible';
     const hide = !RM && (S > .985 || r.bottom <= 0);
     stage.style.visibility = hide ? 'hidden' : 'visible';
@@ -901,7 +921,7 @@ function update(dt) {
       if (f.on) f.t += dt / 1.2;
       const yy = ((1 - k) * .06 - p * f.sp * .55 + Math.sin(T * .55 + f.i * 1.9) * .012) * VH;
       f.box.style.transform = RM ? '' : `translate3d(0,${yy.toFixed(1)}px,0)`;
-      const o = k * (1 - ss(.2, .5, p));
+      const o = k * (1 - ss(.25, .55, p));
       f.box.style.opacity = o.toFixed(3); f.v.gate = o > 0;
     }
     nav.classList.toggle('solid', RM ? scrollY > VH * .6 : r.bottom < VH - 2);
@@ -920,7 +940,11 @@ function update(dt) {
     stageView.u.G *= Math.exp(-dt * 4);
   }
   // works: vertical scroll becomes horizontal travel
-  if (worksMax) { const r = worksSec.getBoundingClientRect(); const p = clamp(-r.top / Math.max(1, r.height - VH), 0, 1); track.style.transform = `translate3d(${(-p * worksMax).toFixed(1)}px,0,0)`; }
+  if (worksMax) {
+    const r = worksSec.getBoundingClientRect(); const p = clamp(-r.top / Math.max(1, r.height - VH), 0, 1);
+    track.style.transform = `translate3d(${(-p * worksMax).toFixed(1)}px,0,0)`;
+    if (wprog) { wprog.style.width = Math.round(p * wprogW / 12) * 12 + 'px'; wmarks.forEach((m, i) => m.classList.toggle('on', p >= i / Math.max(1, wmarks.length - 1) - .02)); }
+  }
   // method fuse
   if (stepsEl) {
     const sr = stepsEl.getBoundingClientRect();
@@ -1025,10 +1049,21 @@ function pairFit(v) {
   put($('.shot', v.box), ax, at, aw, ah);
   put($('.shot2', v.box), bx, bt, bw, bh);
 }
+function paperFit(v) {
+  // the card hugs the screenshot: a thin even margin all round
+  const W = v.w, H = v.h, ar = +v.box.dataset.ar1 || 16 / 9, m = Math.max(5, Math.round(Math.min(W, H) * .03));
+  let rw = W - 2 * m, rh = Math.round(rw / ar);
+  if (rh > H - 2 * m) { rh = H - 2 * m; rw = Math.round(rh * ar); }
+  const x0 = Math.round((W - rw) / 2), top = Math.round((H - rh) / 2);
+  v.rect = [x0, H - top - rh, x0 + rw, H - top];
+  const img = $('.shot', v.box);
+  if (img) Object.assign(img.style, { left: x0 * P + 'px', top: top * P + 'px', width: rw * P + 'px', height: rh * P + 'px' });
+}
 function viewFor(box, extra = {}) {
   const d = box.dataset, seed = +(d.seed || Math.random());
   let v;
-  if (d.eye) v = new View(box, 'eye', { k: +d.eye, seed, onfit: shotFit, reveal: true });
+  if (d.paper) v = new View(box, 'eye', { k: 4, seed, onfit: paperFit, reveal: true });
+  else if (d.eye) v = new View(box, 'eye', { k: +d.eye, seed, onfit: shotFit, reveal: true });
   else if (d.print) v = new View(box, 'o' + d.obj, Object.assign({ bg: 1, seed, x: .9, k: +(d.k || 0), reveal: true, onfit: $('.shot2', box) ? pairFit : printFit }, extra));
   if (v) { v.u.I = 0; return v; }
   return new View(box, 'o' + d.obj, Object.assign({ bg: 1, seed, k: +(d.k || 0) }, extra));
@@ -1050,7 +1085,7 @@ function build() {
   svcItems.forEach((li, i) => new View($('.svc-obj', li), 'o' + li.dataset.obj, { seed: i * .13 + .2, k: +(li.dataset.k || 0) }));
   $$('.fl').forEach((box, i) => { const v = new View(box, 'o' + box.dataset.obj, { k: +(box.dataset.k || 0), x: +(box.dataset.x || 1.02), hoverable: false }); floaters.push({ box, sp: +box.dataset.sp, v, i, t: 0, on: false }); });
   $$('.work-art, .w-print').forEach(box => viewFor(box));
-  $$('.p-hero-art, .about-art').forEach(box => viewFor(box, { bg: 0 }));
+  $$('.p-hero-art, .about-art, .strip-o').forEach(box => viewFor(box, { bg: 0 }));
   ['#eye-mini', '#nf-eye'].forEach(id => { const el = $(id); if (el) new View(el, 'eye', { k: 1, seed: .71 }); });
   layoutWorks();
   ready = true;

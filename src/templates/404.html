@@ -6,5 +6,10 @@
   {{ ph('h1', 'Pagina|non trovata', 'nf-h') }}
   <p class="lead">L'indirizzo che hai aperto non esiste o è stato spostato. Da qui puoi tornare alla home o scrivermi.</p>
   <div class="hero-cta"><a class="btn btn-fill" href="{{ link('') }}">Torna alla home</a><a class="btn btn-line" href="mailto:{{ site.email }}">Scrivimi</a></div>
+  <ul class="nf-links">
+    <li><a class="tlink" href="{{ link('', '#lavori') }}">Lavori</a></li>
+    <li><a class="tlink" href="{{ link('', '#servizi') }}">Servizi</a></li>
+    <li><a class="tlink" href="{{ link('', '#contatti') }}">Contatti</a></li>
+  </ul>
 </section>
 {% endblock %}

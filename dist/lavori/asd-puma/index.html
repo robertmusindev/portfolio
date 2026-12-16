@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=e4fe76e2">
+<link rel="stylesheet" href="../../assets/css/site.css?v=4ad0b46e">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -80,10 +80,11 @@
 <header class="nav" id="nav">
   <a class="logo px" href="../../" data-text="ROBERT|MUSIN" aria-label="Robert Musin, vai alla home"><span class="t">ROBERT MUSIN</span></a>
   <nav class="nav-links" id="nav-links" aria-label="Menu principale">
-    <a href="../../#lavori">Lavori</a>
+    <a href="../../#lavori" aria-current="true">Lavori</a>
     <a href="../../#servizi">Servizi</a>
     <a href="../../#metodo">Metodo</a>
     <a href="../../#chi-sono">Chi sono</a>
+    <span class="menu-extra"><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></span>
     <a class="nav-cta" href="#contatti">Scrivimi</a>
   </nav>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
@@ -98,18 +99,16 @@
     <h1 class="px" id="p-h" data-text="ASD Puma"><span class="t">ASD Puma</span></h1>
     <p class="lead">Il sito di un&#39;associazione sportiva dilettantistica: corsi, prezzi, campus estivo e una prova gratuita che si prenota online, con i posti contati in tempo reale.</p>
     <div class="hero-cta">
-<a class="btn btn-fill" href="https://asdpuma.com" target="_blank" rel="noopener">Visita il sito<span class="sr">, si apre in una nuova scheda</span></a>      <a class="btn btn-line" href="#contatti">Parliamo del tuo progetto</a>
-    </div>
+      <a class="btn btn-fill" href="#contatti">Parliamo del tuo progetto</a>
+<a class="tlink ext" href="https://asdpuma.com" target="_blank" rel="noopener">Visita il sito<span class="sr">, si apre in una nuova scheda</span></a>    </div>
   </div>
-  <dl class="w-meta">
-<div><dt>Servizi</dt><dd><a href="../../servizi/siti-web/">Siti web e web app</a><a href="../../servizi/seo/">SEO</a></dd></div>    <div><dt>Strumenti</dt><dd>React 19, TypeScript, Vite, Tailwind CSS v4, Sanity, Cloudflare Pages e Pages Functions, Resend</dd></div>
-  </dl>
+  <div class="w-cover"><div class="work-art" data-eye="3" data-seed="0.21" data-ar1="2.1961" data-ar2="2.1303"><img class="shot" src="../../assets/img/lavori/asd-puma-home-800.webp" srcset="../../assets/img/lavori/asd-puma-home-800.webp 800w, ../../assets/img/lavori/asd-puma-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1568" height="714" alt="Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce" loading="lazy" decoding="async"><img class="shot shot2" src="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1896" height="890" alt="Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
+</div>
 </section>
 
-<figure class="w-print" data-obj="6" data-seed="0.21" data-print="1" data-ar1="2.1961" style="aspect-ratio:1.976">
-  <img class="shot" src="../../assets/img/lavori/asd-puma-home-800.webp" srcset="../../assets/img/lavori/asd-puma-home-800.webp 800w, ../../assets/img/lavori/asd-puma-home-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 80vw" width="1568" height="714" alt="Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce" decoding="async">
-  <canvas class="pix" aria-hidden="true"></canvas>
-</figure>
+<dl class="w-meta">
+<div><dt>Servizi</dt><dd><a href="../../servizi/siti-web/">Siti web e web app</a><a href="../../servizi/seo/">SEO</a></dd></div>  <div><dt>Strumenti</dt><dd>React 19, TypeScript, Vite, Tailwind CSS v4, Sanity, Cloudflare Pages e Pages Functions, Resend</dd></div>
+<div><dt>Online su</dt><dd><a href="https://asdpuma.com" target="_blank" rel="noopener">asdpuma.com<span class="sr">, si apre in una nuova scheda</span></a></dd></div></dl>
 
 <section class="p-sec w-ctx" aria-labelledby="ctx-h">
   <h2 class="px" id="ctx-h" data-text="Un&#39;associazione con tanti corsi"><span class="t">Un&#39;associazione con tanti corsi</span></h2>
@@ -121,9 +120,15 @@
   <dl class="inc"><div><dt>Undici pagine, ognuna con il suo indirizzo</dt><dd>Corsi, prezzario, galleria, campus estivo, contatti e le altre: ogni pagina si apre e si condivide con il suo link.</dd></div><div><dt>Prova gratuita con i posti contati</dt><dd>Si sceglie il corso, si compila il modulo e si vede subito quanti posti restano.</dd></div><div><dt>Calcolatore dei prezzi</dt><dd>Chi visita il sito calcola da solo quanto spende e, se vuole, manda la richiesta alla segreteria direttamente da lì.</dd></div><div><dt>Contenuti modificabili dal CMS</dt><dd>Testi, foto, corsi, prezzi, contatti e titoli per Google si cambiano da Sanity, senza toccare il codice. Per la segreteria ho preparato una guida in PDF.</dd></div><div><dt>Quattro moduli sicuri</dt><dd>Contatti, iscrizione al campus, richiesta dal calcolatore e prova gratuita. Le email partono dal server con Resend, e l&#39;indirizzo che le riceve non passa mai dal browser.</dd></div><div><dt>Pronto per Google</dt><dd>A ogni pubblicazione si generano un file HTML per pagina, con titolo e descrizione già dentro, e la sitemap da dare a Google.</dd></div></dl>
 </section>
 
-<figure class="w-print w-print-2" data-obj="3" data-seed=".19" data-print="1" data-ar1="2.1303" style="aspect-ratio:1.917">
-  <img class="shot" src="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 80vw" width="1896" height="890" alt="Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione" loading="lazy" decoding="async">
+<figure class="w-print" data-paper="1" data-seed=".19" data-ar1="2.1961" style="aspect-ratio:2.064">
+  <img class="shot" src="../../assets/img/lavori/asd-puma-home-800.webp" srcset="../../assets/img/lavori/asd-puma-home-800.webp 800w, ../../assets/img/lavori/asd-puma-home-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1568" height="714" alt="Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce" loading="lazy" decoding="async">
   <canvas class="pix" aria-hidden="true"></canvas>
+  <figcaption aria-hidden="true">Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce</figcaption>
+</figure>
+<figure class="w-print" data-paper="1" data-seed=".29" data-ar1="2.1303" style="aspect-ratio:2.003">
+  <img class="shot" src="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1896" height="890" alt="Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione" loading="lazy" decoding="async">
+  <canvas class="pix" aria-hidden="true"></canvas>
+  <figcaption aria-hidden="true">Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione</figcaption>
 </figure>
 
 <section class="p-sec w-res" aria-labelledby="res-h">
@@ -133,8 +138,11 @@
 
 <nav class="w-next" aria-label="Prossimo progetto">
   <a href="../../lavori/segreteria-asd-puma/">
-    <span class="w-next-l">Prossimo progetto</span>
-    <span class="px w-next-n" data-text="Segreteria ASD Puma"><span class="t">Segreteria ASD Puma</span></span>
+<img class="w-next-img" src="../../assets/img/lavori/segreteria-asd-puma-800.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">    <span class="w-next-t">
+      <span class="w-next-l">Prossimo progetto</span>
+      <span class="px w-next-n" data-text="Segreteria ASD Puma"><span class="t">Segreteria ASD Puma</span></span>
+      <span class="tlink">Vedi il progetto</span>
+    </span>
   </a>
 </nav>
 <section class="contact" id="contatti" aria-labelledby="ct-h">
@@ -143,10 +151,10 @@
     <p class="contact-txt">Corsi, orari, prezzi e iscrizioni: se ti serve qualcosa di simile, raccontami come vi organizzate oggi.</p>
     <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
     <div class="contact-actions">
+      <a class="btn btn-fill" href="mailto:info@robertmusin.dev">Scrivimi una email</a>
       <button class="btn btn-line copy" id="copy" type="button" data-done="Indirizzo copiato">Copia indirizzo</button>
-      <a class="btn btn-line" href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a>
+      <a class="tlink ext" href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, si apre in una nuova scheda</span></a>
     </div>
-    <p class="avail">Disponibile per nuovi progetti e collaborazioni.</p>
   </div>
   <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section></main>
@@ -180,6 +188,6 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../../assets/js/site.js?v=974f225c" defer></script>
+<script src="../../assets/js/site.js?v=4735f8a1" defer></script>
 </body>
 </html>

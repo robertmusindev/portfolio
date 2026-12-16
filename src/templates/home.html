@@ -26,11 +26,10 @@
       <div class="frame" id="frame" role="img" aria-label="{{ home.hero.frame_alt }}"></div>
     </div>
     <div class="floaters" aria-hidden="true">
-      <div class="fl b" style="left:31%;top:52%;width:clamp(110px,12vw,230px)" data-sp="1.5" data-obj="1"><canvas class="pix"></canvas></div>
-      <div class="fl b" style="left:50%;top:76%;width:clamp(90px,8vw,160px)" data-sp="2.2" data-obj="10" data-k="4"><canvas class="pix"></canvas></div>
-      <div class="fl f" style="left:91%;top:27%;width:clamp(80px,8vw,150px)" data-sp="2.6" data-obj="0" data-k="0" data-x=".8"><canvas class="pix"></canvas></div>
-      <div class="fl f" style="left:86%;top:76%;width:clamp(100px,11vw,210px)" data-sp="1.9" data-obj="3"><canvas class="pix"></canvas></div>
-      <div class="fl b" style="left:52%;top:8%;width:clamp(80px,8vw,160px)" data-sp="2.4" data-obj="11"><canvas class="pix"></canvas></div>
+      <div class="fl b" style="left:43%;top:48%;width:clamp(90px,9vw,170px)" data-sp="1.5" data-obj="1"><canvas class="pix"></canvas></div>
+      <div class="fl b" style="left:49%;top:78%;width:clamp(70px,6vw,120px)" data-sp="2.2" data-obj="10" data-k="4"><canvas class="pix"></canvas></div>
+      <div class="fl f" style="left:91%;top:84%;width:clamp(80px,8vw,150px)" data-sp="1.9" data-obj="3"><canvas class="pix"></canvas></div>
+      <div class="fl f" style="left:52%;top:30%;width:clamp(60px,5vw,100px)" data-sp="2.6" data-obj="0" data-k="0" data-x=".8"><canvas class="pix"></canvas></div>
     </div>
   </div>
 </section>
@@ -40,10 +39,12 @@
     <div class="works-head">
       {{ ph('h2', home.works.title, 'works-h') }}
       <p>{{ home.works.intro }}</p>
+      <div class="wbar" aria-hidden="true"><span class="wline"><i id="wprog"></i></span><span class="wmarks">{% for w in works %}<i></i>{% endfor %}</span></div>
     </div>
     <div class="works-track" id="track">
       {% for w in works %}
-      <article class="work">
+      {% if w.personal and (loop.first or not loop.previtem.personal) %}<p class="works-split">Progetti personali</p>{% endif %}
+      <article class="work{{ ' work-p' if w.personal }}">
         {{ work_art(w, img) }}
         <div class="work-txt">
           {{ ph('h3', w.name) }}
@@ -78,12 +79,8 @@
   </div>
 </section>
 
-<div class="band" aria-hidden="true">
-  <div class="band-in" id="mq">
-    {% for r in range(2) %}
-    <div class="mq">{% for b in home.band %}<span class="px" data-text="{{ b }}"></span><i></i>{% endfor %}</div>
-    {% endfor %}
-  </div>
+<div class="strip" aria-hidden="true">
+  {% for sv in services %}<div class="strip-o" data-obj="{{ sv.obj }}" data-k="{{ sv.k }}" data-seed=".{{ loop.index }}3"><canvas class="pix"></canvas></div>{% endfor %}
 </div>
 
 <section class="method" id="metodo" aria-labelledby="met-h">

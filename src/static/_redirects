@@ -1,0 +1,5 @@
+# Cloudflare Pages: le cartelle senza pagina propria rimandano alle sezioni della home
+/servizi /#servizi 301
+/servizi/ /#servizi 301
+/lavori /#lavori 301
+/lavori/ /#lavori 301
