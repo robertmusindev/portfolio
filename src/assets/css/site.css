@@ -497,8 +497,6 @@ html:not(.js) .shot{filter:none!important}
   .work-p+.work-p::before{display:block!important}
   .work:not(.work-p)+.work-p::before{display:none!important}
   .work:not(.work-p)+.work-p{margin-top:28px;padding-top:0}
-  /* pagine interne: l'oggetto dell'hero abbastanza grande da leggersi */
-  .p-hero-art{width:min(72vw,300px);margin:6px -4px 0 auto;justify-self:end}
   /* footer: quattro colonne in due righe, link facili da toccare */
   .foot-grid{grid-template-columns:1fr 1fr;row-gap:28px}
   .foot-col:last-child{grid-column:auto}
@@ -511,4 +509,10 @@ html:not(.js) .shot{filter:none!important}
 @media (max-width:600px){
   /* hero: un oggetto solo, accanto al nome */
   .floaters .fl:nth-child(2){display:none}
+}
+/* pagine interne su telefono e tablet: l'oggetto 3D apre la pagina, centrato e intero, prima del titolo */
+@media (max-width:900px){
+  .p-hero-art{order:-1;justify-self:center;aspect-ratio:16/10;width:min(86vw,400px);margin:-1vh auto -4vh;pointer-events:none}
+  .p-hero-txt{position:relative;z-index:1}
+  .p-hero-art[data-eye]{margin-bottom:0}
 }

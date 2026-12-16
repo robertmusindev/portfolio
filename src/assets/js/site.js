@@ -21,6 +21,9 @@ RT.style.setProperty('--px', P + 'px');
 
 const mouse = { x: VW * .5, y: VH * .42, moved: true, t: 0, real: false };
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; mouse.t = T; mouse.real = true; if (e.pointerType === 'mouse') RT.classList.add('moved'); }, { passive: true });
+// the custom cursor hides when the mouse leaves the page, instead of staying stuck at the edge
+document.documentElement.addEventListener('mouseleave', () => RT.classList.remove('moved'));
+addEventListener('blur', () => RT.classList.remove('moved'));
 
 /* ---------------- dot grid (fixed, reacts to the cursor) ---------------- */
 const grid = (() => {
