@@ -13,17 +13,19 @@
 <meta name="author" content="{{ site.name }}">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
+{% if not page.noindex %}
 <meta property="og:type" content="{{ 'article' if page.kind == 'work' else 'website' }}">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="{{ page.og_share or page.title }}">
+<meta property="og:title" content="{{ page.og_share or page.title.split(' | ')[0] }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ page.url }}">
 <meta property="og:image" content="{{ page.og }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ page.og_alt or page.title }}">
+<meta property="og:image:alt" content="{{ page.og_alt or ((page.og_title or page.title) | replace('|', ' ')) ~ (': ' ~ page.og_sub if page.og_sub else '') }}">
 <meta name="twitter:card" content="summary_large_image">
+{% endif %}
 <link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ root }}apple-touch-icon.png">

@@ -16,7 +16,7 @@
       "src": "assets/img/lavori/segreteria-asd-puma",
       "w": 1920,
       "h": 1080,
-      "alt": "Segreteria ASD Puma: l'elenco delle iscrizioni con corso, turno e stato e, a destra, la scheda di una famiglia con chiamata, email e pagamento. I dati personali sono sfocati."
+      "alt": "Segreteria ASD Puma: elenco delle iscrizioni e scheda di una famiglia, con i dati personali sfocati"
     }
   ],
   "seo": {
@@ -26,13 +26,13 @@
     "og_sub": "Il gestionale dietro il sito: prove, richieste e iscrizioni in un posto solo."
   },
   "hero": {
-    "lead": "Il gestionale web che lavora dietro il sito di ASD Puma. Prove gratuite, richieste e iscrizioni arrivano tutte qui, e la segreteria le segue fino all'email con l'importo da pagare."
+    "lead": "Il gestionale web che lavora dietro il sito di ASD Puma, un'associazione sportiva dilettantistica. Prove gratuite, richieste e iscrizioni arrivano tutte qui, e la segreteria le segue fino all'email con l'importo da pagare."
   },
   "context": {
     "title": "Dietro il sito, la segreteria",
     "text": [
       "Un sito che funziona porta richieste: prove gratuite, domande dal modulo contatti, iscrizioni al campus, richieste dal calcolatore dei prezzi. Se finiscono tutte in una casella email, seguirle diventa un lavoro a parte.",
-      "Per ASD Puma ho costruito un gestionale su misura, collegato al sito, che le riceve tutte e tiene insieme quelle della stessa famiglia."
+      "Per ASD Puma ho costruito un gestionale su misura, collegato al [sito dell'associazione](lavori/asd-puma/), che le riceve tutte e tiene insieme quelle della stessa famiglia."
     ]
   },
   "did": {
@@ -83,5 +83,11 @@
   "cta": {
     "title": "Richieste|sparse ovunque?",
     "text": "Raccontami come gestisci oggi richieste e iscrizioni. Partiamo da lì per capire cosa ti servirebbe."
+  },
+  "h1_sub": "il gestionale dietro il sito",
+  "client_ld": {
+    "@type": "SportsOrganization",
+    "name": "ASD Puma",
+    "url": "https://asdpuma.com"
   }
 }

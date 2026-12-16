@@ -6,14 +6,14 @@
   "obj": 5,
   "k": 0,
   "seo": {
-    "title": "Automazioni e bot per attività e aziende | Robert Musin",
+    "title": "Automazioni e bot per piccole imprese | Robert Musin",
     "description": "Email, notifiche, report e risposte ai clienti che partono in automatico: automazioni e bot su misura per i compiti che ripeti ogni giorno. Scrivimi.",
     "og_title": "Automazioni|e bot",
     "og_sub": "Email, notifiche e report che partono in automatico, al posto dei compiti ripetitivi."
   },
   "hero": {
     "h1": "Automazioni e bot per i compiti ripetitivi",
-    "lead": "Copiare dati da un'email a un foglio, calcolare un importo, mandare la stessa risposta per l'ennesima volta: un programma può farlo al posto tuo. Costruisco le automazioni e i bot che se ne occupano."
+    "lead": "Copiare dati da un'email a un foglio, calcolare un importo, mandare la stessa risposta per l'ennesima volta: un programma può farlo al posto tuo. Costruisco automazioni e bot per piccole imprese, professionisti e associazioni."
   },
   "for": {
     "title": "Segnali che è ora di automatizzare",
@@ -49,7 +49,7 @@
       },
       {
         "t": "Strumenti che si parlano",
-        "d": "Collego sito, gestionale e servizi esterni tramite API, i canali con cui i programmi si scambiano dati, senza copia e incolla."
+        "d": "Collego sito, gestionale e servizi esterni tramite API, i canali con cui i programmi si scambiano dati, senza copia e incolla. Spesso il punto di partenza è un [gestionale su misura](servizi/gestionali-crm/)."
       }
     ]
   },
@@ -107,5 +107,6 @@
   "cta": {
     "title": "Cosa ripeti|ogni giorno?",
     "text": "Descrivimi passo per passo un compito che ti porta via tempo. Ti dico se si può automatizzare e come."
-  }
+  },
+  "service_type": "Automazione dei processi"
 }

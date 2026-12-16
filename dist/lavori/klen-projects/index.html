@@ -12,64 +12,105 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Robert Musin">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="KLEN Projects, sito portfolio per un artista | Robert Musin">
+<meta property="og:title" content="KLEN Projects, sito portfolio per un artista">
 <meta property="og:description" content="Il portfolio dell&#39;artista Klen: 3D, cover art, videogiochi e fotografia, con lavori da riordinare trascinandoli e pagine pronte per Google e i social.">
 <meta property="og:url" content="https://robertmusin.dev/lavori/klen-projects/">
 <meta property="og:image" content="https://robertmusin.dev/og/lavori-klen-projects.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KLEN Projects, sito portfolio per un artista | Robert Musin">
+<meta property="og:image:alt" content="KLEN Projects: Sito portfolio con CMS per un artista multidisciplinare.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=5fc7cfac">
+<link rel="stylesheet" href="../../assets/css/site.css?v=777e574b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
- "@type": "CreativeWork",
- "name": "KLEN Projects",
- "headline": "KLEN Projects, sito portfolio per un artista | Robert Musin",
- "description": "Il portfolio dell'artista Klen: 3D, cover art, videogiochi e fotografia, con lavori da riordinare trascinandoli e pagine pronte per Google e i social.",
- "url": "https://robertmusin.dev/lavori/klen-projects/",
- "creator": {
-  "@id": "https://robertmusin.dev/#persona"
- },
- "author": {
-  "@id": "https://robertmusin.dev/#persona"
- },
- "inLanguage": "it-IT",
- "genre": "Sito portfolio, CMS e SEO",
- "image": [
-  "https://robertmusin.dev/assets/img/lavori/klen-home-1600.webp",
-  "https://robertmusin.dev/assets/img/lavori/klen-cry-baby-1600.webp"
- ],
- "keywords": "React 19, Vite, Sanity, Cloudflare Pages",
- "sameAs": "https://klen.graphics"
-}</script>
-<script type="application/ld+json">{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
+ "@graph": [
   {
-   "@type": "ListItem",
-   "position": 1,
-   "name": "Home",
-   "item": "https://robertmusin.dev/"
+   "@type": "Person",
+   "@id": "https://robertmusin.dev/#persona",
+   "name": "Robert Musin",
+   "url": "https://robertmusin.dev/",
+   "email": "mailto:info@robertmusin.dev",
+   "jobTitle": "Web developer e designer",
+   "sameAs": [
+    "https://github.com/robertmusindev"
+   ]
   },
   {
-   "@type": "ListItem",
-   "position": 2,
-   "name": "Lavori",
-   "item": "https://robertmusin.dev/#lavori"
+   "@type": "WebSite",
+   "@id": "https://robertmusin.dev/#sito",
+   "name": "Robert Musin",
+   "url": "https://robertmusin.dev/",
+   "inLanguage": "it-IT",
+   "publisher": {
+    "@id": "https://robertmusin.dev/#persona"
+   }
   },
   {
-   "@type": "ListItem",
-   "position": 3,
+   "@type": "CreativeWork",
+   "@id": "https://robertmusin.dev/lavori/klen-projects/#lavoro",
    "name": "KLEN Projects",
-   "item": "https://robertmusin.dev/lavori/klen-projects/"
+   "headline": "KLEN Projects: il portfolio di un artista multidisciplinare",
+   "description": "Il portfolio dell'artista Klen: 3D, cover art, videogiochi e fotografia, con lavori da riordinare trascinandoli e pagine pronte per Google e i social.",
+   "url": "https://robertmusin.dev/lavori/klen-projects/",
+   "creator": {
+    "@id": "https://robertmusin.dev/#persona"
+   },
+   "inLanguage": "it-IT",
+   "genre": "Sito portfolio, CMS e SEO",
+   "image": [
+    "https://robertmusin.dev/assets/img/lavori/klen-home-1600.webp",
+    "https://robertmusin.dev/assets/img/lavori/klen-cry-baby-1600.webp"
+   ],
+   "keywords": "React 19, Vite, Sanity, Cloudflare Pages",
+   "mainEntityOfPage": {
+    "@id": "https://robertmusin.dev/lavori/klen-projects/#pagina"
+   },
+   "sameAs": "https://klen.graphics",
+   "about": {
+    "@type": "Person",
+    "name": "Klen",
+    "url": "https://klen.graphics"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://robertmusin.dev/lavori/klen-projects/#pagina",
+   "url": "https://robertmusin.dev/lavori/klen-projects/",
+   "name": "KLEN Projects, sito portfolio per un artista | Robert Musin",
+   "isPartOf": {
+    "@id": "https://robertmusin.dev/#sito"
+   },
+   "inLanguage": "it-IT",
+   "mainEntity": {
+    "@id": "https://robertmusin.dev/lavori/klen-projects/#lavoro"
+   },
+   "breadcrumb": {
+    "@id": "https://robertmusin.dev/lavori/klen-projects/#briciole"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://robertmusin.dev/lavori/klen-projects/#briciole",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://robertmusin.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "KLEN Projects",
+     "item": "https://robertmusin.dev/lavori/klen-projects/"
+    }
+   ]
   }
  ]
 }</script>
@@ -96,13 +137,13 @@
 <section class="p-hero w-hero" aria-labelledby="p-h">
   <div class="p-hero-txt">
     <p class="kind">Sito portfolio, CMS e SEO</p>
-    <h1 class="px" id="p-h" data-text="KLEN Projects"><span class="t">KLEN Projects</span></h1>
+    <h1 class="w-h1" id="p-h"><span class="px" data-text="KLEN Projects"><span class="t">KLEN Projects</span></span><span class="sr">: </span><span class="w-h1-sub">il portfolio di un artista multidisciplinare</span></h1>
     <p class="lead">Il portfolio di Klen, artista multidisciplinare italiano. Un sito che lascia tutto lo spazio alle immagini, con un indirizzo per ogni categoria e un pannello da cui i lavori si aggiungono e si riordinano trascinandoli.</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#contatti">Parliamo del tuo progetto</a>
 <a class="tlink ext" href="https://klen.graphics" target="_blank" rel="noopener">Visita il sito<span class="sr">, si apre in una nuova scheda</span></a>    </div>
   </div>
-  <div class="w-cover"><div class="work-art" data-obj="3" data-seed="0.47" data-print="1" data-ar1="2.1305" data-ar2="2.139"><img class="shot" src="../../assets/img/lavori/klen-home-800.webp" srcset="../../assets/img/lavori/klen-home-800.webp 800w, ../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="751" alt="Home page del portfolio di Klen: le illustrazioni a colori in griglia e, a sinistra, il menu delle sezioni" loading="lazy" decoding="async"><img class="shot shot2" src="../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="748" alt="La sezione CS2 del portfolio di Klen, dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
+  <div class="w-cover"><div class="work-art" data-obj="3" data-seed="0.47" data-print="1" data-ar1="2.1305" data-ar2="2.139"><img class="shot" src="../../assets/img/lavori/klen-home-800.webp" srcset="../../assets/img/lavori/klen-home-480.webp 480w, ../../assets/img/lavori/klen-home-800.webp 800w, ../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="751" alt="" fetchpriority="high" decoding="async"><img class="shot shot2" src="../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../assets/img/lavori/klen-cry-baby-480.webp 480w, ../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="748" alt="" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
 </div>
 </section>
 
@@ -117,16 +158,16 @@
 
 <section class="p-sec w-did" aria-labelledby="did-h">
   <h2 class="px" id="did-h" data-text="Cosa ho fatto"><span class="t">Cosa ho fatto</span></h2>
-  <dl class="inc"><div><dt>Un indirizzo per ogni categoria</dt><dd>3D, cover art, videogiochi, fotografia e grafica hanno ciascuna la sua pagina: si può condividere da sola e Google la legge separatamente dalle altre.</dd></div><div><dt>La pagina di Cry Baby</dt><dd>Una pagina dedicata allo sticker pubblicato in Counter-Strike 2, con i link a Steam.</dd></div><div><dt>Lavori da riordinare trascinandoli</dt><dd>Con Sanity i lavori si caricano da un pannello e l&#39;ordine si decide trascinandoli, come le foto in un album.</dd></div><div><dt>Pronto per Google e per i social</dt><dd>Le pagine sono prerenderizzate, cioè preparate in anticipo: Google le legge senza fatica e ogni link condiviso mostra la sua anteprima.</dd></div><div><dt>Immagini leggere</dt><dd>Le immagini arrivano da un CDN, una rete di server distribuiti, nel formato più leggero che il browser sa aprire: WebP o AVIF.</dd></div><div><dt>Dettagli con carattere</dt><dd>Cursori personalizzati, una schermata d&#39;ingresso e un modulo contatti: piccoli elementi pensati per Klen, invece che presi da un modello.</dd></div></dl>
+  <dl class="inc"><div><dt>Un indirizzo per ogni categoria</dt><dd>3D, cover art, videogiochi, fotografia e grafica hanno ciascuna la sua pagina: si può condividere da sola e Google la legge separatamente dalle altre.</dd></div><div><dt>La pagina di Cry Baby</dt><dd>Una pagina dedicata allo sticker pubblicato in Counter-Strike 2, con i link a Steam.</dd></div><div><dt>Lavori da riordinare trascinandoli</dt><dd>Con Sanity i lavori si caricano da un pannello e l&#x27;ordine si decide trascinandoli, come le foto in un album.</dd></div><div><dt>Pronto per Google e per i social</dt><dd>Le pagine sono prerenderizzate, cioè preparate in anticipo: Google le legge senza fatica e ogni link condiviso mostra la sua anteprima.</dd></div><div><dt>Immagini leggere</dt><dd>Le immagini arrivano da un CDN, una rete di server distribuiti, nel formato più leggero che il browser sa aprire: WebP o AVIF.</dd></div><div><dt>Dettagli con carattere</dt><dd>Cursori personalizzati, una schermata d&#x27;ingresso e un modulo contatti: piccoli elementi pensati per Klen, invece che presi da un modello.</dd></div></dl>
 </section>
 
 <figure class="w-print" data-paper="1" data-seed=".19" data-ar1="2.1305" style="aspect-ratio:2.003">
-  <img class="shot" src="../../assets/img/lavori/klen-home-800.webp" srcset="../../assets/img/lavori/klen-home-800.webp 800w, ../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="751" alt="Home page del portfolio di Klen: le illustrazioni a colori in griglia e, a sinistra, il menu delle sezioni" loading="lazy" decoding="async">
+  <img class="shot" src="../../assets/img/lavori/klen-home-800.webp" srcset="../../assets/img/lavori/klen-home-480.webp 480w, ../../assets/img/lavori/klen-home-800.webp 800w, ../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="751" alt="Home page del portfolio di Klen: le illustrazioni a colori in griglia e, a sinistra, il menu delle sezioni" loading="lazy" decoding="async">
   <canvas class="pix" aria-hidden="true"></canvas>
   <figcaption aria-hidden="true">Home page del portfolio di Klen: le illustrazioni a colori in griglia e, a sinistra, il menu delle sezioni</figcaption>
 </figure>
 <figure class="w-print" data-paper="1" data-seed=".29" data-ar1="2.139" style="aspect-ratio:2.011">
-  <img class="shot" src="../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="748" alt="La sezione CS2 del portfolio di Klen, dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam" loading="lazy" decoding="async">
+  <img class="shot" src="../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../assets/img/lavori/klen-cry-baby-480.webp 480w, ../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="748" alt="La sezione CS2 del portfolio di Klen, dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam" loading="lazy" decoding="async">
   <canvas class="pix" aria-hidden="true"></canvas>
   <figcaption aria-hidden="true">La sezione CS2 del portfolio di Klen, dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam</figcaption>
 </figure>
@@ -138,9 +179,9 @@
 
 <nav class="w-next" aria-label="Prossimo progetto">
   <a href="../../lavori/portfolio-webgl/">
-<img class="w-next-img" src="../../assets/img/lavori/portfolio-webgl-home-800.webp" width="1600" height="900" alt="" loading="lazy" decoding="async">    <span class="w-next-t">
+<img class="w-next-img" src="../../assets/img/lavori/portfolio-webgl-home-480.webp" srcset="../../assets/img/lavori/portfolio-webgl-home-480.webp 480w, ../../assets/img/lavori/portfolio-webgl-home-800.webp 800w" sizes="(max-width: 900px) 40vw, 18vw" width="1600" height="900" alt="" loading="lazy" decoding="async">    <span class="w-next-t">
       <span class="w-next-l">Prossimo progetto</span>
-      <span class="px w-next-n" data-text="Il mio portfolio"><span class="t">Il mio portfolio</span></span>
+      <span class="px w-next-n" data-text="Portfolio in WebGL"><span class="t">Portfolio in WebGL</span></span>
       <span class="tlink">Vedi il progetto</span>
     </span>
   </a>
@@ -172,7 +213,7 @@
     <nav class="foot-col" aria-label="Lavori">
       <h2>Lavori</h2>
       <ul>
-<li><a href="../../lavori/asd-puma/">ASD Puma</a></li><li><a href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="../../lavori/klen-projects/">KLEN Projects</a></li><li><a href="../../lavori/portfolio-webgl/">Il mio portfolio</a></li>      </ul>
+<li><a href="../../lavori/asd-puma/">ASD Puma</a></li><li><a href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="../../lavori/klen-projects/">KLEN Projects</a></li><li><a href="../../lavori/portfolio-webgl/">Portfolio in WebGL</a></li>      </ul>
     </nav>
     <div class="foot-col">
       <h2>Contatti</h2>
@@ -188,6 +229,6 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../../assets/js/site.js?v=54f926ec" defer></script>
+<script src="../../assets/js/site.js?v=302a8955" defer></script>
 </body>
 </html>

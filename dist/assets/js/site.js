@@ -1107,13 +1107,13 @@ async function boot() {
   const st = { f: 0, c: 0, g: 0 };
   const setT = () => { loader.target.v = st.f * .3 + st.c * .55 + st.g * .15; };
   const fontsP = (D.fonts ? Promise.race([Promise.all([D.fonts.load('800 40px Archivo'), D.fonts.load('400 16px Archivo')]), sleep(2500)]) : Promise.resolve()).then(() => { st.f = 1; setT(); });
+  // textures load on their own: the page does not wait for them, the eye picks them up when they land (at most ~1.2 s of loader)
   const T0 = window.TEX || {};
-  const needCol = !!stage;
-  let imgs = [];
-  try { imgs = await Promise.all([needCol && T0.col ? loadImg(T0.col).then(i => { st.c = 1; setT(); return i; }) : (st.c = 1, null), T0.gear && needCol ? loadImg(T0.gear).then(i => { st.g = 1; setT(); return i; }) : (st.g = 1, null)]); }
-  catch (e) { imgs = []; }
+  const texP = (stage && E) ? Promise.all(['col', 'gear'].map((k, n) => T0[k] ? loadImg(T0[k]).then(im => { try { E.tex(n, im); } catch (e) { /* refused: the eye draws without it */ } if (hero) hero.dirty = true; st[k === 'col' ? 'c' : 'g'] = 1; setT(); }).catch(() => {}) : null)) : Promise.resolve();
+  if (!stage) { st.c = st.g = 1; }
+  await Promise.race([Promise.all([fontsP, texP]), sleep(1200)]);
   await fontsP; st.f = st.c = st.g = 1; setT();
-  if (E) { try { if (imgs[0]) E.tex(0, imgs[0]); if (imgs[1]) E.tex(1, imgs[1]); } catch (e) { /* texture refused: the shader still draws the eye */ } E.tex(2, glyphAtlas()); }
+  if (E) E.tex(2, glyphAtlas());
   build();
   RT.classList.add('ready');
   if (veil) veil.reveal();
@@ -1122,7 +1122,6 @@ async function boot() {
     end() { if (hold) { if (lenis) lenis.start(); else RT.style.overflow = ''; } }
   };
   if (RM) { introT = 1; if (hero) hero.u.I = 1; }
-  setTimeout(() => { if (!loader.done) { loader.target.v = 1; } }, 8000);
 }
 boot();
 

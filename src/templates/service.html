@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, work_art %}
+{% from '_macros.html' import ph, work_art with context %}
 {% block main %}
 <nav class="crumbs" aria-label="Sei qui">
   <ol><li><a href="{{ link('') }}">Home</a></li><li><a href="{{ link('', '#servizi') }}">Servizi</a></li><li aria-current="page">{{ s.name }}</li></ol>
@@ -18,13 +18,13 @@
 
 <section class="p-sec p-for" aria-labelledby="for-h">
   {{ ph('h2', s['for'].title, 'for-h') }}
-  <ul class="ticks">{% for it in s['for']['items'] %}<li>{{ it }}</li>{% endfor %}</ul>
+  <ul class="ticks">{% for it in s['for']['items'] %}<li>{{ md(it) }}</li>{% endfor %}</ul>
 </section>
 
 <section class="p-sec p-inc" aria-labelledby="inc-h">
   {{ ph('h2', s.includes.title, 'inc-h') }}
   <dl class="inc">
-    {% for it in s.includes['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}
+    {% for it in s.includes['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}
   </dl>
 </section>
 
@@ -60,7 +60,7 @@
     {% for f in s.faq %}
     <details class="qa">
       <summary><span>{{ f.q }}</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>{{ f.a }}</p></div>
+      <div class="qa-a"><p>{{ md(f.a) }}</p></div>
     </details>
     {% endfor %}
   </div>

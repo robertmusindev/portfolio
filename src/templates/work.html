@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, shot, work_art %}
+{% from '_macros.html' import ph, shot, work_art with context %}
 {% block main %}
 <nav class="crumbs" aria-label="Sei qui">
   <ol><li><a href="{{ link('') }}">Home</a></li><li><a href="{{ link('', '#lavori') }}">Lavori</a></li><li aria-current="page">{{ w.name }}</li></ol>
@@ -7,14 +7,14 @@
 <section class="p-hero w-hero" aria-labelledby="p-h">
   <div class="p-hero-txt">
     <p class="kind">{{ w.kind }}</p>
-    {{ ph('h1', w.name, 'p-h') }}
+    <h1 class="w-h1" id="p-h">{{ ph('span', w.name) }}{% if w.h1_sub %}<span class="sr">: </span><span class="w-h1-sub">{{ w.h1_sub }}</span>{% endif %}</h1>
     <p class="lead">{{ w.hero.lead }}</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#contatti">Parliamo del tuo progetto</a>
       {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or 'Visita il sito' }}<span class="sr">, si apre in una nuova scheda</span></a>{% endif %}
     </div>
   </div>
-  <div class="w-cover">{{ work_art(w, img) }}</div>
+  <div class="w-cover">{{ work_art(w, img, False) }}</div>
 </section>
 
 <dl class="w-meta">
@@ -25,12 +25,12 @@
 
 <section class="p-sec w-ctx" aria-labelledby="ctx-h">
   {{ ph('h2', w.context.title, 'ctx-h') }}
-  <div class="prose">{% for t in w.context.text %}<p>{{ t }}</p>{% endfor %}</div>
+  <div class="prose">{% for t in w.context.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
 </section>
 
 <section class="p-sec w-did" aria-labelledby="did-h">
   {{ ph('h2', w.did.title, 'did-h') }}
-  <dl class="inc">{% for it in w.did['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}</dl>
+  <dl class="inc">{% for it in w.did['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
 </section>
 
 {% for im in w.images %}
@@ -44,13 +44,13 @@
 {% if w.result %}
 <section class="p-sec w-res" aria-labelledby="res-h">
   {{ ph('h2', w.result.title, 'res-h') }}
-  <div class="prose">{% for t in w.result.text %}<p>{{ t }}</p>{% endfor %}</div>
+  <div class="prose">{% for t in w.result.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
 </section>
 {% endif %}
 
 <nav class="w-next" aria-label="Prossimo progetto">
   <a href="{{ link('lavori/' ~ next.slug ~ '/') }}">
-    {% if next.images %}<img class="w-next-img" src="{{ img(next.images[0].src ~ '-800.webp') }}" width="{{ next.images[0].w }}" height="{{ next.images[0].h }}" alt="" loading="lazy" decoding="async">{% endif %}
+    {% if next.images %}<img class="w-next-img" src="{{ img(next.images[0].src ~ '-480.webp') }}" srcset="{{ img(next.images[0].src ~ '-480.webp') }} 480w, {{ img(next.images[0].src ~ '-800.webp') }} 800w" sizes="(max-width: 900px) 40vw, 18vw" width="{{ next.images[0].w }}" height="{{ next.images[0].h }}" alt="" loading="lazy" decoding="async">{% endif %}
     <span class="w-next-t">
       <span class="w-next-l">Prossimo progetto</span>
       {{ ph('span', next.name, None, 'w-next-n') }}

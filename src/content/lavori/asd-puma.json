@@ -75,7 +75,7 @@
     "title": "Cosa permette di fare oggi",
     "text": [
       "Le famiglie trovano corsi e prezzi in pagine chiare, calcolano quanto spendono e prenotano la prova gratuita da sole, a qualsiasi ora.",
-      "La segreteria cambia un prezzo o una foto in autonomia e ritrova le richieste nel gestionale che ho costruito dietro il sito, la Segreteria ASD Puma."
+      "La segreteria cambia un prezzo o una foto in autonomia e ritrova le richieste nel [gestionale che ho costruito dietro il sito](lavori/segreteria-asd-puma/), la Segreteria ASD Puma."
     ]
   },
   "stack": [
@@ -95,5 +95,11 @@
   "cta": {
     "title": "Anche tu|hai dei corsi?",
     "text": "Corsi, orari, prezzi e iscrizioni: se ti serve qualcosa di simile, raccontami come li gestisci oggi."
+  },
+  "h1_sub": "il sito di un'associazione sportiva",
+  "client_ld": {
+    "@type": "SportsOrganization",
+    "name": "ASD Puma",
+    "url": "https://asdpuma.com"
   }
 }

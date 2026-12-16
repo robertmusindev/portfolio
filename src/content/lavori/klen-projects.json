@@ -92,5 +92,11 @@
   "cta": {
     "title": "Ti serve|un portfolio?",
     "text": "Se sei un artista o un creativo, mandami il link ai tuoi lavori e raccontami come li vorresti mostrare."
+  },
+  "h1_sub": "il portfolio di un artista multidisciplinare",
+  "client_ld": {
+    "@type": "Person",
+    "name": "Klen",
+    "url": "https://klen.graphics"
   }
 }

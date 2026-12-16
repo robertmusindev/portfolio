@@ -25,7 +25,7 @@
     ]
   },
   "includes": {
-    "title": "Cosa progetto",
+    "title": "Web design su misura: cosa progetto",
     "items": [
       {
         "t": "Un prototipo da provare",
@@ -49,7 +49,7 @@
       },
       {
         "t": "Design e codice insieme",
-        "d": "Disegno e sviluppo io, quindi quello che approvi nel prototipo arriva online così come l'hai visto."
+        "d": "Disegno e sviluppo io, quindi quello che approvi nel prototipo arriva online così come l'hai visto: è il lavoro dei [siti web e web app](servizi/siti-web/)."
       }
     ]
   },
@@ -107,5 +107,6 @@
   "cta": {
     "title": "Partiamo|da un prototipo",
     "text": "Raccontami a chi ti rivolgi e cosa vuoi che le persone pensino quando aprono il tuo sito. Da lì preparo la prima proposta."
-  }
+  },
+  "service_type": "Web design"
 }

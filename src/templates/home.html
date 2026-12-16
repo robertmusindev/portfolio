@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import work_art, ph %}
+{% from '_macros.html' import work_art, ph with context %}
 {% block main %}
 <section class="intro" id="top" aria-labelledby="hero-h">
   <div class="intro-pin">
@@ -100,7 +100,7 @@
   <div class="about-art" data-obj="9" data-seed=".31" aria-hidden="true"><canvas class="pix"></canvas></div>
   <div class="about-txt">
     {{ ph('h2', home.about.title, 'about-h') }}
-    {% for para in home.about.paragraphs %}<p>{{ para }}</p>{% endfor %}
+    {% for para in home.about.paragraphs %}<p>{{ md(para) }}</p>{% endfor %}
     <h3 class="stack-h">{{ home.about.stack_title }}</h3>
     <ul class="stack">{% for t in home.about.stack %}<li>{{ t }}</li>{% endfor %}</ul>
     <p><a class="tlink ext" href="{{ site.github }}" target="_blank" rel="me noopener">{{ home.about.github }}<span class="sr">, si apre in una nuova scheda</span></a></p>
@@ -113,7 +113,7 @@
     {% for f in home.faq['items'] %}
     <details class="qa">
       <summary><span>{{ f.q }}</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>{{ f.a }}</p></div>
+      <div class="qa-a"><p>{{ md(f.a) }}</p></div>
     </details>
     {% endfor %}
   </div>

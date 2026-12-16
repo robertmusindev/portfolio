@@ -25,7 +25,7 @@
     ]
   },
   "includes": {
-    "title": "Cosa curo",
+    "title": "Cosa curo nell'ottimizzazione SEO",
     "items": [
       {
         "t": "Indirizzi chiari",
@@ -37,7 +37,7 @@
       },
       {
         "t": "Sitemap e dati strutturati",
-        "d": "L'elenco di tutte le pagine e le informazioni chiave (chi sei, cosa offri, come contattarti) in un formato pensato per Google."
+        "d": "L'elenco di tutte le pagine e le informazioni chiave (chi sei, cosa offri, come contattarti) in un formato pensato per Google. Su [KLEN Projects](lavori/klen-projects/) ogni categoria ha il suo indirizzo e la sua anteprima."
       },
       {
         "t": "Pagine leggere",
@@ -111,5 +111,6 @@
   "cta": {
     "title": "Chi ti cerca,|ti trova?",
     "text": "Dimmi cosa offri e a chi ti rivolgi. Ti spiego cosa si può fare e cosa no, senza promesse che nessuno può mantenere."
-  }
+  },
+  "service_type": "Ottimizzazione per i motori di ricerca"
 }

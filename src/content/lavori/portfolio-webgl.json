@@ -1,7 +1,7 @@
 {
   "slug": "portfolio-webgl",
   "order": 5,
-  "name": "Il mio portfolio",
+  "name": "Portfolio in WebGL",
   "kind": "Portfolio personale e motore grafico",
   "link": "https://github.com/robertmusindev/portfolio",
   "link_label": "Vedi il codice su GitHub",
@@ -88,5 +88,6 @@
     "siti-web",
     "seo"
   ],
-  "personal": true
+  "personal": true,
+  "h1_sub": "dithering scritto da zero"
 }

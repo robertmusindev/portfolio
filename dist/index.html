@@ -18,160 +18,165 @@
 <meta property="og:image" content="https://robertmusin.dev/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Robert Musin, web developer e designer">
+<meta property="og:image:alt" content="Web developer e designer: Siti web, gestionali e automazioni su misura, con design e SEO.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=5fc7cfac">
+<link rel="stylesheet" href="assets/css/site.css?v=777e574b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
- "@type": "WebSite",
- "@id": "https://robertmusin.dev/#sito",
- "name": "Robert Musin",
- "url": "https://robertmusin.dev/",
- "inLanguage": "it-IT",
- "publisher": {
-  "@id": "https://robertmusin.dev/#persona"
- }
-}</script>
-<script type="application/ld+json">{
- "@context": "https://schema.org",
- "@type": "Person",
- "@id": "https://robertmusin.dev/#persona",
- "name": "Robert Musin",
- "url": "https://robertmusin.dev/",
- "email": "mailto:info@robertmusin.dev",
- "jobTitle": "Web developer e designer",
- "sameAs": [
-  "https://github.com/robertmusindev"
- ],
- "knowsAbout": [
-  "Siti web e web app",
-  "Web design",
-  "SEO",
-  "Gestionali e CRM",
-  "Automazioni e bot",
-  "WebGL"
- ]
-}</script>
-<script type="application/ld+json">{
- "@context": "https://schema.org",
- "@type": "ProfessionalService",
- "@id": "https://robertmusin.dev/#servizi",
- "name": "Robert Musin · Web developer e designer",
- "url": "https://robertmusin.dev/",
- "email": "info@robertmusin.dev",
- "image": "https://robertmusin.dev/og/home.png",
- "founder": {
-  "@id": "https://robertmusin.dev/#persona"
- },
- "areaServed": {
-  "@type": "Country",
-  "name": "Italia"
- },
- "knowsLanguage": "it",
- "hasOfferCatalog": {
-  "@type": "OfferCatalog",
-  "name": "Servizi",
-  "itemListElement": [
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Siti web e web app",
-     "url": "https://robertmusin.dev/servizi/siti-web/"
-    }
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://robertmusin.dev/#persona",
+   "name": "Robert Musin",
+   "url": "https://robertmusin.dev/",
+   "email": "mailto:info@robertmusin.dev",
+   "jobTitle": "Web developer e designer",
+   "sameAs": [
+    "https://github.com/robertmusindev"
+   ],
+   "knowsAbout": [
+    "Siti web e web app",
+    "Web design",
+    "SEO",
+    "Gestionali e CRM",
+    "Automazioni e bot",
+    "WebGL"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://robertmusin.dev/#sito",
+   "name": "Robert Musin",
+   "url": "https://robertmusin.dev/",
+   "inLanguage": "it-IT",
+   "publisher": {
+    "@id": "https://robertmusin.dev/#persona"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://robertmusin.dev/#pagina",
+   "url": "https://robertmusin.dev/",
+   "name": "Robert Musin, web developer e designer",
+   "isPartOf": {
+    "@id": "https://robertmusin.dev/#sito"
    },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Web design",
-     "url": "https://robertmusin.dev/servizi/web-design/"
-    }
+   "inLanguage": "it-IT",
+   "mainEntity": {
+    "@id": "https://robertmusin.dev/#persona"
+   }
+  },
+  {
+   "@type": "ProfessionalService",
+   "@id": "https://robertmusin.dev/#attivita",
+   "name": "Robert Musin, web developer e designer",
+   "url": "https://robertmusin.dev/",
+   "email": "mailto:info@robertmusin.dev",
+   "image": "https://robertmusin.dev/og/home.png",
+   "founder": {
+    "@id": "https://robertmusin.dev/#persona"
    },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "SEO",
-     "url": "https://robertmusin.dev/servizi/seo/"
+   "knowsLanguage": "it",
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servizi",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://robertmusin.dev/servizi/siti-web/#servizio",
+       "name": "Siti web e web app"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://robertmusin.dev/servizi/web-design/#servizio",
+       "name": "Web design"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://robertmusin.dev/servizi/seo/#servizio",
+       "name": "SEO"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://robertmusin.dev/servizi/gestionali-crm/#servizio",
+       "name": "Gestionali e CRM"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://robertmusin.dev/servizi/automazioni/#servizio",
+       "name": "Automazioni e bot"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Per chi lavori?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Per attività, aziende, associazioni, professionisti e creativi. Il punto di partenza è sempre lo stesso: come lavori tu, non un modello uguale per tutti."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Quanto costa un progetto e quanto tempo ci vuole?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dipende da cosa deve fare: quante pagine, quali funzioni (moduli, prenotazioni, un gestionale) e chi prepara testi e foto. Dopo una prima chiacchierata ti mando un preventivo scritto, con quello che comprende e le date di consegna decise insieme."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Come si comincia?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Scrivimi a info@robertmusin.dev: cosa fai, cosa ti serve e per quando. Se hai testi, foto o link a siti che ti piacciono, mandameli: mi aiutano a capire da dove partire."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Posso affidarti solo una parte del lavoro?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sì. Puoi chiedermi solo il design, solo il sito o solo un gestionale: ogni servizio sta in piedi da solo. Se in seguito vuoi aggiungere altro, parto da quello che c'è già."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Dove vengono pubblicati i progetti?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Di solito su Cloudflare, che uso per siti, moduli e database: non c'è un server da mantenere. Prima di partire ti spiego le opzioni e cosa comportano."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Collabori anche con agenzie, studi o team?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sì, sono disponibile per nuovi progetti e collaborazioni. Se cerchi un web developer per la tua squadra, qui trovi i lavori e su GitHub il codice: scrivimi e ne parliamo."
+     }
     }
-   },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Gestionali e CRM",
-     "url": "https://robertmusin.dev/servizi/gestionali-crm/"
-    }
-   },
-   {
-    "@type": "Offer",
-    "itemOffered": {
-     "@type": "Service",
-     "name": "Automazioni e bot",
-     "url": "https://robertmusin.dev/servizi/automazioni/"
-    }
-   }
-  ]
- }
-}</script>
-<script type="application/ld+json">{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "Per chi lavori?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Per attività, aziende, associazioni, professionisti e creativi. Il punto di partenza è sempre lo stesso: come lavori tu, non un modello uguale per tutti."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Quanto costa un progetto e quanto tempo ci vuole?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Dipende da cosa deve fare: quante pagine, quali funzioni (moduli, prenotazioni, un gestionale) e chi prepara testi e foto. Dopo una prima chiacchierata ti mando un preventivo scritto, con quello che comprende e le date di consegna decise insieme."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Come si comincia?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Scrivimi a info@robertmusin.dev: cosa fai, cosa ti serve e per quando. Se hai testi, foto o link a siti che ti piacciono, mandameli: mi aiutano a capire da dove partire."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Posso affidarti solo una parte del lavoro?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Sì. Puoi chiedermi solo il design, solo il sito o solo un gestionale: ogni servizio sta in piedi da solo. Se in seguito vuoi aggiungere altro, parto da quello che c'è già."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Dove vengono pubblicati i progetti?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Di solito su Cloudflare, che uso per siti, moduli e database: non c'è un server da mantenere. Prima di partire ti spiego le opzioni e cosa comportano."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Collabori anche con agenzie, studi o team?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Sì, sono disponibile per nuovi progetti e collaborazioni. Se cerchi un web developer per la tua squadra, qui trovi i lavori e su GitHub il codice: scrivimi e ne parliamo."
-   }
+   ]
   }
  ]
 }</script>
@@ -235,7 +240,7 @@
     </div>
     <div class="works-track" id="track">
       <article class="work">
-        <div class="work-art" data-eye="3" data-seed="0.21" data-ar1="2.1961" data-ar2="2.1303"><img class="shot" src="assets/img/lavori/asd-puma-home-800.webp" srcset="assets/img/lavori/asd-puma-home-800.webp 800w, assets/img/lavori/asd-puma-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1568" height="714" alt="Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce" loading="lazy" decoding="async"><img class="shot shot2" src="assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1896" height="890" alt="Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
+        <div class="work-art" data-eye="3" data-seed="0.21" data-ar1="2.1961" data-ar2="2.1303"><img class="shot" src="assets/img/lavori/asd-puma-home-800.webp" srcset="assets/img/lavori/asd-puma-home-480.webp 480w, assets/img/lavori/asd-puma-home-800.webp 800w, assets/img/lavori/asd-puma-home-1600.webp 1568w" sizes="(max-width: 900px) 88vw, 46vw" width="1568" height="714" alt="Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce" loading="lazy" decoding="async"><img class="shot shot2" src="assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="assets/img/lavori/asd-puma-prova-gratuita-480.webp 480w, assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1896" height="890" alt="Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
 
         <div class="work-txt">
           <h3 class="px" data-text="ASD Puma"><span class="t">ASD Puma</span></h3>
@@ -246,7 +251,7 @@
         </div>
       </article>
       <article class="work">
-        <div class="work-art" data-obj="6" data-seed="0.63" data-print="1" data-ar1="1.7778"><img class="shot" src="assets/img/lavori/segreteria-asd-puma-800.webp" srcset="assets/img/lavori/segreteria-asd-puma-800.webp 800w, assets/img/lavori/segreteria-asd-puma-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1920" height="1080" alt="Segreteria ASD Puma: l&#39;elenco delle iscrizioni con corso, turno e stato e, a destra, la scheda di una famiglia con chiamata, email e pagamento. I dati personali sono sfocati." loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
+        <div class="work-art" data-obj="6" data-seed="0.63" data-print="1" data-ar1="1.7778"><img class="shot" src="assets/img/lavori/segreteria-asd-puma-800.webp" srcset="assets/img/lavori/segreteria-asd-puma-480.webp 480w, assets/img/lavori/segreteria-asd-puma-800.webp 800w, assets/img/lavori/segreteria-asd-puma-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1920" height="1080" alt="Segreteria ASD Puma: elenco delle iscrizioni e scheda di una famiglia, con i dati personali sfocati" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
 
         <div class="work-txt">
           <h3 class="px" data-text="Segreteria ASD Puma"><span class="t">Segreteria ASD Puma</span></h3>
@@ -257,7 +262,7 @@
         </div>
       </article>
       <article class="work">
-        <div class="work-art" data-obj="3" data-seed="0.47" data-print="1" data-ar1="2.1305" data-ar2="2.139"><img class="shot" src="assets/img/lavori/klen-home-800.webp" srcset="assets/img/lavori/klen-home-800.webp 800w, assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="751" alt="Home page del portfolio di Klen: le illustrazioni a colori in griglia e, a sinistra, il menu delle sezioni" loading="lazy" decoding="async"><img class="shot shot2" src="assets/img/lavori/klen-cry-baby-800.webp" srcset="assets/img/lavori/klen-cry-baby-800.webp 800w, assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="748" alt="La sezione CS2 del portfolio di Klen, dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
+        <div class="work-art" data-obj="3" data-seed="0.47" data-print="1" data-ar1="2.1305" data-ar2="2.139"><img class="shot" src="assets/img/lavori/klen-home-800.webp" srcset="assets/img/lavori/klen-home-480.webp 480w, assets/img/lavori/klen-home-800.webp 800w, assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="751" alt="Home page del portfolio di Klen: le illustrazioni a colori in griglia e, a sinistra, il menu delle sezioni" loading="lazy" decoding="async"><img class="shot shot2" src="assets/img/lavori/klen-cry-baby-800.webp" srcset="assets/img/lavori/klen-cry-baby-480.webp 480w, assets/img/lavori/klen-cry-baby-800.webp 800w, assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="748" alt="La sezione CS2 del portfolio di Klen, dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
 
         <div class="work-txt">
           <h3 class="px" data-text="KLEN Projects"><span class="t">KLEN Projects</span></h3>
@@ -282,11 +287,11 @@
         <div class="work-art" data-obj="9" data-seed="0.85"><canvas class="pix" aria-hidden="true"></canvas></div>
 
         <div class="work-txt">
-          <h3 class="px" data-text="Il mio portfolio"><span class="t">Il mio portfolio</span></h3>
+          <h3 class="px" data-text="Portfolio in WebGL"><span class="t">Portfolio in WebGL</span></h3>
           <p class="kind">Portfolio personale e motore grafico</p>
           <p class="work-sum">Un motore di dithering in WebGL scritto da zero, senza librerie grafiche. L&#39;occhio, gli oggetti 3D e la carta del collage vengono ridisegnati a retino in tempo reale mentre scorri, in cinque toni di grigio.</p>
           <p class="work-links">
-<a class="tlink" href="lavori/portfolio-webgl/">Leggi il caso studio<span class="sr">: Il mio portfolio</span></a><a class="tlink ext" href="https://github.com/robertmusindev/portfolio" target="_blank" rel="noopener">Vedi il codice su GitHub<span class="sr">: Il mio portfolio, si apre in una nuova scheda</span></a>          </p>
+<a class="tlink" href="lavori/portfolio-webgl/">Leggi il caso studio<span class="sr">: Portfolio in WebGL</span></a><a class="tlink ext" href="https://github.com/robertmusindev/portfolio" target="_blank" rel="noopener">Vedi il codice su GitHub<span class="sr">: Portfolio in WebGL, si apre in una nuova scheda</span></a>          </p>
         </div>
       </article>
     </div>
@@ -355,7 +360,7 @@
   <div class="about-art" data-obj="9" data-seed=".31" aria-hidden="true"><canvas class="pix"></canvas></div>
   <div class="about-txt">
     <h2 class="px" id="about-h" data-text="Chi sono"><span class="t">Chi sono</span></h2>
-<p>Sono Robert Musin, web developer e designer. Mi piace costruire strumenti da usare tutti i giorni: un sito che raccoglie richieste, un gestionale che toglie lavoro alla segreteria, un&#39;automazione che fa da sola i compiti ripetitivi.</p><p>Lavoro da solo. La persona che ti risponde è la stessa che disegna le schermate e scrive il codice, quindi niente si perde tra un passaggio e l&#39;altro.</p><p>Per sviluppare uso anche strumenti di intelligenza artificiale, come Claude Code: mi fanno lavorare più in fretta sulle parti ripetitive. Le scelte e il controllo finale restano miei.</p>    <h3 class="stack-h">Strumenti che uso</h3>
+<p>Sono Robert Musin, web developer e designer. Mi piace costruire strumenti da usare tutti i giorni: un sito che raccoglie richieste, un gestionale che toglie lavoro alla segreteria, un&#x27;automazione che fa da sola i compiti ripetitivi.</p><p>Lavoro da solo. La persona che ti risponde è la stessa che disegna le schermate e scrive il codice, quindi niente si perde tra un passaggio e l&#x27;altro.</p><p>Per sviluppare uso anche strumenti di intelligenza artificiale, come Claude Code: mi fanno lavorare più in fretta sulle parti ripetitive. Le scelte e il controllo finale restano miei.</p>    <h3 class="stack-h">Strumenti che uso</h3>
     <ul class="stack"><li>HTML, CSS e JavaScript</li><li>TypeScript</li><li>React e Vite</li><li>Tailwind CSS</li><li>WebGL e GLSL</li><li>Sanity</li><li>Cloudflare Pages, Workers, D1 e Access</li><li>Resend</li><li>Python</li><li>Git e GitHub</li></ul>
     <p><a class="tlink ext" href="https://github.com/robertmusindev" target="_blank" rel="me noopener">Il mio codice su GitHub<span class="sr">, si apre in una nuova scheda</span></a></p>
   </div>
@@ -378,11 +383,11 @@
     </details>
     <details class="qa">
       <summary><span>Posso affidarti solo una parte del lavoro?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Sì. Puoi chiedermi solo il design, solo il sito o solo un gestionale: ogni servizio sta in piedi da solo. Se in seguito vuoi aggiungere altro, parto da quello che c&#39;è già.</p></div>
+      <div class="qa-a"><p>Sì. Puoi chiedermi solo il design, solo il sito o solo un gestionale: ogni servizio sta in piedi da solo. Se in seguito vuoi aggiungere altro, parto da quello che c&#x27;è già.</p></div>
     </details>
     <details class="qa">
       <summary><span>Dove vengono pubblicati i progetti?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Di solito su Cloudflare, che uso per siti, moduli e database: non c&#39;è un server da mantenere. Prima di partire ti spiego le opzioni e cosa comportano.</p></div>
+      <div class="qa-a"><p>Di solito su Cloudflare, che uso per siti, moduli e database: non c&#x27;è un server da mantenere. Prima di partire ti spiego le opzioni e cosa comportano.</p></div>
     </details>
     <details class="qa">
       <summary><span>Collabori anche con agenzie, studi o team?</span><i aria-hidden="true"></i></summary>
@@ -417,7 +422,7 @@
     <nav class="foot-col" aria-label="Lavori">
       <h2>Lavori</h2>
       <ul>
-<li><a href="lavori/asd-puma/">ASD Puma</a></li><li><a href="lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="lavori/klen-projects/">KLEN Projects</a></li><li><a href="lavori/portfolio-webgl/">Il mio portfolio</a></li>      </ul>
+<li><a href="lavori/asd-puma/">ASD Puma</a></li><li><a href="lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="lavori/klen-projects/">KLEN Projects</a></li><li><a href="lavori/portfolio-webgl/">Portfolio in WebGL</a></li>      </ul>
     </nav>
     <div class="foot-col">
       <h2>Contatti</h2>
@@ -432,8 +437,8 @@
     <a href="#main" class="to-top">Torna su</a>
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
-<script src="assets/js/tex.js?v=e469974f" defer></script>
+<script src="assets/js/tex.js?v=e6bfc755" defer></script>
 <script src="assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="assets/js/site.js?v=54f926ec" defer></script>
+<script src="assets/js/site.js?v=302a8955" defer></script>
 </body>
 </html>

@@ -12,64 +12,100 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Robert Musin">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="Portfolio in WebGL con dithering | Robert Musin">
+<meta property="og:title" content="Portfolio in WebGL con dithering">
 <meta property="og:description" content="Com&#39;è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e pronte per Google.">
 <meta property="og:url" content="https://robertmusin.dev/lavori/portfolio-webgl/">
 <meta property="og:image" content="https://robertmusin.dev/og/lavori-portfolio-webgl.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Portfolio in WebGL con dithering | Robert Musin">
+<meta property="og:image:alt" content="Il mio portfolio: Un motore di dithering in WebGL scritto da zero, senza librerie grafiche.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=5fc7cfac">
+<link rel="stylesheet" href="../../assets/css/site.css?v=777e574b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
- "@type": "CreativeWork",
- "name": "Il mio portfolio",
- "headline": "Portfolio in WebGL con dithering | Robert Musin",
- "description": "Com'è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e pronte per Google.",
- "url": "https://robertmusin.dev/lavori/portfolio-webgl/",
- "creator": {
-  "@id": "https://robertmusin.dev/#persona"
- },
- "author": {
-  "@id": "https://robertmusin.dev/#persona"
- },
- "inLanguage": "it-IT",
- "genre": "Portfolio personale e motore grafico",
- "image": [
-  "https://robertmusin.dev/assets/img/lavori/portfolio-webgl-home-1600.webp",
-  "https://robertmusin.dev/assets/img/lavori/portfolio-webgl-servizi-1600.webp"
- ],
- "keywords": "HTML, CSS e JavaScript, WebGL e GLSL, Python e Jinja, Lenis",
- "sameAs": "https://github.com/robertmusindev/portfolio"
-}</script>
-<script type="application/ld+json">{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
+ "@graph": [
   {
-   "@type": "ListItem",
-   "position": 1,
-   "name": "Home",
-   "item": "https://robertmusin.dev/"
+   "@type": "Person",
+   "@id": "https://robertmusin.dev/#persona",
+   "name": "Robert Musin",
+   "url": "https://robertmusin.dev/",
+   "email": "mailto:info@robertmusin.dev",
+   "jobTitle": "Web developer e designer",
+   "sameAs": [
+    "https://github.com/robertmusindev"
+   ]
   },
   {
-   "@type": "ListItem",
-   "position": 2,
-   "name": "Lavori",
-   "item": "https://robertmusin.dev/#lavori"
+   "@type": "WebSite",
+   "@id": "https://robertmusin.dev/#sito",
+   "name": "Robert Musin",
+   "url": "https://robertmusin.dev/",
+   "inLanguage": "it-IT",
+   "publisher": {
+    "@id": "https://robertmusin.dev/#persona"
+   }
   },
   {
-   "@type": "ListItem",
-   "position": 3,
-   "name": "Il mio portfolio",
-   "item": "https://robertmusin.dev/lavori/portfolio-webgl/"
+   "@type": "CreativeWork",
+   "@id": "https://robertmusin.dev/lavori/portfolio-webgl/#lavoro",
+   "name": "Portfolio in WebGL",
+   "headline": "Portfolio in WebGL: dithering scritto da zero",
+   "description": "Com'è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e pronte per Google.",
+   "url": "https://robertmusin.dev/lavori/portfolio-webgl/",
+   "creator": {
+    "@id": "https://robertmusin.dev/#persona"
+   },
+   "inLanguage": "it-IT",
+   "genre": "Portfolio personale e motore grafico",
+   "image": [
+    "https://robertmusin.dev/assets/img/lavori/portfolio-webgl-home-1600.webp",
+    "https://robertmusin.dev/assets/img/lavori/portfolio-webgl-servizi-1600.webp"
+   ],
+   "keywords": "HTML, CSS e JavaScript, WebGL e GLSL, Python e Jinja, Lenis",
+   "mainEntityOfPage": {
+    "@id": "https://robertmusin.dev/lavori/portfolio-webgl/#pagina"
+   },
+   "sameAs": "https://github.com/robertmusindev/portfolio"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://robertmusin.dev/lavori/portfolio-webgl/#pagina",
+   "url": "https://robertmusin.dev/lavori/portfolio-webgl/",
+   "name": "Portfolio in WebGL con dithering | Robert Musin",
+   "isPartOf": {
+    "@id": "https://robertmusin.dev/#sito"
+   },
+   "inLanguage": "it-IT",
+   "mainEntity": {
+    "@id": "https://robertmusin.dev/lavori/portfolio-webgl/#lavoro"
+   },
+   "breadcrumb": {
+    "@id": "https://robertmusin.dev/lavori/portfolio-webgl/#briciole"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://robertmusin.dev/lavori/portfolio-webgl/#briciole",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://robertmusin.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Portfolio in WebGL",
+     "item": "https://robertmusin.dev/lavori/portfolio-webgl/"
+    }
+   ]
   }
  ]
 }</script>
@@ -91,12 +127,12 @@
 </header>
 <main id="main">
 <nav class="crumbs" aria-label="Sei qui">
-  <ol><li><a href="../../">Home</a></li><li><a href="../../#lavori">Lavori</a></li><li aria-current="page">Il mio portfolio</li></ol>
+  <ol><li><a href="../../">Home</a></li><li><a href="../../#lavori">Lavori</a></li><li aria-current="page">Portfolio in WebGL</li></ol>
 </nav>
 <section class="p-hero w-hero" aria-labelledby="p-h">
   <div class="p-hero-txt">
     <p class="kind">Portfolio personale e motore grafico</p>
-    <h1 class="px" id="p-h" data-text="Il mio portfolio"><span class="t">Il mio portfolio</span></h1>
+    <h1 class="w-h1" id="p-h"><span class="px" data-text="Portfolio in WebGL"><span class="t">Portfolio in WebGL</span></span><span class="sr">: </span><span class="w-h1-sub">dithering scritto da zero</span></h1>
     <p class="lead">Il mio portfolio è anche un progetto tecnico: tutta la grafica viene calcolata dal browser in tempo reale e ridotta a cinque toni di grigio con un retino, come nelle vecchie stampe. Restano a colori solo gli screenshot dei lavori.</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#contatti">Parliamo del tuo progetto</a>
@@ -117,28 +153,28 @@
 
 <section class="p-sec w-did" aria-labelledby="did-h">
   <h2 class="px" id="did-h" data-text="Cosa c&#39;è sotto"><span class="t">Cosa c&#39;è sotto</span></h2>
-  <dl class="inc"><div><dt>Un retino scritto a mano</dt><dd>Uno shader GLSL riduce ogni scena a cinque toni con una matrice di Bayer 4×4, la stessa tecnica delle vecchie stampanti.</dd></div><div><dt>Oggetti 3D senza modelli</dt><dd>Moneta, tasti, lente, ingranaggi e gli altri oggetti sono descritti con formule (raymarching), non con file 3D da scaricare.</dd></div><div><dt>Un solo motore per tutta la pagina</dt><dd>Un unico contesto WebGL disegna tutte le scene a bassa risoluzione e solo quando sono sullo schermo, per non pesare sul telefono.</dd></div><div><dt>Titoli in pixel, testo vero</dt><dd>I titoli sono disegnati su canvas, ma il testo resta nella pagina per i lettori di schermo e per Google.</dd></div><div><dt>Pagine generate e leggere</dt><dd>Uno script in Python costruisce le pagine, i dati strutturati, la sitemap e le immagini per i social. Font e librerie sono inclusi nel sito: nessun servizio esterno, nessun cookie.</dd></div><div><dt>Rispetto per chi preferisce meno movimento</dt><dd>Con l&#39;opzione «riduci movimento» del sistema, le animazioni si fermano e tutto il contenuto è subito visibile.</dd></div></dl>
+  <dl class="inc"><div><dt>Un retino scritto a mano</dt><dd>Uno shader GLSL riduce ogni scena a cinque toni con una matrice di Bayer 4×4, la stessa tecnica delle vecchie stampanti.</dd></div><div><dt>Oggetti 3D senza modelli</dt><dd>Moneta, tasti, lente, ingranaggi e gli altri oggetti sono descritti con formule (raymarching), non con file 3D da scaricare.</dd></div><div><dt>Un solo motore per tutta la pagina</dt><dd>Un unico contesto WebGL disegna tutte le scene a bassa risoluzione e solo quando sono sullo schermo, per non pesare sul telefono.</dd></div><div><dt>Titoli in pixel, testo vero</dt><dd>I titoli sono disegnati su canvas, ma il testo resta nella pagina per i lettori di schermo e per Google.</dd></div><div><dt>Pagine generate e leggere</dt><dd>Uno script in Python costruisce le pagine, i dati strutturati, la sitemap e le immagini per i social. Font e librerie sono inclusi nel sito: nessun servizio esterno, nessun cookie.</dd></div><div><dt>Rispetto per chi preferisce meno movimento</dt><dd>Con l&#x27;opzione «riduci movimento» del sistema, le animazioni si fermano e tutto il contenuto è subito visibile.</dd></div></dl>
 </section>
 
 <figure class="w-print" data-paper="1" data-seed=".19" data-ar1="1.7778" style="aspect-ratio:1.671">
-  <img class="shot" src="../../assets/img/lavori/portfolio-webgl-home-800.webp" srcset="../../assets/img/lavori/portfolio-webgl-home-800.webp 800w, ../../assets/img/lavori/portfolio-webgl-home-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="900" alt="La prima schermata di questo sito: il nome Robert Musin in pixel, la presentazione, i pulsanti e l&#39;occhio a retino dentro una stampa strappata" loading="lazy" decoding="async">
+  <img class="shot" src="../../assets/img/lavori/portfolio-webgl-home-800.webp" srcset="../../assets/img/lavori/portfolio-webgl-home-480.webp 480w, ../../assets/img/lavori/portfolio-webgl-home-800.webp 800w, ../../assets/img/lavori/portfolio-webgl-home-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="900" alt="La prima schermata di questo sito: il nome Robert Musin in pixel, la presentazione, i pulsanti e l&#39;occhio a retino dentro una stampa strappata" loading="lazy" decoding="async">
   <canvas class="pix" aria-hidden="true"></canvas>
   <figcaption aria-hidden="true">La prima schermata di questo sito: il nome Robert Musin in pixel, la presentazione, i pulsanti e l&#39;occhio a retino dentro una stampa strappata</figcaption>
 </figure>
 <figure class="w-print" data-paper="1" data-seed=".29" data-ar1="1.7778" style="aspect-ratio:1.671">
-  <img class="shot" src="../../assets/img/lavori/portfolio-webgl-servizi-800.webp" srcset="../../assets/img/lavori/portfolio-webgl-servizi-800.webp 800w, ../../assets/img/lavori/portfolio-webgl-servizi-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="900" alt="La sezione dei servizi: una lente d&#39;ingrandimento 3D a retino accanto all&#39;elenco, con il servizio attivo in evidenza" loading="lazy" decoding="async">
+  <img class="shot" src="../../assets/img/lavori/portfolio-webgl-servizi-800.webp" srcset="../../assets/img/lavori/portfolio-webgl-servizi-480.webp 480w, ../../assets/img/lavori/portfolio-webgl-servizi-800.webp 800w, ../../assets/img/lavori/portfolio-webgl-servizi-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="900" alt="La sezione dei servizi: una lente d&#39;ingrandimento 3D a retino accanto all&#39;elenco, con il servizio attivo in evidenza" loading="lazy" decoding="async">
   <canvas class="pix" aria-hidden="true"></canvas>
   <figcaption aria-hidden="true">La sezione dei servizi: una lente d&#39;ingrandimento 3D a retino accanto all&#39;elenco, con il servizio attivo in evidenza</figcaption>
 </figure>
 
 <section class="p-sec w-res" aria-labelledby="res-h">
   <h2 class="px" id="res-h" data-text="Cosa ne è uscito"><span class="t">Cosa ne è uscito</span></h2>
-  <div class="prose"><p>Un portfolio che resta in mente e si legge bene: accessibilità, buone pratiche e SEO ottengono il punteggio pieno nei controlli automatici di Lighthouse. Il codice è pubblico su GitHub, così chi vuole può vedere com&#39;è fatto.</p></div>
+  <div class="prose"><p>Un portfolio che resta in mente e si legge bene: accessibilità, buone pratiche e SEO ottengono il punteggio pieno nei controlli automatici di Lighthouse. Il codice è pubblico su GitHub, così chi vuole può vedere com&#x27;è fatto.</p></div>
 </section>
 
 <nav class="w-next" aria-label="Prossimo progetto">
   <a href="../../lavori/asd-puma/">
-<img class="w-next-img" src="../../assets/img/lavori/asd-puma-home-800.webp" width="1568" height="714" alt="" loading="lazy" decoding="async">    <span class="w-next-t">
+<img class="w-next-img" src="../../assets/img/lavori/asd-puma-home-480.webp" srcset="../../assets/img/lavori/asd-puma-home-480.webp 480w, ../../assets/img/lavori/asd-puma-home-800.webp 800w" sizes="(max-width: 900px) 40vw, 18vw" width="1568" height="714" alt="" loading="lazy" decoding="async">    <span class="w-next-t">
       <span class="w-next-l">Prossimo progetto</span>
       <span class="px w-next-n" data-text="ASD Puma"><span class="t">ASD Puma</span></span>
       <span class="tlink">Vedi il progetto</span>
@@ -172,7 +208,7 @@
     <nav class="foot-col" aria-label="Lavori">
       <h2>Lavori</h2>
       <ul>
-<li><a href="../../lavori/asd-puma/">ASD Puma</a></li><li><a href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="../../lavori/klen-projects/">KLEN Projects</a></li><li><a href="../../lavori/portfolio-webgl/">Il mio portfolio</a></li>      </ul>
+<li><a href="../../lavori/asd-puma/">ASD Puma</a></li><li><a href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="../../lavori/klen-projects/">KLEN Projects</a></li><li><a href="../../lavori/portfolio-webgl/">Portfolio in WebGL</a></li>      </ul>
     </nav>
     <div class="foot-col">
       <h2>Contatti</h2>
@@ -188,6 +224,6 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../../assets/js/site.js?v=54f926ec" defer></script>
+<script src="../../assets/js/site.js?v=302a8955" defer></script>
 </body>
 </html>

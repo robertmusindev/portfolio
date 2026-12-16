@@ -12,7 +12,7 @@
     "og_sub": "Clienti, ordini e iscrizioni in un solo gestionale web, fatto su come lavori."
   },
   "hero": {
-    "h1": "Gestionali e CRM al posto dei fogli Excel",
+    "h1": "Gestionali e CRM su misura, al posto dei fogli Excel",
     "lead": "Richieste sparse tra email e telefono, clienti in un foglio Excel, appuntamenti su un'agenda di carta. Li metto in un solo gestionale web, organizzato come lavori tu e visibile solo a chi deve usarlo."
   },
   "for": {
@@ -37,7 +37,7 @@
       },
       {
         "t": "Collegato al sito",
-        "d": "Le richieste dei moduli entrano direttamente nel gestionale, senza copiarle a mano dalle email."
+        "d": "Le richieste dei moduli entrano direttamente nel gestionale, senza copiarle a mano dalle email, come nella [Segreteria ASD Puma](lavori/segreteria-asd-puma/)."
       },
       {
         "t": "Clienti riconosciuti",
@@ -111,5 +111,6 @@
   "cta": {
     "title": "Mostrami|come lavori oggi",
     "text": "Raccontami cosa tieni in fogli, email e quaderni, e chi ci lavora. Ti dico come potrebbe stare tutto in un gestionale solo."
-  }
+  },
+  "service_type": "Sviluppo gestionali e CRM"
 }

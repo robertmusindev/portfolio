@@ -12,64 +12,105 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Robert Musin">
 <meta property="og:locale" content="it_IT">
-<meta property="og:title" content="ASD Puma, sito web per associazione sportiva | Robert Musin">
+<meta property="og:title" content="ASD Puma, sito web per associazione sportiva">
 <meta property="og:description" content="Il sito di ASD Puma: 11 pagine, calcolatore dei prezzi, prova gratuita con posti contati in tempo reale e un CMS per cambiare testi e prezzi in autonomia.">
 <meta property="og:url" content="https://robertmusin.dev/lavori/asd-puma/">
 <meta property="og:image" content="https://robertmusin.dev/og/lavori-asd-puma.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ASD Puma, sito web per associazione sportiva | Robert Musin">
+<meta property="og:image:alt" content="ASD Puma: Sito web, CMS e SEO per un&#39;associazione sportiva dilettantistica.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=5fc7cfac">
+<link rel="stylesheet" href="../../assets/css/site.css?v=777e574b">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
- "@type": "CreativeWork",
- "name": "ASD Puma",
- "headline": "ASD Puma, sito web per associazione sportiva | Robert Musin",
- "description": "Il sito di ASD Puma: 11 pagine, calcolatore dei prezzi, prova gratuita con posti contati in tempo reale e un CMS per cambiare testi e prezzi in autonomia.",
- "url": "https://robertmusin.dev/lavori/asd-puma/",
- "creator": {
-  "@id": "https://robertmusin.dev/#persona"
- },
- "author": {
-  "@id": "https://robertmusin.dev/#persona"
- },
- "inLanguage": "it-IT",
- "genre": "Sito web, CMS e SEO",
- "image": [
-  "https://robertmusin.dev/assets/img/lavori/asd-puma-home-1600.webp",
-  "https://robertmusin.dev/assets/img/lavori/asd-puma-prova-gratuita-1600.webp"
- ],
- "keywords": "React 19, TypeScript, Vite, Tailwind CSS v4, Sanity, Cloudflare Pages e Pages Functions, Resend",
- "sameAs": "https://asdpuma.com"
-}</script>
-<script type="application/ld+json">{
- "@context": "https://schema.org",
- "@type": "BreadcrumbList",
- "itemListElement": [
+ "@graph": [
   {
-   "@type": "ListItem",
-   "position": 1,
-   "name": "Home",
-   "item": "https://robertmusin.dev/"
+   "@type": "Person",
+   "@id": "https://robertmusin.dev/#persona",
+   "name": "Robert Musin",
+   "url": "https://robertmusin.dev/",
+   "email": "mailto:info@robertmusin.dev",
+   "jobTitle": "Web developer e designer",
+   "sameAs": [
+    "https://github.com/robertmusindev"
+   ]
   },
   {
-   "@type": "ListItem",
-   "position": 2,
-   "name": "Lavori",
-   "item": "https://robertmusin.dev/#lavori"
+   "@type": "WebSite",
+   "@id": "https://robertmusin.dev/#sito",
+   "name": "Robert Musin",
+   "url": "https://robertmusin.dev/",
+   "inLanguage": "it-IT",
+   "publisher": {
+    "@id": "https://robertmusin.dev/#persona"
+   }
   },
   {
-   "@type": "ListItem",
-   "position": 3,
+   "@type": "CreativeWork",
+   "@id": "https://robertmusin.dev/lavori/asd-puma/#lavoro",
    "name": "ASD Puma",
-   "item": "https://robertmusin.dev/lavori/asd-puma/"
+   "headline": "ASD Puma: il sito di un'associazione sportiva",
+   "description": "Il sito di ASD Puma: 11 pagine, calcolatore dei prezzi, prova gratuita con posti contati in tempo reale e un CMS per cambiare testi e prezzi in autonomia.",
+   "url": "https://robertmusin.dev/lavori/asd-puma/",
+   "creator": {
+    "@id": "https://robertmusin.dev/#persona"
+   },
+   "inLanguage": "it-IT",
+   "genre": "Sito web, CMS e SEO",
+   "image": [
+    "https://robertmusin.dev/assets/img/lavori/asd-puma-home-1600.webp",
+    "https://robertmusin.dev/assets/img/lavori/asd-puma-prova-gratuita-1600.webp"
+   ],
+   "keywords": "React 19, TypeScript, Vite, Tailwind CSS v4, Sanity, Cloudflare Pages e Pages Functions, Resend",
+   "mainEntityOfPage": {
+    "@id": "https://robertmusin.dev/lavori/asd-puma/#pagina"
+   },
+   "sameAs": "https://asdpuma.com",
+   "about": {
+    "@type": "SportsOrganization",
+    "name": "ASD Puma",
+    "url": "https://asdpuma.com"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://robertmusin.dev/lavori/asd-puma/#pagina",
+   "url": "https://robertmusin.dev/lavori/asd-puma/",
+   "name": "ASD Puma, sito web per associazione sportiva | Robert Musin",
+   "isPartOf": {
+    "@id": "https://robertmusin.dev/#sito"
+   },
+   "inLanguage": "it-IT",
+   "mainEntity": {
+    "@id": "https://robertmusin.dev/lavori/asd-puma/#lavoro"
+   },
+   "breadcrumb": {
+    "@id": "https://robertmusin.dev/lavori/asd-puma/#briciole"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://robertmusin.dev/lavori/asd-puma/#briciole",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://robertmusin.dev/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "ASD Puma",
+     "item": "https://robertmusin.dev/lavori/asd-puma/"
+    }
+   ]
   }
  ]
 }</script>
@@ -96,13 +137,13 @@
 <section class="p-hero w-hero" aria-labelledby="p-h">
   <div class="p-hero-txt">
     <p class="kind">Sito web, CMS e SEO</p>
-    <h1 class="px" id="p-h" data-text="ASD Puma"><span class="t">ASD Puma</span></h1>
+    <h1 class="w-h1" id="p-h"><span class="px" data-text="ASD Puma"><span class="t">ASD Puma</span></span><span class="sr">: </span><span class="w-h1-sub">il sito di un&#39;associazione sportiva</span></h1>
     <p class="lead">Il sito di un&#39;associazione sportiva dilettantistica: corsi, prezzi, campus estivo e una prova gratuita che si prenota online, con i posti contati in tempo reale.</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#contatti">Parliamo del tuo progetto</a>
 <a class="tlink ext" href="https://asdpuma.com" target="_blank" rel="noopener">Visita il sito<span class="sr">, si apre in una nuova scheda</span></a>    </div>
   </div>
-  <div class="w-cover"><div class="work-art" data-eye="3" data-seed="0.21" data-ar1="2.1961" data-ar2="2.1303"><img class="shot" src="../../assets/img/lavori/asd-puma-home-800.webp" srcset="../../assets/img/lavori/asd-puma-home-800.webp 800w, ../../assets/img/lavori/asd-puma-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1568" height="714" alt="Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce" loading="lazy" decoding="async"><img class="shot shot2" src="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1896" height="890" alt="Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
+  <div class="w-cover"><div class="work-art" data-eye="3" data-seed="0.21" data-ar1="2.1961" data-ar2="2.1303"><img class="shot" src="../../assets/img/lavori/asd-puma-home-800.webp" srcset="../../assets/img/lavori/asd-puma-home-480.webp 480w, ../../assets/img/lavori/asd-puma-home-800.webp 800w, ../../assets/img/lavori/asd-puma-home-1600.webp 1568w" sizes="(max-width: 900px) 88vw, 46vw" width="1568" height="714" alt="" fetchpriority="high" decoding="async"><img class="shot shot2" src="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../../assets/img/lavori/asd-puma-prova-gratuita-480.webp 480w, ../../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1896" height="890" alt="" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
 </div>
 </section>
 
@@ -112,33 +153,33 @@
 
 <section class="p-sec w-ctx" aria-labelledby="ctx-h">
   <h2 class="px" id="ctx-h" data-text="Un&#39;associazione con tanti corsi"><span class="t">Un&#39;associazione con tanti corsi</span></h2>
-  <div class="prose"><p>ASD Puma è un&#39;associazione sportiva dilettantistica di Corsico, in provincia di Milano. Organizza corsi di pattinaggio artistico a rotelle, Roller Free Style, ginnastica dolce e G.A.G. (gambe, addominali, glutei), più un campus estivo.</p><p>Con un&#39;offerta così ampia, il sito doveva spiegare corsi e prezzi con chiarezza, far provare un corso senza giri di telefonate e restare aggiornabile dalla segreteria, senza un programmatore.</p></div>
+  <div class="prose"><p>ASD Puma è un&#x27;associazione sportiva dilettantistica di Corsico, in provincia di Milano. Organizza corsi di pattinaggio artistico a rotelle, Roller Free Style, ginnastica dolce e G.A.G. (gambe, addominali, glutei), più un campus estivo.</p><p>Con un&#x27;offerta così ampia, il sito doveva spiegare corsi e prezzi con chiarezza, far provare un corso senza giri di telefonate e restare aggiornabile dalla segreteria, senza un programmatore.</p></div>
 </section>
 
 <section class="p-sec w-did" aria-labelledby="did-h">
   <h2 class="px" id="did-h" data-text="Cosa ho fatto"><span class="t">Cosa ho fatto</span></h2>
-  <dl class="inc"><div><dt>Undici pagine, ognuna con il suo indirizzo</dt><dd>Corsi, prezzario, galleria, campus estivo, contatti e le altre: ogni pagina si apre e si condivide con il suo link.</dd></div><div><dt>Prova gratuita con i posti contati</dt><dd>I posti si aggiornano in tempo reale: si sceglie il corso e si prenota la prova con un modulo.</dd></div><div><dt>Calcolatore dei prezzi</dt><dd>Chi visita il sito calcola da solo quanto spende e, se vuole, manda la richiesta alla segreteria direttamente da lì.</dd></div><div><dt>Contenuti modificabili dal CMS</dt><dd>Testi, foto, corsi, prezzi, contatti e titoli per Google si cambiano da Sanity, senza toccare il codice. Per la segreteria ho preparato una guida in PDF.</dd></div><div><dt>Quattro moduli sicuri</dt><dd>Contatti, iscrizione al campus, richiesta dal calcolatore e prova gratuita. Le email partono dal server con Resend, e l&#39;indirizzo che le riceve non passa mai dal browser.</dd></div><div><dt>Pronto per Google</dt><dd>A ogni pubblicazione si generano un file HTML per pagina, con titolo e descrizione già dentro, e la sitemap da dare a Google.</dd></div></dl>
+  <dl class="inc"><div><dt>Undici pagine, ognuna con il suo indirizzo</dt><dd>Corsi, prezzario, galleria, campus estivo, contatti e le altre: ogni pagina si apre e si condivide con il suo link.</dd></div><div><dt>Prova gratuita con i posti contati</dt><dd>I posti si aggiornano in tempo reale: si sceglie il corso e si prenota la prova con un modulo.</dd></div><div><dt>Calcolatore dei prezzi</dt><dd>Chi visita il sito calcola da solo quanto spende e, se vuole, manda la richiesta alla segreteria direttamente da lì.</dd></div><div><dt>Contenuti modificabili dal CMS</dt><dd>Testi, foto, corsi, prezzi, contatti e titoli per Google si cambiano da Sanity, senza toccare il codice. Per la segreteria ho preparato una guida in PDF.</dd></div><div><dt>Quattro moduli sicuri</dt><dd>Contatti, iscrizione al campus, richiesta dal calcolatore e prova gratuita. Le email partono dal server con Resend, e l&#x27;indirizzo che le riceve non passa mai dal browser.</dd></div><div><dt>Pronto per Google</dt><dd>A ogni pubblicazione si generano un file HTML per pagina, con titolo e descrizione già dentro, e la sitemap da dare a Google.</dd></div></dl>
 </section>
 
 <figure class="w-print" data-paper="1" data-seed=".19" data-ar1="2.1961" style="aspect-ratio:2.064">
-  <img class="shot" src="../../assets/img/lavori/asd-puma-home-800.webp" srcset="../../assets/img/lavori/asd-puma-home-800.webp 800w, ../../assets/img/lavori/asd-puma-home-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1568" height="714" alt="Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce" loading="lazy" decoding="async">
+  <img class="shot" src="../../assets/img/lavori/asd-puma-home-800.webp" srcset="../../assets/img/lavori/asd-puma-home-480.webp 480w, ../../assets/img/lavori/asd-puma-home-800.webp 800w, ../../assets/img/lavori/asd-puma-home-1600.webp 1568w" sizes="(max-width: 900px) 94vw, 88vw" width="1568" height="714" alt="Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce" loading="lazy" decoding="async">
   <canvas class="pix" aria-hidden="true"></canvas>
   <figcaption aria-hidden="true">Home page del sito di ASD Puma: il menu, il pulsante per la prova gratuita e le schede dei corsi di pattinaggio artistico, roller e ginnastica dolce</figcaption>
 </figure>
 <figure class="w-print" data-paper="1" data-seed=".29" data-ar1="2.1303" style="aspect-ratio:2.003">
-  <img class="shot" src="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1896" height="890" alt="Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione" loading="lazy" decoding="async">
+  <img class="shot" src="../../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../../assets/img/lavori/asd-puma-prova-gratuita-480.webp 480w, ../../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1896" height="890" alt="Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione" loading="lazy" decoding="async">
   <canvas class="pix" aria-hidden="true"></canvas>
   <figcaption aria-hidden="true">Pagina della prova gratuita sul sito di ASD Puma: la scelta del corso e il modulo di prenotazione</figcaption>
 </figure>
 
 <section class="p-sec w-res" aria-labelledby="res-h">
   <h2 class="px" id="res-h" data-text="Cosa permette di fare oggi"><span class="t">Cosa permette di fare oggi</span></h2>
-  <div class="prose"><p>Le famiglie trovano corsi e prezzi in pagine chiare, calcolano quanto spendono e prenotano la prova gratuita da sole, a qualsiasi ora.</p><p>La segreteria cambia un prezzo o una foto in autonomia e ritrova le richieste nel gestionale che ho costruito dietro il sito, la Segreteria ASD Puma.</p></div>
+  <div class="prose"><p>Le famiglie trovano corsi e prezzi in pagine chiare, calcolano quanto spendono e prenotano la prova gratuita da sole, a qualsiasi ora.</p><p>La segreteria cambia un prezzo o una foto in autonomia e ritrova le richieste nel <a class="ilink" href="../../lavori/segreteria-asd-puma/">gestionale che ho costruito dietro il sito</a>, la Segreteria ASD Puma.</p></div>
 </section>
 
 <nav class="w-next" aria-label="Prossimo progetto">
   <a href="../../lavori/segreteria-asd-puma/">
-<img class="w-next-img" src="../../assets/img/lavori/segreteria-asd-puma-800.webp" width="1920" height="1080" alt="" loading="lazy" decoding="async">    <span class="w-next-t">
+<img class="w-next-img" src="../../assets/img/lavori/segreteria-asd-puma-480.webp" srcset="../../assets/img/lavori/segreteria-asd-puma-480.webp 480w, ../../assets/img/lavori/segreteria-asd-puma-800.webp 800w" sizes="(max-width: 900px) 40vw, 18vw" width="1920" height="1080" alt="" loading="lazy" decoding="async">    <span class="w-next-t">
       <span class="w-next-l">Prossimo progetto</span>
       <span class="px w-next-n" data-text="Segreteria ASD Puma"><span class="t">Segreteria ASD Puma</span></span>
       <span class="tlink">Vedi il progetto</span>
@@ -172,7 +213,7 @@
     <nav class="foot-col" aria-label="Lavori">
       <h2>Lavori</h2>
       <ul>
-<li><a href="../../lavori/asd-puma/">ASD Puma</a></li><li><a href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="../../lavori/klen-projects/">KLEN Projects</a></li><li><a href="../../lavori/portfolio-webgl/">Il mio portfolio</a></li>      </ul>
+<li><a href="../../lavori/asd-puma/">ASD Puma</a></li><li><a href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="../../lavori/klen-projects/">KLEN Projects</a></li><li><a href="../../lavori/portfolio-webgl/">Portfolio in WebGL</a></li>      </ul>
     </nav>
     <div class="foot-col">
       <h2>Contatti</h2>
@@ -188,6 +229,6 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../../assets/js/site.js?v=54f926ec" defer></script>
+<script src="../../assets/js/site.js?v=302a8955" defer></script>
 </body>
 </html>
