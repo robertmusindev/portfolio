@@ -196,8 +196,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 
 /* chi sono */
 .about{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--g);align-items:start;padding:var(--sec) var(--g) 0}
-.about-art{position:sticky;top:120px}
-.about-art{position:relative;aspect-ratio:1;max-width:520px;width:100%}
+.about-art{position:sticky;top:120px;aspect-ratio:1;max-width:520px;width:100%}
 .about-art canvas{position:absolute;left:0;top:0}
 .about-txt h2{font-size:var(--f-d);margin-bottom:34px}
 .about-txt>p{max-width:56ch;color:var(--c3);font-size:18px}
