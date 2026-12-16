@@ -1108,8 +1108,11 @@ async function boot() {
   const setT = () => { loader.target.v = st.f * .3 + st.c * .55 + st.g * .15; };
   const fontsP = (D.fonts ? Promise.race([Promise.all([D.fonts.load('800 40px Archivo'), D.fonts.load('400 16px Archivo')]), sleep(2500)]) : Promise.resolve()).then(() => { st.f = 1; setT(); });
   // textures load on their own: the page does not wait for them, the eye picks them up when they land (at most ~1.2 s of loader)
-  const T0 = window.TEX || {};
-  const texP = (stage && E) ? Promise.all(['col', 'gear'].map((k, n) => T0[k] ? loadImg(T0[k]).then(im => { try { E.tex(n, im); } catch (e) { /* refused: the eye draws without it */ } if (hero) hero.dirty = true; st[k === 'col' ? 'c' : 'g'] = 1; setT(); }).catch(() => {}) : null)) : Promise.resolve();
+  const T0 = Object.assign({}, window.TEX || {});
+  // texture paths are written from the site root: resolve them against where tex.js itself was loaded from
+  const ts = $('script[src*="assets/js/tex.js"]');
+  if (ts) { const root = ts.src.replace(/assets\/js\/tex\.js.*$/, ''); for (const k in T0) if (!/^data:/.test(T0[k])) T0[k] = new URL(T0[k], root).href; }
+  const texP = (E && (stage || $('.work-art, .w-print'))) ? Promise.all(['col', 'gear'].map((k, n) => T0[k] && (stage || k === 'col') ? loadImg(T0[k]).then(im => { try { E.tex(n, im); } catch (e) { /* refused: the eye draws without it */ } if (hero) hero.dirty = true; views.forEach(v => { v.dirty = true; }); st[k === 'col' ? 'c' : 'g'] = 1; setT(); }).catch(() => {}) : null)) : Promise.resolve();
   if (!stage) { st.c = st.g = 1; }
   await Promise.race([Promise.all([fontsP, texP]), sleep(1200)]);
   await fontsP; st.f = st.c = st.g = 1; setT();
