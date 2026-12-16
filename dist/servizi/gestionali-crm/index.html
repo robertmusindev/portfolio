@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=2dcb7645">
+<link rel="stylesheet" href="../../assets/css/site.css?v=83095bef">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -159,9 +159,22 @@
 <canvas id="grid" class="pix" aria-hidden="true"></canvas>
 <header class="nav" id="nav">
   <a class="logo px" href="../../" data-text="ROBERT|MUSIN" aria-label="Robert Musin, vai alla home"><span class="t">ROBERT MUSIN</span></a>
-  <nav class="nav-links" id="nav-links" aria-label="Menu principale">
+  <nav class="nav-links" id="nav-links" aria-label="Menu principale" data-lenis-prevent>
     <a href="../../#lavori">Lavori</a>
-    <a href="../../#servizi" aria-current="true">Servizi</a>
+    <div class="nav-sub is-current" id="nav-sub">
+      <button class="nav-sub-btn" id="nav-sub-btn" type="button" aria-expanded="false" aria-controls="nav-svc">Servizi<i aria-hidden="true"></i></button>
+      <div class="nav-panel" id="nav-svc">
+        <ul>
+<li><a href="../../servizi/siti-web/"><b>Siti web e web app</b><span>Veloci, su misura, pronti per Google</span></a></li>
+<li><a href="../../servizi/ecommerce/"><b>E-commerce</b><span>Negozi online, su misura o su Shopify</span></a></li>
+<li><a href="../../servizi/web-design/"><b>Web design</b><span>Interfacce e un&#39;identità riconoscibile</span></a></li>
+<li><a href="../../servizi/seo/"><b>SEO</b><span>Farti trovare su Google</span></a></li>
+<li><a href="../../servizi/gestionali-crm/" aria-current="page"><b>Gestionali e CRM</b><span>Clienti, ordini e appuntamenti in ordine</span></a></li>
+<li><a href="../../servizi/automazioni/"><b>Automazioni e bot</b><span>Il lavoro ripetitivo lo fa il computer</span></a></li>
+        </ul>
+        <a class="np-all" href="../../#servizi">Tutti i servizi in breve</a>
+      </div>
+    </div>
     <a href="../../#metodo">Metodo</a>
     <a href="../../#chi-sono">Chi sono</a>
     <span class="menu-extra"><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></span>
@@ -181,7 +194,7 @@
       <a class="btn btn-fill" href="#contatti">Scrivimi</a>
 <a class="btn btn-line" href="#lavori-collegati">Vedi i lavori</a>    </div>
   </div>
-  <div class="p-hero-art" data-obj="6" data-k="0" data-seed=".47" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="p-hero-art" data-obj="6" data-k="0" data-seed=".57" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 
 <section class="p-sec p-for" aria-labelledby="for-h">
@@ -256,7 +269,7 @@
 
 <nav class="p-sec others" aria-labelledby="oth-h">
   <h2 class="others-h" id="oth-h">Altri servizi</h2>
-  <ul><li><a href="../../servizi/siti-web/" data-obj="2">Siti web e web app</a></li><li><a href="../../servizi/web-design/" data-obj="3">Web design</a></li><li><a href="../../servizi/seo/" data-obj="4">SEO</a></li><li><a href="../../servizi/automazioni/" data-obj="5">Automazioni e bot</a></li></ul>
+  <ul><li><a href="../../servizi/siti-web/" data-obj="2">Siti web e web app</a></li><li><a href="../../servizi/ecommerce/" data-obj="11">E-commerce</a></li><li><a href="../../servizi/web-design/" data-obj="3">Web design</a></li><li><a href="../../servizi/seo/" data-obj="4">SEO</a></li><li><a href="../../servizi/automazioni/" data-obj="5">Automazioni e bot</a></li></ul>
 </nav>
 <section class="contact" id="contatti" aria-labelledby="ct-h">
   <div class="contact-main">
@@ -280,7 +293,7 @@
     <nav class="foot-col" aria-label="Servizi">
       <h2>Servizi</h2>
       <ul>
-<li><a href="../../servizi/siti-web/">Siti web e web app</a></li><li><a href="../../servizi/web-design/">Web design</a></li><li><a href="../../servizi/seo/">SEO</a></li><li><a href="../../servizi/gestionali-crm/">Gestionali e CRM</a></li><li><a href="../../servizi/automazioni/">Automazioni e bot</a></li>      </ul>
+<li><a href="../../servizi/siti-web/">Siti web e web app</a></li><li><a href="../../servizi/ecommerce/">E-commerce</a></li><li><a href="../../servizi/web-design/">Web design</a></li><li><a href="../../servizi/seo/">SEO</a></li><li><a href="../../servizi/gestionali-crm/">Gestionali e CRM</a></li><li><a href="../../servizi/automazioni/">Automazioni e bot</a></li>      </ul>
     </nav>
     <nav class="foot-col" aria-label="Lavori">
       <h2>Lavori</h2>
@@ -302,6 +315,6 @@
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/tex.js?v=e6bfc755" defer></script>
 <script src="../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../../assets/js/site.js?v=123e2ab4" defer></script>
+<script src="../../assets/js/site.js?v=ac1cf6b6" defer></script>
 </body>
 </html>

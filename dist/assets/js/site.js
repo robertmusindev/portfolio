@@ -559,6 +559,31 @@ void mats(float m, vec3 q, out float al, out float me, out float gl, out float e
 void setup(){ OR = rX(-.8 + .22 * sin(GT * .5 + uSeed * 4.) + uM.y * .2) * rY(uS * .6 + uSeed * 6. + uM.x * .3) * rZ(.2 * sin(GT * .4)); }
 vec2 map(vec3 p){ vec3 q = OR * p * 1.05; return vec2(key(q) / 1.05, 90.); }
 void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ vec3 lp = q * 1.05; al = .84; me = 0.; gl = .4; em = 0.; if (lp.y > .17) al = mix(al, .08, sst(.35, .6, gly(vec2(lp.x, -lp.z) * .95 + .5, uK))); }
+#elif OBJ == 11
+#define CAMZ 4.6
+// a paper shopping bag: open at the top, two rope handles, a small label on the front
+void setup(){ OR = rX(-.28 + .1 * sin(GT * .5) + uM.y * .25) * rY(-.6 + .4 * sin(GT * .35 + uSeed * 3.) + uM.x * .4 + uS * .3) * rZ(.07 * sin(GT * .4)); }
+float bagT(float y){ return 1. - .07 * clamp((y + .55) / 1.1, 0., 1.); }
+vec2 map(vec3 p){
+  vec3 q = OR * p + vec3(0., .13, 0.);
+  float tp = bagT(q.y);
+  float outer = sdRB(vec3(q.x / tp, q.y, q.z / tp), vec3(.62, .55, .3), .025) * tp;
+  float inner = sdBox(vec3(q.x / tp, q.y - .12, q.z / tp), vec3(.585, .55, .265)) * tp;
+  float body = max(outer, -inner);
+  vec3 hq = vec3(q.x, q.y - .5, abs(q.z) - .25);
+  float han = max(length(vec2(length(hq.xy) - .25, hq.z)) - .042, -hq.y);
+  return han < body ? vec2(han, 111.) : vec2(body, 110.);
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){
+  em = 0.; me = 0.;
+  if (m > 110.5) { al = .75; gl = .55; }
+  else {
+    float tp = bagT(q.y);
+    al = .9; gl = .3;
+    if (abs(q.x) < .23 && abs(q.y + .04) < .13 && q.z > .2 * tp) al = .32;
+    if (q.y > .5 && abs(q.z) < .2) al = .55;
+  }
+}
 #else
 #define CAMZ 4.
 void setup(){ OR = rX(uS * .6 + uSeed * 5.) * rY(uS * .4 + uM.x * .4); }
@@ -1203,6 +1228,25 @@ if (menuBtn) {
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   $$('#nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 }
+// services dropdown: opens on hover with a mouse, and on click or keyboard everywhere
+const sub = $('#nav-sub'), subBtn = $('#nav-sub-btn');
+if (sub && subBtn) {
+  let tClose = 0, pinned = false;
+  const setSub = open => { sub.classList.toggle('open', open); subBtn.setAttribute('aria-expanded', String(open)); if (!open) pinned = false; };
+  const desk = () => FINE && innerWidth > 860;
+  // a click on a panel opened by hover keeps it open; a second click closes it
+  subBtn.addEventListener('click', () => {
+    const open = subBtn.getAttribute('aria-expanded') === 'true';
+    if (open && desk() && !pinned) { pinned = true; return; }
+    setSub(!open); pinned = !open;
+  });
+  sub.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && desk()) { clearTimeout(tClose); setSub(true); } });
+  sub.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && desk() && !pinned) tClose = setTimeout(() => setSub(false), 220); });
+  sub.addEventListener('focusout', e => { if (desk() && !sub.contains(e.relatedTarget)) setSub(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sub.classList.contains('open')) { setSub(false); subBtn.focus(); e.stopImmediatePropagation(); } }, true);
+  D.addEventListener('pointerdown', e => { if (desk() && !sub.contains(e.target)) setSub(false); });
+}
+
 // in-page anchors glide with Lenis; links to another page's section are left to the browser
 D.addEventListener('click', e => {
   const a = e.target.closest('a[href*="#"]'); if (!a) return;

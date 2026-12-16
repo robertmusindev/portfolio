@@ -25,7 +25,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2dcb7645">
+<link rel="stylesheet" href="assets/css/site.css?v=83095bef">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -42,6 +42,7 @@
    ],
    "knowsAbout": [
     "Siti web e web app",
+    "E-commerce",
     "Web design",
     "SEO",
     "Gestionali e CRM",
@@ -92,6 +93,13 @@
       "itemOffered": {
        "@id": "https://robertmusin.dev/servizi/siti-web/#servizio",
        "name": "Siti web e web app"
+      }
+     },
+     {
+      "@type": "Offer",
+      "itemOffered": {
+       "@id": "https://robertmusin.dev/servizi/ecommerce/#servizio",
+       "name": "E-commerce"
       }
      },
      {
@@ -187,9 +195,22 @@
 <div id="loader" role="status"><canvas class="pix" aria-hidden="true"></canvas><span class="sr">Caricamento in corso</span></div>
 <header class="nav" id="nav">
   <a class="logo px" href="./" data-text="ROBERT|MUSIN" aria-label="Robert Musin, vai alla home"><span class="t">ROBERT MUSIN</span></a>
-  <nav class="nav-links" id="nav-links" aria-label="Menu principale">
+  <nav class="nav-links" id="nav-links" aria-label="Menu principale" data-lenis-prevent>
     <a href="./#lavori">Lavori</a>
-    <a href="./#servizi">Servizi</a>
+    <div class="nav-sub" id="nav-sub">
+      <button class="nav-sub-btn" id="nav-sub-btn" type="button" aria-expanded="false" aria-controls="nav-svc">Servizi<i aria-hidden="true"></i></button>
+      <div class="nav-panel" id="nav-svc">
+        <ul>
+<li><a href="servizi/siti-web/"><b>Siti web e web app</b><span>Veloci, su misura, pronti per Google</span></a></li>
+<li><a href="servizi/ecommerce/"><b>E-commerce</b><span>Negozi online, su misura o su Shopify</span></a></li>
+<li><a href="servizi/web-design/"><b>Web design</b><span>Interfacce e un&#39;identità riconoscibile</span></a></li>
+<li><a href="servizi/seo/"><b>SEO</b><span>Farti trovare su Google</span></a></li>
+<li><a href="servizi/gestionali-crm/"><b>Gestionali e CRM</b><span>Clienti, ordini e appuntamenti in ordine</span></a></li>
+<li><a href="servizi/automazioni/"><b>Automazioni e bot</b><span>Il lavoro ripetitivo lo fa il computer</span></a></li>
+        </ul>
+        <a class="np-all" href="./#servizi">Tutti i servizi in breve</a>
+      </div>
+    </div>
     <a href="./#metodo">Metodo</a>
     <a href="./#chi-sono">Chi sono</a>
     <span class="menu-extra"><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></span>
@@ -292,7 +313,7 @@
 
 <section class="svc" id="servizi" aria-labelledby="svc-h">
   <h2 class="px" id="svc-h" data-text="Cosa faccio"><span class="t">Cosa faccio</span></h2>
-  <p class="sec-intro">Cinque servizi che spesso lavorano insieme. Per ASD Puma, per esempio, il sito raccoglie le richieste, il gestionale le mette in ordine e un&#39;automazione prepara le email.</p>
+  <p class="sec-intro">Sei servizi che spesso lavorano insieme. Per ASD Puma, per esempio, il sito raccoglie le richieste, il gestionale le mette in ordine e un&#39;automazione prepara le email.</p>
   <div class="svc-wrap">
     <div class="svc-stage" id="svc-stage" aria-hidden="true"><canvas class="pix"></canvas></div>
     <ul class="svc-list" id="svc-list">
@@ -301,6 +322,12 @@
         <h3 class="px" data-text="Siti web e web app"><span class="t">Siti web e web app</span></h3>
         <p>Siti e web app scritti su misura, veloci da aprire e facili da aggiornare, con moduli, prenotazioni e calcolatori quando servono.</p>
         <a class="tlink" href="servizi/siti-web/">Vedi il servizio<span class="sr">: Siti web e web app</span></a>
+      </li>
+      <li data-obj="11" data-k="0">
+        <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
+        <h3 class="px" data-text="E-commerce"><span class="t">E-commerce</span></h3>
+        <p>Negozi online per vendere i tuoi prodotti, con catalogo, carrello, pagamenti con carta e ordini da gestire. Li costruisco su misura o su Shopify, a seconda di come lavori.</p>
+        <a class="tlink" href="servizi/ecommerce/">Vedi il servizio<span class="sr">: E-commerce</span></a>
       </li>
       <li data-obj="3" data-k="0">
         <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
@@ -406,7 +433,7 @@
     <nav class="foot-col" aria-label="Servizi">
       <h2>Servizi</h2>
       <ul>
-<li><a href="servizi/siti-web/">Siti web e web app</a></li><li><a href="servizi/web-design/">Web design</a></li><li><a href="servizi/seo/">SEO</a></li><li><a href="servizi/gestionali-crm/">Gestionali e CRM</a></li><li><a href="servizi/automazioni/">Automazioni e bot</a></li>      </ul>
+<li><a href="servizi/siti-web/">Siti web e web app</a></li><li><a href="servizi/ecommerce/">E-commerce</a></li><li><a href="servizi/web-design/">Web design</a></li><li><a href="servizi/seo/">SEO</a></li><li><a href="servizi/gestionali-crm/">Gestionali e CRM</a></li><li><a href="servizi/automazioni/">Automazioni e bot</a></li>      </ul>
     </nav>
     <nav class="foot-col" aria-label="Lavori">
       <h2>Lavori</h2>
@@ -428,6 +455,6 @@
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="assets/js/tex.js?v=e6bfc755" defer></script>
 <script src="assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="assets/js/site.js?v=123e2ab4" defer></script>
+<script src="assets/js/site.js?v=ac1cf6b6" defer></script>
 </body>
 </html>

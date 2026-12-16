@@ -1,0 +1,115 @@
+{
+  "slug": "ecommerce",
+  "order": 2,
+  "name": "E-commerce",
+  "tag": "Negozi online, su misura o su Shopify",
+  "short": "Negozi online per vendere i tuoi prodotti, con catalogo, carrello, pagamenti con carta e ordini da gestire. Li costruisco su misura o su Shopify, a seconda di come lavori.",
+  "obj": 11,
+  "k": 0,
+  "seo": {
+    "title": "Realizzazione e-commerce su misura o Shopify | Robert Musin",
+    "description": "Negozi online su misura o su Shopify: catalogo, pagamenti con carta e TWINT, ordini e spedizioni. Per attività che vendono in Italia e in Svizzera.",
+    "og_title": "E-commerce|su misura",
+    "og_sub": "Negozi online su misura o su Shopify, per vendere in Italia e in Svizzera."
+  },
+  "hero": {
+    "h1": "E-commerce su misura",
+    "h1_sub": "o su Shopify, per vendere online i tuoi prodotti",
+    "lead": "Un negozio online deve far comprare in pochi passaggi e lasciarti gestire ordini e spedizioni senza fatica. Lo costruisco su misura quando servono funzioni tue, oppure su Shopify quando conviene un pannello già pronto."
+  },
+  "for": {
+    "title": "A chi serve un negozio online",
+    "items": [
+      "Negozi e laboratori che vogliono vendere anche online, partendo da pochi prodotti.",
+      "Marchi e creativi con una collezione da presentare bene e vendere senza passare da un marketplace.",
+      "Attività che vendono buoni regalo, corsi o iscrizioni da pagare in anticipo.",
+      "Chi vende sia in Italia sia in Svizzera, con prezzi in euro e in franchi."
+    ]
+  },
+  "includes": {
+    "title": "Cosa comprende il negozio online",
+    "items": [
+      {
+        "t": "Catalogo e schede prodotto",
+        "d": "Foto, varianti, taglie e disponibilità, con schede che si aprono in fretta anche dal telefono, dove arriva la maggior parte dei clienti."
+      },
+      {
+        "t": "Carrello e pagamento",
+        "d": "Carta, Apple Pay e Google Pay tramite Stripe o Shopify; per i clienti in Svizzera anche TWINT. I dati della carta non passano mai dal tuo sito."
+      },
+      {
+        "t": "Ordini e spedizioni",
+        "d": "Ogni ordine ti arriva con una notifica e lo segui da un pannello: pagamento, spedizione, email al cliente con il numero di tracciamento."
+      },
+      {
+        "t": "Prodotti che cambi tu",
+        "d": "Prezzi, foto, disponibilità e sconti si aggiornano da un pannello pensato per chi non programma."
+      },
+      {
+        "t": "Collegato al resto",
+        "d": "Ordini e clienti possono finire nel tuo [gestionale](servizi/gestionali-crm/), e un'[automazione](servizi/automazioni/) può preparare la fattura o avvisare il magazzino."
+      },
+      {
+        "t": "Pronto per Google",
+        "d": "Le schede prodotto escono con i dati che Google legge, come prezzo e disponibilità, e ogni pagina ha titolo e descrizione propri. Per andare oltre c'è la [SEO](servizi/seo/)."
+      }
+    ]
+  },
+  "process": {
+    "title": "Come nasce il tuo negozio",
+    "steps": [
+      {
+        "t": "Catalogo",
+        "d": "Partiamo da cosa vendi, a chi, dove spedisci e come vuoi essere pagato."
+      },
+      {
+        "t": "Piattaforma",
+        "d": "Scegliamo insieme se su misura o su Shopify, con i costi di ognuna messi in chiaro."
+      },
+      {
+        "t": "Design",
+        "d": "Vedi la home, la scheda prodotto e il carrello prima del codice."
+      },
+      {
+        "t": "Prove",
+        "d": "Facciamo ordini di prova, con pagamenti di prova, finché tutto torna."
+      },
+      {
+        "t": "Online",
+        "d": "Pubblico il negozio e ti mostro come gestire prodotti e ordini."
+      }
+    ]
+  },
+  "related": [],
+  "faq": [
+    {
+      "q": "Meglio un e-commerce su misura o Shopify?",
+      "a": "Shopify conviene se vuoi partire in fretta e gestire tutto da un pannello già pronto, con un abbonamento mensile. Su misura conviene quando servono funzioni particolari, un design tutto tuo o il collegamento con il gestionale che usi già. Decidiamo partendo da quanti prodotti hai e da come lavori."
+    },
+    {
+      "q": "Quanto costa un negozio online?",
+      "a": "Dipende dal numero di prodotti, dalle varianti, dai pagamenti e da cosa va collegato. Dopo una prima chiacchierata ti mando un preventivo scritto, con anche i costi che restano nel tempo: le commissioni sui pagamenti e, con Shopify, l'abbonamento."
+    },
+    {
+      "q": "Posso vendere sia in Italia sia in Svizzera?",
+      "a": "Sì. Il negozio può mostrare prezzi in euro e in franchi e avere spedizioni diverse per i due Paesi; per i clienti svizzeri si può aggiungere TWINT. IVA e dazi vanno decisi con il tuo commercialista: io li imposto nel negozio."
+    },
+    {
+      "q": "Dove finiscono i dati della carta?",
+      "a": "Non nel tuo sito: il pagamento passa da Stripe o da Shopify, che custodiscono i dati della carta. Tu vedi l'ordine e l'incasso."
+    },
+    {
+      "q": "Il negozio deve essere accessibile per legge?",
+      "a": "Dal 28 giugno 2025 l'European Accessibility Act chiede agli e-commerce dell'Unione di essere usabili anche da chi ha una disabilità. Le microimprese, sotto i 10 addetti e i 2 milioni di fatturato, sono escluse, ma costruisco comunque il negozio leggibile, usabile da tastiera e chiaro nel carrello."
+    },
+    {
+      "q": "Potrò aggiungere prodotti da solo?",
+      "a": "Sì. Che sia su misura o su Shopify, prodotti, prezzi e foto li gestisci da un pannello, senza toccare il codice."
+    }
+  ],
+  "cta": {
+    "title": "Cosa vuoi|vendere online?",
+    "text": "Raccontami cosa vendi e a chi. Bastano poche righe, anche senza sapere ancora se su misura o su Shopify: lo capiamo insieme."
+  },
+  "service_type": "Realizzazione e-commerce"
+}

@@ -45,9 +45,22 @@
 {% endif %}
 <header class="nav" id="nav">
   <a class="logo px" href="{{ link('') }}" data-text="ROBERT|MUSIN" aria-label="Robert Musin, vai alla home"><span class="t">ROBERT MUSIN</span></a>
-  <nav class="nav-links" id="nav-links" aria-label="Menu principale">
+  <nav class="nav-links" id="nav-links" aria-label="Menu principale" data-lenis-prevent>
     {% for n in site.nav %}
-    <a href="{{ link(n.href, n.frag) }}"{% if (n.frag == '#servizi' and page.kind == 'service') or (n.frag == '#lavori' and page.kind == 'work') %} aria-current="true"{% endif %}>{{ n.label }}</a>
+    {% if n.frag == '#servizi' %}
+    <div class="nav-sub{% if page.kind == 'service' %} is-current{% endif %}" id="nav-sub">
+      <button class="nav-sub-btn" id="nav-sub-btn" type="button" aria-expanded="false" aria-controls="nav-svc">{{ n.label }}<i aria-hidden="true"></i></button>
+      <div class="nav-panel" id="nav-svc">
+        <ul>
+          {% for sv in services %}<li><a href="{{ link('servizi/' ~ sv.slug ~ '/') }}"{% if page.kind == 'service' and s is defined and s.slug == sv.slug %} aria-current="page"{% endif %}><b>{{ sv.name }}</b><span>{{ sv.tag }}</span></a></li>
+          {% endfor %}
+        </ul>
+        <a class="np-all" href="{{ link(n.href, n.frag) }}">Tutti i servizi in breve</a>
+      </div>
+    </div>
+    {% else %}
+    <a href="{{ link(n.href, n.frag) }}"{% if n.frag == '#lavori' and page.kind == 'work' %} aria-current="true"{% endif %}>{{ n.label }}</a>
+    {% endif %}
     {% endfor %}
     <span class="menu-extra"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="{{ site.github }}" rel="me noopener" target="_blank">GitHub</a></span>
     <a class="nav-cta" href="{{ '#contatti' if page.kind != 'error' else 'mailto:' ~ site.email }}">{{ site.cta }}</a>

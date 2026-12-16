@@ -1,7 +1,8 @@
 {
   "slug": "automazioni",
-  "order": 5,
+  "order": 6,
   "name": "Automazioni e bot",
+  "tag": "Il lavoro ripetitivo lo fa il computer",
   "short": "Email, notifiche, report e risposte ai clienti che partono in automatico, per toglierti i compiti che ripeti ogni giorno.",
   "obj": 5,
   "k": 0,

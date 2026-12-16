@@ -67,6 +67,27 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 .logo{transition:opacity .4s steps(4)}
 .pg-home .nav:not(.solid):not(.open) .logo{opacity:0;pointer-events:none}
 .pg-home .nav:not(.solid) .logo:focus-visible{opacity:1}
+.nav-sub{position:relative}
+.nav-sub-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;font-stretch:inherit;cursor:pointer}
+.nav-sub-btn::after{content:"";position:absolute;left:0;right:16px;bottom:5px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .32s steps(6)}
+.nav-sub-btn:hover::after,.nav-sub-btn:focus-visible::after,.nav-sub.is-current .nav-sub-btn::after,.nav-sub.open .nav-sub-btn::after{transform:scaleX(1)}
+/* freccia in pixel: 5 colonne a scalare, ruota in due passi */
+.nav-sub-btn i{width:9px;height:5px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v1H0zM1 1h7v1H1zM2 2h5v1H2zM3 3h3v1H3zM4 4h1v1H4z' fill='%23fdfdfd'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;image-rendering:pixelated;transition:transform .2s steps(2)}
+.nav-sub.open .nav-sub-btn i{transform:rotate(180deg)}
+.nav-panel{position:absolute;top:calc(100% + 10px);left:-22px;width:340px;padding:10px;background:#000;border:2px solid var(--w);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .3s steps(6),visibility 0s .3s}
+.nav-sub.open .nav-panel{visibility:visible;clip-path:inset(0 -20px -20px 0);transition:clip-path .3s steps(6)}
+.nav-panel::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.nav-panel ul{list-style:none;margin:0;padding:0}
+.nav-panel li a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;text-decoration:none;transition:background-color .18s steps(3),color .18s steps(3)}
+.nav-panel li a b{font-weight:650;font-size:16px;font-stretch:110%}
+.nav-panel li a span{font-size:13px;font-weight:450;color:var(--c3);transition:color .18s steps(3)}
+.nav-panel li a:hover,.nav-panel li a:focus-visible{background:var(--w);color:#000}
+.nav-panel li a:hover span,.nav-panel li a:focus-visible span{color:var(--c2)}
+.nav-panel li a[aria-current] b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.nav-panel .np-all{display:block;margin:8px 12px 4px;padding:10px 0 4px;border-top:1px solid var(--c2);font-size:13px;font-weight:550;color:var(--c3);text-decoration:none}
+.nav-panel .np-all:hover,.nav-panel .np-all:focus-visible{color:var(--w)}
+.nav-links .nav-panel a{box-shadow:none;padding-block:10px}
+.nav-links .nav-panel a::after{display:none}
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:2px solid currentColor;background:none;color:inherit;font:650 15px/1 Archivo,sans-serif;font-stretch:110%}
 .menu-close{display:none}
 @media (max-width:860px){
@@ -80,6 +101,17 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
   .nav-links a{box-shadow:none}
   .nav.open .nav-links{visibility:visible;clip-path:inset(0);transition:clip-path .42s steps(8)}
   .nav.open .menu-open{display:none}.nav.open .menu-close{display:inline}
+  .nav-links{overflow-y:auto;overscroll-behavior:contain}
+  .nav-links:has(.nav-sub.open){justify-content:flex-start;padding-top:calc(var(--nav) + 4vh)}
+  .nav-sub-btn{padding:6px 0;gap:14px}
+  .nav-sub-btn::after{display:none}
+  .nav-sub-btn i{width:18px;height:10px}
+  .nav-panel{position:static;width:auto;padding:0;border:0;max-height:0;overflow:hidden;clip-path:none;visibility:hidden;transition:none}
+  .nav-sub.open .nav-panel{max-height:none;visibility:visible;clip-path:none;margin:4px 0 12px;padding-left:4px;border-left:2px solid var(--w)}
+  .nav-panel li a{padding:7px 14px}
+  .nav-panel li a b{font-size:clamp(18px,5vw,22px);font-weight:700}
+  .nav-panel li a span{display:none}
+  .nav-panel .np-all{margin:6px 14px 2px;font-size:15px}
 }
 
 /* intro della home: nome, offerta e l'occhio nella cornice; scorrendo la cornice riempie lo schermo e si entra nella pupilla */

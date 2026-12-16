@@ -1,7 +1,8 @@
 {
   "slug": "gestionali-crm",
-  "order": 4,
+  "order": 5,
   "name": "Gestionali e CRM",
+  "tag": "Clienti, ordini e appuntamenti in ordine",
   "short": "Clienti, ordini, iscrizioni e appuntamenti in un solo gestionale web, al posto dei fogli Excel sparsi. Fatto su come lavori tu.",
   "obj": 6,
   "k": 0,
