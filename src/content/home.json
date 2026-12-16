@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "Robert Musin, web developer e designer",
-    "description": "Progetto e sviluppo siti web, gestionali e automazioni su misura. Design, codice e SEO li seguo io, dall'idea alla messa online. Vedi i lavori e scrivimi.",
+    "title": "Robert Musin, web developer e designer a Milano e Zurigo",
+    "description": "Siti web, e-commerce, gestionali e automazioni su misura per aziende di Milano e Zurigo. Design, codice e SEO li seguo io, dall'idea alla messa online.",
     "og_title": "Web developer|e designer",
-    "og_sub": "Siti web, gestionali e automazioni su misura, con design e SEO."
+    "og_sub": "Siti web, e-commerce, gestionali e automazioni su misura, per Milano e Zurigo."
   },
   "hero": {
     "role": "Web developer e designer",
-    "lead": "Progetto e sviluppo siti, gestionali e automazioni su misura per attività, associazioni e creativi. Design, codice e SEO li seguo io, dall'idea alla messa online.",
+    "lead": "Progetto e sviluppo siti, e-commerce, gestionali e automazioni su misura per attività e aziende di Milano e Zurigo. Design, codice e SEO li seguo io, dall'idea alla messa online.",
     "cta_primary": "Vedi i lavori",
     "cta_secondary": "Scrivimi",
     "frame_alt": "Un grande occhio in bianco e nero, disegnato a retino, che segue il cursore dentro una stampa incollata su un collage di carta"
@@ -58,6 +58,7 @@
     "paragraphs": [
       "Sono Robert Musin, web developer e designer. Mi piace costruire strumenti da usare tutti i giorni: un sito che raccoglie richieste, un gestionale che toglie lavoro alla segreteria, un'automazione che fa da sola i compiti ripetitivi.",
       "Lavoro da solo. La persona che ti risponde è la stessa che disegna le schermate e scrive il codice, quindi niente si perde tra un passaggio e l'altro.",
+      "Lavoro da Introbio, in Valsassina, e seguo soprattutto clienti a [Milano](milano/) e a [Zurigo](zurigo/). Ci vediamo di persona o in videochiamata, come ti è più comodo, e lavoro in italiano e in inglese.",
       "Per sviluppare uso anche strumenti di intelligenza artificiale, come Claude Code: mi fanno lavorare più in fretta sulle parti ripetitive. Le scelte e il controllo finale restano miei."
     ],
     "stack_title": "Strumenti che uso",
@@ -80,7 +81,15 @@
     "items": [
       {
         "q": "Per chi lavori?",
-        "a": "Per attività, aziende, associazioni, professionisti e creativi. Il punto di partenza è sempre lo stesso: come lavori tu, non un modello uguale per tutti."
+        "a": "Per attività, aziende, associazioni, professionisti e creativi, soprattutto a Milano e a Zurigo. Il punto di partenza è sempre lo stesso: come lavori tu, non un modello uguale per tutti."
+      },
+      {
+        "q": "Lavori solo a Milano e a Zurigo?",
+        "a": "No. Sono i mercati che seguo di più, ma lavoro da Introbio, in provincia di Lecco, e un progetto si può seguire anche a distanza: videochiamate, anteprime da provare e un preventivo scritto. A Milano e a Zurigo, quando serve, ci vediamo di persona."
+      },
+      {
+        "q": "In che lingua lavori?",
+        "a": "In italiano e in inglese. Per Zurigo preparo spesso siti in più lingue: italiano, inglese e, con testi tradotti da un professionista, tedesco. C'è anche [questo sito in inglese](en/)."
       },
       {
         "q": "Quanto costa un progetto e quanto tempo ci vuole?",

@@ -1,0 +1,76 @@
+{
+  "slug": "zurigo",
+  "order": 2,
+  "city": "Zurigo",
+  "city_alt": "Zürich",
+  "eye": 3,
+  "seed": ".57",
+  "seo": {
+    "title": "Web developer e designer a Zurigo | Robert Musin",
+    "description": "Web developer e designer per aziende di Zurigo: siti, e-commerce e gestionali in più lingue, con franchi, TWINT e la nuova legge svizzera sulla privacy.",
+    "og_title": "Web developer|a Zurigo",
+    "og_sub": "Siti, e-commerce e gestionali in più lingue per aziende di Zurigo."
+  },
+  "hero": {
+    "h1": "Web developer a Zurigo",
+    "h1_sub": "siti in più lingue, negozi online e gestionali",
+    "lead": "Lavoro con aziende e attività di Zurigo, comprese quelle della comunità italiana: siti, negozi online e gestionali su misura, in italiano e in inglese, e in tedesco con un traduttore. A Zurigo ci vediamo quando serve."
+  },
+  "how": {
+    "title": "Come lavoriamo",
+    "text": [
+      "Il primo incontro può essere a Zurigo oppure in videochiamata, in italiano o in inglese. Dopo ti mando un preventivo scritto, con quello che comprende e le date.",
+      "Lavoro da Introbio, in provincia di Lecco, con il tuo stesso fuso orario: rispondo nelle ore in cui lavori tu. Anteprime e prove arrivano via link, da guardare quando vuoi, e ai passaggi importanti ci vediamo."
+    ]
+  },
+  "services_title": "Cosa posso fare per la tua azienda",
+  "notes": {
+    "title": "Da sapere per un sito a Zurigo",
+    "items": [
+      {
+        "t": "Lingue",
+        "d": "A Zurigo si cerca soprattutto in tedesco e in inglese. Il sito può avere una versione per lingua, ognuna con il suo indirizzo e collegata alle altre, così Google mostra quella giusta. I testi in tedesco li prepara un traduttore professionista."
+      },
+      {
+        "t": "Privacy e nLPD",
+        "d": "Dal 1° settembre 2023 in Svizzera vale la nuova legge sulla protezione dei dati (nLPD); se il sito si rivolge anche a chi vive nell'Unione, conta anche il GDPR. Preparo moduli e statistiche per rispettarle entrambe; l'informativa la scrive il tuo consulente."
+      },
+      {
+        "t": "Franchi e TWINT",
+        "d": "Un negozio online può mostrare i prezzi in franchi e accettare TWINT, l'app di pagamento svizzera più diffusa, tramite Stripe o Shopify. Vedi la pagina [E-commerce](servizi/ecommerce/)."
+      },
+      {
+        "t": "Dominio",
+        "d": "Per un pubblico svizzero un dominio .ch ispira fiducia; se lavori anche in Italia valutiamo un dominio solo, con una cartella per lingua. Registrazione e collegamento li seguo io."
+      }
+    ]
+  },
+  "works_title": "Alcuni lavori",
+  "related": [
+    "asd-puma",
+    "segreteria-asd-puma",
+    "klen-projects"
+  ],
+  "faq": [
+    {
+      "q": "Ci possiamo incontrare a Zurigo?",
+      "a": "Sì, per il primo incontro e per i passaggi importanti. Il resto lo seguiamo in videochiamata, nello stesso fuso orario."
+    },
+    {
+      "q": "Lavori in tedesco?",
+      "a": "Con i clienti lavoro in italiano e in inglese. Il sito può essere anche in tedesco: i testi li traduce un professionista e io li pubblico, controllando che l'impaginazione regga le parole più lunghe."
+    },
+    {
+      "q": "Il sito sarà pronto per Google in Svizzera?",
+      "a": "Sì: pagine per lingua collegate tra loro, titoli scritti per come si cerca a Zurigo e dati sull'attività che Google sa leggere. I dettagli sono nella pagina [SEO](servizi/seo/)."
+    },
+    {
+      "q": "Lavori anche con aziende italiane?",
+      "a": "Sì: lavoro da Introbio, in provincia di Lecco, e seguo molti clienti a [Milano](milano/)."
+    }
+  ],
+  "cta": {
+    "title": "Hai un progetto|a Zurigo?",
+    "text": "Scrivimi in italiano o in inglese: cosa fai e cosa ti serve. Ti rispondo io e, se vuoi, fissiamo un incontro a Zurigo o una videochiamata."
+  }
+}

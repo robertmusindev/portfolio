@@ -7,8 +7,8 @@
   "obj": 11,
   "k": 0,
   "seo": {
-    "title": "Realizzazione e-commerce su misura o Shopify | Robert Musin",
-    "description": "Negozi online su misura o su Shopify: catalogo, pagamenti con carta e TWINT, ordini e spedizioni. Per attività che vendono in Italia e in Svizzera.",
+    "title": "E-commerce su misura o Shopify a Milano e Zurigo | Robert Musin",
+    "description": "Negozi online su misura o su Shopify per vendere in Italia e in Svizzera: catalogo, pagamenti con carta e TWINT, prezzi in euro e franchi, ordini.",
     "og_title": "E-commerce|su misura",
     "og_sub": "Negozi online su misura o su Shopify, per vendere in Italia e in Svizzera."
   },
@@ -53,6 +53,13 @@
         "t": "Pronto per Google",
         "d": "Le schede prodotto escono con i dati che Google legge, come prezzo e disponibilità, e ogni pagina ha titolo e descrizione propri. Per andare oltre c'è la [SEO](servizi/seo/)."
       }
+    ]
+  },
+  "local": {
+    "title": "Vendere in Italia e in Svizzera",
+    "text": [
+      "Lo stesso negozio può mostrare i prezzi in euro ai clienti italiani e in franchi a quelli svizzeri, con spedizioni e tempi diversi per i due Paesi. Con Stripe o con Shopify i clienti in Svizzera possono pagare anche con TWINT, che funziona solo con prezzi in franchi.",
+      "Per i negozi dell'Unione c'è anche l'accessibilità: dal 28 giugno 2025 l'European Accessibility Act chiede che il negozio sia usabile anche da chi ha una disabilità, con l'esclusione delle microimprese. IVA, dazi e documenti doganali li decidi con il tuo commercialista; io li imposto nel negozio."
     ]
   },
   "process": {

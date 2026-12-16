@@ -39,6 +39,7 @@ def load(p):
 site = load(SRC / 'content' / 'site.json')
 home = load(SRC / 'content' / 'home.json')
 services = sorted((load(p) for p in (SRC / 'content' / 'servizi').glob('*.json')), key=lambda s: s['order'])
+cities = sorted((load(p) for p in (SRC / 'content' / 'citta').glob('*.json')), key=lambda c: c['order'])
 works = sorted((load(p) for p in (SRC / 'content' / 'lavori').glob('*.json')), key=lambda w: w['order'])
 BASE = site['url'].rstrip('/') + '/'
 TODAY = date.today().isoformat()
@@ -121,6 +122,7 @@ person_node = {'@type': 'Person', '@id': PID, 'name': site['name'], 'url': BASE,
                'jobTitle': site['role'], 'sameAs': [site['github']]}
 site_node = {'@type': 'WebSite', '@id': SID, 'name': site['name'], 'url': BASE, 'inLanguage': 'it-IT', 'publisher': PERSON}
 AREA = {'areaServed': site['area']} if site.get('area') else {}
+ADDR = {'address': site['address']} if site.get('address') else {}
 
 
 def graph(*nodes, person=None):
@@ -179,7 +181,7 @@ def render(tpl, path, ctx):
     ctx.setdefault('ld', [])
     page.setdefault('url', BASE + path)
     page.setdefault('og', BASE + 'og/' + (path.strip('/').replace('/', '-') or 'home') + '.png')
-    html = env.get_template(tpl).render(site=site, services=services, works=works, work_pages=work_pages, link=link, asset=asset, img=img, imgw=imgw, md=md,
+    html = env.get_template(tpl).render(site=site, services=services, cities=cities, works=works, work_pages=work_pages, link=link, asset=asset, img=img, imgw=imgw, md=md,
                                         root=root, path=path, base=BASE, today=TODAY, preview=PREVIEW, **ctx)
     out = OUT / path / 'index.html' if path else OUT / 'index.html'
     if tpl == '404.html':
@@ -191,9 +193,9 @@ def render(tpl, path, ctx):
 
 # home
 pro = {'@type': 'ProfessionalService', '@id': BASE + '#attivita', 'name': site['name'] + ', ' + site['role'].lower(),
-       'url': BASE, 'email': 'mailto:' + site['email'], 'image': BASE + 'og/home.png', 'founder': PERSON, 'knowsLanguage': 'it',
+       'url': BASE, 'email': 'mailto:' + site['email'], 'image': BASE + 'og/home.png', 'founder': PERSON, 'knowsLanguage': site.get('languages', ['it']),
        'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Servizi', 'itemListElement': [
-           {'@type': 'Offer', 'itemOffered': {'@id': BASE + 'servizi/' + s['slug'] + '/#servizio', 'name': s['name']}} for s in services]}} | AREA
+           {'@type': 'Offer', 'itemOffered': {'@id': BASE + 'servizi/' + s['slug'] + '/#servizio', 'name': s['name']}} for s in services]}} | AREA | ADDR
 p = render('home.html', '', {'page': home['seo'] | {'kind': 'home', 'loader': True}, 'home': home,
                              'ld': graph(webpage('', home['seo']['title'], PID), pro, faq_ld(home['faq']['items']),
                                          person=person_node | {'knowsAbout': [s['name'] for s in services] + ['WebGL']})})
@@ -212,6 +214,17 @@ for s in services:
     render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld})
     pages.append((path, lastmod(SRC / 'content' / 'servizi' / f"{s['slug']}.json", SRC / 'templates')))
     og.make(OUT / 'og' / f"servizi-{s['slug']}.png", s['seo']['og_title'], s['seo']['og_sub'], SRC / 'og-art' / f"servizi-{s['slug']}.png")
+
+# città: dove lavoro
+for c in cities:
+    path = f"{c['slug']}/"
+    related = [by_slug_w[k] for k in c.get('related', []) if k in by_slug_w and by_slug_w[k].get('page', True)]
+    city = {'@type': 'City', 'name': c['city']} | ({'alternateName': c['city_alt']} if c.get('city_alt') else {})
+    wp = webpage(path, c['seo']['title'], BASE + '#attivita') | {'about': city}
+    ld = graph(wp, crumbs(path, [('Home', ''), (c['city'], path)]), faq_ld(c['faq']))
+    render('city.html', path, {'page': c['seo'] | {'kind': 'city'}, 'c': c, 'related': related, 'cta': c.get('cta'), 'ld': ld})
+    pages.append((path, lastmod(SRC / 'content' / 'citta' / f"{c['slug']}.json", SRC / 'templates')))
+    og.make(OUT / 'og' / f"{c['slug']}.png", c['seo']['og_title'], c['seo']['og_sub'], SRC / 'og-art' / 'home.png')
 
 # lavori
 for i, w in enumerate(work_pages):

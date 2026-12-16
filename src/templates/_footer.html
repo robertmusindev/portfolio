@@ -2,7 +2,7 @@
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="foot-logo px" href="{{ link('') }}" data-text="ROBERT|MUSIN"><span class="t">Robert Musin</span></a>
-      <p>{{ site.role }}. {{ site.availability }}</p>
+      <p>{{ site.role }}. {{ site.base }}</p>
     </div>
     <nav class="foot-col" aria-label="Servizi">
       <h2>Servizi</h2>
@@ -14,6 +14,12 @@
       <h2>Lavori</h2>
       <ul>
         {% for w in work_pages %}<li><a href="{{ link('lavori/' ~ w.slug ~ '/') }}">{{ w.name }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Dove lavoro">
+      <h2>Dove lavoro</h2>
+      <ul>
+        {% for c in cities %}<li><a href="{{ link(c.slug ~ '/') }}">{{ c.city }}</a></li>{% endfor %}
       </ul>
     </nav>
     <div class="foot-col">

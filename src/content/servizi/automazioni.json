@@ -7,8 +7,8 @@
   "obj": 5,
   "k": 0,
   "seo": {
-    "title": "Automazioni e bot per piccole imprese | Robert Musin",
-    "description": "Email, notifiche, report e risposte ai clienti che partono in automatico: automazioni e bot su misura per i compiti che ripeti ogni giorno. Scrivimi.",
+    "title": "Automazioni e bot per aziende a Milano e Zurigo | Robert Musin",
+    "description": "Email, notifiche, report e risposte ai clienti che partono da sole, anche in più lingue: automazioni e bot su misura per aziende di Milano e Zurigo.",
     "og_title": "Automazioni|e bot",
     "og_sub": "Email, notifiche e report che partono in automatico, al posto dei compiti ripetitivi."
   },
@@ -53,6 +53,13 @@
         "t": "Strumenti che si parlano",
         "d": "Collego sito, gestionale e servizi esterni tramite API, i canali con cui i programmi si scambiano dati, senza copia e incolla. Spesso il punto di partenza è un [gestionale su misura](servizi/gestionali-crm/)."
       }
+    ]
+  },
+  "local": {
+    "title": "Automazioni in più lingue",
+    "text": [
+      "Le email automatiche partono nella lingua del cliente: italiano, inglese o tedesco, con testi che approvi tu prima che vadano online. Lo stesso vale per notifiche, promemoria e risposte del bot.",
+      "Per un'azienda che lavora tra Milano e Zurigo un'automazione può anche tenere separati i due mercati: listini, valute e indirizzi email diversi, senza doppio lavoro a mano."
     ]
   },
   "process": {

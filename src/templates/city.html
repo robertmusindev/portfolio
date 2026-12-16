@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ph, work_art with context %}
+{% block main %}
+<nav class="crumbs" aria-label="Sei qui">
+  <ol><li><a href="{{ link('') }}">Home</a></li><li aria-current="page">{{ c.city }}</li></ol>
+</nav>
+<section class="p-hero" aria-labelledby="p-h">
+  <div class="p-hero-txt">
+    <h1 class="w-h1" id="p-h">{{ ph('span', c.hero.h1) }}<span class="sr">: </span><span class="w-h1-sub">{{ c.hero.h1_sub }}</span></h1>
+    <p class="lead">{{ c.hero.lead }}</p>
+    <div class="hero-cta">
+      <a class="btn btn-fill" href="#contatti">Scrivimi</a>
+      <a class="btn btn-line" href="#lavori-collegati">Vedi i lavori</a>
+    </div>
+  </div>
+  <div class="p-hero-art" data-eye="{{ c.eye }}" data-seed="{{ c.seed }}" aria-hidden="true"><canvas class="pix"></canvas></div>
+</section>
+
+<section class="p-sec p-split" aria-labelledby="how-h">
+  {{ ph('h2', c.how.title, 'how-h') }}
+  <div class="prose">{% for t in c.how.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
+</section>
+
+<section class="p-sec p-inc" aria-labelledby="svc-h">
+  {{ ph('h2', c.services_title, 'svc-h') }}
+  <dl class="inc">
+    {% for sv in services %}<div><dt><a class="ilink" href="{{ link('servizi/' ~ sv.slug ~ '/') }}">{{ sv.name }}</a></dt><dd>{{ sv.short }}</dd></div>{% endfor %}
+  </dl>
+</section>
+
+<section class="p-sec p-inc" aria-labelledby="notes-h">
+  {{ ph('h2', c.notes.title, 'notes-h') }}
+  <dl class="inc">
+    {% for it in c.notes['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}
+  </dl>
+</section>
+
+<section class="p-sec p-rel" id="lavori-collegati" aria-labelledby="rel-h">
+  {{ ph('h2', c.works_title, 'rel-h') }}
+  <div class="rel">
+    {% for w in related %}
+    <article class="rel-card">
+      {{ work_art(w, img) }}
+      {{ ph('h3', w.name) }}
+      <p class="kind">{{ w.kind }}</p>
+      <p><a class="tlink" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr">: {{ w.name }}</span></a></p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="faq p-sec" aria-labelledby="faq-h">
+  {{ ph('h2', 'Domande frequenti', 'faq-h') }}
+  <div class="faq-list">
+    {% for f in c.faq %}
+    <details class="qa">
+      <summary><span>{{ f.q }}</span><i aria-hidden="true"></i></summary>
+      <div class="qa-a"><p>{{ md(f.a) }}</p></div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

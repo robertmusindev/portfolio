@@ -1143,7 +1143,8 @@ function build() {
   svcItems.forEach((li, i) => new View($('.svc-obj', li), 'o' + li.dataset.obj, { seed: i * .13 + .2, k: +(li.dataset.k || 0) }));
   $$('.fl').forEach((box, i) => { const v = new View(box, 'o' + box.dataset.obj, { k: +(box.dataset.k || 0), x: +(box.dataset.x || 1.02), hoverable: false }); floaters.push({ box, sp: +box.dataset.sp, v, i, t: 0, on: false }); });
   $$('.work-art, .w-print').forEach(box => viewFor(box));
-  $$('.p-hero-art, .about-art').forEach(box => viewFor(box, { bg: 0 }));
+  $$('.p-hero-art[data-obj], .about-art').forEach(box => viewFor(box, { bg: 0 }));
+  $$('.p-hero-art[data-eye]').forEach(box => new View(box, 'eye', { k: +box.dataset.eye, seed: +box.dataset.seed || .5 }));
   const em = $('#eye-mini'); if (em) eyeMini = new View(em, 'eye', { k: 1, seed: .71 });
   const nf = $('#nf-eye'); if (nf) new View(nf, 'eye', { k: 1, seed: .71, search: true });
   layoutWorks();

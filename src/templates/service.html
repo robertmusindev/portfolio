@@ -28,6 +28,13 @@
   </dl>
 </section>
 
+{% if s.local %}
+<section class="p-sec p-split p-local" aria-labelledby="loc-h">
+  {{ ph('h2', s.local.title, 'loc-h') }}
+  <div class="prose">{% for t in s.local.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
+</section>
+{% endif %}
+
 <section class="method p-sec" id="metodo" aria-labelledby="met-h">
   {{ ph('h2', s.process.title, 'met-h') }}
   <div class="steps-wrap" id="steps">

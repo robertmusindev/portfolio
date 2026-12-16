@@ -6,7 +6,7 @@
   "github": "https://github.com/robertmusindev",
   "piva": "",
   "year": 2026,
-  "availability": "Disponibile per nuovi progetti e collaborazioni.",
+  "availability": "Disponibile per nuovi progetti a Milano, a Zurigo e online.",
   "nav": [
     {
       "label": "Lavori",
@@ -35,5 +35,29 @@
     "text": "Bastano due righe su cosa fai e cosa ti serve. Ti rispondo io, con qualche domanda per capire meglio il progetto.",
     "copy": "Copia indirizzo",
     "copied": "Indirizzo copiato"
-  }
+  },
+  "base": "Lavoro da Introbio, in provincia di Lecco, per clienti a Milano e a Zurigo.",
+  "area": [
+    {
+      "@type": "City",
+      "name": "Milano",
+      "sameAs": "https://www.wikidata.org/wiki/Q490"
+    },
+    {
+      "@type": "City",
+      "name": "Zurigo",
+      "alternateName": "Zürich",
+      "sameAs": "https://www.wikidata.org/wiki/Q72"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Introbio",
+    "addressRegion": "LC",
+    "addressCountry": "IT"
+  },
+  "languages": [
+    "it",
+    "en"
+  ]
 }

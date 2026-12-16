@@ -271,7 +271,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 
 /* footer */
 .foot{padding:10vh var(--g) 30px;background:var(--rule) repeat-x 0 0/4px 2px}
-.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:40px var(--g)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:40px var(--g)}
 .foot-logo{display:inline-block;font-weight:800;font-stretch:125%;font-size:22px;text-decoration:none}
 .foot-brand p{margin-top:12px;max-width:34ch;color:var(--c3);font-size:15px}
 .foot-col h2{margin-bottom:14px;font-size:14px;font-weight:700;font-stretch:110%;color:var(--w)}

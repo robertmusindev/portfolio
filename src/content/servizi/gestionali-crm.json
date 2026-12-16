@@ -7,8 +7,8 @@
   "obj": 6,
   "k": 0,
   "seo": {
-    "title": "Gestionali e CRM su misura | Robert Musin",
-    "description": "Clienti, ordini, iscrizioni e appuntamenti in un unico strumento: gestionali e CRM web costruiti sul tuo modo di lavorare, al posto dei fogli Excel sparsi.",
+    "title": "Gestionali e CRM su misura a Milano e Zurigo | Robert Musin",
+    "description": "Clienti, ordini, iscrizioni e appuntamenti in un unico strumento web, costruito sul tuo modo di lavorare. Per aziende di Milano e Zurigo, al posto di Excel.",
     "og_title": "Gestionali|su misura",
     "og_sub": "Clienti, ordini e iscrizioni in un solo gestionale web, fatto su come lavori."
   },
@@ -53,6 +53,13 @@
         "t": "Accesso protetto",
         "d": "Entra solo chi è autorizzato: prima del gestionale c'è il controllo di Cloudflare Access, quindi da fuori i dati non si vedono."
       }
+    ]
+  },
+  "local": {
+    "title": "Gestionali per aziende tra Italia e Svizzera",
+    "text": [
+      "Un gestionale può tenere clienti e ordini in euro e in franchi, e mostrare l'interfaccia in italiano o in inglese a seconda di chi lo usa. Le date, i numeri e le valute seguono le abitudini di ogni Paese.",
+      "Dove stanno i dati e chi può entrare lo decidiamo insieme, tenendo conto del GDPR in Italia e della nLPD in Svizzera. L'accesso lo proteggo con un login per persona, come nella [segreteria di ASD Puma](lavori/segreteria-asd-puma/)."
     ]
   },
   "process": {

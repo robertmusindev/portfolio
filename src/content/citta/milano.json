@@ -1,0 +1,75 @@
+{
+  "slug": "milano",
+  "order": 1,
+  "city": "Milano",
+  "eye": 2,
+  "seed": ".43",
+  "seo": {
+    "title": "Web developer e designer a Milano | Robert Musin",
+    "description": "Web developer e designer per aziende di Milano: siti, e-commerce, gestionali e automazioni su misura. Ci vediamo a Milano o in videochiamata.",
+    "og_title": "Web developer|a Milano",
+    "og_sub": "Siti, e-commerce, gestionali e automazioni su misura per aziende di Milano."
+  },
+  "hero": {
+    "h1": "Web developer a Milano",
+    "h1_sub": "siti, e-commerce e gestionali su misura",
+    "lead": "Lavoro con attività, studi e aziende di Milano: progetto il sito, il negozio online o il gestionale, lo scrivo e lo metto online. Sono a Introbio, in Valsassina, e a Milano ci vediamo quando serve."
+  },
+  "how": {
+    "title": "Come lavoriamo",
+    "text": [
+      "Il primo incontro può essere a Milano, da te, oppure in videochiamata: mi racconti l'attività e cosa deve ottenere il progetto. Poi ti mando un preventivo scritto, con quello che comprende e le date.",
+      "Durante il lavoro ricevi anteprime da provare sul telefono e sul computer, e ci vediamo o ci sentiamo a ogni passaggio importante. La persona che ti risponde è la stessa che disegna le schermate e scrive il codice."
+    ]
+  },
+  "services_title": "Cosa posso fare per la tua attività",
+  "notes": {
+    "title": "Da sapere per un sito a Milano",
+    "items": [
+      {
+        "t": "Privacy e cookie",
+        "d": "Un sito italiano segue il GDPR e le linee guida del Garante sui cookie. Se non servono, non metto cookie di profilazione, così il banner resta semplice o non serve. L'informativa la scrive il tuo consulente; io la collego a moduli e statistiche."
+      },
+      {
+        "t": "Accessibilità",
+        "d": "Dal 28 giugno 2025 l'European Accessibility Act chiede che negozi online e molti servizi digitali per i consumatori siano accessibili; le microimprese sono escluse. Costruisco comunque pagine leggibili, usabili da tastiera e con i testi alternativi giusti."
+      },
+      {
+        "t": "Più lingue",
+        "d": "Molte aziende milanesi lavorano anche con l'estero: il sito può nascere in italiano e in inglese, con un indirizzo per ogni lingua, così Google mostra a ognuno la versione giusta."
+      },
+      {
+        "t": "Velocità",
+        "d": "Pubblico su Cloudflare, che serve le pagine da centri dati vicini a chi le apre: il sito si apre in fretta anche dal telefono, che è da dove arriva la maggior parte delle visite."
+      }
+    ]
+  },
+  "works_title": "Alcuni lavori",
+  "related": [
+    "asd-puma",
+    "segreteria-asd-puma",
+    "klen-projects"
+  ],
+  "faq": [
+    {
+      "q": "Ci possiamo incontrare a Milano?",
+      "a": "Sì. Per il primo incontro e per i passaggi importanti vengo a Milano; il resto lo seguiamo in videochiamata, così nessuno perde tempo negli spostamenti."
+    },
+    {
+      "q": "Lavori anche con aziende fuori Milano?",
+      "a": "Sì: lavoro da Introbio, in provincia di Lecco, con clienti in Lombardia, a [Zurigo](zurigo/) e altrove. Milano è la città che seguo di più."
+    },
+    {
+      "q": "Quanto costa un sito per un'attività di Milano?",
+      "a": "Dipende da cosa deve fare, non dalla città: numero di pagine, funzioni, lingue, chi prepara testi e foto. Dopo il primo incontro ti mando un preventivo scritto."
+    },
+    {
+      "q": "Segui anche la SEO locale?",
+      "a": "Sì: titoli, testi e dati per Google pensati per chi cerca a Milano, con una pagina per ogni servizio. Trovi i dettagli nella pagina [SEO](servizi/seo/)."
+    }
+  ],
+  "cta": {
+    "title": "Hai un progetto|a Milano?",
+    "text": "Scrivimi due righe su cosa fai e cosa ti serve. Ti rispondo io e, se vuoi, fissiamo un incontro a Milano o una videochiamata."
+  }
+}

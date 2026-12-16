@@ -7,8 +7,8 @@
   "obj": 2,
   "k": 0,
   "seo": {
-    "title": "Realizzazione siti web su misura | Robert Musin",
-    "description": "Siti e web app scritti su misura, veloci e pubblicati su Cloudflare. Se serve, aggiorni testi, foto e prezzi da solo con un CMS. Raccontami il progetto.",
+    "title": "Realizzazione siti web a Milano e Zurigo | Robert Musin",
+    "description": "Siti e web app su misura per aziende di Milano e Zurigo: veloci, in più lingue se serve, pubblicati su Cloudflare e facili da aggiornare con un CMS.",
     "og_title": "Siti web|su misura",
     "og_sub": "Siti e web app veloci, facili da aggiornare e pronti per Google."
   },
@@ -52,6 +52,13 @@
         "t": "Pronto per Google",
         "d": "Ogni pagina nasce con indirizzo, titolo e descrizione propri, più una sitemap, l'elenco delle pagine. Se vuoi andare oltre, c'è la [SEO](servizi/seo/)."
       }
+    ]
+  },
+  "local": {
+    "title": "Siti per Milano e per Zurigo",
+    "text": [
+      "Per un'attività di Milano il sito parla italiano e segue il GDPR. A Zurigo spesso serve anche in inglese o in tedesco, e i dati dei visitatori seguono la nuova legge svizzera sulla protezione dei dati (nLPD), in vigore dal 1° settembre 2023: l'informativa la scrive il tuo consulente, io la pubblico e preparo moduli e statistiche di conseguenza.",
+      "Le lingue le imposto fin dall'inizio, con un indirizzo per ogni versione, così Google mostra a ognuno quella giusta. Ci vediamo di persona a Milano o a Zurigo, oppure in videochiamata: le anteprime arrivano via link, da provare sul telefono e sul computer."
     ]
   },
   "process": {
