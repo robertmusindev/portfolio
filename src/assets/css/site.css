@@ -341,7 +341,8 @@ html.fine.moved .cur{display:block}
 .cur i,.cur b{position:absolute;left:0;top:0;background:#fff;will-change:transform}
 .cur i{width:6px;height:6px;margin:-3px 0 0 -3px}
 .cur b{width:36px;height:36px;background:none;border:3px solid #fff}
-.cur b.bar{border:0;background:#fff}
+.cur b{transition:opacity .12s steps(2)}
+.cur b.off{opacity:0}
 
 /* chi preferisce meno movimento vede tutto subito, senza animazioni né sezioni bloccate */
 @media (prefers-reduced-motion:reduce){
@@ -387,7 +388,7 @@ html:not(.js) .work{width:auto;grid-template-columns:1fr}
 /* pulsanti: il riempimento avanza a retino, in quattro passi */
 .btn{isolation:isolate}
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-size:calc(var(--px)*4) calc(var(--px)*4);image-rendering:pixelated}
-.btn-line:hover{background:var(--k);color:var(--k);transition:color 0s linear .13s}
+.btn-line:hover{background:var(--k);color:var(--k);transition:color 0s linear .07s}
 .btn-line:hover::before{animation:dw .26s steps(1) forwards}
 .btn-fill:hover{background:var(--w);color:var(--k)}
 .btn-fill:hover::before{animation:dg .26s steps(1) forwards}

@@ -754,9 +754,10 @@ class PixelText {
   }
   font(m, fs) { m.font = `${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; if ('fontStretch' in m) m.fontStretch = this.o.stretch || 'expanded'; }
   layout() {
-    const s = this.o.scale || P;
-    this.text = (VW < 700 && this.el.dataset.narrow) || this.text0;
     const cs = getComputedStyle(this.el);
+    // smaller titles get a finer grid, so the dot of an i keeps its own cell
+    const s = this.o.scale || (parseFloat(cs.fontSize) < 56 ? Math.min(P, 2) : P);
+    this.text = (VW < 700 && this.el.dataset.narrow) || this.text0;
     let fs = Math.max(6, Math.round(parseFloat(cs.fontSize) / s));
     const m = this.x;
     this.font(m, fs);
@@ -992,17 +993,14 @@ let hovEl = null, cw = 36, chh = 36;
 function cursor(dt) {
   if (!FINE) return;
   const k = 1 - Math.exp(-dt * 14);
-  let tx = mouse.x - 18, ty = mouse.y - 18, w = 36, h = 36, bar = false;
-  if (hovEl && hovEl.isConnected) {
-    const r = hovEl.getBoundingClientRect();
-    if (hovEl.matches('.btn,.nav-cta,summary,.copy')) { tx = r.left - 6; ty = r.top - 6; w = r.width + 12; h = r.height + 12; }
-    else if (r.width < 600 && r.height < 80) { tx = r.left; ty = r.bottom + 2; w = r.width; h = 3; bar = true; }
-  }
+  let tx = mouse.x - 18, ty = mouse.y - 18, w = 36, h = 36, off = false;
+  // over a link or a button the square steps aside: the element shows its own hover, the dot stays
+  if (hovEl && hovEl.isConnected) { const r = hovEl.getBoundingClientRect(); tx = r.left; ty = r.top; w = r.width; h = r.height; off = true; }
   bx += (tx - bx) * k; by += (ty - by) * k; cw += (w - cw) * k; chh += (h - chh) * k;
   ci.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0)`;
   cb.style.transform = `translate3d(${Math.round(bx / P) * P}px,${Math.round(by / P) * P}px,0)`;
   cb.style.width = Math.round(cw) + 'px'; cb.style.height = Math.max(3, Math.round(chh)) + 'px';
-  cb.classList.toggle('bar', bar);
+  cb.classList.toggle('off', off);
 }
 D.addEventListener('pointerover', e => { hovEl = e.target.closest('a,button,summary'); RT.classList.toggle('hov', !!hovEl); });
 
