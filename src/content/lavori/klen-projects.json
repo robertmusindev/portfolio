@@ -1,0 +1,96 @@
+{
+  "slug": "klen-projects",
+  "order": 3,
+  "name": "KLEN Projects",
+  "kind": "Sito portfolio, CMS e SEO",
+  "link": "https://klen.graphics",
+  "summary": "Il portfolio di Klen, artista multidisciplinare: 3D, cover art, videogiochi, fotografia e grafica, più la pagina di Cry Baby, il suo sticker pubblicato ufficialmente in Counter-Strike 2. I lavori si aggiungono e si riordinano trascinandoli.",
+  "card": {
+    "view": "print",
+    "obj": 3,
+    "seed": 0.47,
+    "pair": true,
+    "obj2": 9
+  },
+  "images": [
+    {
+      "src": "assets/img/lavori/klen-home",
+      "w": 1600,
+      "h": 751,
+      "alt": "Home page del portfolio di KLEN: le illustrazioni a colori in griglia e, a sinistra, il menu delle sezioni"
+    },
+    {
+      "src": "assets/img/lavori/klen-cry-baby",
+      "w": 1600,
+      "h": 748,
+      "alt": "Pagina CS2 del portfolio di KLEN dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam"
+    }
+  ],
+  "seo": {
+    "title": "KLEN Projects, sito portfolio per un artista | Robert Musin",
+    "description": "Il portfolio dell'artista Klen: 3D, cover art, videogiochi e fotografia, con lavori da riordinare trascinandoli e pagine pronte per Google e i social.",
+    "og_title": "KLEN|Projects",
+    "og_sub": "Sito portfolio con CMS per un artista multidisciplinare."
+  },
+  "hero": {
+    "lead": "Il portfolio di Klen, artista multidisciplinare italiano. Un sito che lascia tutto lo spazio alle immagini, con un indirizzo per ogni categoria e un pannello da cui i lavori si aggiungono e si riordinano trascinandoli."
+  },
+  "context": {
+    "title": "Un artista, tanti linguaggi",
+    "text": [
+      "Klen è un artista multidisciplinare italiano: lavora con il 3D, la cover art, i videogiochi, la fotografia e la grafica. Il suo sticker Cry Baby è stato approvato da Valve e pubblicato ufficialmente in Counter-Strike 2.",
+      "Con lavori così diversi, il portfolio doveva dare a ogni linguaggio il suo spazio e restare facile da aggiornare per Klen."
+    ]
+  },
+  "did": {
+    "title": "Cosa ho fatto",
+    "items": [
+      {
+        "t": "Un indirizzo per ogni categoria",
+        "d": "3D, cover art, videogiochi, fotografia e grafica hanno ognuna la sua pagina, da condividere da sola e che Google legge come pagina a sé."
+      },
+      {
+        "t": "La pagina di Cry Baby",
+        "d": "Una pagina dedicata allo sticker pubblicato in Counter-Strike 2, con i link a Steam per vederlo e trovarlo."
+      },
+      {
+        "t": "Lavori da riordinare trascinandoli",
+        "d": "Con Sanity i lavori si caricano da un pannello e l'ordine si decide trascinandoli, come le foto in una cartella."
+      },
+      {
+        "t": "Pronto per Google e per i social",
+        "d": "Le pagine sono prerenderizzate, cioè preparate in anticipo: Google le legge subito e ogni link condiviso mostra la sua anteprima."
+      },
+      {
+        "t": "Immagini leggere",
+        "d": "Le immagini arrivano da un CDN, una rete di server distribuiti, già convertite in WebP o AVIF: il formato più leggero supportato dal browser."
+      },
+      {
+        "t": "Dettagli con carattere",
+        "d": "Cursori personalizzati, una schermata d'ingresso e un modulo contatti: piccoli elementi che fanno sembrare il sito di Klen, e non un modello."
+      }
+    ]
+  },
+  "result": {
+    "title": "Cosa permette di fare oggi",
+    "text": [
+      "Klen carica un lavoro nuovo e lo trascina al suo posto, senza passare da me.",
+      "Ogni categoria ha un link da mandare a chi cerca un artista per un progetto preciso, e la pagina di Cry Baby racconta lo sticker con i link per trovarlo su Steam."
+    ]
+  },
+  "stack": [
+    "React 19",
+    "Vite",
+    "Sanity",
+    "Cloudflare Pages"
+  ],
+  "services": [
+    "siti-web",
+    "web-design",
+    "seo"
+  ],
+  "cta": {
+    "title": "Ti serve|un portfolio?",
+    "text": "Se sei un artista o un creativo, mandami il link ai tuoi lavori e raccontami come li vorresti mostrare."
+  }
+}

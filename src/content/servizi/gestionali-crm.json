@@ -1,0 +1,115 @@
+{
+  "slug": "gestionali-crm",
+  "order": 4,
+  "name": "Gestionali e CRM",
+  "short": "Clienti, ordini, iscrizioni e appuntamenti in un solo gestionale web, al posto dei fogli Excel sparsi. Fatto su come lavori tu.",
+  "obj": 6,
+  "k": 0,
+  "seo": {
+    "title": "Gestionali e CRM su misura | Robert Musin",
+    "description": "Clienti, ordini, iscrizioni e appuntamenti in un unico strumento: gestionali e CRM web costruiti sul tuo modo di lavorare, al posto dei fogli Excel sparsi.",
+    "og_title": "Gestionali|su misura",
+    "og_sub": "Clienti, ordini e iscrizioni in un solo gestionale web, fatto su come lavori."
+  },
+  "hero": {
+    "h1": "Gestionali e CRM al posto dei fogli Excel",
+    "lead": "Richieste sparse tra email e telefono, clienti in un foglio Excel, appuntamenti su un'agenda di carta. Li metto in un solo gestionale web, organizzato come lavori tu e visibile solo a chi deve usarlo."
+  },
+  "for": {
+    "title": "Fa per te se",
+    "items": [
+      "Tieni clienti, ordini o iscrizioni in più fogli Excel e ogni volta cerchi quello giusto.",
+      "I programmi già pronti hanno tante funzioni, tranne quella che ti serve davvero.",
+      "Più persone lavorano sugli stessi dati e nessuno è sicuro di avere la versione aggiornata.",
+      "Il sito raccoglie richieste e vuoi ritrovarle tutte nello stesso posto, già in ordine."
+    ]
+  },
+  "includes": {
+    "title": "Cosa costruisco",
+    "items": [
+      {
+        "t": "Tutto in un posto",
+        "d": "Clienti, richieste, ordini, iscrizioni e appuntamenti nello stesso gestionale, invece che sparsi tra email, fogli e quaderni."
+      },
+      {
+        "t": "I tuoi campi e passaggi",
+        "d": "Le informazioni che registri davvero e gli stati che segui, come «da richiamare», «confermato» o «pagato»."
+      },
+      {
+        "t": "Collegato al sito",
+        "d": "Le richieste dei moduli entrano direttamente nel gestionale, senza copiarle a mano dalle email."
+      },
+      {
+        "t": "Clienti riconosciuti",
+        "d": "Se la stessa persona scrive due volte, il gestionale la riconosce dal telefono o dall'email e tiene tutto nella stessa scheda."
+      },
+      {
+        "t": "Un database ordinato",
+        "d": "I dati stanno in un database vero (Cloudflare D1), con un archivio per le pratiche chiuse, invece che in file da copiare e ricopiare."
+      },
+      {
+        "t": "Accesso protetto",
+        "d": "Entra solo chi è autorizzato: prima del gestionale c'è il controllo di Cloudflare Access, quindi da fuori i dati non si vedono."
+      }
+    ]
+  },
+  "process": {
+    "title": "Dal foglio Excel al gestionale",
+    "steps": [
+      {
+        "t": "Osservo",
+        "d": "Mi mostri come lavori oggi: fogli, email, quaderni, passaggi."
+      },
+      {
+        "t": "Disegno",
+        "d": "Decidiamo insieme quali dati servono, quali stati e chi vede cosa."
+      },
+      {
+        "t": "Costruisco",
+        "d": "Sviluppo il gestionale un pezzo alla volta, partendo da ciò che serve subito."
+      },
+      {
+        "t": "Trasferisco",
+        "d": "Porto dentro i dati che hai già, dove è possibile."
+      },
+      {
+        "t": "Primo uso",
+        "d": "Ti mostro come funziona e lo correggiamo dove il lavoro vero lo chiede."
+      }
+    ]
+  },
+  "related": [
+    "segreteria-asd-puma",
+    "asd-puma"
+  ],
+  "faq": [
+    {
+      "q": "Meglio un gestionale su misura o un software già pronto?",
+      "a": "Un software pronto si usa subito, ma è pensato per tutti. Uno su misura ha solo quello che ti serve, organizzato come lavori tu. Conviene quando i programmi standard ti costringono a giri lunghi o a fogli Excel paralleli."
+    },
+    {
+      "q": "Posso partire dai fogli Excel che uso oggi?",
+      "a": "Sì, anzi è proprio da lì che conviene partire. Dai tuoi fogli capisco quali dati servono davvero e come li usi."
+    },
+    {
+      "q": "Chi può vedere i dati?",
+      "a": "Solo le persone autorizzate, e chi vede cosa lo decidiamo insieme. La Segreteria di ASD Puma, per esempio, è protetta da Cloudflare Access."
+    },
+    {
+      "q": "Si può collegare al sito?",
+      "a": "Sì. Nella Segreteria di ASD Puma tutto quello che le famiglie mandano dal sito, dalle prove gratuite alle iscrizioni, finisce nello stesso elenco. E la stessa famiglia viene riconosciuta dal telefono o dall'email."
+    },
+    {
+      "q": "Devo installare qualcosa?",
+      "a": "No: è un gestionale web e si apre dal browser, come un sito. Non ci sono programmi da installare sui computer dell'ufficio."
+    },
+    {
+      "q": "Si possono aggiungere funzioni dopo?",
+      "a": "Sì. Conviene partire da quello che serve subito e aggiungere il resto quando l'uso di tutti i giorni mostra cosa manca."
+    }
+  ],
+  "cta": {
+    "title": "Mostrami|come lavori oggi",
+    "text": "Raccontami cosa tieni in fogli, email e quaderni, e chi ci lavora. Ti dico come potrebbe stare tutto in un gestionale solo."
+  }
+}

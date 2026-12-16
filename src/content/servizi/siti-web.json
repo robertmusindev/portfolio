@@ -1,54 +1,115 @@
 {
   "slug": "siti-web",
   "order": 1,
-  "name": "Sviluppo siti web",
-  "short": "Siti e web app veloci, scritti su misura e pubblicati su infrastrutture moderne come Cloudflare.",
+  "name": "Siti web e web app",
+  "short": "Siti e web app scritti su misura, veloci da aprire e facili da aggiornare, con moduli, prenotazioni e calcolatori quando servono.",
   "obj": 2,
   "k": 0,
   "seo": {
-    "title": "Sviluppo siti web su misura · Robert Musin",
-    "description": "Siti e web app scritti su misura: veloci, facili da aggiornare e pronti per Google. Dal primo schizzo alla messa online, con un solo referente.",
-    "og_title": "Sviluppo|siti web",
-    "og_sub": "Siti e web app su misura, veloci e pronti per Google."
+    "title": "Realizzazione siti web su misura | Robert Musin",
+    "description": "Siti e web app scritti su misura, veloci e pubblicati su Cloudflare. Se serve, aggiorni testi, foto e prezzi da solo con un CMS. Raccontami il progetto.",
+    "og_title": "Siti web|su misura",
+    "og_sub": "Siti e web app veloci, facili da aggiornare e pronti per Google."
   },
   "hero": {
-    "h1": "Sviluppo siti web su misura",
-    "lead": "Scrivo siti e web app partendo da quello che devono fare per te: farti trovare, raccogliere richieste, vendere un corso, prenotare una prova. Niente temi pesanti, solo il codice che serve."
+    "h1": "Siti web e web app su misura",
+    "lead": "Un sito deve fare qualcosa per te: farti trovare, raccogliere richieste, far prenotare una prova. Lo scrivo partendo da lì, con il codice che serve e niente di più, e lo metto online su Cloudflare."
   },
   "for": {
-    "title": "Per chi è",
+    "title": "A chi serve un sito su misura",
     "items": [
-      "Attività e professionisti che vogliono un sito che porti contatti veri.",
-      "Associazioni e scuole con corsi, orari, iscrizioni e moduli da gestire.",
-      "Aziende che hanno bisogno di una web app interna o di un'area riservata.",
-      "Creativi che vogliono un portfolio che si aggiorna senza chiamare nessuno."
+      "Attività e professionisti che vogliono ricevere richieste dal sito, non solo farsi vedere.",
+      "Associazioni e scuole con corsi, orari, prezzi e iscrizioni da tenere aggiornati.",
+      "Aziende che hanno bisogno di una web app: un calcolatore, un'area riservata, un archivio da consultare dal browser.",
+      "Creativi che vogliono un portfolio da aggiornare da soli, senza chiamare un programmatore ogni volta."
     ]
   },
   "includes": {
-    "title": "Cosa include",
+    "title": "Cosa ti consegno",
     "items": [
-      {"t": "Codice su misura", "d": "Pagine scritte per il tuo progetto con React, Vite o HTML puro, a seconda di cosa serve."},
-      {"t": "Pannello per i contenuti", "d": "Se ti serve, un CMS come Sanity per cambiare testi, foto e prezzi da solo."},
-      {"t": "Moduli e funzioni", "d": "Contatti, prenotazioni, calcolatori di prezzo, email automatiche in segreteria."},
-      {"t": "Pubblicazione", "d": "Messa online su Cloudflare, dominio, certificato e controllo delle prestazioni."},
-      {"t": "SEO tecnica di base", "d": "Indirizzi chiari, titoli, sitemap, anteprime social e dati strutturati."},
-      {"t": "Assistenza", "d": "Dopo il lancio resto disponibile per modifiche e nuove funzioni."}
+      {
+        "t": "Codice scritto per te",
+        "d": "Niente tema da adattare: solo le pagine e le funzioni che servono, quindi il sito resta leggero e si apre in fretta."
+      },
+      {
+        "t": "Contenuti che cambi tu",
+        "d": "Collego un CMS, cioè un pannello per i contenuti, come Sanity: testi, foto e prezzi si aggiornano senza toccare il codice."
+      },
+      {
+        "t": "Moduli, prenotazioni, calcolatori",
+        "d": "Richieste di contatto, prove da prenotare con i posti contati in tempo reale, un calcolatore che mostra il prezzo prima che ti scrivano."
+      },
+      {
+        "t": "Email che partono dal server",
+        "d": "L'indirizzo che riceve i moduli non compare mai nel codice della pagina, così nessuno può copiarlo per mandarti spam."
+      },
+      {
+        "t": "Online su Cloudflare",
+        "d": "Pubblico il sito, collego il dominio e attivo il certificato di sicurezza, quello del lucchetto accanto all'indirizzo."
+      },
+      {
+        "t": "Pronto per Google",
+        "d": "Ogni pagina nasce con indirizzo, titolo e descrizione propri, più una sitemap che aiuta Google a trovarle tutte."
+      }
     ]
   },
   "process": {
-    "title": "Come funziona",
+    "title": "Come nasce il tuo sito",
     "steps": [
-      {"t": "Chiamata", "d": "Mi racconti l'attività e cosa deve fare il sito."},
-      {"t": "Proposta", "d": "Ti mando struttura, preventivo e calendario scritti."},
-      {"t": "Design", "d": "Vediamo le schermate e le sistemiamo insieme."},
-      {"t": "Sviluppo", "d": "Scrivo il codice e ti mando un'anteprima da provare."},
-      {"t": "Online", "d": "Pubblico, controllo tutto e ti spiego come aggiornarlo."}
+      {
+        "t": "Obiettivi",
+        "d": "Mi racconti l'attività e cosa deve ottenere il sito."
+      },
+      {
+        "t": "Struttura",
+        "d": "Decidiamo insieme pagine, contenuti e funzioni da mettere nel preventivo."
+      },
+      {
+        "t": "Design",
+        "d": "Vedi le schermate e le sistemiamo insieme prima del codice."
+      },
+      {
+        "t": "Sviluppo",
+        "d": "Scrivo il sito e ti mando un'anteprima da provare sul telefono."
+      },
+      {
+        "t": "Online",
+        "d": "Pubblico, ricontrollo tutto e ti mostro come aggiornare i contenuti."
+      }
     ]
   },
-  "related": ["asd-puma", "klen-projects"],
-  "faq": [
-    {"q": "Usi WordPress?", "a": "Di solito no: scrivo il sito su misura, così resta leggero e veloce. Se ti serve cambiare i contenuti da solo, lo collego a un CMS come Sanity."},
-    {"q": "Il sito sarà mio?", "a": "Sì: dominio, codice e contenuti restano tuoi."}
+  "related": [
+    "asd-puma",
+    "klen-projects"
   ],
-  "cta": {"title": "Ti serve un sito?", "text": "Raccontami cosa deve fare e per chi è: ti rispondo con una proposta chiara."}
+  "faq": [
+    {
+      "q": "Quanto costa un sito su misura?",
+      "a": "Dipende da quante pagine servono, dalle funzioni (moduli, prenotazioni, calcolatori), dal CMS e da chi prepara testi e foto. Quando ho capito il progetto ti mando un preventivo scritto, con tutto quello che comprende."
+    },
+    {
+      "q": "Quanto tempo ci vuole?",
+      "a": "Dipende da quante pagine e funzioni ha il sito e da quando sono pronti testi e foto, che spesso decidono il calendario. Le date le fissiamo insieme prima di partire."
+    },
+    {
+      "q": "Usi WordPress?",
+      "a": "Di solito no: scrivo il sito su misura, così contiene solo quello che serve e non dipende da temi e plugin da tenere aggiornati. Se vuoi cambiare i contenuti da solo, collego un CMS come Sanity."
+    },
+    {
+      "q": "Potrò aggiornare il sito da solo?",
+      "a": "Sì, se ti serve. Con un CMS cambi testi, foto e prezzi da un pannello pensato per chi non programma. Per la segreteria di ASD Puma ho preparato anche una guida in PDF."
+    },
+    {
+      "q": "Che differenza c'è tra un sito e una web app?",
+      "a": "Un sito presenta e informa. Una web app lavora con i dati: prenotazioni, calcoli, archivi. Spesso stanno insieme, come il sito di ASD Puma e il gestionale che ne riceve le richieste."
+    },
+    {
+      "q": "Il sito funziona bene dal telefono?",
+      "a": "Sì. Prima della messa online lo provo su telefono, tablet e computer, e lo sistemo finché non si legge e si usa bene su tutti."
+    }
+  ],
+  "cta": {
+    "title": "Cosa deve fare|il tuo sito?",
+    "text": "Raccontami cosa fai e cosa vorresti che il sito facesse al posto tuo. Bastano poche righe: al resto pensiamo insieme."
+  }
 }

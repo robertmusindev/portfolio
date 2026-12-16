@@ -1,24 +1,24 @@
 {
   "seo": {
-    "title": "Robert Musin · Web developer e designer",
-    "description": "Progetto e sviluppo siti web, gestionali e automazioni su misura per attività e aziende, con web design e SEO. Guarda i lavori e scrivimi.",
+    "title": "Robert Musin, web developer e designer",
+    "description": "Progetto e sviluppo siti web, gestionali e automazioni su misura. Design, codice e SEO li seguo io, dall'idea alla messa online. Vedi i lavori e scrivimi.",
     "og_title": "Web developer|e designer",
-    "og_sub": "Siti web, gestionali e automazioni su misura, con web design e SEO."
+    "og_sub": "Siti web, gestionali e automazioni su misura, con design e SEO."
   },
   "hero": {
     "role": "Web developer e designer",
-    "lead": "Progetto e sviluppo siti, gestionali e automazioni su misura per attività e aziende. Design, codice e SEO li curo io, dall'idea alla messa online.",
+    "lead": "Progetto e sviluppo siti, gestionali e automazioni su misura per attività, associazioni e creativi. Design, codice e SEO li seguo io, dall'idea alla messa online.",
     "cta_primary": "Vedi i lavori",
     "cta_secondary": "Scrivimi",
-    "frame_alt": "Un grande occhio disegnato in dithering che segue il cursore, incollato come una stampa su un collage"
+    "frame_alt": "Un grande occhio in bianco e nero, disegnato a retino, che segue il cursore dentro una stampa incollata su un collage di carta"
   },
   "works": {
     "title": "Lavori",
-    "intro": "Progetti online e in uso: il sito di un'associazione sportiva e il gestionale che ci lavora dietro, il portfolio di un artista, uno strumento di analisi."
+    "intro": "Nei casi studio racconto cosa serviva, cosa ho costruito e cosa permette di fare oggi. In fondo c'è anche questo sito, che si disegna mentre scorri."
   },
   "services": {
     "title": "Cosa faccio",
-    "intro": "Puoi partire da un servizio solo o affidarmi tutto il progetto: sono pensati per incastrarsi tra loro."
+    "intro": "Spesso lavorano insieme, come per ASD Puma: il sito raccoglie le richieste, il gestionale le mette in ordine, un'automazione prepara le email."
   },
   "band": [
     "Siti web",
@@ -29,15 +29,15 @@
   ],
   "method": {
     "title": "Come lavoro",
-    "intro": "Un percorso in cinque passi, con te dentro a ogni decisione importante.",
+    "intro": "Cinque passi. Le scelte importanti le prendiamo insieme, prima che io scriva il codice.",
     "steps": [
       {
         "title": "Ascolto",
-        "text": "Capisco l'attività, chi la usa e cosa deve ottenere il progetto."
+        "text": "Mi racconti l'attività, chi userà il progetto e cosa deve ottenere."
       },
       {
         "title": "Progetto",
-        "text": "Struttura, testi e design: li vediamo e li approviamo insieme prima di sviluppare."
+        "text": "Struttura, testi e design: li vedi e li approvi prima che inizi lo sviluppo."
       },
       {
         "title": "Sviluppo",
@@ -45,20 +45,20 @@
       },
       {
         "title": "Lancio",
-        "text": "Metto online, imposto la SEO tecnica e controllo velocità e accessibilità."
+        "text": "Pubblico il progetto, imposto la SEO tecnica e controllo velocità e accessibilità."
       },
       {
         "title": "Dopo",
-        "text": "Resto disponibile per modifiche, nuove funzioni e assistenza."
+        "text": "Ti mostro come aggiornare i contenuti e resto raggiungibile per modifiche e nuove funzioni."
       }
     ]
   },
   "about": {
     "title": "Chi sono",
     "paragraphs": [
-      "Sono Robert Musin, web developer e designer. Seguo ogni progetto in prima persona: parlo io con te, disegno io le schermate e scrivo io il codice, così nessuna richiesta si perde in un passaggio di mano.",
-      "Mi piace costruire cose che si usano tutti i giorni: un sito che porta richieste, un gestionale che toglie lavoro alla segreteria, un'automazione che fa da sola i compiti ripetitivi.",
-      "Lavoro con strumenti moderni, anche di intelligenza artificiale per sviluppare più in fretta, e controllo io ogni riga prima che vada online."
+      "Sono Robert Musin, web developer e designer. Mi piace costruire strumenti da usare tutti i giorni: un sito che raccoglie richieste, un gestionale che toglie lavoro alla segreteria, un'automazione che fa da sola i compiti ripetitivi.",
+      "Lavoro da solo. La persona che ti risponde è la stessa che disegna le schermate e scrive il codice, quindi niente si perde tra un passaggio e l'altro.",
+      "Per sviluppare uso anche strumenti di intelligenza artificiale, come Claude Code: mi fanno andare più veloce sulle parti ripetitive. Le scelte e il controllo finale restano miei."
     ],
     "stack_title": "Strumenti che uso",
     "stack": [
@@ -68,7 +68,7 @@
       "Tailwind CSS",
       "WebGL e GLSL",
       "Sanity",
-      "Cloudflare Pages, Workers e D1",
+      "Cloudflare Pages, Workers, D1 e Access",
       "Resend",
       "Python",
       "Git e GitHub"
@@ -79,35 +79,35 @@
     "title": "Domande frequenti",
     "items": [
       {
-        "q": "Quanto costa un sito su misura?",
-        "a": "Dipende da quante pagine servono, dai contenuti e dalle funzioni, come moduli, prenotazioni o un'area riservata. Dopo una prima chiacchierata ti mando un preventivo scritto, con costi e tempi chiari."
+        "q": "Per chi lavori?",
+        "a": "Per attività, aziende, associazioni, professionisti e creativi. Il punto di partenza è sempre lo stesso: uno strumento fatto sul tuo modo di lavorare, non un modello uguale per tutti."
       },
       {
-        "q": "Quanto tempo ci vuole?",
-        "a": "Dipende dal progetto: un sito di poche pagine richiede meno tempo di un gestionale. Il calendario lo fissiamo insieme all'inizio, con una data per ogni consegna."
+        "q": "Quanto costa un progetto e quanto tempo ci vuole?",
+        "a": "Dipende da cosa deve fare: quante pagine, quali funzioni (moduli, prenotazioni, un gestionale) e chi prepara testi e foto. Dopo una prima chiacchierata ti mando un preventivo scritto, con quello che comprende e le date di consegna decise insieme."
       },
       {
-        "q": "Potrò cambiare testi e foto da solo?",
-        "a": "Sì. Se ti serve, collego il sito a un CMS come Sanity: testi, foto e prezzi si cambiano da un pannello, senza toccare il codice. Ti lascio anche una guida."
+        "q": "Come si comincia?",
+        "a": "Scrivimi a info@robertmusin.dev: cosa fai, cosa ti serve e per quando. Se hai testi, foto o siti che ti piacciono, allegali: mi aiutano a capire da dove partire."
       },
       {
-        "q": "Puoi lavorare su un sito che ho già?",
-        "a": "Sì: posso rifarlo, renderlo più veloce, sistemarne la SEO o aggiungere funzioni come moduli, prenotazioni o un gestionale collegato."
+        "q": "Posso affidarti solo una parte del lavoro?",
+        "a": "Sì. Puoi chiedermi solo il design, solo il sito o solo un gestionale: ogni servizio sta in piedi da solo. Se in seguito vuoi aggiungere altro, parto da quello che c'è già."
       },
       {
-        "q": "Chi si occupa della SEO?",
-        "a": "La imposto io mentre costruisco il sito: struttura delle pagine, indirizzi, titoli, velocità e dati strutturati per Google. Poi, se vuoi, la seguiamo nel tempo."
+        "q": "Dove vengono pubblicati i progetti?",
+        "a": "Di solito su Cloudflare, che uso per siti, moduli e database: non c'è un server da mantenere. Prima di partire ti spiego le opzioni e cosa comportano."
       },
       {
-        "q": "Dove viene pubblicato il sito?",
-        "a": "Di solito su Cloudflare, che è veloce e sicuro. Ti spiego prima le opzioni e i costi, e il dominio resta sempre intestato a te."
+        "q": "Collabori anche con agenzie, studi o team?",
+        "a": "Sì, sono disponibile per nuovi progetti e collaborazioni. Se cerchi un web developer per la tua squadra, qui trovi i lavori e su GitHub il codice: scrivimi e ne parliamo."
       }
     ]
   },
   "self": {
     "name": "Questo sito",
     "kind": "Portfolio personale",
-    "text": "Un motore di dithering in WebGL scritto da zero: l'occhio, gli oggetti 3D e le immagini vengono disegnati in tempo reale mentre scorri, in cinque toni di grigio.",
+    "text": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche. Ogni immagine viene ridisegnata a retino in tempo reale mentre scorri, e gli oggetti 3D sono calcolati pixel per pixel (raymarching).",
     "link": "https://github.com/robertmusindev/portfolio",
     "link_label": "Vedi il codice su GitHub"
   }

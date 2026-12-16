@@ -1,0 +1,111 @@
+{
+  "slug": "automazioni",
+  "order": 5,
+  "name": "Automazioni e bot",
+  "short": "Email, notifiche, report e risposte ai clienti che partono in automatico, per toglierti i compiti che ripeti ogni giorno.",
+  "obj": 5,
+  "k": 0,
+  "seo": {
+    "title": "Automazioni e bot per attività e aziende | Robert Musin",
+    "description": "Email, notifiche, report e risposte ai clienti che partono in automatico: automazioni e bot su misura per i compiti che ripeti ogni giorno. Scrivimi.",
+    "og_title": "Automazioni|e bot",
+    "og_sub": "Email, notifiche e report che partono in automatico, al posto dei compiti ripetitivi."
+  },
+  "hero": {
+    "h1": "Automazioni e bot per i compiti ripetitivi",
+    "lead": "Copiare dati da un'email a un foglio, calcolare un importo, mandare la stessa risposta per l'ennesima volta: un programma può farlo al posto tuo. Costruisco le automazioni e i bot che se ne occupano."
+  },
+  "for": {
+    "title": "Segnali che è ora di automatizzare",
+    "items": [
+      "Passi parte della giornata a copiare dati da un programma all'altro.",
+      "Rispondi spesso alle stesse domande, sempre con le stesse parole.",
+      "Calcoli a mano importi, scadenze o riepiloghi che seguono sempre le stesse regole.",
+      "Vuoi sapere subito quando succede qualcosa: una nuova richiesta, un posto libero, un segnale sul grafico."
+    ]
+  },
+  "includes": {
+    "title": "Cosa si può automatizzare",
+    "items": [
+      {
+        "t": "Email già pronte",
+        "d": "Conferme e riepiloghi che si compilano da soli: nella Segreteria di ASD Puma l'email riporta già l'importo da pagare, calcolato in automatico."
+      },
+      {
+        "t": "Notifiche e report",
+        "d": "Un avviso quando arriva una richiesta, un riepilogo a fine settimana: le informazioni arrivano a te, invece di doverle cercare."
+      },
+      {
+        "t": "Bot per le risposte",
+        "d": "Un bot risponde alle domande ripetitive e ti passa le richieste particolari, insieme a quello che il cliente ha già scritto."
+      },
+      {
+        "t": "Dati in tempo reale",
+        "d": "Disponibilità e posti che si aggiornano da soli, come quelli della prova gratuita sul sito di ASD Puma."
+      },
+      {
+        "t": "Analisi automatiche",
+        "d": "Programmi che leggono i dati e segnalano ciò che conta: OnlyScans Indicator disegna i segnali di acquisto e vendita come frecce sul grafico."
+      },
+      {
+        "t": "Strumenti che si parlano",
+        "d": "Collego sito, gestionale e servizi esterni tramite API, i canali con cui i programmi si scambiano dati, senza copia e incolla."
+      }
+    ]
+  },
+  "process": {
+    "title": "Come automatizzo un compito",
+    "steps": [
+      {
+        "t": "Mappa",
+        "d": "Scriviamo passo per passo come fai oggi il compito, eccezioni comprese."
+      },
+      {
+        "t": "Regole",
+        "d": "Separiamo ciò che segue sempre le stesse regole da ciò che richiede te."
+      },
+      {
+        "t": "Costruzione",
+        "d": "Preparo il flusso e lo provo con casi veri prima di accenderlo."
+      },
+      {
+        "t": "Controllo",
+        "d": "Ogni automazione lascia una traccia, così sai sempre cosa ha fatto."
+      }
+    ]
+  },
+  "related": [
+    "segreteria-asd-puma",
+    "asd-puma"
+  ],
+  "faq": [
+    {
+      "q": "Quali compiti si possono automatizzare?",
+      "a": "Quelli ripetitivi che seguono sempre le stesse regole: notifiche, report, email di conferma, risposte alle domande frequenti. Se per farlo devi decidere caso per caso, di solito conviene che resti nelle tue mani."
+    },
+    {
+      "q": "Devo cambiare i programmi che uso?",
+      "a": "Non per forza. Se i programmi che usi permettono di scambiare dati, li faccio parlare tra loro. Se non lo permettono, ti dico chiaramente quali alternative ci sono."
+    },
+    {
+      "q": "Un bot può rispondere ai clienti al posto mio?",
+      "a": "Per le domande ripetitive sì: orari, prezzi, come iscriversi. Per le richieste particolari è meglio che il bot passi la conversazione a te, con le informazioni già raccolte."
+    },
+    {
+      "q": "Si può usare l'intelligenza artificiale in un'automazione?",
+      "a": "Sì, quando serve davvero, per esempio per capire il senso di un messaggio scritto liberamente. Per i compiti con regole fisse un programma tradizionale è più prevedibile, e spesso basta."
+    },
+    {
+      "q": "Quanto costa un'automazione?",
+      "a": "Dipende da quanti passaggi ha, quanti strumenti collega e quanto spesso deve girare. Prima guardiamo insieme il flusso, poi ti preparo un preventivo."
+    },
+    {
+      "q": "Cosa succede se un'automazione sbaglia?",
+      "a": "Può succedere, come a una persona. Per questo la costruisco in modo che un errore si veda subito invece di passare inosservato, così si corregge in fretta."
+    }
+  ],
+  "cta": {
+    "title": "Cosa ripeti|ogni giorno?",
+    "text": "Descrivimi passo per passo un compito che ti porta via tempo. Ti dico se si può automatizzare e come."
+  }
+}

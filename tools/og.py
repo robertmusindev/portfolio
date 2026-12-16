@@ -75,7 +75,7 @@ def pixel_text(draw_size, text, size, fill=4):
     return out
 
 
-def make(path: Path, title: str, sub: str):
+def make(path: Path, title: str, sub: str, art=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     w, h = W // S, H // S
     im = Image.new('RGB', (w, h))
@@ -83,26 +83,57 @@ def make(path: Path, title: str, sub: str):
     for y in range(0, h, 12):
         for x in range(0, w, 12):
             d.point((x, y), fill=PAL[2])
-    # la stampa: un ritaglio del collage, con bordo di carta e ombra
-    px0, py0, pw, ph = int(w * .6), int(h * .16), int(w * .33), int(h * .68)
-    crop = collage()
-    cw = crop.width * .42
-    src = crop.crop((int(crop.width * .3), int(crop.height * .18), int(crop.width * .3 + cw), int(crop.height * .18 + cw * ph / pw)))
-    src = src.resize((pw, ph), Image.BILINEAR).point(lambda v: int(v * .85))
-    d.rectangle((px0 + 3, py0 + 4, px0 + pw + 3, py0 + ph + 4), fill=PAL[1])
-    d.rectangle((px0 - 2, py0 - 2, px0 + pw + 1, py0 + ph + 1), fill=PAL[3])
-    im.paste(quant(src), (px0, py0))
+    # a destra: l'oggetto o l'occhio fotografati dal sito, uno screenshot del lavoro, o in mancanza un ritaglio del collage
+    bx0, by0, bw, bh = int(w * .58), int(h * .12), int(w * .37), int(h * .76)
+    if art and Path(art).exists() and str(art).endswith('.png'):
+        a = Image.open(art).convert('RGB')
+        bb = a.convert('L').point(lambda v: 255 if v > 40 else 0).getbbox()
+        if bb:
+            m = 12
+            a = a.crop((max(0, bb[0] - m), max(0, bb[1] - m), min(a.width, bb[2] + m), min(a.height, bb[3] + m)))
+        k = min(bw / a.width, bh / a.height) * S
+        a = a.resize((max(1, int(a.width * k / S)), max(1, int(a.height * k / S))), Image.NEAREST)
+        im.paste(a, (bx0 + (bw - a.width) // 2, by0 + (bh - a.height) // 2))
+        shot = None
+    elif art and Path(art).exists():
+        shot = Image.open(art).convert('RGB')
+    else:
+        shot = None
+        pw, ph = bw - 10, bh - 20
+        crop = collage()
+        cw = crop.width * .42
+        src = crop.crop((int(crop.width * .3), int(crop.height * .18), int(crop.width * .3 + cw), int(crop.height * .18 + cw * ph / pw)))
+        src = src.resize((pw, ph), Image.BILINEAR).point(lambda v: int(v * .85))
+        d.rectangle((bx0 + 3, by0 + 4, bx0 + pw + 3, by0 + ph + 4), fill=PAL[1])
+        d.rectangle((bx0 - 2, by0 - 2, bx0 + pw + 1, by0 + ph + 1), fill=PAL[3])
+        im.paste(quant(src), (bx0, by0))
     # nome in alto e titolo
     logo = pixel_text(None, 'ROBERT MUSIN', 11)
     im.paste(logo, (int(w * .06), int(h * .1)), logo)
     size = 34 if max(len(l) for l in title.split('|')) <= 14 else 26 if max(len(l) for l in title.split('|')) <= 20 else 21
     t = pixel_text(None, title, size)
-    while t.width > w * .5 and size > 12:
+    while t.width > w * .46 and size > 12:
         size -= 1
         t = pixel_text(None, title, size)
     ty = int(h * .36)
     im.paste(t, (int(w * .06), ty), t)
     big = im.resize((W, H), Image.NEAREST)
+    if shot is not None:
+        # uno screenshot a colori incollato come una stampa: bordo di carta e ombra in pixel
+        sw = int(W * .4)
+        sh = int(sw * shot.height / shot.width)
+        if sh > H * .62:
+            sh = int(H * .62)
+            sw = int(sh * shot.width / shot.height)
+        sx, sy = int(W * .565), (H - sh) // 2
+        s2 = shot.resize((sw, sh), Image.LANCZOS)
+        bd0 = ImageDraw.Draw(big)
+        for yy in range(sy + 18, sy + sh + 18, S):
+            for xx in range(sx + 14, sx + sw + 14, S):
+                if ((xx // S) + (yy // S)) % 2 == 0:
+                    bd0.rectangle((xx, yy, xx + S - 1, yy + S - 1), fill=PAL[0])
+        bd0.rectangle((sx - 2 * S, sy - 2 * S, sx + sw + 2 * S - 1, sy + sh + 2 * S - 1), fill=(188, 188, 188))
+        big.paste(s2, (sx, sy))
     # sottotitolo a piena risoluzione, leggibile
     bd = ImageDraw.Draw(big)
     f = font(30, 500, 100)

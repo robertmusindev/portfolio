@@ -1,0 +1,111 @@
+{
+  "slug": "web-design",
+  "order": 2,
+  "name": "Web design",
+  "short": "Interfacce chiare e un'identità riconoscibile, con un prototipo da provare prima di scrivere il codice.",
+  "obj": 3,
+  "k": 0,
+  "seo": {
+    "title": "Web design e prototipi su misura | Robert Musin",
+    "description": "Interfacce chiare e identità visiva per il tuo sito, con un prototipo da provare prima del codice. Design e sviluppo li seguo io, dall'inizio alla fine.",
+    "og_title": "Web design|su misura",
+    "og_sub": "Interfacce chiare e un prototipo da provare prima del codice."
+  },
+  "hero": {
+    "h1": "Web design da provare prima del codice",
+    "lead": "Prima di scrivere una riga di codice ti preparo un prototipo: lo apri, ci clicchi sopra, mi dici cosa cambiare. Quando ti convince passo al codice, che scrivo sempre io."
+  },
+  "for": {
+    "title": "Quando conviene partire dal design",
+    "items": [
+      "Vuoi un sito che si riconosca al primo sguardo, non un modello uguale a tanti altri.",
+      "Sei un artista o un creativo e il sito deve stare all'altezza dei tuoi lavori.",
+      "Il sito deve guidare persone poco pratiche a prenotare, iscriversi o scriverti.",
+      "Preferisci vedere e provare il sito prima di investire nello sviluppo."
+    ]
+  },
+  "includes": {
+    "title": "Cosa progetto",
+    "items": [
+      {
+        "t": "Un prototipo da provare",
+        "d": "Le schermate principali collegate tra loro, da aprire sul telefono o sul computer. Le correggiamo insieme prima di passare al codice."
+      },
+      {
+        "t": "Gerarchia e leggibilità",
+        "d": "Cosa si vede per primo, dove va l'occhio, quanto è grande il testo: ogni pagina porta verso un'azione chiara."
+      },
+      {
+        "t": "Identità visiva",
+        "d": "Colori, caratteri e stile delle immagini scelti per te e tenuti coerenti in ogni pagina, così il sito si riconosce."
+      },
+      {
+        "t": "Comodo da telefono",
+        "d": "Menu, pulsanti e moduli che si usano bene con un dito, perché molte visite arrivano da lì."
+      },
+      {
+        "t": "Dettagli che ti distinguono",
+        "d": "Un cursore personalizzato, una schermata d'ingresso, un'animazione: pochi elementi propri, scelti per il tuo progetto e non presi da un catalogo."
+      },
+      {
+        "t": "Design e codice insieme",
+        "d": "Disegno e sviluppo io, quindi quello che approvi nel prototipo arriva online così come l'hai visto."
+      }
+    ]
+  },
+  "process": {
+    "title": "Come lavoriamo sul design",
+    "steps": [
+      {
+        "t": "Riferimenti",
+        "d": "Mi mostri siti che ti piacciono e mi racconti chi sono i tuoi clienti."
+      },
+      {
+        "t": "Struttura",
+        "d": "Decidiamo pagine e percorsi: cosa deve trovare subito chi arriva."
+      },
+      {
+        "t": "Stile",
+        "d": "Scelgo colori, caratteri e immagini e te li mostro applicati a una pagina."
+      },
+      {
+        "t": "Prototipo",
+        "d": "Provi le schermate collegate tra loro e mi dici cosa cambiare."
+      },
+      {
+        "t": "Sviluppo",
+        "d": "Quando il prototipo ti convince, lo trasformo in un sito vero."
+      }
+    ]
+  },
+  "related": [
+    "klen-projects",
+    "asd-puma"
+  ],
+  "faq": [
+    {
+      "q": "Che differenza c'è tra web design e sviluppo?",
+      "a": "Il design decide come appare il sito e come si usa. Lo sviluppo lo fa funzionare davvero. Li seguo entrambi, quindi le idee approvate non si perdono nel passaggio al codice."
+    },
+    {
+      "q": "Posso vedere il sito prima che venga sviluppato?",
+      "a": "Sì, è il motivo del prototipo: lo provi, mi chiedi le modifiche e lo approvi. Cambiare un'idea a questo punto è molto più semplice che cambiarla nel codice."
+    },
+    {
+      "q": "Parti da un modello già pronto?",
+      "a": "No. L'interfaccia nasce dai tuoi contenuti e da chi deve usarla: il portfolio di un artista e il sito di un'associazione sportiva hanno bisogni molto diversi."
+    },
+    {
+      "q": "Ti occupi anche dell'identità visiva?",
+      "a": "Sì, per tutto quello che riguarda il sito: colori, caratteri, stile delle immagini e piccoli elementi propri, come i cursori personalizzati del portfolio di KLEN. Se hai già colori e logo, parto da quelli."
+    },
+    {
+      "q": "Il design tiene conto di Google?",
+      "a": "Sì. Titoli in ordine, testi leggibili e pagine leggere aiutano sia chi legge sia Google, quindi li imposto già nel prototipo."
+    }
+  ],
+  "cta": {
+    "title": "Partiamo|da un prototipo",
+    "text": "Raccontami a chi ti rivolgi e cosa vuoi che le persone pensino quando aprono il tuo sito. Da lì preparo la prima proposta."
+  }
+}

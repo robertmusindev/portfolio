@@ -8,15 +8,31 @@
   "year": 2026,
   "availability": "Disponibile per nuovi progetti e collaborazioni.",
   "nav": [
-    {"label": "Lavori", "href": "", "frag": "#lavori"},
-    {"label": "Servizi", "href": "", "frag": "#servizi"},
-    {"label": "Metodo", "href": "", "frag": "#metodo"},
-    {"label": "Chi sono", "href": "", "frag": "#chi-sono"}
+    {
+      "label": "Lavori",
+      "href": "",
+      "frag": "#lavori"
+    },
+    {
+      "label": "Servizi",
+      "href": "",
+      "frag": "#servizi"
+    },
+    {
+      "label": "Metodo",
+      "href": "",
+      "frag": "#metodo"
+    },
+    {
+      "label": "Chi sono",
+      "href": "",
+      "frag": "#chi-sono"
+    }
   ],
-  "cta": "Contattami",
+  "cta": "Scrivimi",
   "contact": {
-    "title": "Hai un progetto?|Parliamone.",
-    "text": "Scrivimi due righe su cosa ti serve: ti rispondo con una proposta chiara su tempi e costi.",
+    "title": "Cosa vuoi|costruire?",
+    "text": "Bastano due righe su cosa fai e cosa ti serve. Ti rispondo io, con qualche domanda per capire meglio il progetto.",
     "copy": "Copia indirizzo",
     "copied": "Indirizzo copiato"
   }

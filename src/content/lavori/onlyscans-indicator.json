@@ -1,0 +1,22 @@
+{
+  "slug": "onlyscans-indicator",
+  "order": 4,
+  "name": "OnlyScans Indicator",
+  "kind": "Strumento di analisi",
+  "summary": "Un indicatore per le meme coin di pump.fun: i segnali di acquisto (buy) e di vendita (sell) compaiono come frecce direttamente sul grafico. È uno strumento di analisi, non un consiglio di investimento.",
+  "card": {
+    "view": "obj",
+    "obj": 7,
+    "seed": 0.37
+  },
+  "page": false,
+  "link": "",
+  "images": [],
+  "stack": [],
+  "seo": {
+    "title": "OnlyScans Indicator, indicatore buy/sell per meme coin",
+    "description": "Indicatore buy/sell per le meme coin di pump.fun: disegna i segnali di acquisto e vendita come frecce sul grafico. Strumento di analisi, non un consiglio.",
+    "og_title": "OnlyScans|Indicator",
+    "og_sub": "Segnali buy/sell come frecce sul grafico delle meme coin di pump.fun."
+  }
+}

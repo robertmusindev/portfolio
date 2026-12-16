@@ -966,6 +966,7 @@ function loop(now) {
     for (const t of texts) t.tick(dt);
   }
   cursor(dt);
+  if (veil) veil.step(dt);
   requestAnimationFrame(loop);
 }
 
@@ -1071,6 +1072,7 @@ async function boot() {
   if (E) { try { if (imgs[0]) E.tex(0, imgs[0]); if (imgs[1]) E.tex(1, imgs[1]); } catch (e) { /* texture refused: the shader still draws the eye */ } E.tex(2, glyphAtlas()); }
   build();
   RT.classList.add('ready');
+  if (veil) veil.reveal();
   loader.onDone = {
     start() { start(); },
     end() { if (hold) { if (lenis) lenis.start(); else RT.style.overflow = ''; } }
@@ -1079,6 +1081,36 @@ async function boot() {
   setTimeout(() => { if (!loader.done) { loader.target.v = 1; } }, 8000);
 }
 boot();
+
+/* ---------------- page transition: a Bayer dissolve between pages ---------------- */
+const veil = (() => {
+  if (RM) return null;
+  const cv = D.createElement('canvas'); cv.className = 'veil pix'; cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv);
+  const x = cv.getContext('2d'); let w = 1, h = 1, lv = 0, tgt = 0, t = 0, cb = null;
+  const pats = [];
+  for (let l = 0; l <= 16; l++) { const c = D.createElement('canvas'); c.width = c.height = 4; const cx = c.getContext('2d'); cx.fillStyle = '#000'; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) if (BAY[j * 4 + i] < l) cx.fillRect(i, j, 1, 1); pats.push(c); }
+  function fit() { w = Math.ceil(VW / P); h = Math.ceil(VH / P); cv.width = w; cv.height = h; cv.style.width = w * P + 'px'; cv.style.height = h * P + 'px'; draw(); }
+  function draw() { x.clearRect(0, 0, w, h); const l = Math.round(lv); if (l <= 0) { cv.style.visibility = 'hidden'; return; } cv.style.visibility = 'visible'; x.fillStyle = x.createPattern(pats[Math.min(16, l)], 'repeat'); x.fillRect(0, 0, w, h); }
+  function step(dt) {
+    if (lv === tgt) return;
+    t += dt; if (t < 1 / 30) return; const k = t * (tgt > lv ? 48 : 36); t = 0;
+    lv = tgt > lv ? Math.min(tgt, lv + k) : Math.max(tgt, lv - k); draw();
+    if (lv === tgt && cb) { const f = cb; cb = null; f(); }
+  }
+  let came = false; try { came = sessionStorage.getItem('rm-veil') === '1'; sessionStorage.removeItem('rm-veil'); } catch (e) { /* no storage: no entry veil */ }
+  fit(); if (came) { lv = 16; draw(); }
+  return { fit, step, reveal() { tgt = 0; }, cover(f) { tgt = 16; cb = f; try { sessionStorage.setItem('rm-veil', '1'); } catch (e) { /* fine */ } }, reset() { lv = tgt = 0; cb = null; draw(); } };
+})();
+addEventListener('pageshow', e => { if (e.persisted && veil) veil.reset(); });
+// links to another page of the site close with the dissolve, the new page opens with it
+D.addEventListener('click', e => {
+  if (!veil || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href]'); if (!a || a.target || a.hasAttribute('download')) return;
+  const url = new URL(a.href, location.href);
+  if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return;
+  if (!/\.html$|\/$/.test(url.pathname)) return;
+  e.preventDefault(); veil.cover(() => { location.href = url.href; });
+});
 
 /* ---------------- links, menu, copy, resize ---------------- */
 const menuBtn = $('#menu-btn');
@@ -1127,7 +1159,7 @@ addEventListener('resize', () => {
   clearTimeout(rzT);
   rzT = setTimeout(() => {
     VW = innerWidth; VH = innerHeight; P = pick(); RT.style.setProperty('--px', P + 'px');
-    grid.fit(); if (!loader.done) loader.fit();
+    grid.fit(); if (!loader.done) loader.fit(); if (veil) veil.fit();
     views.forEach(v => v.fit());
     if (Math.abs(VW - lastW) > 2) { texts.forEach(t => t.layout()); lastW = VW; }
     layoutWorks();

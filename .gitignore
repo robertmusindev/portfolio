@@ -2,3 +2,7 @@ preview/
 __pycache__/
 *.pyc
 .DS_Store
+dist.tmp/
+dist.old/
+preview.tmp/
+preview.old/

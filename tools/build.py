@@ -18,7 +18,8 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / 'src'
 PREVIEW = '--preview' in sys.argv
-OUT = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else ROOT / ('preview' if PREVIEW else 'dist')
+FINAL = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else ROOT / ('preview' if PREVIEW else 'dist')
+OUT = FINAL.with_name(FINAL.name + '.tmp')  # si costruisce a parte e si sostituisce alla fine, così chi la sta servendo non resta mai senza file
 
 sys.path.insert(0, str(ROOT / 'tools'))
 import og  # noqa: E402  immagini per i social
@@ -121,7 +122,7 @@ pro = {'@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': 
 p = render('home.html', '', {'page': home['seo'] | {'kind': 'home', 'loader': True}, 'home': home,
                              'ld': [website, person, pro, faq_ld(home['faq']['items'])]})
 pages.append(('', '1.0'))
-og.make(OUT / 'og' / 'home.png', home['seo']['og_title'], home['seo']['og_sub'])
+og.make(OUT / 'og' / 'home.png', home['seo']['og_title'], home['seo']['og_sub'], SRC / 'og-art' / 'home.png')
 
 # servizi
 for s in services:
@@ -133,7 +134,7 @@ for s in services:
           crumbs([('Home', ''), ('Servizi', '#servizi'), (s['name'], path)]), faq_ld(s['faq'])]
     render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld})
     pages.append((path, '0.9'))
-    og.make(OUT / 'og' / f"servizi-{s['slug']}.png", s['seo']['og_title'], s['seo']['og_sub'])
+    og.make(OUT / 'og' / f"servizi-{s['slug']}.png", s['seo']['og_title'], s['seo']['og_sub'], SRC / 'og-art' / f"servizi-{s['slug']}.png")
 
 # lavori
 for i, w in enumerate(work_pages):
@@ -147,10 +148,10 @@ for i, w in enumerate(work_pages):
           crumbs([('Home', ''), ('Lavori', '#lavori'), (w['name'], path)])]
     render('work.html', path, {'page': w['seo'] | {'kind': 'work'}, 'w': w, 'next': nxt, 'svc': svc, 'cta': w.get('cta'), 'ld': ld})
     pages.append((path, '0.8'))
-    og.make(OUT / 'og' / f"lavori-{w['slug']}.png", w['seo']['og_title'], w['seo']['og_sub'])
+    og.make(OUT / 'og' / f"lavori-{w['slug']}.png", w['seo']['og_title'], w['seo']['og_sub'], SRC / (w['images'][0]['src'] + '-1600.webp') if w['images'] else None)
 
 # 404
-render('404.html', '404/', {'page': {'title': 'Pagina non trovata · Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web developer e designer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.png'}})
+render('404.html', '404/', {'page': {'title': 'Pagina non trovata | Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web developer e designer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.png'}})
 shutil.rmtree(OUT / '404', ignore_errors=True)
 
 # sitemap, robots, manifest, icone
@@ -167,4 +168,10 @@ sm.append('</urlset>')
 }, ensure_ascii=False, indent=1), encoding='utf-8')
 icons.make(OUT)
 (OUT / '.nojekyll').write_text('')
-print(f'ok: {len(pages)} pagine in {OUT}')
+old = FINAL.with_name(FINAL.name + '.old')
+shutil.rmtree(old, ignore_errors=True)
+if FINAL.exists():
+    FINAL.rename(old)
+OUT.rename(FINAL)
+shutil.rmtree(old, ignore_errors=True)
+print(f'ok: {len(pages)} pagine in {FINAL}')
