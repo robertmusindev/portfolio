@@ -1182,6 +1182,15 @@ D.addEventListener('click', e => {
   if (url.hash !== '#main') history.replaceState(null, '', url.hash);
   if (typeof tg !== 'number') { tg.setAttribute('tabindex', '-1'); tg.focus({ preventScroll: true }); }
 });
+// keyboard: a focused card in the sideways track is brought into view
+if (track) track.addEventListener('focusin', e => {
+  if (!worksMax) return;
+  const card = e.target.closest('.work'); if (!card) return;
+  const pin = track.parentElement; pin.scrollLeft = 0; pin.scrollTop = 0;  // the browser scrolls the clipped box itself: undo it
+  const x = card.offsetLeft - (VW - card.offsetWidth) / 2;
+  const p = clamp(x / worksMax, 0, 1), y = worksSec.offsetTop + p * (worksSec.offsetHeight - VH);
+  if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y);
+});
 const copyBtn = $('#copy');
 if (copyBtn) {
   const label = copyBtn.textContent;

@@ -66,6 +66,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 .nav-links a[aria-current]::after{transform:scaleX(1)!important}
 .logo{transition:opacity .4s steps(4)}
 .pg-home .nav:not(.solid) .logo{opacity:0;pointer-events:none}
+.pg-home .nav:not(.solid) .logo:focus-visible{opacity:1}
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:2px solid currentColor;background:none;color:inherit;font:650 15px/1 Archivo,sans-serif;font-stretch:110%}
 .menu-close{display:none}
 @media (max-width:860px){
