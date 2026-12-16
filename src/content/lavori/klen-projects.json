@@ -4,7 +4,7 @@
   "name": "KLEN Projects",
   "kind": "Sito portfolio, CMS e SEO",
   "link": "https://klen.graphics",
-  "summary": "Il portfolio di Klen, artista multidisciplinare: 3D, cover art, videogiochi, fotografia e grafica, più la pagina di Cry Baby, il suo sticker pubblicato ufficialmente in Counter-Strike 2. I lavori si aggiungono da un pannello e si riordinano trascinandoli.",
+  "summary": "Il portfolio di Klen, artista multidisciplinare: 3D, cover art, videogiochi, fotografia e grafica, più la pagina di Cry Baby, il suo sticker pubblicato ufficialmente in Counter-Strike 2. Nuovi lavori si aggiungono da un pannello e si riordinano trascinandoli.",
   "card": {
     "view": "print",
     "obj": 3,
@@ -23,7 +23,7 @@
       "src": "assets/img/lavori/klen-cry-baby",
       "w": 1600,
       "h": 748,
-      "alt": "La sezione CS2 del portfolio di Klen, dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam"
+      "alt": "La sezione CS2 del portfolio di Klen, dedicata a Cry Baby, lo sticker pubblicato in Counter-Strike 2, con i link a Steam"
     }
   ],
   "seo": {
@@ -38,7 +38,7 @@
   "context": {
     "title": "Un artista, tanti linguaggi",
     "text": [
-      "Klen lavora con il 3D, la cover art, i videogiochi, la fotografia e la grafica. Il suo sticker Cry Baby è stato approvato da Valve e pubblicato ufficialmente in Counter-Strike 2.",
+      "Klen lavora con il 3D, la cover art, i videogiochi, la fotografia e la grafica. Il suo sticker Cry Baby è stato approvato da Valve e pubblicato ufficialmente in Counter-Strike 2.",
       "Con lavori così diversi, il portfolio doveva dare a ogni linguaggio il suo spazio e restare facile da aggiornare per Klen."
     ]
   },
@@ -51,14 +51,14 @@
       },
       {
         "t": "La pagina di Cry Baby",
-        "d": "Una pagina dedicata allo sticker pubblicato in Counter-Strike 2, con i link a Steam."
+        "d": "Una pagina dedicata allo sticker pubblicato in Counter-Strike 2, con i link a Steam."
       },
       {
         "t": "Lavori da riordinare trascinandoli",
         "d": "Con Sanity i lavori si caricano da un pannello e l'ordine si decide trascinandoli, come le foto in un album."
       },
       {
-        "t": "Pronto per Google e per i social",
+        "t": "Pronto per Google e per i social",
         "d": "Le pagine sono prerenderizzate, cioè preparate in anticipo: Google le legge senza fatica e ogni link condiviso mostra la sua anteprima."
       },
       {

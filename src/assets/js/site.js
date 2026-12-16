@@ -236,9 +236,6 @@ void main(){
   vec2 blk = floor(fc / 9.);
   float bOn = step(1. - .06 * uG, h21(blk + tq));
   p += bOn * (vec2(h21(blk + tq + 2.), h21(blk + tq + 5.)) - .5) * .12;
-  float melt = sst(.48, .66, S) * (1. - sst(.74, .84, S));
-  float cdr = h21(vec2(floor(fc.x), 3.)); cdr = cdr * cdr * cdr * step(.45, h21(vec2(floor(fc.x / 2.), 4.)));
-  p.y += melt * cdr * .42 * (.4 + .6 * h21(vec2(floor(fc.x / 3.), 9.)));
   vec3 g = normalize(vec3(uM.x * .62, uM.y * .48, 1.));
   g = normalize(mix(g, vec3(0., 0., 1.), sst(.05, .4, S)));
   float Re = mode > .5 ? .37 : min(.34, .41 * asp);
@@ -844,7 +841,7 @@ const loader = (() => {
     if (done) return;
     t += dt; prog += (target.v - prog) * (1 - Math.exp(-dt * 5));
     if (phase === 0 && target.v >= 1 && prog > .97 && t > .7) phase = 1;
-    if (phase === 1) { out += dt / .95; if (cb && !cb.started) { cb.started = true; cb.start(); } }
+    if (phase === 1) { out += dt / .95; if (cb && !cb.started) { cb.started = true; el.style.background = 'transparent'; cb.start(); } }
     x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, w, h);
     const cx = w / 2, cy = h / 2, R = Math.min(w, h) * .34, rot = t * .4 + ss(0, .45, out) * 2.2;
     const arc = phase === 0 ? .04 + prog * .82 : .86 + .14 * ss(0, .3, out);
@@ -915,7 +912,7 @@ function update(dt) {
     const r = introSec.getBoundingClientRect();
     const p = RM ? 0 : clamp(-r.top / Math.max(1, r.height - VH), 0, 1);
     // the print grows to fill the screen, then the eye pulls us into the pupil and opens on the dot grid
-    const ex = ss(.1, .5, p), S = clamp((p - .14) / .86, 0, 1);
+    const ex = ss(.1, .5, p), S = clamp((p - .14) / .62, 0, 1);
     hero.u.S = S;
     const fr = frameRect(), W = hero.w, H = hero.h;
     hero.rect = [lerp(fr[0], 0, ex), lerp(fr[1], 0, ex), lerp(fr[2], W, ex), lerp(fr[3], H, ex)].map(Math.round);
@@ -924,13 +921,22 @@ function update(dt) {
     hero.o.focus = [fx, fy, Math.max(260, (hero.rect[2] - hero.rect[0]) * P * .5), Math.max(260, (hero.rect[3] - hero.rect[1]) * P * .5)];
     burstS.t -= dt; if (burstS.t < 0 && !RM && introT >= 1) { burstS.t = 3 + Math.random() * 5; burstS.a = .7; }
     burstS.a *= Math.exp(-dt * 3.2);
-    hero.u.G = RM ? 0 : Math.max(burstS.a * .3 * (1 - ex), ss(.44, .7, S) * .35 * (1 - ss(.76, .86, S)));
+    hero.u.G = RM ? 0 : burstS.a * .3 * (1 - ex);
     hero.u.H = RM ? 0 : Math.max(burstS.a * (1 - ex), ss(.12, .6, S));
     const fade = 1 - ss(.14, .38, p);
     heroEl.style.opacity = fade.toFixed(3);
     heroEl.style.transform = `translate3d(0,${(-ss(.1, .5, p) * 90).toFixed(1)}px,0)`;
     heroEl.style.visibility = fade < .01 ? 'hidden' : 'visible';
-    const hide = !RM && (S > .985 || r.bottom <= 0);
+    // once the pupil fills the screen the eye steps out in six dither-like steps, and Lavori comes up on black
+    const eo = RM ? 1 : Math.round((1 - clamp((S - .8) / .17, 0, 1)) * 6) / 6;
+    const hide = !RM && (eo <= 0 || r.bottom <= 0);
+    stage.style.opacity = String(eo);
+    // Lavori waits inside the pupil: it overlaps the end of the dive and comes up out of the dark as the pupil opens
+    if (worksSec) {
+      const wo = RM ? 1 : Math.round(clamp((S - .66) / .16, 0, 1) * 6) / 6;
+      worksSec.style.opacity = String(wo);
+      worksSec.style.pointerEvents = wo < .5 ? 'none' : '';
+    }
     stage.style.visibility = hide ? 'hidden' : 'visible';
     hero.gate = !hide;
     for (const f of floaters) {

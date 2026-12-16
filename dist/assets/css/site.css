@@ -130,7 +130,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 @media (max-width:900px) and (max-height:700px){.avail{display:none}.lead{font-size:17px}}
 
 /* lavori */
-.works{position:relative;z-index:3;margin-top:-35vh}
+.works{position:relative;z-index:3;margin-top:-80vh}
 .works-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;gap:4vh;padding-top:calc(var(--nav) + 4vh)}
 .works-head{padding:0 var(--g);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--g);flex-wrap:wrap}
 .works-head h2{font-size:var(--f-d)}
@@ -153,7 +153,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 .work .kind{margin:12px 0 16px}
 .work-sum{color:var(--c3);max-width:38ch}
 .work-links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px}
-@media (max-width:900px){.works{margin-top:-30vh}.work+.work::before{display:none}.works-pin{position:static;height:auto;display:block;padding:12vh 0 4vh}.works-track{flex-direction:column;width:auto;transform:none!important;gap:11vh;margin-top:6vh}.work{width:auto;grid-template-columns:1fr}.work-art{height:auto;aspect-ratio:4/3}}
+@media (max-width:900px){.works{margin-top:-80vh}.work+.work::before{display:none}.works-pin{position:static;height:auto;display:block;padding:12vh 0 4vh}.works-track{flex-direction:column;width:auto;transform:none!important;gap:11vh;margin-top:6vh}.work{width:auto;grid-template-columns:1fr}.work-art{height:auto;aspect-ratio:4/3}}
 
 /* servizi in home */
 .svc{position:relative;padding:var(--sec) var(--g) 6vh}
@@ -262,7 +262,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 .crumbs [aria-current]{color:var(--w)}
 .p-hero{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:center;min-height:calc(100vh - var(--nav) - 8vh);min-height:calc(100svh - var(--nav) - 8vh);padding:3vh var(--g) 6vh}
 .p-hero h1{font-size:clamp(44px,6.2vw,96px)}
-.pg-service .p-hero{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
+@media (min-width:901px){.pg-service .p-hero{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}}
 .pg-service .contact h2,.pg-work .contact h2{font-size:clamp(36px,5vw,72px)}
 .p-hero .lead{margin-top:clamp(22px,3.4vh,34px)}
 .p-hero .kind{margin-bottom:18px}
@@ -417,8 +417,9 @@ html:not(.js) .work{width:auto;grid-template-columns:1fr}
 @media (max-width:820px){
   .hero-foot{align-self:stretch}
   .floaters .fl:nth-child(n+3){display:none}
-  .floaters .fl:nth-child(1){left:74%!important;top:58%!important;width:min(18vw,72px)!important}
-  .floaters .fl:nth-child(2){left:6%!important;top:63%!important;width:min(14vw,56px)!important}
+  .floaters{z-index:3}
+  .floaters .fl:nth-child(1){left:auto!important;right:48px;top:150px!important;width:64px!important}
+  .floaters .fl:nth-child(2){left:auto!important;right:70px;top:262px!important;width:54px!important}
   .contact-actions{flex-direction:column;align-items:stretch}
   .contact-actions .btn{width:100%}
   .contact-actions .tlink{margin:6px 0 0;align-self:flex-start}
@@ -438,3 +439,5 @@ html:not(.js) .work{width:auto;grid-template-columns:1fr}
 .work-art.dev .shot,.w-print.dev .shot{filter:none;transition:filter .6s steps(8)}
 @media (prefers-reduced-motion:reduce){.work-art .shot,.w-print .shot{filter:none}}
 html:not(.js) .shot{filter:none!important}
+/* telefono: un oggetto accanto a MUSIN, uno accanto ai pulsanti */
+@media (max-width:600px){.floaters .fl:nth-child(1){right:20px;top:128px!important;width:62px!important}.floaters .fl:nth-child(2){right:20px;top:396px!important;width:50px!important}}
