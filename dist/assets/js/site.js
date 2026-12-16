@@ -177,13 +177,16 @@ vec4 feline(vec2 fc){
 }
 vec4 paperPanel(vec2 fc){
   // a sheet of grey card with the screenshot printed on it, edges torn
-  float e = edgeD(fc) - tornN(fc);
+  // the card hugs the print (uRect2), whatever the shape of the box around it
+  vec4 c = uRect2.z > 0. ? uRect2 : vec4(0., 0., uR);
+  float e = min(min(fc.x - c.x, c.z - fc.x), min(fc.y - c.y, c.w - fc.y)) - tornN(fc) * .8;
   if (e < 0.) return vec4(0.);
-  float L = .09 + .15 * fbm(fc * .03 + uSeed * 7.) + .05 * vn(fc * .45 + 3.);
+  // light card stock, a fine grain, a little darker towards the torn edge
+  float L = .66 + .06 * fbm(fc * .03 + uSeed * 7.) + .03 * vn(fc * .45 + 3.) - .14 * (1. - sst(0., 5., e));
   float cut = 0.;
   L = paper(fc, uRect, L, cut);
   if (cut > .5) return vec4(0.);
-  if (e < 1.3) L = .72;
+  if (e < 1.6) L = .93;
   return vec4(dith(L, fc), 1.);
 }
 vec4 shotPanel(vec2 fc){
@@ -1058,11 +1061,12 @@ function pairFit(v) {
 }
 function paperFit(v) {
   // the card hugs the screenshot: a thin even margin all round
-  const W = v.w, H = v.h, ar = +v.box.dataset.ar1 || 16 / 9, m = Math.max(5, Math.round(Math.min(W, H) * .03));
+  const W = v.w, H = v.h, ar = +v.box.dataset.ar1 || 16 / 9, m = Math.max(8, Math.round(Math.min(W, H) * .05));
   let rw = W - 2 * m, rh = Math.round(rw / ar);
   if (rh > H - 2 * m) { rh = H - 2 * m; rw = Math.round(rh * ar); }
   const x0 = Math.round((W - rw) / 2), top = Math.round((H - rh) / 2);
   v.rect = [x0, H - top - rh, x0 + rw, H - top];
+  v.rect2 = [x0 - m, H - top - rh - m, x0 + rw + m, H - top + m];
   const img = $('.shot', v.box);
   if (img) Object.assign(img.style, { left: x0 * P + 'px', top: top * P + 'px', width: rw * P + 'px', height: rh * P + 'px' });
 }

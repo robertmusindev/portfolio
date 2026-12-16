@@ -290,6 +290,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 .others ul{display:flex;flex-wrap:wrap;gap:6px clamp(20px,3vw,48px)}
 .others a{font-size:clamp(20px,2vw,28px)}
 .w-cover .work-art{height:min(56vh,560px)}
+.w-cover .work-art[data-paper]{height:auto;aspect-ratio:var(--ar);max-width:calc(min(62vh,600px) * var(--ar));margin-inline:auto}
 .w-meta{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--g);margin:0 var(--g);padding:26px 0 8px;background:var(--rule) repeat-x 0 0/4px 2px}
 .w-meta dt{font-size:14px;font-weight:700;font-stretch:110%;color:var(--c3)}
 .w-meta dd{margin-top:8px;font-size:17px;line-height:1.5}
@@ -326,6 +327,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
   .p-hero .hero-cta .btn{width:100%}
   .w-meta{grid-template-columns:1fr}
   .w-cover .work-art{height:auto;aspect-ratio:4/3}
+  .w-cover .work-art[data-paper]{aspect-ratio:var(--ar)}
   .w-next a{flex-direction:column;align-items:flex-start}
   .ticks{grid-template-columns:1fr;gap:20px}
   .inc{grid-template-columns:1fr}
