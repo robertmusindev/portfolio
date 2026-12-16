@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questo sito: un motore di dithering in WebGL | Robert Musin</title>
+<meta name="description" content="Come è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e leggibili da Google.">
+<link rel="canonical" href="https://robertmusin.dev/lavori/questo-sito/">
+<meta name="author" content="Robert Musin">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Robert Musin">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Questo sito: un motore di dithering in WebGL | Robert Musin">
+<meta property="og:description" content="Come è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e leggibili da Google.">
+<meta property="og:url" content="https://robertmusin.dev/lavori/questo-sito/">
+<meta property="og:image" content="https://robertmusin.dev/og/lavori-questo-sito.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Questo sito: un motore di dithering in WebGL | Robert Musin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../site.webmanifest">
+<link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css?v=e4fe76e2">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "CreativeWork",
+ "name": "Questo sito",
+ "headline": "Questo sito: un motore di dithering in WebGL | Robert Musin",
+ "description": "Come è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e leggibili da Google.",
+ "url": "https://robertmusin.dev/lavori/questo-sito/",
+ "creator": {
+  "@id": "https://robertmusin.dev/#persona"
+ },
+ "author": {
+  "@id": "https://robertmusin.dev/#persona"
+ },
+ "inLanguage": "it-IT",
+ "genre": "Portfolio personale e motore grafico",
+ "image": [
+  "https://robertmusin.dev/assets/img/lavori/questo-sito-home-1600.webp",
+  "https://robertmusin.dev/assets/img/lavori/questo-sito-servizi-1600.webp"
+ ],
+ "keywords": "HTML, CSS e JavaScript, WebGL e GLSL, Python e Jinja, Lenis",
+ "sameAs": "https://github.com/robertmusindev/portfolio"
+}</script>
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://robertmusin.dev/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Lavori",
+   "item": "https://robertmusin.dev/#lavori"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Questo sito",
+   "item": "https://robertmusin.dev/lavori/questo-sito/"
+  }
+ ]
+}</script>
+</head>
+<body class="pg-work">
+<a class="skip" href="#main">Vai al contenuto</a>
+<canvas id="grid" class="pix" aria-hidden="true"></canvas>
+<header class="nav" id="nav">
+  <a class="logo px" href="../../" data-text="ROBERT|MUSIN" aria-label="Robert Musin, vai alla home"><span class="t">ROBERT MUSIN</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Menu principale">
+    <a href="../../#lavori">Lavori</a>
+    <a href="../../#servizi">Servizi</a>
+    <a href="../../#metodo">Metodo</a>
+    <a href="../../#chi-sono">Chi sono</a>
+    <a class="nav-cta" href="#contatti">Scrivimi</a>
+  </nav>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
+</header>
+<main id="main">
+<nav class="crumbs" aria-label="Sei qui">
+  <ol><li><a href="../../">Home</a></li><li><a href="../../#lavori">Lavori</a></li><li aria-current="page">Questo sito</li></ol>
+</nav>
+<section class="p-hero w-hero" aria-labelledby="p-h">
+  <div class="p-hero-txt">
+    <p class="kind">Portfolio personale e motore grafico</p>
+    <h1 class="px" id="p-h" data-text="Questo sito"><span class="t">Questo sito</span></h1>
+    <p class="lead">Il mio portfolio è anche un progetto tecnico: ogni immagine che vedi viene calcolata dal browser in tempo reale e ridotta a cinque toni di grigio con un retino, come una stampa di una volta.</p>
+    <div class="hero-cta">
+<a class="btn btn-fill" href="https://github.com/robertmusindev/portfolio" target="_blank" rel="noopener">Vedi il codice su GitHub<span class="sr">, si apre in una nuova scheda</span></a>      <a class="btn btn-line" href="#contatti">Parliamo del tuo progetto</a>
+    </div>
+  </div>
+  <dl class="w-meta">
+<div><dt>Servizi</dt><dd><a href="../../servizi/web-design/">Web design</a><a href="../../servizi/siti-web/">Siti web e web app</a><a href="../../servizi/seo/">SEO</a></dd></div>    <div><dt>Strumenti</dt><dd>HTML, CSS e JavaScript, WebGL e GLSL, Python e Jinja, Lenis</dd></div>
+  </dl>
+</section>
+
+<figure class="w-print" data-obj="9" data-seed="0.85" data-print="1" data-ar1="1.7778" style="aspect-ratio:1.6">
+  <img class="shot" src="../../assets/img/lavori/questo-sito-home-800.webp" srcset="../../assets/img/lavori/questo-sito-home-800.webp 800w, ../../assets/img/lavori/questo-sito-home-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 80vw" width="1600" height="900" alt="La prima schermata di questo sito: il nome Robert Musin in pixel, l&#39;offerta, i pulsanti e l&#39;occhio a retino dentro una stampa strappata" decoding="async">
+  <canvas class="pix" aria-hidden="true"></canvas>
+</figure>
+
+<section class="p-sec w-ctx" aria-labelledby="ctx-h">
+  <h2 class="px" id="ctx-h" data-text="L&#39;idea"><span class="t">L&#39;idea</span></h2>
+  <div class="prose"><p>Volevo un sito che si riconoscesse al primo sguardo, senza usare foto prese da una banca immagini né un tema già visto. Lo stile viene dalla carta stampata: collage, retini, bordi strappati.</p><p>Il rischio era farne una vetrina lenta e difficile da leggere. Per questo la parte grafica e quella dei contenuti sono separate: il testo resta testo vero, per chi legge e per Google, e i disegni si aggiungono sopra.</p></div>
+</section>
+
+<section class="p-sec w-did" aria-labelledby="did-h">
+  <h2 class="px" id="did-h" data-text="Cosa c&#39;è sotto"><span class="t">Cosa c&#39;è sotto</span></h2>
+  <dl class="inc"><div><dt>Un retino scritto a mano</dt><dd>Uno shader GLSL riduce ogni immagine a cinque toni con una matrice di Bayer 4x4, la stessa tecnica delle vecchie stampanti.</dd></div><div><dt>Oggetti 3D senza modelli</dt><dd>Moneta, tasti, lente, ingranaggi e gli altri oggetti sono descritti con formule (raymarching), non con file 3D da scaricare.</dd></div><div><dt>Un solo motore per tutta la pagina</dt><dd>Un unico contesto WebGL disegna tutte le scene a bassa risoluzione e solo quando sono sullo schermo, per non pesare sul telefono.</dd></div><div><dt>Titoli in pixel, testo vero</dt><dd>I titoli sono disegnati su canvas, ma il testo resta nella pagina per i lettori di schermo e per Google.</dd></div><div><dt>Pagine generate e leggere</dt><dd>Uno script in Python costruisce le pagine, i dati strutturati, la sitemap e le immagini per i social. Font e librerie sono inclusi nel sito: nessun servizio esterno, nessun cookie.</dd></div><div><dt>Rispetto per chi preferisce meno movimento</dt><dd>Con l&#39;opzione &#34;riduci movimento&#34; del sistema, le animazioni si fermano e tutto il contenuto è subito visibile.</dd></div></dl>
+</section>
+
+<figure class="w-print w-print-2" data-obj="2" data-seed=".19" data-print="1" data-ar1="1.7778" style="aspect-ratio:1.6">
+  <img class="shot" src="../../assets/img/lavori/questo-sito-servizi-800.webp" srcset="../../assets/img/lavori/questo-sito-servizi-800.webp 800w, ../../assets/img/lavori/questo-sito-servizi-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 80vw" width="1600" height="900" alt="La sezione dei servizi: una lente d&#39;ingrandimento 3D a retino accanto all&#39;elenco, con il servizio attivo in evidenza" loading="lazy" decoding="async">
+  <canvas class="pix" aria-hidden="true"></canvas>
+</figure>
+
+<section class="p-sec w-res" aria-labelledby="res-h">
+  <h2 class="px" id="res-h" data-text="Cosa ne è uscito"><span class="t">Cosa ne è uscito</span></h2>
+  <div class="prose"><p>Un portfolio che si ricorda e che si legge bene: accessibilità, buone pratiche e SEO risultano complete nei controlli automatici di Lighthouse. Il codice è pubblico su GitHub, così chi vuole può vedere come è fatto.</p></div>
+</section>
+
+<nav class="w-next" aria-label="Prossimo progetto">
+  <a href="../../lavori/asd-puma/">
+    <span class="w-next-l">Prossimo progetto</span>
+    <span class="px w-next-n" data-text="ASD Puma"><span class="t">ASD Puma</span></span>
+  </a>
+</nav>
+<section class="contact" id="contatti" aria-labelledby="ct-h">
+  <div class="contact-main">
+    <h2 class="px" id="ct-h" data-text="Cosa vuoi|costruire?"><span class="t">Cosa vuoi costruire?</span></h2>
+    <p class="contact-txt">Bastano due righe su cosa fai e cosa ti serve. Ti rispondo io, con qualche domanda per capire meglio il progetto.</p>
+    <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
+    <div class="contact-actions">
+      <button class="btn btn-line copy" id="copy" type="button" data-done="Indirizzo copiato">Copia indirizzo</button>
+      <a class="btn btn-line" href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a>
+    </div>
+    <p class="avail">Disponibile per nuovi progetti e collaborazioni.</p>
+  </div>
+  <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
+</section></main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="foot-logo" href="../../">Robert Musin</a>
+      <p>Web developer e designer. Disponibile per nuovi progetti e collaborazioni.</p>
+    </div>
+    <nav class="foot-col" aria-label="Servizi">
+      <h2>Servizi</h2>
+      <ul>
+<li><a href="../../servizi/siti-web/">Siti web e web app</a></li><li><a href="../../servizi/web-design/">Web design</a></li><li><a href="../../servizi/seo/">SEO</a></li><li><a href="../../servizi/gestionali-crm/">Gestionali e CRM</a></li><li><a href="../../servizi/automazioni/">Automazioni e bot</a></li>      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Lavori">
+      <h2>Lavori</h2>
+      <ul>
+<li><a href="../../lavori/asd-puma/">ASD Puma</a></li><li><a href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a></li><li><a href="../../lavori/klen-projects/">KLEN Projects</a></li><li><a href="../../lavori/questo-sito/">Questo sito</a></li>      </ul>
+    </nav>
+    <div class="foot-col">
+      <h2>Contatti</h2>
+      <ul>
+        <li><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a></li>
+        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Robert Musin</span>
+    <a href="#main" class="to-top">Torna su</a>
+  </div>
+</footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
+<script src="../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
+<script src="../../assets/js/site.js?v=974f225c" defer></script>
+</body>
+</html>

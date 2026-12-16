@@ -103,12 +103,5 @@
         "a": "Sì, sono disponibile per nuovi progetti e collaborazioni. Se cerchi un web developer per la tua squadra, qui trovi i lavori e su GitHub il codice: scrivimi e ne parliamo."
       }
     ]
-  },
-  "self": {
-    "name": "Questo sito",
-    "kind": "Portfolio personale",
-    "text": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche. Ogni immagine viene ridisegnata a retino in tempo reale mentre scorri, e gli oggetti 3D sono calcolati pixel per pixel (raymarching).",
-    "link": "https://github.com/robertmusindev/portfolio",
-    "link_label": "Vedi il codice su GitHub"
   }
 }

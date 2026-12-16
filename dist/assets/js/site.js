@@ -185,7 +185,8 @@ vec4 shotPanel(vec2 fc){
   L = paper(fc, uRect, L, cut);
   L = paper(fc, uRect2, L, cut);
   // inside the prints the canvas stays clear: the screenshots underneath show in full colour
-  if (cut > .5) return vec4(0.);
+  // the colour screenshot is printed in: an ordered dissolve from blank paper
+  if (cut > .5) return bay(fc) + .02 < uI * 1.08 ? vec4(0.) : vec4(dith(.9, fc), 1.);
   if (e < 1.3) L = .72;
   return vec4(dith(L, fc), 1.);
 }
@@ -609,7 +610,7 @@ void main(){
     float cut = 0.;
     v = paper(fc, uRect, v, cut);
     if (uRect2.z > 0.) v = paper(fc, uRect2, v, cut);
-    if (cut > .5) { gl_FragColor = vec4(0.); return; }
+    if (cut > .5) { gl_FragColor = bay(fc) + .02 < uI * 1.08 ? vec4(0.) : vec4(dith(.9, fc), 1.); return; }
   }
   if (a < .5) { gl_FragColor = vec4(0.); return; }
   if (e < 1.3) v = .72;
@@ -696,6 +697,8 @@ class View {
     const k = 1 - Math.exp(-dt * 5);
     this.mx += (tx - this.mx) * k; this.my += (ty - this.my) * k;
     this.hv += (this.hover - this.hv) * (1 - Math.exp(-dt * 6));
+    // prints come out of the printer the first time they scroll into view
+    if (this.o.reveal) { if (RM) this.u.I = 1; else if (this.u.I < 1 && (this.rv || (r.top < VH * .82 && r.left < VW * .86))) { this.rv = true; this.u.I = Math.min(1, this.u.I + dt / 1.15); this.dirty = true; } }
     if (this.prog !== 'eye') { this.spin += dt * (1 + 1.6 * this.hv) + Math.abs(vel) * .004; this.u.S = this.spin; this.u.H = this.hv; }
     else if (this.o.k > 0) this.u.H = this.hv;
     E.draw(this, [this.mx, this.my], [Math.round((this.o.full ? 0 : r.left) / P), Math.round((this.o.full ? 0 : r.top) / P)]);
@@ -1024,8 +1027,10 @@ function pairFit(v) {
 }
 function viewFor(box, extra = {}) {
   const d = box.dataset, seed = +(d.seed || Math.random());
-  if (d.eye) return new View(box, 'eye', { k: +d.eye, seed, onfit: shotFit });
-  if (d.print) return new View(box, 'o' + d.obj, Object.assign({ bg: 1, seed, x: .9, k: +(d.k || 0), onfit: $('.shot2', box) ? pairFit : printFit }, extra));
+  let v;
+  if (d.eye) v = new View(box, 'eye', { k: +d.eye, seed, onfit: shotFit, reveal: true });
+  else if (d.print) v = new View(box, 'o' + d.obj, Object.assign({ bg: 1, seed, x: .9, k: +(d.k || 0), reveal: true, onfit: $('.shot2', box) ? pairFit : printFit }, extra));
+  if (v) { v.u.I = 0; return v; }
   return new View(box, 'o' + d.obj, Object.assign({ bg: 1, seed, k: +(d.k || 0) }, extra));
 }
 function build() {

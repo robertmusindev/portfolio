@@ -1,0 +1,91 @@
+{
+  "slug": "questo-sito",
+  "order": 5,
+  "name": "Questo sito",
+  "kind": "Portfolio personale e motore grafico",
+  "link": "https://github.com/robertmusindev/portfolio",
+  "link_label": "Vedi il codice su GitHub",
+  "summary": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche. L'occhio, gli oggetti 3D e le stampe vengono ridisegnati a retino in tempo reale mentre scorri, in cinque toni di grigio.",
+  "card": {
+    "view": "obj",
+    "obj": 9,
+    "seed": 0.85,
+    "obj2": 2
+  },
+  "images": [
+    {
+      "src": "assets/img/lavori/questo-sito-home",
+      "w": 1600,
+      "h": 900,
+      "alt": "La prima schermata di questo sito: il nome Robert Musin in pixel, l'offerta, i pulsanti e l'occhio a retino dentro una stampa strappata"
+    },
+    {
+      "src": "assets/img/lavori/questo-sito-servizi",
+      "w": 1600,
+      "h": 900,
+      "alt": "La sezione dei servizi: una lente d'ingrandimento 3D a retino accanto all'elenco, con il servizio attivo in evidenza"
+    }
+  ],
+  "seo": {
+    "title": "Questo sito: un motore di dithering in WebGL | Robert Musin",
+    "description": "Come è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e leggibili da Google.",
+    "og_title": "Questo sito",
+    "og_sub": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche."
+  },
+  "hero": {
+    "lead": "Il mio portfolio è anche un progetto tecnico: ogni immagine che vedi viene calcolata dal browser in tempo reale e ridotta a cinque toni di grigio con un retino, come una stampa di una volta."
+  },
+  "context": {
+    "title": "L'idea",
+    "text": [
+      "Volevo un sito che si riconoscesse al primo sguardo, senza usare foto prese da una banca immagini né un tema già visto. Lo stile viene dalla carta stampata: collage, retini, bordi strappati.",
+      "Il rischio era farne una vetrina lenta e difficile da leggere. Per questo la parte grafica e quella dei contenuti sono separate: il testo resta testo vero, per chi legge e per Google, e i disegni si aggiungono sopra."
+    ]
+  },
+  "did": {
+    "title": "Cosa c'è sotto",
+    "items": [
+      {
+        "t": "Un retino scritto a mano",
+        "d": "Uno shader GLSL riduce ogni immagine a cinque toni con una matrice di Bayer 4x4, la stessa tecnica delle vecchie stampanti."
+      },
+      {
+        "t": "Oggetti 3D senza modelli",
+        "d": "Moneta, tasti, lente, ingranaggi e gli altri oggetti sono descritti con formule (raymarching), non con file 3D da scaricare."
+      },
+      {
+        "t": "Un solo motore per tutta la pagina",
+        "d": "Un unico contesto WebGL disegna tutte le scene a bassa risoluzione e solo quando sono sullo schermo, per non pesare sul telefono."
+      },
+      {
+        "t": "Titoli in pixel, testo vero",
+        "d": "I titoli sono disegnati su canvas, ma il testo resta nella pagina per i lettori di schermo e per Google."
+      },
+      {
+        "t": "Pagine generate e leggere",
+        "d": "Uno script in Python costruisce le pagine, i dati strutturati, la sitemap e le immagini per i social. Font e librerie sono inclusi nel sito: nessun servizio esterno, nessun cookie."
+      },
+      {
+        "t": "Rispetto per chi preferisce meno movimento",
+        "d": "Con l'opzione \"riduci movimento\" del sistema, le animazioni si fermano e tutto il contenuto è subito visibile."
+      }
+    ]
+  },
+  "result": {
+    "title": "Cosa ne è uscito",
+    "text": [
+      "Un portfolio che si ricorda e che si legge bene: accessibilità, buone pratiche e SEO risultano complete nei controlli automatici di Lighthouse. Il codice è pubblico su GitHub, così chi vuole può vedere come è fatto."
+    ]
+  },
+  "stack": [
+    "HTML, CSS e JavaScript",
+    "WebGL e GLSL",
+    "Python e Jinja",
+    "Lenis"
+  ],
+  "services": [
+    "web-design",
+    "siti-web",
+    "seo"
+  ]
+}

@@ -31,9 +31,8 @@ html.seen #loader{display:none}
 #loader canvas{position:absolute;left:0;top:0}
 .veil{position:fixed;left:0;top:0;z-index:250;pointer-events:none;visibility:hidden}
 
-/* comparsa morbida della pagina mentre il font arriva */
-html.js body{opacity:0;animation:show 0s 3s forwards}
-html.js.ready body{opacity:1;animation:none;transition:opacity .5s var(--ease)}
+/* il testo dei titoli resta nascosto finché non è pronto il disegno in pixel (se lo script non parte, ricompare da solo) */
+html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 @keyframes show{to{opacity:1}}
 
 /* pulsanti e link */
@@ -94,8 +93,8 @@ html.js.ready body{opacity:1;animation:none;transition:opacity .5s var(--ease)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,3.6vh,36px)}
 .frame{grid-area:frame;margin-top:clamp(18px,3.2vh,36px);min-height:180px}
 .nogl .frame{background:#1c1c1c}
-.hero .px canvas,.hero-body{opacity:0;filter:blur(14px);transform:translate3d(0,.5em,0);transition:opacity 1.4s var(--ease),filter 1.4s var(--ease),transform 1.7s var(--ease)}
-.hero-body{transform:translate3d(0,24px,0)}
+.hero .px canvas{opacity:0;filter:blur(14px);transform:translate3d(0,.5em,0);transition:opacity 1.4s var(--ease),filter 1.4s var(--ease),transform 1.7s var(--ease)}
+.hero-body{transform:translate3d(0,14px,0);transition:transform 1.6s var(--ease)}
 .hero.in .px canvas,.hero.in .hero-body{opacity:1;filter:blur(0);transform:none}
 .hero.in .role canvas{transition-delay:.18s}
 .hero.in .hero-body{transition-delay:.34s}
@@ -242,10 +241,10 @@ html.js.ready body{opacity:1;animation:none;transition:opacity .5s var(--ease)}
 .crumbs a:hover{color:var(--w);text-decoration:underline;text-underline-offset:4px}
 .crumbs [aria-current]{color:var(--w)}
 .p-hero{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--g);align-items:center;min-height:calc(100vh - var(--nav) - 8vh);min-height:calc(100svh - var(--nav) - 8vh);padding:3vh var(--g) 6vh}
-.p-hero h1{font-size:clamp(46px,7.2vw,132px)}
+.p-hero h1{font-size:clamp(42px,5.8vw,108px)}
 .p-hero .lead{margin-top:clamp(22px,3.4vh,34px)}
 .p-hero .kind{margin-bottom:18px}
-.p-hero-art{position:relative;aspect-ratio:1;width:100%;max-width:600px;justify-self:end}
+.p-hero-art{position:relative;aspect-ratio:1;width:118%;max-width:720px;justify-self:end;margin-right:calc(var(--g) * -.4)}
 .p-hero-art canvas{position:absolute;left:0;top:0}
 .p-sec{position:relative;padding:12vh var(--g) 0}
 .p-sec>h2{font-size:var(--f-d);margin-bottom:6vh}

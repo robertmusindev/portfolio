@@ -59,7 +59,9 @@
 </main>
 {% include '_footer.html' %}
 <div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
+{% if page.kind == 'home' %}
 <script src="{{ asset('assets/js/tex.js') }}" defer></script>
+{% endif %}
 <script src="{{ asset('assets/js/lenis.min.js') }}" defer></script>
 <script src="{{ asset('assets/js/site.js') }}" defer></script>
 </body>

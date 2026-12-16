@@ -10,7 +10,7 @@
     {{ ph('h1', w.name, 'p-h') }}
     <p class="lead">{{ w.hero.lead }}</p>
     <div class="hero-cta">
-      {% if w.link %}<a class="btn btn-fill" href="{{ w.link }}" target="_blank" rel="noopener">Visita il sito<span class="sr">, si apre in una nuova scheda</span></a>{% endif %}
+      {% if w.link %}<a class="btn btn-fill" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or 'Visita il sito' }}<span class="sr">, si apre in una nuova scheda</span></a>{% endif %}
       <a class="btn btn-line" href="#contatti">Parliamo del tuo progetto</a>
     </div>
   </div>
