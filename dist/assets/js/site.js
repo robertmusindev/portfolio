@@ -847,8 +847,8 @@ const loader = (() => {
     }
     const cs = ['#5f5f5f', '#b4b4b4', '#fdfdfd'];
     for (let k = 0; k < 3; k++) { x.fillStyle = cs[k]; const a = col[k]; for (let i = 0; i < a.length; i += 2) x.fillRect(a[i], a[i + 1], 1, 1); }
-    if (out > .3) {
-      const lv = Math.round(clamp((out - .3) / .7, 0, 1) * 16);
+    if (out > .12) {
+      const lv = Math.round(clamp((out - .12) / .88, 0, 1) * 16);
       x.globalCompositeOperation = 'destination-out';
       x.fillStyle = x.createPattern(pats[lv], 'repeat'); x.fillRect(0, 0, w, h);
       x.globalCompositeOperation = 'source-over';

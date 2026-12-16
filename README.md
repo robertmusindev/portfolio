@@ -12,6 +12,20 @@ La cartella **`dist/`** è il sito finito, pronto da pubblicare così com'è. Tu
 
 Dopo il primo lancio: aggiungi il sito a Google Search Console e invia `https://robertmusin.dev/sitemap.xml`.
 
+## Prima di pubblicare: cose da decidere
+
+- **Unire il ramo `v2` in `main`.** Su GitHub: *Compare & pull request* da `v2` verso `main`, poi *Merge*. Il workflow pubblica `dist/` da solo.
+- **Dominio.** Il sito dichiara `https://robertmusin.dev/` come indirizzo ufficiale (canonical, sitemap, dati strutturati). Se pubblichi altrove, cambia `url` in `src/content/site.json` e rigenera.
+- **P.IVA.** Appena c'è, mettila in `piva` dentro `src/content/site.json`: compare nel footer.
+- **Zona.** Se vuoi farti trovare nella tua città, scrivila in `area` dentro `src/content/site.json` (per esempio `"Milano"`): finisce nei dati strutturati. Nei testi non è indicata.
+- **Frasi da confermare:**
+  - FAQ della home "Posso affidarti solo una parte del lavoro?";
+  - FAQ di Siti web "Usi WordPress? Di solito no";
+  - il passo "Dopo" del metodo ("resto raggiungibile per modifiche e nuove funzioni");
+  - nel caso studio del portfolio la frase sul punteggio pieno di Lighthouse, vera oggi: va ricontrollata dopo ogni modifica;
+  - in Chi sono, la frase sugli strumenti di intelligenza artificiale (Claude Code).
+- **GitHub.** Nel profilo e nel repository metti `https://robertmusin.dev` come sito.
+
 ## Cambiare i testi
 
 Tutti i testi stanno in `src/content/`, in file JSON:
