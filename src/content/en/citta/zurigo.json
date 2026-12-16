@@ -17,12 +17,12 @@
     "title": "How we work together",
     "text": [
       "Our first meeting can be in Zurich or on a video call, in Italian or English. Afterwards I send you a written quote, with what it includes and the dates.",
-      "I work from Introbio, in the province of Lecco, in the same time zone as you, so I reply during your working hours. Previews and test versions come as links you can look at whenever you like, and we meet at the key stages."
+      "We work in the same time zone, so I reply during your working hours. Previews and test versions come as links you can look at whenever you like, and we meet at the key stages."
     ]
   },
   "services_title": "What I can do for your company",
   "notes": {
-    "title": "Good to know for a website in Zurich",
+    "title": "Languages, privacy and payments",
     "items": [
       {
         "t": "Languages",
@@ -58,11 +58,11 @@
     },
     {
       "q": "Do you also work with Italian companies?",
-      "a": "Yes. I work from Introbio, in the province of Lecco, and have many clients in [Milan](milan/)."
+      "a": "Yes, in [Milan](milan/) and elsewhere in Italy too."
     }
   ],
   "cta": {
-    "title": "Got a project|in Zurich?",
+    "title": "Let's talk|about your project",
     "text": "Write to me in Italian or English: what you do and what you need. I'll reply myself and, if you like, we'll set up a meeting in Zurich or a video call."
   }
 }

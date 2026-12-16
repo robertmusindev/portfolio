@@ -51,7 +51,7 @@
     "paragraphs": [
       "I'm Robert Musin, a web developer and designer. I like building tools people use every day: a website that collects enquiries, a management system that takes work off the office staff, an automation that handles repetitive tasks on its own.",
       "I work on my own. The person who answers you is the same one who designs the screens and writes the code, so nothing gets lost between one step and the next.",
-      "I'm based in Introbio, in Valsassina, and I mainly work with clients in [Milan](milan/) and [Zurich](zurich/). We can meet in person or on a video call, whichever suits you, and I work in Italian and English.",
+      "I mainly work with clients in [Milan](milan/) and [Zurich](zurich/). We can meet in person or on a video call, whichever suits you, and I work in Italian and English.",
       "I also use AI tools such as Claude Code in development. They help me work faster on the repetitive parts. The decisions and the final review stay with me."
     ],
     "stack_title": "Tools I use",
@@ -78,7 +78,7 @@
       },
       {
         "q": "Do you only work in Milan and Zurich?",
-        "a": "No. They're my main markets, but I work from Introbio, in the province of Lecco, and a project can also be run remotely: video calls, previews to try out and a written quote. In Milan and Zurich we meet in person when needed."
+        "a": "No. They're my main markets, but a project can also run remotely, wherever you are: video calls, previews to try out and a written quote. In Milan and Zurich we meet in person when needed."
       },
       {
         "q": "Which languages do you work in?",

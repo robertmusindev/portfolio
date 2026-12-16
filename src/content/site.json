@@ -36,7 +36,7 @@
     "copy": "Copia indirizzo",
     "copied": "Indirizzo copiato"
   },
-  "base": "Lavoro da Introbio, in provincia di Lecco, per clienti a Milano e a Zurigo.",
+  "base": "Lavoro con aziende e attività di Milano e Zurigo, di persona o in videochiamata.",
   "area": [
     {
       "@type": "City",
@@ -50,12 +50,6 @@
       "sameAs": "https://www.wikidata.org/wiki/Q72"
     }
   ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Introbio",
-    "addressRegion": "LC",
-    "addressCountry": "IT"
-  },
   "languages": [
     "it",
     "en"

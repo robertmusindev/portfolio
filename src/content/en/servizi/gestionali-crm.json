@@ -53,7 +53,7 @@
     ]
   },
   "local": {
-    "title": "Business software across Italy and Switzerland",
+    "title": "Two currencies, two privacy laws",
     "text": [
       "A system can handle clients and orders in euros and francs, and show the interface in Italian or English depending on who's using it. Dates, numbers and currencies follow each country's conventions.",
       "We decide together where the data is stored and who can access it, taking into account the GDPR in Italy and the revised Federal Act on Data Protection (nFADP) in Switzerland. I protect access with a personal login for each user, as in [ASD Puma's admin system](work/asd-puma-admin/)."

@@ -20,12 +20,12 @@
     "title": "Come lavoriamo",
     "text": [
       "Il primo incontro può essere a Zurigo oppure in videochiamata, in italiano o in inglese. Dopo ti mando un preventivo scritto, con quello che comprende e le date.",
-      "Lavoro da Introbio, in provincia di Lecco, con il tuo stesso fuso orario: rispondo nelle ore in cui lavori tu. Anteprime e prove arrivano via link, da guardare quando vuoi, e ai passaggi importanti ci vediamo."
+      "Lavoriamo nello stesso fuso orario: rispondo nelle ore in cui lavori tu. Anteprime e prove arrivano via link, da guardare quando vuoi, e ai passaggi importanti ci vediamo."
     ]
   },
   "services_title": "Cosa posso fare per la tua azienda",
   "notes": {
-    "title": "Da sapere per un sito a Zurigo",
+    "title": "Lingue, privacy e pagamenti",
     "items": [
       {
         "t": "Lingue",
@@ -66,11 +66,11 @@
     },
     {
       "q": "Lavori anche con aziende italiane?",
-      "a": "Sì: lavoro da Introbio, in provincia di Lecco, e seguo molti clienti a [Milano](milano/)."
+      "a": "Sì, anche a [Milano](milano/) e nel resto d'Italia."
     }
   ],
   "cta": {
-    "title": "Hai un progetto|a Zurigo?",
+    "title": "Parliamo|del progetto",
     "text": "Scrivimi in italiano o in inglese: cosa fai e cosa ti serve. Ti rispondo io e, se vuoi, fissiamo un incontro a Zurigo o una videochiamata."
   }
 }

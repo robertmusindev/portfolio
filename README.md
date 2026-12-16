@@ -17,7 +17,7 @@ Dopo il primo lancio: aggiungi il sito a Google Search Console e invia `https://
 - **Unire il ramo `v2` in `main`.** Su GitHub: *Compare & pull request* da `v2` verso `main`, poi *Merge*. Il workflow pubblica `dist/` da solo.
 - **Dominio.** Il sito dichiara `https://robertmusin.dev/` come indirizzo ufficiale (canonical, sitemap, dati strutturati). Se pubblichi altrove, cambia `url` in `src/content/site.json` e rigenera.
 - **P.IVA.** Appena c'è, mettila in `piva` dentro `src/content/site.json`: compare nel footer.
-- **Zona.** In `src/content/site.json` ci sono `area` (Milano e Zurigo, la zona servita) e `address` (Introbio, LC, senza via): finiscono nei dati strutturati. Se cambi mercato, cambiali lì e nei testi.
+- **Zona.** In `src/content/site.json` c'è `area` (Milano e Zurigo, la zona servita): finisce nei dati strutturati. Se cambi mercato, cambiala lì e nei testi.
 - **Tedesco.** Il sito promette testi in tedesco "con un traduttore professionista": se preferisci non dirlo, togli quella frase da home, Zurigo e servizi.
 - **Frasi da confermare:**
   - FAQ della home "Posso affidarti solo una parte del lavoro?";

@@ -13,7 +13,7 @@
   "hero": {
     "h1": "Web developer a Milano",
     "h1_sub": "siti, e-commerce e gestionali su misura",
-    "lead": "Lavoro con attività, studi e aziende di Milano: progetto il sito, il negozio online o il gestionale, lo scrivo e lo metto online. Sono a Introbio, in Valsassina, e a Milano ci vediamo quando serve."
+    "lead": "Lavoro con attività, studi e aziende di Milano: progetto il sito, il negozio online o il gestionale, lo scrivo e lo metto online. Ci vediamo di persona o in videochiamata, come preferisci."
   },
   "how": {
     "title": "Come lavoriamo",
@@ -24,7 +24,7 @@
   },
   "services_title": "Cosa posso fare per la tua attività",
   "notes": {
-    "title": "Da sapere per un sito a Milano",
+    "title": "Privacy, accessibilità e lingue",
     "items": [
       {
         "t": "Privacy e cookie",
@@ -57,10 +57,10 @@
     },
     {
       "q": "Lavori anche con aziende fuori Milano?",
-      "a": "Sì: lavoro da Introbio, in provincia di Lecco, con clienti in Lombardia, a [Zurigo](zurigo/) e altrove. Milano è la città che seguo di più."
+      "a": "Sì. Milano e [Zurigo](zurigo/) sono le città che seguo di più, ma lavoro anche a distanza con aziende di altre città."
     },
     {
-      "q": "Quanto costa un sito per un'attività di Milano?",
+      "q": "Quanto costa un sito?",
       "a": "Dipende da cosa deve fare, non dalla città: numero di pagine, funzioni, lingue, chi prepara testi e foto. Dopo il primo incontro ti mando un preventivo scritto."
     },
     {
@@ -69,7 +69,7 @@
     }
   ],
   "cta": {
-    "title": "Hai un progetto|a Milano?",
+    "title": "Raccontami|il progetto",
     "text": "Scrivimi due righe su cosa fai e cosa ti serve. Ti rispondo io e, se vuoi, fissiamo un incontro a Milano o una videochiamata."
   }
 }
