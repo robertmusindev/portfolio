@@ -634,6 +634,7 @@ void main(){
 `;
 
 /* ---------------- WebGL engine: one context, many pixel views ---------------- */
+const WAIT = 'wait';
 const E = (() => {
   const cv = D.createElement('canvas'); cv.width = 64; cv.height = 64;
   let gl = null;
@@ -645,18 +646,32 @@ const E = (() => {
   const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const NAMES = ['uR', 'uM', 'uOff', 'uT', 'uS', 'uH', 'uG', 'uI', 'uK', 'uSeed', 'uB', 'uSp', 'uX', 'uRect', 'uRect2', 'uCol', 'uGear', 'uGly', 'uShot', 'uShot2'];
   const progs = {};
-  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(s)); return null; } return s; }
-  function prog(key) {
-    if (progs[key] !== undefined) return progs[key];
+  // where the browser can, shaders compile in the background: a view whose program is not ready yet waits a frame instead of freezing the page
+  const PSC = gl.getExtension('KHR_parallel_shader_compile');
+  function begin(key) {
     const src = key === 'eye' ? COMMON + EYE : '#define OBJ ' + key.slice(1) + '\n' + COMMON + OBJ;
-    const v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, src);
-    if (!v || !f) return (progs[key] = null);
+    const v = gl.createShader(gl.VERTEX_SHADER), f = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(v, VS); gl.compileShader(v); gl.shaderSource(f, src); gl.compileShader(f);
     const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.bindAttribLocation(pr, 0, 'a'); gl.linkProgram(pr);
-    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(pr)); return (progs[key] = null); }
-    const u = {}; for (const n of NAMES) u[n] = gl.getUniformLocation(pr, n);
-    gl.useProgram(pr); gl.uniform1i(u.uCol, 0); gl.uniform1i(u.uGear, 1); gl.uniform1i(u.uGly, 2); gl.uniform1i(u.uShot, 3); gl.uniform1i(u.uShot2, 4);
-    return (progs[key] = { pr, u });
+    return { wait: true, pr, v, f };
   }
+  function finish(p) {
+    if (!gl.getProgramParameter(p.pr, gl.LINK_STATUS)) { console.error(gl.getShaderInfoLog(p.f) || gl.getProgramInfoLog(p.pr)); return null; }
+    const pr = p.pr, u = {}; for (const n of NAMES) u[n] = gl.getUniformLocation(pr, n);
+    gl.useProgram(pr); gl.uniform1i(u.uCol, 0); gl.uniform1i(u.uGear, 1); gl.uniform1i(u.uGly, 2); gl.uniform1i(u.uShot, 3); gl.uniform1i(u.uShot2, 4);
+    return { pr, u };
+  }
+  function prog(key) {
+    let p = progs[key];
+    if (p === undefined) p = progs[key] = begin(key);
+    if (p && p.wait) {
+      if (PSC && !gl.getProgramParameter(p.pr, PSC.COMPLETION_STATUS_KHR)) return WAIT;
+      p = progs[key] = finish(p);
+    }
+    return p;
+  }
+  // start compiling ahead, only where it does not block
+  function warm(keys) { if (PSC) for (const k of keys) if (progs[k] === undefined) progs[k] = begin(k); }
   function tex(unit, src) {
     const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -668,7 +683,7 @@ const E = (() => {
   const blank = new Uint8Array([0, 0, 0, 0]);
   for (let i = 0; i < 5; i++) { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, blank); }
   function draw(v, M, off) {
-    const p = prog(v.prog); if (!p) return false;
+    const p = prog(v.prog); if (!p) return false; if (p === WAIT) return WAIT;
     if (cv.width < v.w || cv.height < v.h) { cv.width = Math.max(cv.width, v.w); cv.height = Math.max(cv.height, v.h); }
     gl.useProgram(p.pr); gl.viewport(0, 0, v.w, v.h);
     const u = p.u, o = v.o;
@@ -681,7 +696,7 @@ const E = (() => {
     v.ctx.drawImage(cv, 0, cv.height - v.h, v.w, v.h, 0, 0, v.w, v.h);
     return true;
   }
-  return { gl, prog, tex, draw };
+  return { gl, prog, tex, draw, warm };
 })();
 if (!E) RT.classList.add('nogl');
 
@@ -718,7 +733,7 @@ class View {
     if (this.o.reveal && !this.rv && r.top < VH && r.bottom > 0 && r.left < VW && r.right > 0) { this.rv = true; this.box.classList.add('dev'); }
     if (this.prog !== 'eye') { this.spin += dt * (1 + 1.6 * this.hv) + Math.abs(vel) * .004; this.u.S = this.spin; this.u.H = this.hv; }
     else if (this.o.k > 0) this.u.H = Math.max(this.hv, this.u.G);
-    E.draw(this, [this.mx, this.my], [Math.round((this.o.full ? 0 : r.left) / P), Math.round((this.o.full ? 0 : r.top) / P)]);
+    return E.draw(this, [this.mx, this.my], [Math.round((this.o.full ? 0 : r.left) / P), Math.round((this.o.full ? 0 : r.top) / P)]);
   }
 }
 
@@ -1000,7 +1015,7 @@ function loop(now) {
       if (RM && !v.dirty) continue;
       // small 3D views run at half rate: cheaper, and the stepped motion suits the dither
       if (v.prog !== 'eye' && !v.dirty && v.hover < .5 && (frameN & 1)) { v.acc = (v.acc || 0) + dt; continue; }
-      v.render(dt + (v.acc || 0)); v.acc = 0; v.dirty = false;
+      v.dirty = v.render(dt + (v.acc || 0)) === WAIT; v.acc = 0;
     }
     for (const t of texts) t.tick(dt);
   }
@@ -1115,6 +1130,8 @@ function start() {
 }
 async function boot() {
   grid.fit(); loader.fit(); requestAnimationFrame(loop);
+  // every shader the page will need starts compiling now, while fonts and textures load
+  if (E) E.warm(['eye', ...new Set($$('[data-obj]').map(e => 'o' + e.dataset.obj))]);
   const st = { f: 0, c: 0, g: 0 };
   const setT = () => { loader.target.v = st.f * .3 + st.c * .55 + st.g * .15; };
   const fontsP = (D.fonts ? Promise.race([Promise.all([D.fonts.load('800 40px Archivo'), D.fonts.load('400 16px Archivo')]), sleep(2500)]) : Promise.resolve()).then(() => { st.f = 1; setT(); });
