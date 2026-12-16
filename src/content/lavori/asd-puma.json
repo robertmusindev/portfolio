@@ -28,7 +28,7 @@
   ],
   "seo": {
     "title": "ASD Puma, sito web per associazione sportiva | Robert Musin",
-    "description": "Il sito dell'ASD Puma: 11 pagine, calcolatore dei prezzi, prova gratuita con posti contati in tempo reale e un CMS per cambiare testi e prezzi da soli.",
+    "description": "Il sito di ASD Puma: 11 pagine, calcolatore dei prezzi, prova gratuita con posti contati in tempo reale e un CMS per cambiare testi e prezzi in autonomia.",
     "og_title": "ASD Puma",
     "og_sub": "Sito web, CMS e SEO per un'associazione sportiva dilettantistica."
   },
@@ -51,7 +51,7 @@
       },
       {
         "t": "Prova gratuita con i posti contati",
-        "d": "Si sceglie il corso, si compila il modulo e si vede subito quanti posti restano."
+        "d": "I posti si aggiornano in tempo reale: si sceglie il corso e si prenota la prova con un modulo."
       },
       {
         "t": "Calcolatore dei prezzi",
@@ -75,7 +75,7 @@
     "title": "Cosa permette di fare oggi",
     "text": [
       "Le famiglie trovano corsi e prezzi in pagine chiare, calcolano quanto spendono e prenotano la prova gratuita da sole, a qualsiasi ora.",
-      "La segreteria cambia un prezzo o una foto in autonomia, e ritrova le richieste nella Segreteria ASD Puma, il gestionale che ho costruito dietro il sito."
+      "La segreteria cambia un prezzo o una foto in autonomia e ritrova le richieste nel gestionale che ho costruito dietro il sito, la Segreteria ASD Puma."
     ]
   },
   "stack": [
@@ -89,10 +89,11 @@
   ],
   "services": [
     "siti-web",
+    "web-design",
     "seo"
   ],
   "cta": {
     "title": "Anche tu|hai dei corsi?",
-    "text": "Corsi, orari, prezzi e iscrizioni: se ti serve qualcosa di simile, raccontami come vi organizzate oggi."
+    "text": "Corsi, orari, prezzi e iscrizioni: se ti serve qualcosa di simile, raccontami come li gestisci oggi."
   }
 }

@@ -112,7 +112,7 @@ def render(tpl, path, ctx):
 # home
 person = {'@context': 'https://schema.org', '@type': 'Person', '@id': BASE + '#persona', 'name': site['name'], 'url': BASE,
           'email': 'mailto:' + site['email'], 'jobTitle': site['role'], 'sameAs': [site['github']],
-          'knowsAbout': ['Sviluppo web', 'Web design', 'SEO', 'CRM e gestionali su misura', 'Automazioni', 'WebGL']}
+          'knowsAbout': [s['name'] for s in services] + ['WebGL']}
 website = {'@context': 'https://schema.org', '@type': 'WebSite', '@id': BASE + '#sito', 'name': site['name'], 'url': BASE, 'inLanguage': 'it-IT', 'publisher': PERSON}
 pro = {'@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': BASE + '#servizi', 'name': site['name'] + ' · ' + site['role'],
        'url': BASE, 'email': site['email'], 'image': BASE + 'og/home.png', 'founder': PERSON, 'areaServed': {'@type': 'Country', 'name': 'Italia'},

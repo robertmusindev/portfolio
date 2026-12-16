@@ -13,14 +13,14 @@
   },
   "hero": {
     "h1": "Web design da provare prima del codice",
-    "lead": "Prima di scrivere una riga di codice ti preparo un prototipo: lo apri, ci clicchi sopra, mi dici cosa cambiare. Quando ti convince passo al codice, che scrivo sempre io."
+    "lead": "Prima di scrivere una riga di codice ti preparo un prototipo: lo apri, ci clicchi sopra, mi dici cosa cambiare. Quando ti convince, passo allo sviluppo: anche quello lo seguo io."
   },
   "for": {
     "title": "Quando conviene partire dal design",
     "items": [
       "Vuoi un sito che si riconosca al primo sguardo, non un modello uguale a tanti altri.",
-      "Sei un artista o un creativo e il sito deve stare all'altezza dei tuoi lavori.",
-      "Il sito deve guidare persone poco pratiche a prenotare, iscriversi o scriverti.",
+      "Sei un artista o un creativo e il sito deve essere all'altezza dei tuoi lavori.",
+      "Il sito deve guidare chi è poco pratico di internet a prenotare, iscriversi o scriverti.",
       "Preferisci vedere e provare il sito prima di investire nello sviluppo."
     ]
   },
@@ -40,7 +40,7 @@
         "d": "Colori, caratteri e stile delle immagini scelti per te e tenuti coerenti in ogni pagina, così il sito si riconosce."
       },
       {
-        "t": "Comodo da telefono",
+        "t": "Pensato per il telefono",
         "d": "Menu, pulsanti e moduli che si usano bene con un dito, perché molte visite arrivano da lì."
       },
       {
@@ -66,7 +66,7 @@
       },
       {
         "t": "Stile",
-        "d": "Scelgo colori, caratteri e immagini e te li mostro applicati a una pagina."
+        "d": "Propongo colori, caratteri e immagini e te li mostro applicati a una pagina."
       },
       {
         "t": "Prototipo",
@@ -89,7 +89,7 @@
     },
     {
       "q": "Posso vedere il sito prima che venga sviluppato?",
-      "a": "Sì, è il motivo del prototipo: lo provi, mi chiedi le modifiche e lo approvi. Cambiare un'idea a questo punto è molto più semplice che cambiarla nel codice."
+      "a": "Sì, è lo scopo del prototipo: lo provi, mi chiedi le modifiche e lo approvi. Cambiare idea a questo punto è molto più semplice che farlo a codice scritto."
     },
     {
       "q": "Parti da un modello già pronto?",
@@ -97,11 +97,11 @@
     },
     {
       "q": "Ti occupi anche dell'identità visiva?",
-      "a": "Sì, per tutto quello che riguarda il sito: colori, caratteri, stile delle immagini e piccoli elementi propri, come i cursori personalizzati del portfolio di KLEN. Se hai già colori e logo, parto da quelli."
+      "a": "Sì, per tutto quello che riguarda il sito: colori, caratteri, stile delle immagini e piccoli elementi propri, come i cursori personalizzati del portfolio di Klen. Se hai già colori e logo, parto da quelli."
     },
     {
       "q": "Il design tiene conto di Google?",
-      "a": "Sì. Titoli in ordine, testi leggibili e pagine leggere aiutano sia chi legge sia Google, quindi li imposto già nel prototipo."
+      "a": "Sì. Titoli in ordine, testi leggibili e pagine leggere aiutano sia chi legge sia Google: per questo ci penso già dal prototipo."
     }
   ],
   "cta": {

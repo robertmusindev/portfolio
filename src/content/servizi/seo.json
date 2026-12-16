@@ -13,7 +13,7 @@
   },
   "hero": {
     "h1": "SEO per farti trovare su Google",
-    "lead": "Nessuno può garantirti il primo posto su Google, e diffida di chi lo fa. Io posso darti un sito che Google legge senza fatica, con testi che rispondono alle domande dei tuoi clienti."
+    "lead": "Nessuno può garantirti il primo posto su Google, e diffida di chi te lo promette. Io posso darti un sito che Google legge senza fatica, con testi che rispondono alle domande dei tuoi clienti."
   },
   "for": {
     "title": "Ti serve se",
@@ -21,7 +21,7 @@
       "Stai per fare un sito nuovo e vuoi che nasca pronto per Google, invece di sistemarlo dopo.",
       "Lavori in un settore in cui i clienti cercano su Google prima di scegliere a chi rivolgersi.",
       "Hai un'attività legata a una zona e vuoi che Google capisca dove e per chi lavori.",
-      "Vuoi cambiare da solo titoli e descrizioni per Google, come fa la segreteria di ASD Puma dal CMS."
+      "Vuoi cambiare da solo titoli e descrizioni per Google, come può fare la segreteria di ASD Puma dal CMS."
     ]
   },
   "includes": {
@@ -37,15 +37,15 @@
       },
       {
         "t": "Sitemap e dati strutturati",
-        "d": "L'elenco delle pagine da dare a Google e le informazioni in un formato che legge con facilità: chi sei, cosa offri, come contattarti."
+        "d": "L'elenco di tutte le pagine e le informazioni chiave (chi sei, cosa offri, come contattarti) in un formato pensato per Google."
       },
       {
         "t": "Pagine leggere",
-        "d": "Codice essenziale e immagini in formati leggeri come WebP e AVIF, perché un sito lento perde visite e Google lo nota."
+        "d": "Codice essenziale e immagini in formati moderni come WebP e AVIF, perché un sito lento perde visite e Google lo nota."
       },
       {
         "t": "Testi utili ai clienti",
-        "d": "Contenuti che spiegano quello che i clienti vogliono sapere, con le loro parole, invece di ripetere parole chiave."
+        "d": "Contenuti che rispondono a quello che i clienti vogliono sapere, scritti come parlano loro, invece di ripetere parole chiave."
       },
       {
         "t": "Anteprime per i social",
@@ -74,7 +74,7 @@
       },
       {
         "t": "Verifica",
-        "d": "Collego Google Search Console e controllo che le pagine vengano lette bene."
+        "d": "Con Search Console, lo strumento gratuito di Google, controllo che ogni pagina venga letta."
       }
     ]
   },
@@ -89,7 +89,7 @@
     },
     {
       "q": "Quanto tempo serve per vedere i risultati?",
-      "a": "Dipende da quanto è affollato il tuo settore, da com'è il sito oggi e dai contenuti. Google deve prima scoprire e leggere le pagine: i tempi non si possono promettere, ma i progressi si possono seguire in Search Console."
+      "a": "Dipende da quanta concorrenza c'è nel tuo settore, da com'è il sito oggi e dai contenuti. Google deve prima scoprire e leggere le pagine: i tempi non si possono promettere, ma i progressi si seguono in Search Console."
     },
     {
       "q": "Che differenza c'è tra SEO tecnica e contenuti?",
@@ -97,15 +97,15 @@
     },
     {
       "q": "Un sito fatto in React si trova su Google?",
-      "a": "Sì, se è costruito pensandoci. Per ASD Puma, quando il sito viene pubblicato, si generano un file HTML per pagina con titolo e descrizione già dentro, più la sitemap. Per KLEN le pagine vengono preparate in anticipo, già complete."
+      "a": "Sì, se è costruito pensandoci. Per ASD Puma, quando il sito viene pubblicato, si generano un file HTML per pagina con titolo e descrizione già dentro, più la sitemap. Per KLEN Projects le pagine vengono preparate in anticipo, già complete."
     },
     {
       "q": "Per un'attività locale serve la SEO?",
-      "a": "Sì: chi cerca un servizio spesso aggiunge la città alla ricerca. Pagine chiare e informazioni coerenti ovunque compari aiutano Google a capire dove e per chi lavori."
+      "a": "Sì: chi cerca un servizio spesso aggiunge la città alla ricerca. Pagine chiare e informazioni coerenti ovunque compari online aiutano Google a capire in che zona lavori."
     },
     {
       "q": "Mi serve un blog?",
-      "a": "Non sempre. Serve se i tuoi clienti fanno domande ricorrenti a cui vale la pena rispondere con una pagina. Altrimenti bastano pagine servizio fatte bene, una per ogni cosa che offri."
+      "a": "Non sempre. Serve se i tuoi clienti fanno domande ricorrenti a cui vale la pena rispondere con una pagina. Altrimenti bastano pagine dei servizi fatte bene, una per ogni cosa che offri."
     }
   ],
   "cta": {

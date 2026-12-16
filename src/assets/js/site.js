@@ -19,8 +19,8 @@ const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 if (FINE) RT.classList.add('fine');
 RT.style.setProperty('--px', P + 'px');
 
-const mouse = { x: VW * .5, y: VH * .42, moved: true };
-addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; if (e.pointerType === 'mouse') RT.classList.add('moved'); }, { passive: true });
+const mouse = { x: VW * .5, y: VH * .42, moved: true, t: 0 };
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; mouse.t = T; if (e.pointerType === 'mouse') RT.classList.add('moved'); }, { passive: true });
 
 /* ---------------- dot grid (fixed, reacts to the cursor) ---------------- */
 const grid = (() => {
@@ -705,14 +705,16 @@ class View {
     const F = this.o.focus;
     const cx = F ? F[0] : this.o.full ? VW / 2 : r.left + r.width / 2, cy = F ? F[1] : this.o.full ? VH / 2 : r.top + r.height / 2;
     const sx = F ? F[2] : this.o.full ? VW / 2 : Math.max(r.width, 260) * .5, sy = F ? F[3] : this.o.full ? VH / 2 : Math.max(r.height, 260) * .5;
-    const tx = clamp((mouse.x - cx) / sx, -1, 1), ty = clamp(-(mouse.y - cy) / sy, -1, 1);
+    let tx = clamp((mouse.x - cx) / sx, -1, 1), ty = clamp(-(mouse.y - cy) / sy, -1, 1);
+    // the lost eye on the 404 looks around on its own while nobody moves the mouse
+    if (this.o.search && T - mouse.t > 1.6) { const q = Math.floor(T / 1.4); tx = [-.8, .7, 0, .5, -.4][q % 5]; ty = [.1, -.2, .3, .4, -.3][q % 5]; }
     const k = 1 - Math.exp(-dt * 5);
     this.mx += (tx - this.mx) * k; this.my += (ty - this.my) * k;
     this.hv += (this.hover - this.hv) * (1 - Math.exp(-dt * 6));
     // prints come out of the printer the first time they scroll into view
     if (this.o.reveal) { if (RM) this.u.I = 1; else if (this.u.I < 1 && (this.rv || (r.top < VH * .82 && r.left < VW * .86))) { this.rv = true; this.u.I = Math.min(1, this.u.I + dt / 1.15); this.dirty = true; } }
     if (this.prog !== 'eye') { this.spin += dt * (1 + 1.6 * this.hv) + Math.abs(vel) * .004; this.u.S = this.spin; this.u.H = this.hv; }
-    else if (this.o.k > 0) this.u.H = this.hv;
+    else if (this.o.k > 0) this.u.H = Math.max(this.hv, this.u.G);
     E.draw(this, [this.mx, this.my], [Math.round((this.o.full ? 0 : r.left) / P), Math.round((this.o.full ? 0 : r.top) / P)]);
   }
 }
@@ -872,7 +874,7 @@ const stepsEl = $('#steps'), fuse = $('#fuse'), stepLis = $$('#steps li');
 const mq = $('#mq');
 const wprog = $('#wprog'), wmarks = $$('.wmarks i'); let wprogW = 0;
 const floaters = [];
-let svcTexts = [], logoT = null, mqX = 0, mqDir = 1;
+let svcTexts = [], logoT = null, mqX = 0, mqDir = 1, eyeMini = null;
 const lenis = (!RM && window.Lenis) ? new window.Lenis({ lerp: .09, smoothWheel: true, wheelMultiplier: .95 }) : null;
 const hold = !!$('#loader') && !RT.classList.contains('seen');
 if (hold) { if (lenis) lenis.stop(); else RT.style.overflow = 'hidden'; }
@@ -939,6 +941,7 @@ function update(dt) {
     }
     stageView.u.G *= Math.exp(-dt * 4);
   }
+  if (eyeMini && eyeMini.u.G > .01) { eyeMini.u.G *= Math.exp(-dt * 3); eyeMini.dirty = true; }
   // works: vertical scroll becomes horizontal travel
   if (worksMax) {
     const r = worksSec.getBoundingClientRect(); const p = clamp(-r.top / Math.max(1, r.height - VH), 0, 1);
@@ -1086,7 +1089,8 @@ function build() {
   $$('.fl').forEach((box, i) => { const v = new View(box, 'o' + box.dataset.obj, { k: +(box.dataset.k || 0), x: +(box.dataset.x || 1.02), hoverable: false }); floaters.push({ box, sp: +box.dataset.sp, v, i, t: 0, on: false }); });
   $$('.work-art, .w-print').forEach(box => viewFor(box));
   $$('.p-hero-art, .about-art, .strip-o').forEach(box => viewFor(box, { bg: 0 }));
-  ['#eye-mini', '#nf-eye'].forEach(id => { const el = $(id); if (el) new View(el, 'eye', { k: 1, seed: .71 }); });
+  const em = $('#eye-mini'); if (em) eyeMini = new View(em, 'eye', { k: 1, seed: .71 });
+  const nf = $('#nf-eye'); if (nf) new View(nf, 'eye', { k: 1, seed: .71, search: true });
   layoutWorks();
   ready = true;
 }
@@ -1182,7 +1186,7 @@ const copyBtn = $('#copy');
 if (copyBtn) {
   const label = copyBtn.textContent;
   copyBtn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(MAIL); copyBtn.textContent = copyBtn.dataset.done || 'Indirizzo copiato'; }
+    try { await navigator.clipboard.writeText(MAIL); copyBtn.textContent = copyBtn.dataset.done || 'Indirizzo copiato'; if (eyeMini && !RM) { eyeMini.u.G = 1; eyeMini.u.H = 1; eyeMini.dirty = true; } }
     catch (e) { copyBtn.textContent = 'Copia non riuscita: seleziona il testo'; }
     setTimeout(() => { copyBtn.textContent = label; }, 2400);
   });

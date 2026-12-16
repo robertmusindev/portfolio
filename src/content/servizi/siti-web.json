@@ -13,7 +13,7 @@
   },
   "hero": {
     "h1": "Siti web e web app su misura",
-    "lead": "Un sito deve fare qualcosa per te: farti trovare, raccogliere richieste, far prenotare una prova. Lo scrivo partendo da lì, con il codice che serve e niente di più, e lo metto online su Cloudflare."
+    "lead": "Un sito deve fare qualcosa per te: farti trovare, raccogliere richieste, ricevere prenotazioni. Lo scrivo partendo da lì, con il codice che serve e niente di più, e lo metto online su Cloudflare."
   },
   "for": {
     "title": "A chi serve un sito su misura",
@@ -29,11 +29,11 @@
     "items": [
       {
         "t": "Codice scritto per te",
-        "d": "Niente tema da adattare: solo le pagine e le funzioni che servono, quindi il sito resta leggero e si apre in fretta."
+        "d": "Niente modello già pronto da adattare: solo le pagine e le funzioni che servono, quindi il sito resta leggero e si apre in fretta."
       },
       {
         "t": "Contenuti che cambi tu",
-        "d": "Collego un CMS, cioè un pannello per i contenuti, come Sanity: testi, foto e prezzi si aggiornano senza toccare il codice."
+        "d": "Collego un CMS come Sanity, cioè un pannello per i contenuti: testi, foto e prezzi si aggiornano senza toccare il codice."
       },
       {
         "t": "Moduli, prenotazioni, calcolatori",
@@ -41,7 +41,7 @@
       },
       {
         "t": "Email che partono dal server",
-        "d": "L'indirizzo che riceve i moduli non compare mai nel codice della pagina, così nessuno può copiarlo per mandarti spam."
+        "d": "L'indirizzo che riceve i moduli non compare mai nel codice della pagina, così nessuno può prenderlo da lì per mandarti spam."
       },
       {
         "t": "Online su Cloudflare",
@@ -49,7 +49,7 @@
       },
       {
         "t": "Pronto per Google",
-        "d": "Ogni pagina nasce con indirizzo, titolo e descrizione propri, più una sitemap che aiuta Google a trovarle tutte."
+        "d": "Ogni pagina nasce con indirizzo, titolo e descrizione propri, più una sitemap, l'elenco delle pagine, che aiuta Google a trovarle tutte."
       }
     ]
   },
@@ -70,7 +70,7 @@
       },
       {
         "t": "Sviluppo",
-        "d": "Scrivo il sito e ti mando un'anteprima da provare sul telefono."
+        "d": "Scrivo il codice e ti mando un'anteprima da provare, anche sul telefono."
       },
       {
         "t": "Online",
@@ -89,7 +89,7 @@
     },
     {
       "q": "Quanto tempo ci vuole?",
-      "a": "Dipende da quante pagine e funzioni ha il sito e da quando sono pronti testi e foto, che spesso decidono il calendario. Le date le fissiamo insieme prima di partire."
+      "a": "Varia con il numero di pagine e di funzioni, ma spesso il calendario lo decidono testi e foto: finché non sono pronti, il sito non va online. Le date le fissiamo insieme prima di partire."
     },
     {
       "q": "Usi WordPress?",
@@ -104,7 +104,7 @@
       "a": "Un sito presenta e informa. Una web app lavora con i dati: prenotazioni, calcoli, archivi. Spesso stanno insieme, come il sito di ASD Puma e il gestionale che ne riceve le richieste."
     },
     {
-      "q": "Il sito funziona bene dal telefono?",
+      "q": "Il sito funziona bene sul telefono?",
       "a": "Sì. Prima della messa online lo provo su telefono, tablet e computer, e lo sistemo finché non si legge e si usa bene su tutti."
     }
   ],

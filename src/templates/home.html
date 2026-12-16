@@ -51,7 +51,7 @@
           <p class="kind">{{ w.kind }}</p>
           <p class="work-sum">{{ w.summary }}</p>
           <p class="work-links">
-            {% if w.page is not defined or w.page %}<a class="tlink" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr"> di {{ w.name }}</span></a>{% endif %}
+            {% if w.page is not defined or w.page %}<a class="tlink" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr">: {{ w.name }}</span></a>{% endif %}
             {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or 'Visita il sito' }}<span class="sr"> di {{ w.name }}, si apre in una nuova scheda</span></a>{% endif %}
           </p>
         </div>
@@ -72,7 +72,7 @@
         <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
         {{ ph('h3', s.name) }}
         <p>{{ s.short }}</p>
-        <a class="tlink" href="{{ link('servizi/' ~ s.slug ~ '/') }}">Scopri il servizio<span class="sr">: {{ s.name }}</span></a>
+        <a class="tlink" href="{{ link('servizi/' ~ s.slug ~ '/') }}">Vedi il servizio<span class="sr">: {{ s.name }}</span></a>
       </li>
       {% endfor %}
     </ul>

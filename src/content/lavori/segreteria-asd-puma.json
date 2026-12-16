@@ -16,12 +16,12 @@
       "src": "assets/img/lavori/segreteria-asd-puma",
       "w": 1920,
       "h": 1080,
-      "alt": "Segreteria di ASD Puma: l'elenco delle iscrizioni con corso, turno e stato e, a destra, la scheda di una famiglia con chiamata, email e pagamento. I dati personali sono sfocati."
+      "alt": "Segreteria ASD Puma: l'elenco delle iscrizioni con corso, turno e stato e, a destra, la scheda di una famiglia con chiamata, email e pagamento. I dati personali sono sfocati."
     }
   ],
   "seo": {
     "title": "Segreteria ASD Puma, gestionale per associazione sportiva",
-    "description": "Il gestionale dietro il sito dell'ASD Puma: prove gratuite, richieste e iscrizioni in un posto solo, famiglie riconosciute ed email con l'importo pronto.",
+    "description": "Il gestionale dietro il sito di ASD Puma: prove gratuite, richieste e iscrizioni in un posto solo, famiglie riconosciute ed email con l'importo pronto.",
     "og_title": "Segreteria|ASD Puma",
     "og_sub": "Il gestionale dietro il sito: prove, richieste e iscrizioni in un posto solo."
   },
@@ -31,7 +31,7 @@
   "context": {
     "title": "Dietro il sito, la segreteria",
     "text": [
-      "Un sito che funziona produce richieste: prove gratuite, domande dal modulo contatti, iscrizioni al campus, richieste dal calcolatore dei prezzi. Se finiscono tutte in una casella email, seguirle diventa un lavoro a parte.",
+      "Un sito che funziona porta richieste: prove gratuite, domande dal modulo contatti, iscrizioni al campus, richieste dal calcolatore dei prezzi. Se finiscono tutte in una casella email, seguirle diventa un lavoro a parte.",
       "Per ASD Puma ho costruito un gestionale su misura, collegato al sito, che le riceve tutte e tiene insieme quelle della stessa famiglia."
     ]
   },
@@ -40,7 +40,7 @@
     "items": [
       {
         "t": "Tutte le richieste in un posto",
-        "d": "Ogni richiesta che parte dal sito entra nel gestionale con corso, turno e stato, pronta da seguire."
+        "d": "Ogni richiesta che parte dal sito entra nel gestionale con il suo stato, pronta da seguire."
       },
       {
         "t": "Una famiglia, una scheda",
@@ -60,14 +60,14 @@
       },
       {
         "t": "Niente da installare",
-        "d": "Gira su Cloudflare Pages Functions con un database D1: si apre dal browser, senza programmi da installare né server da mantenere."
+        "d": "Funziona su Cloudflare Pages Functions con un database D1: si apre dal browser, senza programmi da installare né server da mantenere."
       }
     ]
   },
   "result": {
     "title": "Cosa permette di fare oggi",
     "text": [
-      "La segreteria apre una pagina sola e vede chi ha chiesto una prova, chi si è iscritto e a che punto è ogni richiesta. Ogni famiglia ha la sua scheda e, quando serve, l'email per il pagamento è già pronta.",
+      "La segreteria apre il gestionale e vede in un posto solo chi ha chiesto una prova, chi si è iscritto e a che punto è ogni richiesta. Ogni famiglia ha la sua scheda e, quando serve, l'email per il pagamento è già pronta.",
       "Insieme al sito forma un unico sistema: le famiglie prenotano e chiedono online, la segreteria trova tutto già in ordine."
     ]
   },

@@ -1,11 +1,11 @@
 {
-  "slug": "questo-sito",
+  "slug": "portfolio-webgl",
   "order": 5,
-  "name": "Questo sito",
+  "name": "Il mio portfolio",
   "kind": "Portfolio personale e motore grafico",
   "link": "https://github.com/robertmusindev/portfolio",
   "link_label": "Vedi il codice su GitHub",
-  "summary": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche. L'occhio, gli oggetti 3D e le stampe vengono ridisegnati a retino in tempo reale mentre scorri, in cinque toni di grigio.",
+  "summary": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche. L'occhio, gli oggetti 3D e la carta del collage vengono ridisegnati a retino in tempo reale mentre scorri, in cinque toni di grigio.",
   "card": {
     "view": "obj",
     "obj": 9,
@@ -14,26 +14,26 @@
   },
   "images": [
     {
-      "src": "assets/img/lavori/questo-sito-home",
+      "src": "assets/img/lavori/portfolio-webgl-home",
       "w": 1600,
       "h": 900,
-      "alt": "La prima schermata di questo sito: il nome Robert Musin in pixel, l'offerta, i pulsanti e l'occhio a retino dentro una stampa strappata"
+      "alt": "La prima schermata di questo sito: il nome Robert Musin in pixel, la presentazione, i pulsanti e l'occhio a retino dentro una stampa strappata"
     },
     {
-      "src": "assets/img/lavori/questo-sito-servizi",
+      "src": "assets/img/lavori/portfolio-webgl-servizi",
       "w": 1600,
       "h": 900,
       "alt": "La sezione dei servizi: una lente d'ingrandimento 3D a retino accanto all'elenco, con il servizio attivo in evidenza"
     }
   ],
   "seo": {
-    "title": "Questo sito: un motore di dithering in WebGL | Robert Musin",
-    "description": "Come è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e leggibili da Google.",
-    "og_title": "Questo sito",
+    "title": "Portfolio in WebGL con dithering | Robert Musin",
+    "description": "Com'è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e pronte per Google.",
+    "og_title": "Il mio|portfolio",
     "og_sub": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche."
   },
   "hero": {
-    "lead": "Il mio portfolio è anche un progetto tecnico: ogni immagine che vedi viene calcolata dal browser in tempo reale e ridotta a cinque toni di grigio con un retino, come una stampa di una volta."
+    "lead": "Il mio portfolio è anche un progetto tecnico: tutta la grafica viene calcolata dal browser in tempo reale e ridotta a cinque toni di grigio con un retino, come nelle vecchie stampe. Restano a colori solo gli screenshot dei lavori."
   },
   "context": {
     "title": "L'idea",
@@ -47,7 +47,7 @@
     "items": [
       {
         "t": "Un retino scritto a mano",
-        "d": "Uno shader GLSL riduce ogni immagine a cinque toni con una matrice di Bayer 4x4, la stessa tecnica delle vecchie stampanti."
+        "d": "Uno shader GLSL riduce ogni scena a cinque toni con una matrice di Bayer 4×4, la stessa tecnica delle vecchie stampanti."
       },
       {
         "t": "Oggetti 3D senza modelli",
@@ -67,14 +67,14 @@
       },
       {
         "t": "Rispetto per chi preferisce meno movimento",
-        "d": "Con l'opzione \"riduci movimento\" del sistema, le animazioni si fermano e tutto il contenuto è subito visibile."
+        "d": "Con l'opzione «riduci movimento» del sistema, le animazioni si fermano e tutto il contenuto è subito visibile."
       }
     ]
   },
   "result": {
     "title": "Cosa ne è uscito",
     "text": [
-      "Un portfolio che si ricorda e che si legge bene: accessibilità, buone pratiche e SEO risultano complete nei controlli automatici di Lighthouse. Il codice è pubblico su GitHub, così chi vuole può vedere come è fatto."
+      "Un portfolio che resta in mente e si legge bene: accessibilità, buone pratiche e SEO ottengono il punteggio pieno nei controlli automatici di Lighthouse. Il codice è pubblico su GitHub, così chi vuole può vedere com'è fatto."
     ]
   },
   "stack": [
@@ -87,5 +87,6 @@
     "web-design",
     "siti-web",
     "seo"
-  ]
+  ],
+  "personal": true
 }

@@ -20,7 +20,7 @@
     "items": [
       "Passi parte della giornata a copiare dati da un programma all'altro.",
       "Rispondi spesso alle stesse domande, sempre con le stesse parole.",
-      "Calcoli a mano importi, scadenze o riepiloghi che seguono sempre le stesse regole.",
+      "Calcoli a mano importi, scadenze o riepiloghi che seguono regole fisse.",
       "Vuoi sapere subito quando succede qualcosa: una nuova richiesta, un posto libero, un segnale sul grafico."
     ]
   },
@@ -29,11 +29,11 @@
     "items": [
       {
         "t": "Email già pronte",
-        "d": "Conferme e riepiloghi che si compilano da soli: nella Segreteria di ASD Puma l'email riporta già l'importo da pagare, calcolato in automatico."
+        "d": "Conferme e riepiloghi che si compilano da soli: nella Segreteria ASD Puma l'email riporta già l'importo da pagare, calcolato in automatico."
       },
       {
         "t": "Notifiche e report",
-        "d": "Un avviso quando arriva una richiesta, un riepilogo a fine settimana: le informazioni arrivano a te, invece di doverle cercare."
+        "d": "Un avviso quando arriva una richiesta, un riepilogo a fine settimana: sono le informazioni a raggiungere te, non il contrario."
       },
       {
         "t": "Bot per le risposte",
@@ -62,11 +62,11 @@
       },
       {
         "t": "Regole",
-        "d": "Separiamo ciò che segue sempre le stesse regole da ciò che richiede te."
+        "d": "Separiamo i passaggi sempre uguali da quelli che richiedono una tua decisione."
       },
       {
         "t": "Costruzione",
-        "d": "Preparo il flusso e lo provo con casi veri prima di accenderlo."
+        "d": "Preparo l'automazione e la provo con casi veri prima di attivarla."
       },
       {
         "t": "Controllo",
@@ -81,11 +81,11 @@
   "faq": [
     {
       "q": "Quali compiti si possono automatizzare?",
-      "a": "Quelli ripetitivi che seguono sempre le stesse regole: notifiche, report, email di conferma, risposte alle domande frequenti. Se per farlo devi decidere caso per caso, di solito conviene che resti nelle tue mani."
+      "a": "Quelli ripetitivi che seguono sempre le stesse regole: notifiche, report, email di conferma, risposte alle domande frequenti. Se un compito richiede decisioni caso per caso, di solito conviene che resti nelle tue mani."
     },
     {
       "q": "Devo cambiare i programmi che uso?",
-      "a": "Non per forza. Se i programmi che usi permettono di scambiare dati, li faccio parlare tra loro. Se non lo permettono, ti dico chiaramente quali alternative ci sono."
+      "a": "Non per forza. Se i tuoi programmi permettono di scambiare dati, li faccio parlare tra loro. Se non lo permettono, ti dico chiaramente quali alternative ci sono."
     },
     {
       "q": "Un bot può rispondere ai clienti al posto mio?",
@@ -97,11 +97,11 @@
     },
     {
       "q": "Quanto costa un'automazione?",
-      "a": "Dipende da quanti passaggi ha, quanti strumenti collega e quanto spesso deve girare. Prima guardiamo insieme il flusso, poi ti preparo un preventivo."
+      "a": "Dipende da quanti passaggi ha, quanti strumenti collega e quanto spesso deve partire. Prima guardiamo insieme il compito da automatizzare, poi ti preparo un preventivo."
     },
     {
       "q": "Cosa succede se un'automazione sbaglia?",
-      "a": "Può succedere, come a una persona. Per questo la costruisco in modo che un errore si veda subito invece di passare inosservato, così si corregge in fretta."
+      "a": "Capita, come a una persona. Per questo la costruisco in modo che un errore si veda subito invece di passare inosservato, così si corregge in fretta."
     }
   ],
   "cta": {

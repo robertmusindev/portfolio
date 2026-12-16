@@ -18,5 +18,6 @@
     "description": "Indicatore buy/sell per le meme coin di pump.fun: disegna i segnali di acquisto e vendita come frecce sul grafico. Strumento di analisi, non un consiglio.",
     "og_title": "OnlyScans|Indicator",
     "og_sub": "Segnali buy/sell come frecce sul grafico delle meme coin di pump.fun."
-  }
+  },
+  "personal": true
 }

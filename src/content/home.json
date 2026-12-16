@@ -18,7 +18,7 @@
   },
   "services": {
     "title": "Cosa faccio",
-    "intro": "Spesso lavorano insieme, come per ASD Puma: il sito raccoglie le richieste, il gestionale le mette in ordine, un'automazione prepara le email."
+    "intro": "Cinque servizi che spesso lavorano insieme. Per ASD Puma, per esempio, il sito raccoglie le richieste, il gestionale le mette in ordine e un'automazione prepara le email."
   },
   "band": [
     "Siti web",
@@ -33,7 +33,7 @@
     "steps": [
       {
         "title": "Ascolto",
-        "text": "Mi racconti l'attività, chi userà il progetto e cosa deve ottenere."
+        "text": "Mi racconti la tua attività, a chi si rivolge il progetto e cosa deve ottenere."
       },
       {
         "title": "Progetto",
@@ -58,7 +58,7 @@
     "paragraphs": [
       "Sono Robert Musin, web developer e designer. Mi piace costruire strumenti da usare tutti i giorni: un sito che raccoglie richieste, un gestionale che toglie lavoro alla segreteria, un'automazione che fa da sola i compiti ripetitivi.",
       "Lavoro da solo. La persona che ti risponde è la stessa che disegna le schermate e scrive il codice, quindi niente si perde tra un passaggio e l'altro.",
-      "Per sviluppare uso anche strumenti di intelligenza artificiale, come Claude Code: mi fanno andare più veloce sulle parti ripetitive. Le scelte e il controllo finale restano miei."
+      "Per sviluppare uso anche strumenti di intelligenza artificiale, come Claude Code: mi fanno lavorare più in fretta sulle parti ripetitive. Le scelte e il controllo finale restano miei."
     ],
     "stack_title": "Strumenti che uso",
     "stack": [
@@ -80,7 +80,7 @@
     "items": [
       {
         "q": "Per chi lavori?",
-        "a": "Per attività, aziende, associazioni, professionisti e creativi. Il punto di partenza è sempre lo stesso: uno strumento fatto sul tuo modo di lavorare, non un modello uguale per tutti."
+        "a": "Per attività, aziende, associazioni, professionisti e creativi. Il punto di partenza è sempre lo stesso: come lavori tu, non un modello uguale per tutti."
       },
       {
         "q": "Quanto costa un progetto e quanto tempo ci vuole?",
@@ -88,7 +88,7 @@
       },
       {
         "q": "Come si comincia?",
-        "a": "Scrivimi a info@robertmusin.dev: cosa fai, cosa ti serve e per quando. Se hai testi, foto o siti che ti piacciono, allegali: mi aiutano a capire da dove partire."
+        "a": "Scrivimi a info@robertmusin.dev: cosa fai, cosa ti serve e per quando. Se hai testi, foto o link a siti che ti piacciono, mandameli: mi aiutano a capire da dove partire."
       },
       {
         "q": "Posso affidarti solo una parte del lavoro?",

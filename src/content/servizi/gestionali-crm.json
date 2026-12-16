@@ -29,11 +29,11 @@
     "items": [
       {
         "t": "Tutto in un posto",
-        "d": "Clienti, richieste, ordini, iscrizioni e appuntamenti nello stesso gestionale, invece che sparsi tra email, fogli e quaderni."
+        "d": "Clienti, richieste, ordini e appuntamenti in un solo gestionale, invece che sparsi tra email e fogli. Se ruota intorno ai clienti, si chiama CRM."
       },
       {
-        "t": "I tuoi campi e passaggi",
-        "d": "Le informazioni che registri davvero e gli stati che segui, come «da richiamare», «confermato» o «pagato»."
+        "t": "Dati e fasi su misura",
+        "d": "Le informazioni che registri davvero e le fasi che segui, come «da richiamare», «confermato» o «pagato»."
       },
       {
         "t": "Collegato al sito",
@@ -62,7 +62,7 @@
       },
       {
         "t": "Disegno",
-        "d": "Decidiamo insieme quali dati servono, quali stati e chi vede cosa."
+        "d": "Decidiamo insieme quali dati servono, quali fasi e chi vede cosa."
       },
       {
         "t": "Costruisco",
@@ -73,7 +73,7 @@
         "d": "Porto dentro i dati che hai già, dove è possibile."
       },
       {
-        "t": "Primo uso",
+        "t": "Accompagno",
         "d": "Ti mostro come funziona e lo correggiamo dove il lavoro vero lo chiede."
       }
     ]
@@ -93,11 +93,11 @@
     },
     {
       "q": "Chi può vedere i dati?",
-      "a": "Solo le persone autorizzate, e chi vede cosa lo decidiamo insieme. La Segreteria di ASD Puma, per esempio, è protetta da Cloudflare Access."
+      "a": "Solo le persone autorizzate, e chi vede cosa lo decidiamo insieme. La Segreteria ASD Puma, per esempio, è protetta da Cloudflare Access."
     },
     {
       "q": "Si può collegare al sito?",
-      "a": "Sì. Nella Segreteria di ASD Puma tutto quello che le famiglie mandano dal sito, dalle prove gratuite alle iscrizioni, finisce nello stesso elenco. E la stessa famiglia viene riconosciuta dal telefono o dall'email."
+      "a": "Sì. Nella Segreteria ASD Puma tutto quello che le famiglie mandano dal sito, dalle prove gratuite alle iscrizioni, finisce nello stesso elenco. E la stessa famiglia viene riconosciuta dal telefono o dall'email."
     },
     {
       "q": "Devo installare qualcosa?",

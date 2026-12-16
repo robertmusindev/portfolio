@@ -18,7 +18,7 @@
 </section>
 
 <dl class="w-meta">
-  {% if svc %}<div><dt>Servizi</dt><dd>{% for s in svc %}<a href="{{ link('servizi/' ~ s.slug ~ '/') }}">{{ s.name }}</a>{% endfor %}</dd></div>{% endif %}
+  {% if svc %}<div><dt>Servizi</dt><dd>{% for s in svc %}<a href="{{ link('servizi/' ~ s.slug ~ '/') }}">{{ s.name }}</a>{% if not loop.last %}<span class="sr">, </span>{% endif %}{% endfor %}</dd></div>{% endif %}
   <div><dt>Strumenti</dt><dd>{{ w.stack | join(', ') }}</dd></div>
   {% if w.link %}<div><dt>{{ 'Codice' if 'github.com' in w.link else 'Online su' }}</dt><dd><a href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link | replace('https://', '') | replace('github.com/', 'GitHub: ') }}<span class="sr">, si apre in una nuova scheda</span></a></dd></div>{% endif %}
 </dl>

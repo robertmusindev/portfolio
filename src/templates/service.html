@@ -47,7 +47,7 @@
       {{ work_art(w, img) }}
       {{ ph('h3', w.name) }}
       <p class="kind">{{ w.kind }}</p>
-      <p><a class="tlink" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr"> di {{ w.name }}</span></a></p>
+      <p><a class="tlink" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr">: {{ w.name }}</span></a></p>
     </article>
     {% endfor %}
   </div>
