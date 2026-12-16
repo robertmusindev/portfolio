@@ -6,7 +6,7 @@
 </nav>
 <section class="p-hero" aria-labelledby="p-h">
   <div class="p-hero-txt">
-    {{ ph('h1', s.hero.h1, 'p-h') }}
+    <h1 class="w-h1" id="p-h">{{ ph('span', s.hero.h1) }}{% if s.hero.h1_sub %}<span class="sr">: </span><span class="w-h1-sub">{{ s.hero.h1_sub }}</span>{% endif %}</h1>
     <p class="lead">{{ s.hero.lead }}</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#contatti">Scrivimi</a>

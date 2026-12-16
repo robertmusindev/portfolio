@@ -9,7 +9,9 @@
 
 {% macro work_art(w, img, lazy=True) -%}
 {% set c = w.card %}
-{% if c.view == 'eye' %}
+{% if c.view == 'paper' %}
+<div class="work-art" data-paper="1" data-seed="{{ c.seed }}" data-ar1="{{ (w.images[0].w / w.images[0].h) | round(4) }}">{{ shot(w.images[0], img, lazy=lazy, high=not lazy, alt=lazy) }}<canvas class="pix" aria-hidden="true"></canvas></div>
+{% elif c.view == 'eye' %}
 <div class="work-art" data-eye="{{ c.k }}" data-seed="{{ c.seed }}" data-ar1="{{ (w.images[0].w / w.images[0].h) | round(4) }}" data-ar2="{{ (w.images[1].w / w.images[1].h) | round(4) }}">{{ shot(w.images[0], img, lazy=lazy, high=not lazy, alt=lazy) }}{{ shot(w.images[1], img, 'shot shot2', lazy=lazy, alt=lazy) }}<canvas class="pix" aria-hidden="true"></canvas></div>
 {% elif c.view == 'print' %}
 <div class="work-art" data-obj="{{ c.obj }}" data-seed="{{ c.seed }}" data-print="1" data-ar1="{{ (w.images[0].w / w.images[0].h) | round(4) }}"{% if w.images | length > 1 and c.pair %} data-ar2="{{ (w.images[1].w / w.images[1].h) | round(4) }}"{% endif %}>{{ shot(w.images[0], img, lazy=lazy, high=not lazy, alt=lazy) }}{% if w.images | length > 1 and c.pair %}{{ shot(w.images[1], img, 'shot shot2', lazy=lazy, alt=lazy) }}{% endif %}<canvas class="pix" aria-hidden="true"></canvas></div>

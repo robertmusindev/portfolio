@@ -43,17 +43,20 @@
     </div>
     <div class="works-track" id="track">
       {% for w in works %}
-      {% if w.personal and (loop.first or not loop.previtem.personal) %}<p class="works-split">Progetti personali</p>{% endif %}
-      <article class="work{{ ' work-p' if w.personal }}">
-        {{ work_art(w, img) }}
+      {% set note = (w.page is defined and not w.page) and not w.images %}
+      <article class="work{{ ' work-p' if w.personal }}{{ ' work-note' if note }}">
+        {% if w.personal and (loop.first or not loop.previtem.personal) %}<p class="works-split">Progetti personali</p>{% endif %}
+        {% if not note %}{{ work_art(w, img) }}{% endif %}
         <div class="work-txt">
           {{ ph('h3', w.name) }}
           <p class="kind">{{ w.kind }}</p>
           <p class="work-sum">{{ w.summary }}</p>
+          {% if not note %}
           <p class="work-links">
-            {% if w.page is not defined or w.page %}<a class="tlink" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr">: {{ w.name }}</span></a>{% endif %}
+            {% if w.page is not defined or w.page %}<a class="tlink main" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr">: {{ w.name }}</span></a>{% endif %}
             {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or 'Visita il sito' }}<span class="sr">: {{ w.name }}, si apre in una nuova scheda</span></a>{% endif %}
           </p>
+          {% endif %}
         </div>
       </article>
       {% endfor %}

@@ -6,10 +6,9 @@
   "link": "",
   "summary": "Il gestionale dietro il sito di ASD Puma: prove gratuite, richieste e iscrizioni in un posto solo. Riconosce la stessa famiglia dal telefono o dall'indirizzo email e prepara il messaggio con l'importo da pagare già calcolato.",
   "card": {
-    "view": "print",
-    "obj": 6,
+    "view": "paper",
     "seed": 0.63,
-    "obj2": 8
+    "obj": 6
   },
   "images": [
     {

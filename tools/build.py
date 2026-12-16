@@ -206,7 +206,7 @@ for s in services:
     related = [by_slug_w[k] for k in s.get('related', []) if k in by_slug_w and by_slug_w[k].get('page', True)]
     others = [o for o in services if o['slug'] != s['slug']]
     sid = BASE + path + '#servizio'
-    ld = graph({'@type': 'Service', '@id': sid, 'name': s['name'], 'serviceType': s.get('service_type', s['name']), 'description': plain(s['short']),
+    ld = graph({'@type': 'Service', '@id': sid, 'name': s['name'], 'alternateName': s['hero']['h1'] + (' ' + s['hero']['h1_sub'] if s['hero'].get('h1_sub') else ''), 'serviceType': s.get('service_type', s['name']), 'description': plain(s['short']),
                 'url': BASE + path, 'provider': PERSON, 'inLanguage': 'it-IT'} | AREA,
                webpage(path, s['seo']['title'], sid), crumbs(path, [('Home', ''), (s['name'], path)]), faq_ld(s['faq']))
     render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld})

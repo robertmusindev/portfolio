@@ -23,7 +23,7 @@
   {% if w.link %}<div><dt>{{ 'Codice' if 'github.com' in w.link else 'Online su' }}</dt><dd><a href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link | replace('https://', '') | replace('github.com/', 'GitHub: ') }}<span class="sr">, si apre in una nuova scheda</span></a></dd></div>{% endif %}
 </dl>
 
-<section class="p-sec w-ctx" aria-labelledby="ctx-h">
+<section class="p-sec w-ctx p-split" aria-labelledby="ctx-h">
   {{ ph('h2', w.context.title, 'ctx-h') }}
   <div class="prose">{% for t in w.context.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
 </section>
@@ -42,7 +42,7 @@
 {% endfor %}
 
 {% if w.result %}
-<section class="p-sec w-res" aria-labelledby="res-h">
+<section class="p-sec w-res p-split" aria-labelledby="res-h">
   {{ ph('h2', w.result.title, 'res-h') }}
   <div class="prose">{% for t in w.result.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
 </section>

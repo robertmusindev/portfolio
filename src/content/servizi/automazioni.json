@@ -12,8 +12,9 @@
     "og_sub": "Email, notifiche e report che partono in automatico, al posto dei compiti ripetitivi."
   },
   "hero": {
-    "h1": "Automazioni e bot per i compiti ripetitivi",
-    "lead": "Copiare dati da un'email a un foglio, calcolare un importo, mandare la stessa risposta per l'ennesima volta: un programma può farlo al posto tuo. Costruisco automazioni e bot per piccole imprese, professionisti e associazioni."
+    "h1": "Automazioni e bot",
+    "lead": "Copiare dati da un'email a un foglio, calcolare un importo, mandare la stessa risposta per l'ennesima volta: un programma può farlo al posto tuo. Costruisco automazioni e bot per piccole imprese, professionisti e associazioni.",
+    "h1_sub": "per i compiti ripetitivi di piccole imprese e associazioni"
   },
   "for": {
     "title": "Segnali che è ora di automatizzare",

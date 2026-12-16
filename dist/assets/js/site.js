@@ -19,8 +19,8 @@ const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 if (FINE) RT.classList.add('fine');
 RT.style.setProperty('--px', P + 'px');
 
-const mouse = { x: VW * .5, y: VH * .42, moved: true, t: 0 };
-addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; mouse.t = T; if (e.pointerType === 'mouse') RT.classList.add('moved'); }, { passive: true });
+const mouse = { x: VW * .5, y: VH * .42, moved: true, t: 0, real: false };
+addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; mouse.t = T; mouse.real = true; if (e.pointerType === 'mouse') RT.classList.add('moved'); }, { passive: true });
 
 /* ---------------- dot grid (fixed, reacts to the cursor) ---------------- */
 const grid = (() => {
@@ -31,7 +31,7 @@ const grid = (() => {
     const mx = mouse.x / P, my = mouse.y / P;
     if (!force && Math.abs(mx - lx) < .4 && Math.abs(my - ly) < .4) return;
     lx = mx; ly = my; x.clearRect(0, 0, w, h);
-    const Rr = FINE && !RM ? 30 : 0, lit = [[], [], []];
+    const Rr = FINE && !RM && mouse.real ? 30 : 0, lit = [[], [], []];
     for (let j = 0; j < h; j += SP) for (let i = 0; i < w; i += SP) {
       let px = i, py = j, lv = 0;
       if (Rr) {
@@ -182,7 +182,7 @@ vec4 paperPanel(vec2 fc){
   float L = .09 + .15 * fbm(fc * .03 + uSeed * 7.) + .05 * vn(fc * .45 + 3.);
   float cut = 0.;
   L = paper(fc, uRect, L, cut);
-  if (cut > .5) return bay(fc) + .02 < uI * 1.08 ? vec4(0.) : vec4(dith(.9, fc), 1.);
+  if (cut > .5) return vec4(0.);
   if (e < 1.3) L = .72;
   return vec4(dith(L, fc), 1.);
 }
@@ -197,7 +197,7 @@ vec4 shotPanel(vec2 fc){
   L = paper(fc, uRect2, L, cut);
   // inside the prints the canvas stays clear: the screenshots underneath show in full colour
   // the colour screenshot is printed in: an ordered dissolve from blank paper
-  if (cut > .5) return bay(fc) + .02 < uI * 1.08 ? vec4(0.) : vec4(dith(.9, fc), 1.);
+  if (cut > .5) return vec4(0.);
   if (e < 1.3) L = .72;
   return vec4(dith(L, fc), 1.);
 }
@@ -622,7 +622,7 @@ void main(){
     float cut = 0.;
     v = paper(fc, uRect, v, cut);
     if (uRect2.z > 0.) v = paper(fc, uRect2, v, cut);
-    if (cut > .5) { gl_FragColor = bay(fc) + .02 < uI * 1.08 ? vec4(0.) : vec4(dith(.9, fc), 1.); return; }
+    if (cut > .5) { gl_FragColor = vec4(0.); return; }
   }
   if (a < .5) { gl_FragColor = vec4(0.); return; }
   if (e < 1.3) v = .72;
@@ -712,7 +712,7 @@ class View {
     this.mx += (tx - this.mx) * k; this.my += (ty - this.my) * k;
     this.hv += (this.hover - this.hv) * (1 - Math.exp(-dt * 6));
     // prints come out of the printer the first time they scroll into view
-    if (this.o.reveal) { if (RM) this.u.I = 1; else if (this.u.I < 1 && (this.rv || (r.top < VH * .82 && r.left < VW * .86))) { this.rv = true; this.u.I = Math.min(1, this.u.I + dt / 1.15); this.dirty = true; } }
+    if (this.o.reveal && !this.rv && r.top < VH && r.bottom > 0 && r.left < VW && r.right > 0) { this.rv = true; this.box.classList.add('dev'); }
     if (this.prog !== 'eye') { this.spin += dt * (1 + 1.6 * this.hv) + Math.abs(vel) * .004; this.u.S = this.spin; this.u.H = this.hv; }
     else if (this.o.k > 0) this.u.H = Math.max(this.hv, this.u.G);
     E.draw(this, [this.mx, this.my], [Math.round((this.o.full ? 0 : r.left) / P), Math.round((this.o.full ? 0 : r.top) / P)]);
@@ -731,7 +731,7 @@ class PixelText {
     this.text0 = (el.dataset.text || el.textContent).trim();
     this.c = D.createElement('canvas'); this.c.className = 'pix'; this.c.setAttribute('aria-hidden', 'true');
     el.appendChild(this.c); this.x = this.c.getContext('2d');
-    this.g = 0; this.dim = !!o.dim; this.shown = true; this.vis = false; this.W = 0;
+    this.g = 0; this.dim = false; if (o.dim) el.classList.add('is-dim'); this.shown = true; this.vis = false; this.W = 0;
     if (o.instant || RM) el.classList.add('rv');
     el.__pt = this; texts.push(this); tio.observe(el);
     this.layout(); el.classList.add('ok');
@@ -784,7 +784,7 @@ class PixelText {
     const x = this.x, W = this.W, H = this.H; if (!W) return;
     x.clearRect(0, 0, W, H);
     if (!this.shown) return;
-    const src = this.dim ? this.bD : this.b, gh = this.dim ? this.gD : this.gh, g = this.g;
+    const src = this.b, gh = this.gh, g = this.g;
     if (g < .01) { if (this.o.ghost) x.drawImage(gh, -1, 0); x.drawImage(src, 0, 0); return; }
     for (let y = 0; y < H;) {
       const bh = 1 + ((Math.random() * Math.max(2, H * .14)) | 0), r = Math.random();
@@ -800,7 +800,7 @@ class PixelText {
     if (this.g > 0) { this.g = Math.max(0, this.g - dt * (this.o.decay || 1.5)); this.draw(); }
     else if (this.o.idle && this.vis && this.shown && !RM && Math.random() < dt * this.o.idle) { this.g = .22 + Math.random() * .2; }
   }
-  setDim(dm) { if (dm !== this.dim) { this.dim = dm; if (this.g < .01) this.draw(); } }
+  setDim(dm) { this.el.classList.toggle('is-dim', !!dm); }
 }
 
 /* ---------------- preloader: the dotted eye from the reference ---------------- */
@@ -847,12 +847,8 @@ const loader = (() => {
     }
     const cs = ['#5f5f5f', '#b4b4b4', '#fdfdfd'];
     for (let k = 0; k < 3; k++) { x.fillStyle = cs[k]; const a = col[k]; for (let i = 0; i < a.length; i += 2) x.fillRect(a[i], a[i + 1], 1, 1); }
-    if (phase === 1 && out > .42 && out < .7) {
-      const rnd = mulberry((t * 60) | 0);
-      for (let i = 0; i < 26; i++) { const bx = (rnd() * w) | 0, by = (rnd() * h) | 0, bw = 4 + (rnd() * 18 | 0), bh = 2 + (rnd() * 8 | 0); x.fillStyle = rnd() > .5 ? '#1c1c1c' : '#5f5f5f'; for (let j = 0; j < bh; j += 2) for (let i2 = (j / 2) % 2 * 2; i2 < bw; i2 += 4) x.fillRect(bx + i2, by + j, 2, 2); }
-    }
-    if (out > .55) {
-      const lv = Math.round(ss(.55, 1, out) * 16);
+    if (out > .3) {
+      const lv = Math.round(clamp((out - .3) / .7, 0, 1) * 16);
       x.globalCompositeOperation = 'destination-out';
       x.fillStyle = x.createPattern(pats[lv], 'repeat'); x.fillRect(0, 0, w, h);
       x.globalCompositeOperation = 'source-over';
@@ -900,7 +896,7 @@ function update(dt) {
     const r = introSec.getBoundingClientRect();
     const p = RM ? 0 : clamp(-r.top / Math.max(1, r.height - VH), 0, 1);
     // the print grows to fill the screen, then the eye pulls us into the pupil and opens on the dot grid
-    const ex = ss(.1, .5, p), S = clamp((p - .14) / .78, 0, 1);
+    const ex = ss(.1, .5, p), S = clamp((p - .14) / .86, 0, 1);
     hero.u.S = S;
     const fr = frameRect(), W = hero.w, H = hero.h;
     hero.rect = [lerp(fr[0], 0, ex), lerp(fr[1], 0, ex), lerp(fr[2], W, ex), lerp(fr[3], H, ex)].map(Math.round);
@@ -909,7 +905,7 @@ function update(dt) {
     hero.o.focus = [fx, fy, Math.max(260, (hero.rect[2] - hero.rect[0]) * P * .5), Math.max(260, (hero.rect[3] - hero.rect[1]) * P * .5)];
     burstS.t -= dt; if (burstS.t < 0 && !RM && introT >= 1) { burstS.t = 3 + Math.random() * 5; burstS.a = .7; }
     burstS.a *= Math.exp(-dt * 3.2);
-    hero.u.G = RM ? 0 : Math.max(burstS.a * .4 * (1 - ex), ss(.44, .7, S) * .7 * (1 - ss(.76, .86, S)));
+    hero.u.G = RM ? 0 : Math.max(burstS.a * .3 * (1 - ex), ss(.44, .7, S) * .35 * (1 - ss(.76, .86, S)));
     hero.u.H = RM ? 0 : Math.max(burstS.a * (1 - ex), ss(.12, .6, S));
     const fade = 1 - ss(.14, .38, p);
     heroEl.style.opacity = fade.toFixed(3);
@@ -926,7 +922,7 @@ function update(dt) {
       const o = k * (1 - ss(.25, .55, p));
       f.box.style.opacity = o.toFixed(3); f.v.gate = o > 0;
     }
-    nav.classList.toggle('solid', RM ? scrollY > VH * .6 : r.bottom < VH - 2);
+    nav.classList.toggle('solid', scrollY > 10);
   } else if (nav) nav.classList.toggle('solid', scrollY > 8);
   if (introOn && introT < 1) { introT = Math.min(1, introT + dt / 1.7); if (hero) hero.u.I = ss(0, 1, introT); }
   // services: the item at the centre of the screen drives the big object
@@ -967,14 +963,23 @@ function update(dt) {
 }
 
 const ci = $('#cur-i'), cb = $('#cur-b'); let bx = mouse.x, by = mouse.y;
+let hovEl = null, cw = 36, chh = 36;
 function cursor(dt) {
   if (!FINE) return;
   const k = 1 - Math.exp(-dt * 14);
-  bx += (mouse.x - bx) * k; by += (mouse.y - by) * k;
+  let tx = mouse.x - 18, ty = mouse.y - 18, w = 36, h = 36, bar = false;
+  if (hovEl && hovEl.isConnected) {
+    const r = hovEl.getBoundingClientRect();
+    if (hovEl.matches('.btn,.nav-cta,summary,.copy')) { tx = r.left - 6; ty = r.top - 6; w = r.width + 12; h = r.height + 12; }
+    else if (r.width < 600 && r.height < 80) { tx = r.left; ty = r.bottom + 2; w = r.width; h = 3; bar = true; }
+  }
+  bx += (tx - bx) * k; by += (ty - by) * k; cw += (w - cw) * k; chh += (h - chh) * k;
   ci.style.transform = `translate3d(${mouse.x}px,${mouse.y}px,0)`;
   cb.style.transform = `translate3d(${Math.round(bx / P) * P}px,${Math.round(by / P) * P}px,0)`;
+  cb.style.width = Math.round(cw) + 'px'; cb.style.height = Math.max(3, Math.round(chh)) + 'px';
+  cb.classList.toggle('bar', bar);
 }
-D.addEventListener('pointerover', e => RT.classList.toggle('hov', !!e.target.closest('a,button')));
+D.addEventListener('pointerover', e => { hovEl = e.target.closest('a,button,summary'); RT.classList.toggle('hov', !!hovEl); });
 
 /* ---------------- main loop ---------------- */
 let tPrev = performance.now(), frameN = 0;
@@ -1068,12 +1073,13 @@ function viewFor(box, extra = {}) {
   if (d.paper) v = new View(box, 'eye', { k: 4, seed, onfit: paperFit, reveal: true });
   else if (d.eye) v = new View(box, 'eye', { k: +d.eye, seed, onfit: shotFit, reveal: true });
   else if (d.print) v = new View(box, 'o' + d.obj, Object.assign({ bg: 1, seed, x: .9, k: +(d.k || 0), reveal: true, onfit: $('.shot2', box) ? pairFit : printFit }, extra));
-  if (v) { v.u.I = 0; return v; }
+  if (v) return v;
   return new View(box, 'o' + d.obj, Object.assign({ bg: 1, seed, k: +(d.k || 0) }, extra));
 }
 function build() {
   // pixel headings
   logoT = new PixelText($('.logo'), { scale: 2, instant: true, hoverG: .5, nowrap: true, lh: .98 });
+  const fl = $('.foot-logo'); if (fl) new PixelText(fl, { scale: 2, hoverG: .5, nowrap: true, lh: .98 });
   if (heroEl) {
     new PixelText($('.wordmark', heroEl), { fit: true, instant: true, decay: .9, hoverG: .6, scale: P * 2 });
     new PixelText($('.role', heroEl), { instant: true, hoverG: .5 });
@@ -1179,7 +1185,7 @@ D.addEventListener('click', e => {
   const tg = url.hash === '#main' || url.hash === '#top' ? 0 : $(url.hash); if (tg === null) return;
   e.preventDefault();
   let y = typeof tg === 'number' ? 0 : tg.getBoundingClientRect().top + scrollY - (VW > 860 ? 76 : 64) + 2;
-  if (tg && tg.id === 'lavori' && introSec) y = Math.max(y, introSec.offsetTop + introSec.offsetHeight - VH + 2);
+  if (tg && tg.id === 'lavori' && worksSec && VW > 900 && !RM) y = worksSec.offsetTop;
   if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
   if (url.hash !== '#main') history.replaceState(null, '', url.hash);
   if (typeof tg !== 'number') { tg.setAttribute('tabindex', '-1'); tg.focus({ preventScroll: true }); }
@@ -1206,7 +1212,7 @@ if (copyBtn) {
 if (location.hash && location.hash.length > 1) addEventListener('load', () => setTimeout(() => {
   const tg = $(location.hash); if (!tg) return;
   let y = tg.getBoundingClientRect().top + scrollY - (VW > 860 ? 76 : 64) + 2;
-  if (tg.id === 'lavori' && introSec) y = Math.max(y, introSec.offsetTop + introSec.offsetHeight - VH + 2);
+  if (tg.id === 'lavori' && worksSec && VW > 900 && !RM) y = worksSec.offsetTop;
   if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y);
 }, 60));
 let rzT = 0, lastW = VW;

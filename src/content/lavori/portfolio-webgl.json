@@ -7,10 +7,10 @@
   "link_label": "Vedi il codice su GitHub",
   "summary": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche. L'occhio, gli oggetti 3D e la carta del collage vengono ridisegnati a retino in tempo reale mentre scorri, in cinque toni di grigio.",
   "card": {
-    "view": "obj",
-    "obj": 9,
+    "view": "print",
+    "obj": 2,
     "seed": 0.85,
-    "obj2": 2
+    "pair": true
   },
   "images": [
     {

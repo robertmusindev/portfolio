@@ -12,8 +12,9 @@
     "og_sub": "Clienti, ordini e iscrizioni in un solo gestionale web, fatto su come lavori."
   },
   "hero": {
-    "h1": "Gestionali e CRM su misura, al posto dei fogli Excel",
-    "lead": "Richieste sparse tra email e telefono, clienti in un foglio Excel, appuntamenti su un'agenda di carta. Li metto in un solo gestionale web, organizzato come lavori tu e visibile solo a chi deve usarlo."
+    "h1": "Gestionali e CRM su misura",
+    "lead": "Richieste sparse tra email e telefono, clienti in un foglio Excel, appuntamenti su un'agenda di carta. Li metto in un solo gestionale web, organizzato come lavori tu e visibile solo a chi deve usarlo.",
+    "h1_sub": "al posto dei fogli Excel"
   },
   "for": {
     "title": "Fa per te se",
