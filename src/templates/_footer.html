@@ -4,26 +4,26 @@
       <a class="foot-logo px" href="{{ link('') }}" data-text="ROBERT|MUSIN"><span class="t">Robert Musin</span></a>
       <p>{{ site.role }}. {{ site.base }}</p>
     </div>
-    <nav class="foot-col" aria-label="Servizi">
-      <h2>Servizi</h2>
+    <nav class="foot-col" aria-label="{{ ui.services }}">
+      <h2>{{ ui.services }}</h2>
       <ul>
-        {% for s in services %}<li><a href="{{ link('servizi/' ~ s.slug ~ '/') }}">{{ s.name }}</a></li>{% endfor %}
+        {% for s in services %}<li><a href="{{ u_svc(s) }}">{{ s.name }}</a></li>{% endfor %}
       </ul>
     </nav>
-    <nav class="foot-col" aria-label="Lavori">
-      <h2>Lavori</h2>
+    <nav class="foot-col" aria-label="{{ ui.works }}">
+      <h2>{{ ui.works }}</h2>
       <ul>
-        {% for w in work_pages %}<li><a href="{{ link('lavori/' ~ w.slug ~ '/') }}">{{ w.name }}</a></li>{% endfor %}
+        {% for w in work_pages %}<li><a href="{{ u_work(w) }}">{{ w.name }}</a></li>{% endfor %}
       </ul>
     </nav>
-    <nav class="foot-col" aria-label="Dove lavoro">
-      <h2>Dove lavoro</h2>
+    <nav class="foot-col" aria-label="{{ ui.where }}">
+      <h2>{{ ui.where }}</h2>
       <ul>
-        {% for c in cities %}<li><a href="{{ link(c.slug ~ '/') }}">{{ c.city }}</a></li>{% endfor %}
+        {% for c in cities %}<li><a href="{{ u_city(c) }}">{{ c.city }}</a></li>{% endfor %}
       </ul>
     </nav>
     <div class="foot-col">
-      <h2>Contatti</h2>
+      <h2>{{ ui.contacts }}</h2>
       <ul>
         <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
         <li><a href="{{ site.github }}" rel="me noopener" target="_blank">GitHub</a></li>
@@ -31,7 +31,7 @@
     </div>
   </div>
   <div class="foot-bottom">
-    <span>© {{ site.year }} {{ site.name }}{% if site.piva %} · P.IVA {{ site.piva }}{% endif %}</span>
-    <a href="#main" class="to-top">Torna su</a>
+    <span>© {{ site.year }} {{ site.name }}{% if site.piva %}, {{ ui.vat }} {{ site.piva }}{% endif %}</span>
+    <a href="#main" class="to-top">{{ ui.to_top }}</a>
   </div>
 </footer>

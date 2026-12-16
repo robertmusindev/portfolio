@@ -12,14 +12,14 @@
       <div class="hero-body">
         <p class="lead">{{ home.hero.lead }}</p>
         <div class="hero-cta">
-          <a class="btn btn-fill" href="#lavori">{{ home.hero.cta_primary }}</a>
-          <a class="btn btn-line" href="#contatti">{{ home.hero.cta_secondary }}</a>
+          <a class="btn btn-fill" href="#{{ ui.id.works }}">{{ home.hero.cta_primary }}</a>
+          <a class="btn btn-line" href="#{{ ui.id.contact }}">{{ home.hero.cta_secondary }}</a>
         </div>
       </div>
       <div class="hero-foot">
-        <nav class="hero-recent" aria-label="Lavori recenti">
-          <h2>Lavori recenti</h2>
-          <ul>{% for w in work_pages[:3] %}<li><a href="{{ link('lavori/' ~ w.slug ~ '/') }}">{{ w.name }}</a></li>{% endfor %}</ul>
+        <nav class="hero-recent" aria-label="{{ ui.recent }}">
+          <h2>{{ ui.recent }}</h2>
+          <ul>{% for w in work_pages[:3] %}<li><a href="{{ u_work(w) }}">{{ w.name }}</a></li>{% endfor %}</ul>
         </nav>
         <p class="avail">{{ site.availability }}</p>
       </div>
@@ -34,7 +34,7 @@
   </div>
 </section>
 
-<section class="works" id="lavori" aria-labelledby="works-h">
+<section class="works" id="{{ ui.id.works }}" aria-labelledby="works-h">
   <div class="works-pin">
     <div class="works-head">
       {{ ph('h2', home.works.title, 'works-h') }}
@@ -45,7 +45,7 @@
       {% for w in works %}
       {% set note = (w.page is defined and not w.page) and not w.images %}
       <article class="work{{ ' work-p' if w.personal }}{{ ' work-note' if note }}">
-        {% if w.personal and (loop.first or not loop.previtem.personal) %}<p class="works-split">Progetti personali</p>{% endif %}
+        {% if w.personal and (loop.first or not loop.previtem.personal) %}<p class="works-split">{{ ui.personal }}</p>{% endif %}
         {% if not note %}{{ work_art(w, img) }}{% endif %}
         <div class="work-txt">
           {{ ph('h3', w.name) }}
@@ -53,8 +53,8 @@
           <p class="work-sum">{{ w.summary }}</p>
           {% if not note %}
           <p class="work-links">
-            {% if w.page is not defined or w.page %}<a class="tlink main" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr">: {{ w.name }}</span></a>{% endif %}
-            {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or 'Visita il sito' }}<span class="sr">: {{ w.name }}, si apre in una nuova scheda</span></a>{% endif %}
+            {% if w.page is not defined or w.page %}<a class="tlink main" href="{{ u_work(w) }}">{{ ui.read_case }}<span class="sr">: {{ w.name }}</span></a>{% endif %}
+            {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or ui.visit }}<span class="sr">: {{ w.name }}, {{ ui.new_tab }}</span></a>{% endif %}
           </p>
           {% endif %}
         </div>
@@ -64,7 +64,7 @@
   </div>
 </section>
 
-<section class="svc" id="servizi" aria-labelledby="svc-h">
+<section class="svc" id="{{ ui.id.services }}" aria-labelledby="svc-h">
   {{ ph('h2', home.services.title, 'svc-h') }}
   <p class="sec-intro">{{ home.services.intro }}</p>
   <div class="svc-wrap">
@@ -75,14 +75,14 @@
         <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
         {{ ph('h3', s.name) }}
         <p>{{ s.short }}</p>
-        <a class="tlink" href="{{ link('servizi/' ~ s.slug ~ '/') }}">Vedi il servizio<span class="sr">: {{ s.name }}</span></a>
+        <a class="tlink" href="{{ u_svc(s) }}">{{ ui.see_service }}<span class="sr">: {{ s.name }}</span></a>
       </li>
       {% endfor %}
     </ul>
   </div>
 </section>
 
-<section class="method" id="metodo" aria-labelledby="met-h">
+<section class="method" id="{{ ui.id.method }}" aria-labelledby="met-h">
   {{ ph('h2', home.method.title, 'met-h') }}
   <p class="sec-intro">{{ home.method.intro }}</p>
   <div class="steps-wrap" id="steps">
@@ -95,18 +95,18 @@
   </div>
 </section>
 
-<section class="about" id="chi-sono" aria-labelledby="about-h">
+<section class="about" id="{{ ui.id.about }}" aria-labelledby="about-h">
   <div class="about-art" data-obj="9" data-seed=".31" aria-hidden="true"><canvas class="pix"></canvas></div>
   <div class="about-txt">
     {{ ph('h2', home.about.title, 'about-h') }}
     {% for para in home.about.paragraphs %}<p>{{ md(para) }}</p>{% endfor %}
     <h3 class="stack-h">{{ home.about.stack_title }}</h3>
     <ul class="stack">{% for t in home.about.stack %}<li>{{ t }}</li>{% endfor %}</ul>
-    <p><a class="tlink ext" href="{{ site.github }}" target="_blank" rel="me noopener">{{ home.about.github }}<span class="sr">, si apre in una nuova scheda</span></a></p>
+    <p><a class="tlink ext" href="{{ site.github }}" target="_blank" rel="me noopener">{{ home.about.github }}<span class="sr">, {{ ui.new_tab }}</span></a></p>
   </div>
 </section>
 
-<section class="faq" id="domande" aria-labelledby="faq-h">
+<section class="faq" id="{{ ui.id.faq }}" aria-labelledby="faq-h">
   {{ ph('h2', home.faq.title, 'faq-h') }}
   <div class="faq-list">
     {% for f in home.faq['items'] %}

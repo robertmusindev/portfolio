@@ -59,5 +59,52 @@
   "languages": [
     "it",
     "en"
-  ]
+  ],
+  "ui": {
+    "id": {
+      "works": "lavori",
+      "services": "servizi",
+      "method": "metodo",
+      "about": "chi-sono",
+      "faq": "domande",
+      "contact": "contatti",
+      "related": "lavori-collegati"
+    },
+    "skip": "Vai al contenuto",
+    "loading": "Caricamento in corso",
+    "home_label": "Robert Musin, vai alla home",
+    "nav_label": "Menu principale",
+    "menu": "Menu",
+    "close": "Chiudi",
+    "all_services": "Tutti i servizi in breve",
+    "lang_label": "IT",
+    "lang_name": "Versione italiana",
+    "crumbs": "Sei qui",
+    "home": "Home",
+    "services": "Servizi",
+    "works": "Lavori",
+    "where": "Dove lavoro",
+    "contacts": "Contatti",
+    "to_top": "Torna su",
+    "vat": "P.IVA",
+    "recent": "Lavori recenti",
+    "personal": "Progetti personali",
+    "read_case": "Leggi il caso studio",
+    "visit": "Visita il sito",
+    "new_tab": "si apre in una nuova scheda",
+    "see_service": "Vedi il servizio",
+    "write": "Scrivimi",
+    "see_works": "Vedi i lavori",
+    "related": "Lavori collegati",
+    "faq": "Domande frequenti",
+    "other_services": "Altri servizi",
+    "talk": "Parliamo del tuo progetto",
+    "tools": "Strumenti",
+    "code": "Codice",
+    "online_at": "Online su",
+    "next": "Prossimo progetto",
+    "see_project": "Vedi il progetto",
+    "email_me": "Scrivimi un'email",
+    "copy_fail": "Copia non riuscita: seleziona il testo"
+  }
 }

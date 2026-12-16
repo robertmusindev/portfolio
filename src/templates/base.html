@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ L.code }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,9 @@
 <meta name="robots" content="noindex">
 {% else %}
 <link rel="canonical" href="{{ page.url }}">
+{% for a in alts %}
+<link rel="alternate" hreflang="{{ a.lang }}" href="{{ a.url }}">
+{% endfor %}
 {% endif %}
 <meta name="author" content="{{ site.name }}">
 <meta name="theme-color" content="#000000">
@@ -16,7 +19,9 @@
 {% if not page.noindex %}
 <meta property="og:type" content="{{ 'article' if page.kind == 'work' else 'website' }}">
 <meta property="og:site_name" content="{{ site.name }}">
-<meta property="og:locale" content="it_IT">
+<meta property="og:locale" content="{{ L.locale }}">
+{% for lc in locales %}<meta property="og:locale:alternate" content="{{ lc }}">
+{% endfor %}
 <meta property="og:title" content="{{ page.og_share or page.title.split(' | ')[0] }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ page.url }}">
@@ -38,34 +43,36 @@
 {% endfor %}
 </head>
 <body class="pg-{{ page.kind }}">
-<a class="skip" href="#main">Vai al contenuto</a>
+<a class="skip" href="#main">{{ ui.skip }}</a>
 <canvas id="grid" class="pix" aria-hidden="true"></canvas>
 {% if page.loader %}
-<div id="loader" role="status"><canvas class="pix" aria-hidden="true"></canvas><span class="sr">Caricamento in corso</span></div>
+<div id="loader" role="status"><canvas class="pix" aria-hidden="true"></canvas><span class="sr">{{ ui.loading }}</span></div>
 {% endif %}
 <header class="nav" id="nav">
-  <a class="logo px" href="{{ link('') }}" data-text="ROBERT|MUSIN" aria-label="Robert Musin, vai alla home"><span class="t">ROBERT MUSIN</span></a>
-  <nav class="nav-links" id="nav-links" aria-label="Menu principale" data-lenis-prevent>
+  <a class="logo px" href="{{ link('') }}" data-text="ROBERT|MUSIN" aria-label="{{ ui.home_label }}"><span class="t">ROBERT MUSIN</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="{{ ui.nav_label }}" data-lenis-prevent>
     {% for n in site.nav %}
-    {% if n.frag == '#servizi' %}
+    {% if n.frag == '#' ~ ui.id.services %}
     <div class="nav-sub{% if page.kind == 'service' %} is-current{% endif %}" id="nav-sub">
       <button class="nav-sub-btn" id="nav-sub-btn" type="button" aria-expanded="false" aria-controls="nav-svc">{{ n.label }}<i aria-hidden="true"></i></button>
       <div class="nav-panel" id="nav-svc">
         <ul>
-          {% for sv in services %}<li><a href="{{ link('servizi/' ~ sv.slug ~ '/') }}"{% if page.kind == 'service' and s is defined and s.slug == sv.slug %} aria-current="page"{% endif %}><b>{{ sv.name }}</b><span>{{ sv.tag }}</span></a></li>
+          {% for sv in services %}<li><a href="{{ u_svc(sv) }}"{% if page.kind == 'service' and s is defined and s.id == sv.id %} aria-current="page"{% endif %}><b>{{ sv.name }}</b><span>{{ sv.tag }}</span></a></li>
           {% endfor %}
         </ul>
-        <a class="np-all" href="{{ link(n.href, n.frag) }}">Tutti i servizi in breve</a>
+        <a class="np-all" href="{{ link(n.href, n.frag) }}">{{ ui.all_services }}</a>
       </div>
     </div>
     {% else %}
-    <a href="{{ link(n.href, n.frag) }}"{% if n.frag == '#lavori' and page.kind == 'work' %} aria-current="true"{% endif %}>{{ n.label }}</a>
+    <a href="{{ link(n.href, n.frag) }}"{% if n.frag == '#' ~ ui.id.works and page.kind == 'work' %} aria-current="true"{% endif %}>{{ n.label }}</a>
     {% endif %}
     {% endfor %}
     <span class="menu-extra"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="{{ site.github }}" rel="me noopener" target="_blank">GitHub</a></span>
-    <a class="nav-cta" href="{{ '#contatti' if page.kind != 'error' else 'mailto:' ~ site.email }}">{{ site.cta }}</a>
+    {% for o in langs %}
+    <a class="lang" href="{{ o.href }}" hreflang="{{ o.code }}" lang="{{ o.code }}" aria-label="{{ o.name }}">{{ o.label }}</a>{% endfor %}
+    <a class="nav-cta" href="{{ '#' ~ ui.id.contact if page.kind != 'error' else 'mailto:' ~ site.email }}">{{ site.cta }}</a>
   </nav>
-  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">{{ ui.menu }}</span><span class="menu-close">{{ ui.close }}</span></button>
 </header>
 <main id="main">
 {% block main %}{% endblock %}

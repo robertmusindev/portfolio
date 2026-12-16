@@ -17,7 +17,8 @@ Dopo il primo lancio: aggiungi il sito a Google Search Console e invia `https://
 - **Unire il ramo `v2` in `main`.** Su GitHub: *Compare & pull request* da `v2` verso `main`, poi *Merge*. Il workflow pubblica `dist/` da solo.
 - **Dominio.** Il sito dichiara `https://robertmusin.dev/` come indirizzo ufficiale (canonical, sitemap, dati strutturati). Se pubblichi altrove, cambia `url` in `src/content/site.json` e rigenera.
 - **P.IVA.** Appena c'è, mettila in `piva` dentro `src/content/site.json`: compare nel footer.
-- **Zona.** Se vuoi farti trovare nella tua città, scrivila in `area` dentro `src/content/site.json` (per esempio `"Milano"`): finisce nei dati strutturati. Nei testi non è indicata.
+- **Zona.** In `src/content/site.json` ci sono `area` (Milano e Zurigo, la zona servita) e `address` (Introbio, LC, senza via): finiscono nei dati strutturati. Se cambi mercato, cambiali lì e nei testi.
+- **Tedesco.** Il sito promette testi in tedesco "con un traduttore professionista": se preferisci non dirlo, togli quella frase da home, Zurigo e servizi.
 - **Frasi da confermare:**
   - FAQ della home "Posso affidarti solo una parte del lavoro?";
   - FAQ di Siti web "Usi WordPress? Di solito no";
@@ -36,8 +37,12 @@ Tutti i testi stanno in `src/content/`, in file JSON:
 | `home.json` | Tutti i testi della home, titolo e descrizione per Google |
 | `servizi/*.json` | Una pagina per servizio: testi, domande frequenti, lavori collegati |
 | `lavori/*.json` | Una pagina per lavoro: testi, immagini, strumenti, link al sito. Con `"page": false` il lavoro compare solo come scheda in home |
+| `citta/*.json` | Le pagine Milano e Zurigo |
+| `en/...` | La versione inglese: stessi nomi di file, ma con **solo i testi** (e lo `slug` inglese). Quello che manca resta uguale all'italiano |
 
 Nei titoli il carattere `|` manda a capo.
+
+I testi dell'interfaccia ("Leggi il caso studio", "Torna su", gli id delle sezioni...) stanno in `ui` dentro `site.json`, e in inglese in `en/site.json`. Nei testi un link si scrive `[testo](servizi/seo/)`; per portare all'altra lingua `[testo](it:)` o `[testo](en:)`.
 
 Dopo una modifica rigenera il sito:
 

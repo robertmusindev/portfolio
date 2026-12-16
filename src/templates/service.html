@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 {% from '_macros.html' import ph, work_art with context %}
 {% block main %}
-<nav class="crumbs" aria-label="Sei qui">
-  <ol><li><a href="{{ link('') }}">Home</a></li><li><a href="{{ link('', '#servizi') }}">Servizi</a></li><li aria-current="page">{{ s.name }}</li></ol>
+<nav class="crumbs" aria-label="{{ ui.crumbs }}">
+  <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li><a href="{{ link('', '#' ~ ui.id.services) }}">{{ ui.services }}</a></li><li aria-current="page">{{ s.name }}</li></ol>
 </nav>
 <section class="p-hero" aria-labelledby="p-h">
   <div class="p-hero-txt">
     <h1 class="w-h1" id="p-h">{{ ph('span', s.hero.h1 | replace('web app', 'web\u00a0app')) }}{% if s.hero.h1_sub %}<span class="sr">: </span><span class="w-h1-sub">{{ s.hero.h1_sub }}</span>{% endif %}</h1>
     <p class="lead">{{ s.hero.lead }}</p>
     <div class="hero-cta">
-      <a class="btn btn-fill" href="#contatti">Scrivimi</a>
-      {% if related %}<a class="btn btn-line" href="#lavori-collegati">Vedi i lavori</a>{% endif %}
+      <a class="btn btn-fill" href="#{{ ui.id.contact }}">{{ ui.write }}</a>
+      {% if related %}<a class="btn btn-line" href="#{{ ui.id.related }}">{{ ui.see_works }}</a>{% endif %}
     </div>
   </div>
   <div class="p-hero-art" data-obj="{{ s.obj }}" data-k="{{ s.k }}" data-seed=".{{ s.order }}7" aria-hidden="true"><canvas class="pix"></canvas></div>
@@ -35,7 +35,7 @@
 </section>
 {% endif %}
 
-<section class="method p-sec" id="metodo" aria-labelledby="met-h">
+<section class="method p-sec" id="{{ ui.id.method }}" aria-labelledby="met-h">
   {{ ph('h2', s.process.title, 'met-h') }}
   <div class="steps-wrap" id="steps">
     <span class="fuse" aria-hidden="true"><i id="fuse"></i></span>
@@ -46,15 +46,15 @@
 </section>
 
 {% if related %}
-<section class="p-sec p-rel" id="lavori-collegati" aria-labelledby="rel-h">
-  {{ ph('h2', 'Lavori collegati', 'rel-h') }}
+<section class="p-sec p-rel" id="{{ ui.id.related }}" aria-labelledby="rel-h">
+  {{ ph('h2', ui.related, 'rel-h') }}
   <div class="rel">
     {% for w in related %}
     <article class="rel-card">
       {{ work_art(w, img) }}
       {{ ph('h3', w.name) }}
       <p class="kind">{{ w.kind }}</p>
-      <p><a class="tlink" href="{{ link('lavori/' ~ w.slug ~ '/') }}">Leggi il caso studio<span class="sr">: {{ w.name }}</span></a></p>
+      <p><a class="tlink" href="{{ u_work(w) }}">{{ ui.read_case }}<span class="sr">: {{ w.name }}</span></a></p>
     </article>
     {% endfor %}
   </div>
@@ -62,7 +62,7 @@
 {% endif %}
 
 <section class="faq p-sec" aria-labelledby="faq-h">
-  {{ ph('h2', 'Domande frequenti', 'faq-h') }}
+  {{ ph('h2', ui.faq, 'faq-h') }}
   <div class="faq-list">
     {% for f in s.faq %}
     <details class="qa">
@@ -74,7 +74,7 @@
 </section>
 
 <nav class="p-sec others" aria-labelledby="oth-h">
-  <h2 class="others-h" id="oth-h">Altri servizi</h2>
-  <ul>{% for o in others %}<li><a href="{{ link('servizi/' ~ o.slug ~ '/') }}" data-obj="{{ o.obj }}">{{ o.name }}</a></li>{% endfor %}</ul>
+  <h2 class="others-h" id="oth-h">{{ ui.other_services }}</h2>
+  <ul>{% for o in others %}<li><a href="{{ u_svc(o) }}" data-obj="{{ o.obj }}">{{ o.name }}</a></li>{% endfor %}</ul>
 </nav>
 {% endblock %}

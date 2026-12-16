@@ -36,11 +36,52 @@ def load(p):
     return json.loads(Path(p).read_text(encoding='utf-8'))
 
 
-site = load(SRC / 'content' / 'site.json')
-home = load(SRC / 'content' / 'home.json')
-services = sorted((load(p) for p in (SRC / 'content' / 'servizi').glob('*.json')), key=lambda s: s['order'])
-cities = sorted((load(p) for p in (SRC / 'content' / 'citta').glob('*.json')), key=lambda c: c['order'])
-works = sorted((load(p) for p in (SRC / 'content' / 'lavori').glob('*.json')), key=lambda w: w['order'])
+# lingue: l'italiano è la base; le altre sono file con gli stessi nomi in src/content/<lingua>/ che coprono solo i testi
+LANGS = [
+    {'code': 'it', 'tag': 'it-IT', 'locale': 'it_IT', 'prefix': '', 'seg': {'svc': 'servizi', 'work': 'lavori'}},
+    {'code': 'en', 'tag': 'en', 'locale': 'en_GB', 'prefix': 'en/', 'seg': {'svc': 'services', 'work': 'work'}},
+]
+BYCODE = {L['code']: L for L in LANGS}
+
+
+def merge(a, b):
+    """Il testo tradotto sopra quello italiano: oggetti chiave per chiave, liste della stessa lunghezza elemento per elemento."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return {**a, **{k: merge(a[k], v) if k in a else v for k, v in b.items()}}
+    if isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+        return [merge(x, y) for x, y in zip(a, b)]
+    return b
+
+
+def content(L):
+    def ld(rel):
+        d = load(SRC / 'content' / rel)
+        key = d.get('slug')
+        tr = SRC / 'content' / L['code'] / rel
+        if L['code'] != 'it' and tr.exists():
+            d = merge(d, load(tr))
+        if key:
+            d['id'] = key  # chiave comune alle lingue: lo slug italiano
+        d['_src'] = [SRC / 'content' / rel] + ([tr] if L['code'] != 'it' and tr.exists() else [])
+        return d
+    C = {'site': ld('site.json'), 'home': ld('home.json')}
+    for k, folder in (('services', 'servizi'), ('cities', 'citta'), ('works', 'lavori')):
+        C[k] = sorted((ld(f'{folder}/{f.name}') for f in (SRC / 'content' / folder).glob('*.json')), key=lambda d: d['order'])
+    C['work_pages'] = [w for w in C['works'] if w.get('page', True)]
+    # percorsi di ogni pagina in questa lingua, con una chiave comune per collegare le traduzioni
+    P = {('home',): L['prefix']}
+    for s in C['services']:
+        P[('svc', s['id'])] = f"{L['prefix']}{L['seg']['svc']}/{s['slug']}/"
+    for w in C['work_pages']:
+        P[('work', w['id'])] = f"{L['prefix']}{L['seg']['work']}/{w['slug']}/"
+    for c in C['cities']:
+        P[('city', c['id'])] = f"{L['prefix']}{c['slug']}/"
+    C['P'] = P
+    return C
+
+
+ALL = {L['code']: content(L) for L in LANGS}
+site = ALL['it']['site']
 BASE = site['url'].rstrip('/') + '/'
 TODAY = date.today().isoformat()
 
@@ -91,12 +132,16 @@ def lastmod(*files):
 
 
 def md_links(text, link):
-    """Testo dei JSON con link semplici: [testo](lavori/asd-puma/) diventa un link interno."""
+    """Testo dei JSON con link semplici: [testo](servizi/seo/) diventa un link interno; [testo](it:) porta alla versione italiana."""
     out, last = [], 0
     for m in re.finditer(r'\[([^\]]+)\]\(([^)\s]+)\)', text):
         out.append(escape(text[last:m.start()]))
-        target, frag = (m.group(2).split('#', 1) + [''])[:2]
-        out.append(f'<a class="ilink" href="{escape(link(target.lstrip("/"), "#" + frag if frag else ""))}">{escape(m.group(1))}</a>')
+        target, lang = m.group(2), None
+        mm = re.match(r'^([a-z]{2}):(.*)$', target)
+        if mm and mm.group(1) in BYCODE:
+            lang, target = mm.group(1), mm.group(2)
+        target, frag = (target.split('#', 1) + [''])[:2]
+        out.append(f'<a class="ilink" href="{escape(link(target.lstrip("/"), "#" + frag if frag else "", lang))}"{" hreflang=" + chr(34) + lang + chr(34) if lang else ""}>{escape(m.group(1))}</a>')
         last = m.end()
     out.append(escape(text[last:]))
     return Markup(''.join(out))
@@ -110,60 +155,41 @@ env = Environment(loader=FileSystemLoader(SRC / 'templates'), autoescape=select_
 env.filters['tojson_ld'] = lambda o: json.dumps(o, ensure_ascii=False, indent=1).replace('</', '<\\/')
 env.filters['plain'] = plain
 
-work_pages = [w for w in works if w.get('page', True)]
-by_slug_s = {s['slug']: s for s in services}
-by_slug_w = {w['slug']: w for w in works}
-pages = []  # (percorso, data dell'ultima modifica) per la sitemap
+pages = []  # (percorso, data dell'ultima modifica, chiave comune alle lingue) per la sitemap
 
 # dati strutturati: un solo grafo per pagina, con la persona e il sito sempre presenti
 PID, SID = BASE + '#persona', BASE + '#sito'
 PERSON = {'@id': PID}
-person_node = {'@type': 'Person', '@id': PID, 'name': site['name'], 'url': BASE, 'email': 'mailto:' + site['email'],
-               'jobTitle': site['role'], 'sameAs': [site['github']]}
-site_node = {'@type': 'WebSite', '@id': SID, 'name': site['name'], 'url': BASE, 'inLanguage': 'it-IT', 'publisher': PERSON}
-AREA = {'areaServed': site['area']} if site.get('area') else {}
-ADDR = {'address': site['address']} if site.get('address') else {}
+site_node = {'@type': 'WebSite', '@id': SID, 'name': site['name'], 'url': BASE, 'inLanguage': [L['tag'] for L in LANGS], 'publisher': PERSON}
 
 
-def graph(*nodes, person=None):
-    return [{'@context': 'https://schema.org', '@graph': [person or person_node, site_node, *nodes]}]
+def alternates(key):
+    alt = [{'lang': L['code'], 'url': BASE + ALL[L['code']]['P'][key]} for L in LANGS if key in ALL[L['code']]['P']]
+    if len(alt) > 1:
+        alt.append({'lang': 'x-default', 'url': alt[0]['url']})
+    return alt
 
 
-def webpage(path, name, main=None):
-    n = {'@type': 'WebPage', '@id': BASE + path + '#pagina', 'url': BASE + path, 'name': name, 'isPartOf': {'@id': SID}, 'inLanguage': 'it-IT'}
-    if main:
-        n['mainEntity'] = {'@id': main}
-    if path:
-        n['breadcrumb'] = {'@id': BASE + path + '#briciole'}
-    return n
-
-
-def crumbs(path, items):
-    return {'@type': 'BreadcrumbList', '@id': BASE + path + '#briciole', 'itemListElement': [
-        {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate(items)]}
-
-
-def faq_ld(items):
-    return {'@type': 'FAQPage', 'mainEntity': [
-        {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': plain(f['a'])}} for f in items]}
-
-
-def render(tpl, path, ctx):
-    """path: '' per la home, 'servizi/seo/' per le altre pagine."""
+def render(tpl, path, ctx, L, key=None):
+    """path: '' per la home italiana, 'en/services/seo/' per le altre pagine."""
+    C = ALL[L['code']]
     depth = path.count('/')
     root = '../' * depth
     if tpl == '404.html':
         root = '/'  # la 404 viene servita a qualsiasi profondità: servono percorsi assoluti
 
-    def link(target, frag=''):
-        # target come 'servizi/seo/' o '' (home); frag come '#lavori'
-        if target in ('', '/'):
-            href = root + ('index.html' if PREVIEW and root != '/' else '')
-            if not href:
-                href = './'
+    def to(full, frag=''):
+        if full == '':
+            h = root + ('index.html' if PREVIEW and root != '/' else '')
+            h = h or './'
         else:
-            href = root + target + ('index.html' if PREVIEW else '')
-        return href + frag
+            h = root + full + ('index.html' if PREVIEW else '')
+        return h + frag
+
+    def link(target, frag='', lang=None):
+        # target relativo alla radice della lingua ('servizi/seo/', '' per la home); lang porta alla radice di un'altra lingua
+        pre = BYCODE[lang]['prefix'] if lang else L['prefix']
+        return to(pre + ('' if target in ('', '/') else target), frag)
 
     def asset(p):
         return root + p + '?v=' + ver.get(p, '0')
@@ -181,8 +207,16 @@ def render(tpl, path, ctx):
     ctx.setdefault('ld', [])
     page.setdefault('url', BASE + path)
     page.setdefault('og', BASE + 'og/' + (path.strip('/').replace('/', '-') or 'home') + '.png')
-    html = env.get_template(tpl).render(site=site, services=services, cities=cities, works=works, work_pages=work_pages, link=link, asset=asset, img=img, imgw=imgw, md=md,
-                                        root=root, path=path, base=BASE, today=TODAY, preview=PREVIEW, **ctx)
+    others = []
+    if key:
+        for O in LANGS:
+            if O['code'] != L['code'] and key in ALL[O['code']]['P']:
+                others.append({'code': O['code'], 'label': ALL[O['code']]['site']['ui']['lang_label'], 'name': ALL[O['code']]['site']['ui']['lang_name'], 'href': to(ALL[O['code']]['P'][key])})
+    html = env.get_template(tpl).render(
+        site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], works=C['works'], work_pages=C['work_pages'], L=L,
+        alts=alternates(key) if key else [], langs=others, locales=[O['locale'] for O in LANGS if O['code'] != L['code']],
+        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]),
+        asset=asset, img=img, imgw=imgw, md=md, root=root, path=path, base=BASE, today=TODAY, preview=PREVIEW, **ctx)
     out = OUT / path / 'index.html' if path else OUT / 'index.html'
     if tpl == '404.html':
         out = OUT / '404.html'
@@ -191,68 +225,110 @@ def render(tpl, path, ctx):
     return page
 
 
-# home
-pro = {'@type': 'ProfessionalService', '@id': BASE + '#attivita', 'name': site['name'] + ', ' + site['role'].lower(),
-       'url': BASE, 'email': 'mailto:' + site['email'], 'image': BASE + 'og/home.png', 'founder': PERSON, 'knowsLanguage': site.get('languages', ['it']),
-       'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Servizi', 'itemListElement': [
-           {'@type': 'Offer', 'itemOffered': {'@id': BASE + 'servizi/' + s['slug'] + '/#servizio', 'name': s['name']}} for s in services]}} | AREA | ADDR
-p = render('home.html', '', {'page': home['seo'] | {'kind': 'home', 'loader': True}, 'home': home,
-                             'ld': graph(webpage('', home['seo']['title'], PID), pro, faq_ld(home['faq']['items']),
-                                         person=person_node | {'knowsAbout': [s['name'] for s in services] + ['WebGL']})})
-pages.append(('', lastmod(*(SRC / 'content').rglob('*.json'), SRC / 'templates')))
-og.make(OUT / 'og' / 'home.png', home['seo']['og_title'], home['seo']['og_sub'], SRC / 'og-art' / 'home.png')
+def build_lang(L):
+    C = ALL[L['code']]
+    site, home, services, cities, works, work_pages, P = C['site'], C['home'], C['services'], C['cities'], C['works'], C['work_pages'], C['P']
+    ui = site['ui']
+    by_slug_s = {s['id']: s for s in services}
+    by_slug_w = {w['id']: w for w in works}
+    AREA = {'areaServed': site['area']} if site.get('area') else {}
+    ADDR = {'address': site['address']} if site.get('address') else {}
+    person_node = {'@type': 'Person', '@id': PID, 'name': site['name'], 'url': BASE, 'email': 'mailto:' + site['email'],
+                   'jobTitle': site['role'], 'sameAs': [site['github']]}
+    tag = L['tag']
 
-# servizi
-for s in services:
-    path = f"servizi/{s['slug']}/"
-    related = [by_slug_w[k] for k in s.get('related', []) if k in by_slug_w and by_slug_w[k].get('page', True)]
-    others = [o for o in services if o['slug'] != s['slug']]
-    sid = BASE + path + '#servizio'
-    ld = graph({'@type': 'Service', '@id': sid, 'name': s['name'], 'alternateName': s['hero']['h1'] + (' ' + s['hero']['h1_sub'] if s['hero'].get('h1_sub') else ''), 'serviceType': s.get('service_type', s['name']), 'description': plain(s['short']),
-                'url': BASE + path, 'provider': PERSON, 'inLanguage': 'it-IT'} | AREA,
-               webpage(path, s['seo']['title'], sid), crumbs(path, [('Home', ''), (s['name'], path)]), faq_ld(s['faq']))
-    render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld})
-    pages.append((path, lastmod(SRC / 'content' / 'servizi' / f"{s['slug']}.json", SRC / 'templates')))
-    og.make(OUT / 'og' / f"servizi-{s['slug']}.png", s['seo']['og_title'], s['seo']['og_sub'], SRC / 'og-art' / f"servizi-{s['slug']}.png")
+    def graph(*nodes, person=None):
+        return [{'@context': 'https://schema.org', '@graph': [person or person_node, site_node, *nodes]}]
 
-# città: dove lavoro
-for c in cities:
-    path = f"{c['slug']}/"
-    related = [by_slug_w[k] for k in c.get('related', []) if k in by_slug_w and by_slug_w[k].get('page', True)]
-    city = {'@type': 'City', 'name': c['city']} | ({'alternateName': c['city_alt']} if c.get('city_alt') else {})
-    wp = webpage(path, c['seo']['title'], BASE + '#attivita') | {'about': city}
-    ld = graph(wp, crumbs(path, [('Home', ''), (c['city'], path)]), faq_ld(c['faq']))
-    render('city.html', path, {'page': c['seo'] | {'kind': 'city'}, 'c': c, 'related': related, 'cta': c.get('cta'), 'ld': ld})
-    pages.append((path, lastmod(SRC / 'content' / 'citta' / f"{c['slug']}.json", SRC / 'templates')))
-    og.make(OUT / 'og' / f"{c['slug']}.png", c['seo']['og_title'], c['seo']['og_sub'], SRC / 'og-art' / 'home.png')
+    def webpage(path, name, main=None):
+        n = {'@type': 'WebPage', '@id': BASE + path + '#pagina', 'url': BASE + path, 'name': name, 'isPartOf': {'@id': SID}, 'inLanguage': tag}
+        if main:
+            n['mainEntity'] = {'@id': main}
+        if path != L['prefix']:
+            n['breadcrumb'] = {'@id': BASE + path + '#briciole'}
+        return n
 
-# lavori
-for i, w in enumerate(work_pages):
-    path = f"lavori/{w['slug']}/"
-    nxt = work_pages[(i + 1) % len(work_pages)]
-    svc = [by_slug_s[k] for k in w.get('services', []) if k in by_slug_s]
-    wid = BASE + path + '#lavoro'
-    cw = {'@type': 'CreativeWork', '@id': wid, 'name': w['name'], 'headline': w['name'] + (': ' + w['h1_sub'] if w.get('h1_sub') else ''),
-          'description': w['seo']['description'], 'url': BASE + path, 'creator': PERSON, 'inLanguage': 'it-IT', 'genre': w['kind'],
-          'image': [BASE + im['src'] + '-1600.webp' for im in w['images']], 'keywords': ', '.join(w['stack']),
-          'mainEntityOfPage': {'@id': BASE + path + '#pagina'}}
-    if w.get('link'):
-        cw['sameAs'] = w['link']
-    if w.get('client_ld'):
-        cw['about'] = w['client_ld']
-    ld = graph(cw, webpage(path, w['seo']['title'], wid), crumbs(path, [('Home', ''), (w['name'], path)]))
-    render('work.html', path, {'page': w['seo'] | {'kind': 'work'}, 'w': w, 'next': nxt, 'svc': svc, 'cta': w.get('cta'), 'ld': ld})
-    pages.append((path, lastmod(SRC / 'content' / 'lavori' / f"{w['slug']}.json", SRC / 'templates')))
-    og.make(OUT / 'og' / f"lavori-{w['slug']}.png", w['seo']['og_title'], w['seo']['og_sub'], SRC / (w['images'][0]['src'] + '-1600.webp') if w['images'] else None)
+    def crumbs(path, items):
+        return {'@type': 'BreadcrumbList', '@id': BASE + path + '#briciole', 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': BASE + u} for i, (n, u) in enumerate(items)]}
 
-# 404
-render('404.html', '404/', {'page': {'title': 'Pagina non trovata | Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web developer e designer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.png'}})
+    def faq_ld(items):
+        return {'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': plain(f['a'])}} for f in items]}
+
+    def mod(*items):
+        return lastmod(*[f for d in items for f in d['_src']], SRC / 'templates')
+
+    hp = P[('home',)]
+    # home
+    pro = {'@type': 'ProfessionalService', '@id': BASE + '#attivita', 'name': site['name'] + ', ' + site['role'].lower(),
+           'url': BASE + hp, 'email': 'mailto:' + site['email'], 'image': BASE + 'og/home.png', 'founder': PERSON, 'knowsLanguage': site.get('languages', ['it']),
+           'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': ui['services'], 'itemListElement': [
+               {'@type': 'Offer', 'itemOffered': {'@id': BASE + P[('svc', s['id'])] + '#servizio', 'name': s['name']}} for s in services]}} | AREA | ADDR
+    render('home.html', hp, {'page': home['seo'] | {'kind': 'home', 'loader': True}, 'home': home,
+                             'ld': graph(webpage(hp, home['seo']['title'], PID), pro, faq_ld(home['faq']['items']),
+                                         person=person_node | {'knowsAbout': [s['name'] for s in services] + ['WebGL']})}, L, ('home',))
+    pages.append((hp, mod(site, home, *services, *works), ('home',)))
+    og.make(OUT / 'og' / ((hp.strip('/') or 'home') + '.png'), home['seo']['og_title'], home['seo']['og_sub'], SRC / 'og-art' / 'home.png')
+
+    # servizi
+    for s in services:
+        path = P[('svc', s['id'])]
+        related = [by_slug_w[k] for k in s.get('related', []) if k in by_slug_w and by_slug_w[k].get('page', True)]
+        others = [o for o in services if o['id'] != s['id']]
+        sid = BASE + path + '#servizio'
+        ld = graph({'@type': 'Service', '@id': sid, 'name': s['name'], 'alternateName': s['hero']['h1'] + (' ' + s['hero']['h1_sub'] if s['hero'].get('h1_sub') else ''), 'serviceType': s.get('service_type', s['name']), 'description': plain(s['short']),
+                    'url': BASE + path, 'provider': PERSON, 'inLanguage': tag} | AREA,
+                   webpage(path, s['seo']['title'], sid), crumbs(path, [(ui['home'], hp), (s['name'], path)]), faq_ld(s['faq']))
+        render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld}, L, ('svc', s['id']))
+        pages.append((path, mod(s), ('svc', s['id'])))
+        og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), s['seo']['og_title'], s['seo']['og_sub'], SRC / 'og-art' / f"servizi-{s['id']}.png")
+
+    # città: dove lavoro
+    for c in cities:
+        path = P[('city', c['id'])]
+        related = [by_slug_w[k] for k in c.get('related', []) if k in by_slug_w and by_slug_w[k].get('page', True)]
+        city = {'@type': 'City', 'name': c['city']} | ({'alternateName': c['city_alt']} if c.get('city_alt') else {})
+        wp = webpage(path, c['seo']['title'], BASE + '#attivita') | {'about': city}
+        ld = graph(wp, crumbs(path, [(ui['home'], hp), (c['city'], path)]), faq_ld(c['faq']))
+        render('city.html', path, {'page': c['seo'] | {'kind': 'city'}, 'c': c, 'related': related, 'cta': c.get('cta'), 'ld': ld}, L, ('city', c['id']))
+        pages.append((path, mod(c), ('city', c['id'])))
+        og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), c['seo']['og_title'], c['seo']['og_sub'], SRC / 'og-art' / 'home.png')
+
+    # lavori
+    for i, w in enumerate(work_pages):
+        path = P[('work', w['id'])]
+        nxt = work_pages[(i + 1) % len(work_pages)]
+        svc = [by_slug_s[k] for k in w.get('services', []) if k in by_slug_s]
+        wid = BASE + path + '#lavoro'
+        cw = {'@type': 'CreativeWork', '@id': wid, 'name': w['name'], 'headline': w['name'] + (': ' + w['h1_sub'] if w.get('h1_sub') else ''),
+              'description': w['seo']['description'], 'url': BASE + path, 'creator': PERSON, 'inLanguage': tag, 'genre': w['kind'],
+              'image': [BASE + im['src'] + '-1600.webp' for im in w['images']], 'keywords': ', '.join(w['stack']),
+              'mainEntityOfPage': {'@id': BASE + path + '#pagina'}}
+        if w.get('link'):
+            cw['sameAs'] = w['link']
+        if w.get('client_ld'):
+            cw['about'] = w['client_ld']
+        ld = graph(cw, webpage(path, w['seo']['title'], wid), crumbs(path, [(ui['home'], hp), (w['name'], path)]))
+        render('work.html', path, {'page': w['seo'] | {'kind': 'work'}, 'w': w, 'next': nxt, 'svc': svc, 'cta': w.get('cta'), 'ld': ld}, L, ('work', w['id']))
+        pages.append((path, mod(w), ('work', w['id'])))
+        og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), w['seo']['og_title'], w['seo']['og_sub'], SRC / (w['images'][0]['src'] + '-1600.webp') if w['images'] else None)
+
+
+for L in LANGS:
+    build_lang(L)
+
+# 404, una sola per tutte le lingue
+render('404.html', '404/', {'page': {'title': 'Pagina non trovata | Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web developer e designer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.png'}}, LANGS[0])
 shutil.rmtree(OUT / '404', ignore_errors=True)
 
-# sitemap, robots, manifest, icone
-sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-for path, lm in pages:
-    sm.append(f'  <url><loc>{BASE}{path}</loc><lastmod>{lm}</lastmod></url>')
+# sitemap con le versioni nelle altre lingue, robots, manifest, icone
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+for path, lm, key in pages:
+    sm.append(f'  <url>\n    <loc>{BASE}{path}</loc>\n    <lastmod>{lm}</lastmod>')
+    for a in alternates(key):
+        sm.append(f'    <xhtml:link rel="alternate" hreflang="{a["lang"]}" href="{a["url"]}"/>')
+    sm.append('  </url>')
 sm.append('</urlset>')
 (OUT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
 (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')

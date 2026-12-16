@@ -88,6 +88,9 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
 .nav-panel .np-all:hover,.nav-panel .np-all:focus-visible{color:var(--w)}
 .nav-links .nav-panel a{box-shadow:none;padding-block:10px}
 .nav-links .nav-panel a::after{display:none}
+.nav-links .lang{display:inline-flex;align-items:center;min-height:40px;padding:0 4px!important;font-size:13px;font-weight:650;letter-spacing:.04em;color:var(--c3)}
+.nav-links .lang:hover,.nav-links .lang:focus-visible{color:var(--w)}
+.nf-en{margin-top:18px;color:var(--c3)}
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:2px solid currentColor;background:none;color:inherit;font:650 15px/1 Archivo,sans-serif;font-stretch:110%}
 .menu-close{display:none}
 @media (max-width:860px){
@@ -103,6 +106,7 @@ html.js .px:not(.ok)>.t{opacity:0;animation:show 0s 2.5s forwards}
   .nav.open .menu-open{display:none}.nav.open .menu-close{display:inline}
   .nav-links{overflow-y:auto;overscroll-behavior:contain}
   .nav-links:has(.nav-sub.open){justify-content:flex-start;padding-top:calc(var(--nav) + 4vh)}
+  .nav-links .lang{order:9;margin-top:4vh;font-size:16px;padding:0!important}
   .nav-sub-btn{padding:6px 0;gap:14px}
   .nav-sub-btn::after{display:none}
   .nav-sub-btn i{width:18px;height:10px}

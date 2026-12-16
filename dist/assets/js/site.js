@@ -907,7 +907,7 @@ let vel = 0, lastY = scrollY, hero = null, stageView = null, introT = 0, introOn
 const burstS = { t: 2, a: 0 };
 const introSec = $('#top'), heroEl = $('#hero'), frameEl = $('#frame'), stage = $('#stage'), nav = $('#nav');
 const svcItems = $$('#svc-list li');
-const worksSec = $('#lavori.works'), track = $('#track');
+const worksSec = $('section.works'), track = $('#track');
 const stepsEl = $('#steps'), fuse = $('#fuse'), stepLis = $$('#steps li');
 const mq = $('#mq');
 const wprog = $('#wprog'), wmarks = $$('.wmarks i'); let wprogW = 0;
@@ -1091,14 +1091,16 @@ function printFit(v) {
 function pairFit(v) {
   // two prints over an object panel: the home page up right, the second page overlapping it down left, the object peeking from the bottom right corner
   const W = v.w, H = v.h, ar1 = +v.box.dataset.ar1, ar2 = +v.box.dataset.ar2, tall = H > W * .9;
-  let aw = Math.round(W * (tall ? .86 : .72)), ah = Math.round(aw / ar1);
-  if (ah > H * .5) { ah = Math.round(H * .5); aw = Math.round(ah * ar1); }
-  let bw = Math.round(W * (tall ? .76 : .6)), bh = Math.round(bw / ar2);
-  if (bh > H * .44) { bh = Math.round(H * .44); bw = Math.round(bh * ar2); }
-  // on a tall panel the pair sits a third of the way down, leaving the corner below for the object
-  const drop = ah - Math.round(ah * .3), gh = Math.max(ah, drop + bh);
-  const ax = W - aw - Math.round(W * .05), at = tall ? Math.round((H - gh) * .32) : Math.round(H * .1);
-  const bx = Math.round(W * .05), bt = Math.min(H - bh - Math.round(H * .08), at + drop);
+  let aw, ah, bw, bh;
+  {
+    // the pair grows until it fills most of the paper, so no corner is left empty; the object only peeks through the gaps
+    const a0 = W * (tall ? .88 : .74), b0 = W * (tall ? .84 : .64), dr = tall ? .66 : .62, g0 = a0 / ar1 * dr + b0 / ar2;
+    const k = Math.min(H * (tall ? .88 : .86) / g0, W * .92 / a0);
+    aw = Math.round(a0 * k); ah = Math.round(aw / ar1); bw = Math.round(b0 * k); bh = Math.round(bw / ar2);
+  }
+  const drop = Math.round(ah * (tall ? .66 : .62)), gh = Math.max(ah, drop + bh), mx = Math.round(W * .04);
+  const ax = W - aw - mx, at = Math.max(Math.round(H * .04), Math.round((H - gh) / 2));
+  const bx = mx, bt = Math.min(H - bh - Math.round(H * .04), at + drop);
   v.rect = [ax, H - at - ah, ax + aw, H - at];
   v.rect2 = [bx, H - bt - bh, bx + bw, H - bt];
   const put = (img, x, y, w, h) => { if (img) Object.assign(img.style, { left: x * P + 'px', top: y * P + 'px', width: w * P + 'px', height: h * P + 'px' }); };
@@ -1256,7 +1258,7 @@ D.addEventListener('click', e => {
   const tg = url.hash === '#main' || url.hash === '#top' ? 0 : $(url.hash); if (tg === null) return;
   e.preventDefault();
   let y = typeof tg === 'number' ? 0 : tg.getBoundingClientRect().top + scrollY - (VW > 860 ? 76 : 64) + 2;
-  if (tg && tg.id === 'lavori' && worksSec && VW > 900 && !RM) y = worksSec.offsetTop;
+  if (tg && tg === worksSec && worksSec && VW > 900 && !RM) y = worksSec.offsetTop;
   if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: RM ? 'auto' : 'smooth' });
   if (url.hash !== '#main') history.replaceState(null, '', url.hash);
   if (typeof tg !== 'number') { tg.setAttribute('tabindex', '-1'); tg.focus({ preventScroll: true }); }
@@ -1275,7 +1277,7 @@ if (copyBtn) {
   const label = copyBtn.textContent;
   copyBtn.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(MAIL); copyBtn.textContent = copyBtn.dataset.done || 'Indirizzo copiato'; if (eyeMini && !RM) { eyeMini.u.G = 1; eyeMini.u.H = 1; eyeMini.dirty = true; } }
-    catch (e) { copyBtn.textContent = 'Copia non riuscita: seleziona il testo'; }
+    catch (e) { copyBtn.textContent = copyBtn.dataset.fail || 'Copy failed'; }
     setTimeout(() => { copyBtn.textContent = label; }, 2400);
   });
 }

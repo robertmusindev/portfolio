@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
 {% from '_macros.html' import ph, shot, work_art with context %}
 {% block main %}
-<nav class="crumbs" aria-label="Sei qui">
-  <ol><li><a href="{{ link('') }}">Home</a></li><li><a href="{{ link('', '#lavori') }}">Lavori</a></li><li aria-current="page">{{ w.name }}</li></ol>
+<nav class="crumbs" aria-label="{{ ui.crumbs }}">
+  <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li><a href="{{ link('', '#' ~ ui.id.works) }}">{{ ui.works }}</a></li><li aria-current="page">{{ w.name }}</li></ol>
 </nav>
 <section class="p-hero w-hero" aria-labelledby="p-h">
   <div class="p-hero-txt">
@@ -10,17 +10,17 @@
     <h1 class="w-h1" id="p-h">{{ ph('span', w.name) }}{% if w.h1_sub %}<span class="sr">: </span><span class="w-h1-sub">{{ w.h1_sub }}</span>{% endif %}</h1>
     <p class="lead">{{ w.hero.lead }}</p>
     <div class="hero-cta">
-      <a class="btn btn-fill" href="#contatti">Parliamo del tuo progetto</a>
-      {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or 'Visita il sito' }}<span class="sr">, si apre in una nuova scheda</span></a>{% endif %}
+      <a class="btn btn-fill" href="#{{ ui.id.contact }}">{{ ui.talk }}</a>
+      {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or ui.visit }}<span class="sr">, {{ ui.new_tab }}</span></a>{% endif %}
     </div>
   </div>
   <div class="w-cover">{{ work_art(w, img, False) }}</div>
 </section>
 
 <dl class="w-meta">
-  {% if svc %}<div><dt>Servizi</dt><dd>{% for s in svc %}<a href="{{ link('servizi/' ~ s.slug ~ '/') }}">{{ s.name }}</a>{% if not loop.last %}<span class="sr">, </span>{% endif %}{% endfor %}</dd></div>{% endif %}
-  <div><dt>Strumenti</dt><dd>{{ w.stack | join(', ') }}</dd></div>
-  {% if w.link %}<div><dt>{{ 'Codice' if 'github.com' in w.link else 'Online su' }}</dt><dd><a href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link | replace('https://', '') | replace('github.com/', 'GitHub: ') }}<span class="sr">, si apre in una nuova scheda</span></a></dd></div>{% endif %}
+  {% if svc %}<div><dt>{{ ui.services }}</dt><dd>{% for s in svc %}<a href="{{ u_svc(s) }}">{{ s.name }}</a>{% if not loop.last %}<span class="sr">, </span>{% endif %}{% endfor %}</dd></div>{% endif %}
+  <div><dt>{{ ui.tools }}</dt><dd>{{ w.stack | join(', ') }}</dd></div>
+  {% if w.link %}<div><dt>{{ ui.code if 'github.com' in w.link else ui.online_at }}</dt><dd><a href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link | replace('https://', '') | replace('github.com/', 'GitHub: ') }}<span class="sr">, {{ ui.new_tab }}</span></a></dd></div>{% endif %}
 </dl>
 
 <section class="p-sec w-ctx p-split" aria-labelledby="ctx-h">
@@ -48,13 +48,13 @@
 </section>
 {% endif %}
 
-<nav class="w-next" aria-label="Prossimo progetto">
-  <a href="{{ link('lavori/' ~ next.slug ~ '/') }}">
+<nav class="w-next" aria-label="{{ ui.next }}">
+  <a href="{{ u_work(next) }}">
     {% if next.images %}<img class="w-next-img" src="{{ img(next.images[0].src ~ '-480.webp') }}" srcset="{{ img(next.images[0].src ~ '-480.webp') }} 480w, {{ img(next.images[0].src ~ '-800.webp') }} 800w" sizes="(max-width: 900px) 40vw, 18vw" width="{{ next.images[0].w }}" height="{{ next.images[0].h }}" alt="" loading="lazy" decoding="async">{% endif %}
     <span class="w-next-t">
-      <span class="w-next-l">Prossimo progetto</span>
+      <span class="w-next-l">{{ ui.next }}</span>
       {{ ph('span', next.name, None, 'w-next-n') }}
-      <span class="tlink">Vedi il progetto</span>
+      <span class="tlink">{{ ui.see_project }}</span>
     </span>
   </a>
 </nav>
