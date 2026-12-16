@@ -346,6 +346,9 @@ html.fine.moved .cur{display:block}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .intro{height:auto}.intro-pin{position:relative;height:100vh;height:100svh}
+  .works{margin-top:0!important}
+  .work+.work::before{display:none}
+  .work-note{width:auto!important}
   .works-pin{position:static!important;height:auto!important;display:block!important;padding:14vh 0 4vh}
   .works-track{flex-direction:column;width:auto!important;transform:none!important;gap:12vh;margin-top:6vh}
   .work{width:auto!important}
@@ -355,6 +358,7 @@ html.fine.moved .cur{display:block}
 /* senza JavaScript: le stampe restano visibili come immagini normali */
 html:not(.js) .work-art,html:not(.js) .w-print{height:auto!important;aspect-ratio:auto!important}
 html:not(.js) .work-art .shot,html:not(.js) .w-print .shot{position:static;display:block;width:100%;height:auto;margin-bottom:12px}
+html:not(.js) .works{margin-top:0!important}
 html:not(.js) .intro{height:auto}html:not(.js) .intro-pin{position:relative}
 html:not(.js) .works-pin{position:static;height:auto;display:block;padding:14vh 0 4vh}
 html:not(.js) .works-track{flex-direction:column;width:auto;gap:10vh;margin-top:6vh}
