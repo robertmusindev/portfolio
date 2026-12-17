@@ -935,11 +935,43 @@ if (hold) { if (lenis) lenis.stop(); else RT.style.overflow = 'hidden'; }
 
 function layoutWorks() {
   if (!worksSec || !track) return;
-  if (VW <= 900 || RM) { worksSec.style.height = ''; worksMax = 0; track.style.transform = ''; return; }
+  const row = VW <= 900;
+  // on phones the row scrolls sideways by itself: the wheel and the trackpad go to it, not to the smooth page scroll
+  track.toggleAttribute('data-lenis-prevent-wheel', row);
+  if (row || RM) { worksSec.style.height = ''; worksMax = 0; track.style.transform = ''; rowFit(); return; }
+  rowSnaps = [];
   worksMax = Math.max(0, track.scrollWidth - VW);
   if (wprog) wprogW = wprog.parentElement.clientWidth;
   worksSec.style.height = (worksMax * .62 + VH) + 'px';
 }
+
+// phones and tablets: the works are a row to swipe through; the dotted bar follows the row, and a tap on the bar jumps to a work
+let rowSnaps = [];
+function rowFit() {
+  if (VW > 900) { rowSnaps = []; return; }
+  const pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0, max = track.scrollWidth - track.clientWidth;
+  rowSnaps = $$('.work', track).map(c => clamp(c.offsetLeft - pad, 0, Math.max(0, max)));
+  if (wprog) wprogW = wprog.parentElement.clientWidth;
+  rowBar();
+}
+function rowBar() {
+  if (rowSnaps.length < 2 || !wprog) return;
+  const x = track.scrollLeft, n = rowSnaps.length; let f = 0;
+  for (let i = 1; i < n; i++) {
+    const a = rowSnaps[i - 1], b = rowSnaps[i];
+    if (x >= b - 1) { f = i; continue; }
+    f = i - 1 + clamp((x - a) / Math.max(1, b - a), 0, 1); break;
+  }
+  wprog.style.width = Math.round(f / (n - 1) * wprogW / 12) * 12 + 'px';
+  wmarks.forEach((m, i) => m.classList.toggle('on', f >= i - .04));
+}
+if (track) track.addEventListener('scroll', () => { if (rowSnaps.length) rowBar(); }, { passive: true });
+const wbarEl = $('.wbar');
+if (wbarEl && track) wbarEl.addEventListener('click', e => {
+  if (rowSnaps.length < 2) return;
+  const r = wbarEl.getBoundingClientRect(), i = Math.round(clamp((e.clientX - r.left) / r.width, 0, 1) * (rowSnaps.length - 1));
+  track.scrollTo({ left: rowSnaps[i], behavior: RM ? 'auto' : 'smooth' });
+});
 
 // the eye sits in its frame until the dive: frame rect in canvas pixels, origin at the bottom left
 function frameRect() {

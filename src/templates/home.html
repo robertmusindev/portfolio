@@ -46,7 +46,7 @@
       {% set note = (w.page is defined and not w.page) and not w.images %}
       <article class="work{{ ' work-p' if w.personal }}{{ ' work-note' if note }}">
         {% if w.personal and (loop.first or not loop.previtem.personal) %}<p class="works-split">{{ ui.personal }}</p>{% endif %}
-        {% if not note %}{{ work_art(w, img) }}{% endif %}
+        {{ work_art(w, img) }}
         <div class="work-txt">
           {{ ph('h3', w.name) }}
           <p class="kind">{{ w.kind }}</p>
