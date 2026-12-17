@@ -1,0 +1,67 @@
+{
+  "slug": "saci-costruzioni",
+  "kind": "Website and local SEO",
+  "summary": "For a building firm in Valsassina: its services, from renovations to roofs, photos of finished work sorted by type, and quotes requested from the website or on WhatsApp. Plus the SEO that helps people looking for a builder in the area find it.",
+  "images": [
+    {
+      "alt": "Home page of Saci Costruzioni's website: the headline «Costruiamo il tuo spazio» over a renovated living room, the buttons for a quote and for the services, and two building-site photos for roofing and for flooring"
+    },
+    {
+      "alt": "Saci Costruzioni's projects page: filters for renovations, floors, construction and finishing above photos of a renovated living room, lounge and bathroom"
+    },
+    {
+      "alt": "The «Why choose us» section of Saci Costruzioni's website: the firm's four commitments, each with its own icon"
+    }
+  ],
+  "seo": {
+    "title": "Saci Costruzioni, website for a building firm | Robert Musin",
+    "description": "Saci Costruzioni's website, a building firm in Valsassina: its services, a filterable gallery of past work, quotes via the site or WhatsApp, and local SEO.",
+    "og_sub": "Website and local SEO for a building firm in Valsassina."
+  },
+  "hero": {
+    "lead": "The website of a building firm in Valsassina: its services, photos of finished work and a quote that takes seconds to request, plus the SEO that helps people searching for a builder in its area find it."
+  },
+  "context": {
+    "title": "A firm that works locally",
+    "text": [
+      "Saci Costruzioni is a building firm in Introbio, in Valsassina, in the province of Lecco, Italy. It handles renovations, new builds, roofing, flooring and finishing work.",
+      "Its customers are families and businesses in the area, who usually search Google for a builder close to home. The website had to show at a glance what the firm does, show its finished work and make asking for a quote easy. And it had to appear in those searches."
+    ]
+  },
+  "did": {
+    "title": "What I did",
+    "items": [
+      {
+        "t": "The services, one by one",
+        "d": "Renovations, new builds, roofing, flooring and finishing work, all reachable from the menu, with photos from real building sites."
+      },
+      {
+        "t": "A filterable gallery of past work",
+        "d": "Photos of finished work are sorted by type: renovations, floors, construction and finishing. Someone who wants a new bathroom sees the bathrooms already redone straight away."
+      },
+      {
+        "t": "A quote within reach",
+        "d": "The button for a free quote always stays at the top, and the WhatsApp button sits under your thumb on a phone: anyone with a job to do can message the firm without looking for a number."
+      },
+      {
+        "t": "Why choose the firm",
+        "d": "One section sets out the four commitments the firm makes to its customers, from a single person responsible for the whole site to a guarantee written into the contract."
+      },
+      {
+        "t": "Local SEO",
+        "d": "Titles, descriptions and copy written for searches in the area, from Valsassina to the Lecco area, so the firm appears among the top results when someone looks for a builder close to home."
+      }
+    ]
+  },
+  "result": {
+    "title": "What it makes possible today",
+    "text": [
+      "People looking for a builder in the area find the services, look at past work and ask for a quote on the website or on WhatsApp, even in the evening or at the weekend, without having to call during office hours."
+    ]
+  },
+  "cta": {
+    "title": "Do you work|locally too?",
+    "text": "If your customers search Google for someone close to home, tell me what you do and which areas you cover."
+  },
+  "h1_sub": "a building firm's website"
+}

@@ -303,8 +303,10 @@ def build_lang(L):
         wid = BASE + path + '#lavoro'
         cw = {'@type': 'CreativeWork', '@id': wid, 'name': w['name'], 'headline': w['name'] + (': ' + w['h1_sub'] if w.get('h1_sub') else ''),
               'description': w['seo']['description'], 'url': BASE + path, 'creator': PERSON, 'inLanguage': tag, 'genre': w['kind'],
-              'image': [BASE + im['src'] + '-1600.webp' for im in w['images']], 'keywords': ', '.join(w['stack']),
+              'image': [BASE + im['src'] + '-1600.webp' for im in w['images']], 
               'mainEntityOfPage': {'@id': BASE + path + '#pagina'}}
+        if w.get('stack'):
+            cw['keywords'] = ', '.join(w['stack'])
         if w.get('link'):
             cw['sameAs'] = w['link']
         if w.get('client_ld'):

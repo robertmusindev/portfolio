@@ -59,7 +59,8 @@
     "title": "SEO locale e in più lingue",
     "text": [
       "Chi cerca a Milano scrive in italiano; a Zurigo si cerca soprattutto in tedesco e in inglese. Per questo preparo pagine distinte per lingua, collegate tra loro con i tag che dicono a Google quale versione mostrare, e titoli scritti per come la gente cerca davvero in ogni città.",
-      "Sistemo anche i dati che Google legge sull'attività: dove lavori, quali zone servi e come contattarti. Per un'azienda svizzera valutiamo insieme se usare un dominio .ch o le cartelle per lingua su un dominio solo."
+      "Sistemo anche i dati che Google legge sull'attività: dove lavori, quali zone servi e come contattarti. Per un'azienda svizzera valutiamo insieme se usare un dominio .ch o le cartelle per lingua su un dominio solo.",
+      "Vale anche lontano dalle grandi città: per [Saci Costruzioni](lavori/saci-costruzioni/), un'impresa edile della Valsassina, ho scritto titoli e testi per le ricerche della sua zona, perché compaia tra i primi risultati."
     ]
   },
   "process": {
@@ -88,6 +89,7 @@
     ]
   },
   "related": [
+    "saci-costruzioni",
     "asd-puma",
     "klen-projects"
   ],

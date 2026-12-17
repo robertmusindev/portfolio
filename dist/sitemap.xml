@@ -78,6 +78,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/segreteria-asd-puma/"/>
   </url>
   <url>
+    <loc>https://robertmusin.dev/lavori/saci-costruzioni/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/saci-costruzioni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/saci-costruzioni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/saci-costruzioni/"/>
+  </url>
+  <url>
     <loc>https://robertmusin.dev/lavori/klen-projects/</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/klen-projects/"/>
@@ -167,6 +174,13 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/segreteria-asd-puma/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/asd-puma-admin/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/segreteria-asd-puma/"/>
+  </url>
+  <url>
+    <loc>https://robertmusin.dev/en/work/saci-costruzioni/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/saci-costruzioni/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/saci-costruzioni/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/saci-costruzioni/"/>
   </url>
   <url>
     <loc>https://robertmusin.dev/en/work/klen-projects/</loc>
