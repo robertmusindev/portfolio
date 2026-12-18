@@ -3,7 +3,7 @@
   "order": 1,
   "name": "Siti web e web app",
   "tag": "Veloci, su misura, pronti per Google",
-  "short": "Siti e web app scritti su misura, veloci da aprire e facili da aggiornare, con moduli, prenotazioni e calcolatori quando servono.",
+  "short": "Siti e web app su misura, veloci e facili da aggiornare.",
   "obj": 2,
   "k": 0,
   "seo": {
@@ -14,15 +14,15 @@
   },
   "hero": {
     "h1": "Siti web e web app su misura",
-    "lead": "Un sito deve fare qualcosa per te: farti trovare, raccogliere richieste, ricevere prenotazioni. Lo scrivo partendo da lì, con il codice che serve e niente di più, e lo metto online su Cloudflare."
+    "lead": "Un sito che lavora per te: ti fa trovare e raccoglie richieste e prenotazioni. Scritto su misura e messo online su Cloudflare."
   },
   "for": {
     "title": "A chi serve un sito su misura",
     "items": [
-      "Attività e professionisti che vogliono ricevere richieste dal sito, non solo farsi vedere.",
-      "Associazioni e scuole con corsi, orari, prezzi e iscrizioni da tenere aggiornati.",
-      "Aziende che hanno bisogno di una web app: un calcolatore, un'area riservata, un archivio da consultare dal browser.",
-      "Creativi che vogliono un portfolio da aggiornare da soli, senza chiamare un programmatore ogni volta."
+      "Attività che vogliono richieste, non solo visite.",
+      "Associazioni e scuole con corsi e iscrizioni.",
+      "Aziende che hanno bisogno di una web app.",
+      "Creativi che vogliono aggiornare il sito da soli."
     ]
   },
   "includes": {
@@ -30,35 +30,45 @@
     "items": [
       {
         "t": "Codice scritto per te",
-        "d": "Niente modello già pronto da adattare: solo le pagine e le funzioni che servono, quindi il sito resta leggero e si apre in fretta."
+        "d": "Solo le pagine e le funzioni che servono: il sito resta leggero."
       },
       {
         "t": "Contenuti che cambi tu",
-        "d": "Collego un CMS come Sanity, cioè un pannello per i contenuti: testi, foto e prezzi si aggiornano senza toccare il codice."
+        "d": "Testi, foto e prezzi da un pannello, senza toccare il codice."
       },
       {
         "t": "Moduli, prenotazioni, calcolatori",
-        "d": "Richieste di contatto, prove da prenotare con i posti contati in tempo reale, un calcolatore che mostra il prezzo prima che ti scrivano, come nel [sito di ASD Puma](lavori/asd-puma/)."
+        "d": "Come il calcolatore e le prove gratuite del [sito di ASD Puma](lavori/asd-puma/)."
       },
       {
         "t": "Email che partono dal server",
-        "d": "L'indirizzo che riceve i moduli non compare mai nel codice della pagina, così nessuno può prenderlo da lì per mandarti spam."
+        "d": "Il tuo indirizzo non compare nella pagina, quindi niente spam."
       },
       {
         "t": "Online su Cloudflare",
-        "d": "Pubblico il sito, collego il dominio e attivo il certificato di sicurezza, quello del lucchetto accanto all'indirizzo."
+        "d": "Dominio, lucchetto della sicurezza e messa online: ci penso io."
       },
       {
         "t": "Pronto per Google",
-        "d": "Ogni pagina nasce con indirizzo, titolo e descrizione propri, più una sitemap, l'elenco delle pagine. Se vuoi andare oltre, c'è la [SEO](servizi/seo/)."
+        "d": "Titolo, descrizione e sitemap per ogni pagina. Per andare oltre c'è la [SEO](servizi/seo/)."
       }
     ]
   },
   "local": {
     "title": "Più lingue, regole diverse",
-    "text": [
-      "Per un'attività di Milano il sito parla italiano e segue il GDPR. A Zurigo spesso serve anche in inglese o in tedesco, e i dati dei visitatori seguono la nuova legge svizzera sulla protezione dei dati (nLPD), in vigore dal 1° settembre 2023: l'informativa la scrive il tuo consulente, io la pubblico e preparo moduli e statistiche di conseguenza.",
-      "Le lingue le imposto fin dall'inizio, con un indirizzo per ogni versione, così Google mostra a ognuno quella giusta. Ci vediamo di persona a Milano o a Zurigo, oppure in videochiamata: le anteprime arrivano via link, da provare sul telefono e sul computer."
+    "items": [
+      {
+        "t": "Una versione per lingua",
+        "d": "Italiano, inglese o tedesco, ognuna con il suo indirizzo per Google."
+      },
+      {
+        "t": "GDPR e nLPD",
+        "d": "Italia e Svizzera: l'informativa la scrive il tuo consulente, io la pubblico."
+      },
+      {
+        "t": "Di persona o in videochiamata",
+        "d": "A Milano, a Zurigo oppure online. Le anteprime arrivano via link."
+      }
     ]
   },
   "process": {
@@ -66,23 +76,23 @@
     "steps": [
       {
         "t": "Obiettivi",
-        "d": "Mi racconti l'attività e cosa deve ottenere il sito."
+        "d": "Mi racconti l'attività e cosa deve ottenere."
       },
       {
         "t": "Struttura",
-        "d": "Decidiamo insieme pagine, contenuti e funzioni da mettere nel preventivo."
+        "d": "Pagine e funzioni, scritte nel preventivo."
       },
       {
         "t": "Design",
-        "d": "Vedi le schermate e le sistemiamo insieme prima del codice."
+        "d": "Vedi le schermate prima del codice."
       },
       {
         "t": "Sviluppo",
-        "d": "Scrivo il codice e ti mando un'anteprima da provare, anche sul telefono."
+        "d": "Ti mando un'anteprima da provare."
       },
       {
         "t": "Online",
-        "d": "Pubblico, ricontrollo tutto e ti mostro come aggiornare i contenuti."
+        "d": "Pubblico e ti mostro come aggiornarlo."
       }
     ]
   },
@@ -94,32 +104,32 @@
   "faq": [
     {
       "q": "Quanto costa un sito su misura?",
-      "a": "Dipende da quante pagine servono, dalle funzioni (moduli, prenotazioni, calcolatori), dal CMS e da chi prepara testi e foto. Quando ho capito il progetto ti mando un preventivo scritto, con tutto quello che comprende."
+      "a": "Dipende da pagine, funzioni e da chi prepara testi e foto. Quando ho capito il progetto ti mando un preventivo scritto."
     },
     {
       "q": "Quanto tempo ci vuole?",
-      "a": "Varia con il numero di pagine e di funzioni, ma spesso il calendario lo decidono testi e foto: finché non sono pronti, il sito non va online. Le date le fissiamo insieme prima di partire."
+      "a": "Spesso lo decidono testi e foto: finché non sono pronti, il sito non va online. Le date le fissiamo insieme prima di partire."
     },
     {
       "q": "Usi WordPress?",
-      "a": "Di solito no: scrivo il sito su misura, così contiene solo quello che serve e non dipende da temi e plugin da tenere aggiornati. Se vuoi cambiare i contenuti da solo, collego un CMS come Sanity."
+      "a": "Di solito no: scrivo il sito su misura, senza temi e plugin da tenere aggiornati. Per i contenuti collego un CMS come Sanity."
     },
     {
       "q": "Potrò aggiornare il sito da solo?",
-      "a": "Sì, se ti serve. Con un CMS cambi testi, foto e prezzi da un pannello pensato per chi non programma. Per la segreteria di ASD Puma ho preparato anche una guida in PDF."
+      "a": "Sì. Con un CMS cambi testi, foto e prezzi da un pannello pensato per chi non programma."
     },
     {
       "q": "Che differenza c'è tra un sito e una web app?",
-      "a": "Un sito presenta e informa. Una web app lavora con i dati: prenotazioni, calcoli, archivi. Spesso stanno insieme, come il sito di ASD Puma e il gestionale che ne riceve le richieste."
+      "a": "Un sito presenta e informa, una web app lavora con i dati: prenotazioni, calcoli, archivi. Spesso stanno insieme, come per ASD Puma."
     },
     {
       "q": "Il sito funziona bene sul telefono?",
-      "a": "Sì. Prima della messa online lo provo su telefono, tablet e computer, e lo sistemo finché non si legge e si usa bene su tutti."
+      "a": "Sì: prima di metterlo online lo provo su telefono, tablet e computer."
     }
   ],
   "cta": {
     "title": "Cosa deve fare|il tuo sito?",
-    "text": "Raccontami cosa fai e cosa vorresti che il sito facesse al posto tuo. Bastano poche righe: al resto pensiamo insieme."
+    "text": "Raccontami cosa fai e cosa dovrebbe fare il sito per te. Bastano poche righe."
   },
   "service_type": "Realizzazione siti web"
 }

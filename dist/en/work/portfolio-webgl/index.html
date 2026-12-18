@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=a72e9bac">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=55c8cbea">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -153,7 +153,7 @@
   <div class="p-hero-txt">
     <p class="kind">Personal portfolio and graphics engine</p>
     <h1 class="w-h1" id="p-h"><span class="px" data-text="WebGL portfolio"><span class="t">WebGL portfolio</span></span><span class="sr">: </span><span class="w-h1-sub">dithering written from scratch</span></h1>
-    <p class="lead">My portfolio is also a technical project: all the graphics are computed by the browser in real time and reduced to five shades of grey with a halftone pattern, like old prints. Only the screenshots of my work stay in colour.</p>
+    <p class="lead">My portfolio is also a technical project: the browser computes the graphics and reduces them to five greys with a halftone, like old prints.</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#contact">Let&#39;s talk about your project</a>
 <a class="tlink ext" href="https://github.com/robertmusindev/portfolio" target="_blank" rel="noopener">See the code on GitHub<span class="sr">, opens in a new tab</span></a>    </div>
@@ -167,12 +167,12 @@
 
 <section class="p-sec w-ctx p-split" aria-labelledby="ctx-h">
   <h2 class="px" id="ctx-h" data-text="The idea"><span class="t">The idea</span></h2>
-  <div class="prose"><p>I wanted a site you&#x27;d recognise at a glance, without stock photos or a theme you&#x27;ve seen before. The style comes from print: collage, halftones, torn edges.</p><p>The risk was ending up with a slow showcase that was hard to read. That&#x27;s why the graphics and the content are kept separate: the text stays real text, for readers and for Google, and the visuals are layered on top.</p></div>
+  <div class="prose"><p>I wanted a site you&#x27;d recognise at a glance, in the style of print: collage, halftones, torn edges.</p><p>Without becoming slow or hard to read: the text stays real text, and the drawings sit on top.</p></div>
 </section>
 
 <section class="p-sec w-did" aria-labelledby="did-h">
   <h2 class="px" id="did-h" data-text="Under the hood"><span class="t">Under the hood</span></h2>
-  <dl class="inc"><div><dt>A hand-written halftone</dt><dd>A GLSL shader reduces each scene to five tones with a 4×4 Bayer matrix, the same technique used by old printers.</dd></div><div><dt>3D objects without models</dt><dd>The coin, keys, magnifying glass, gears and other objects are described with formulas (raymarching), not 3D files to download.</dd></div><div><dt>One engine for the whole page</dt><dd>A single WebGL context draws every scene at low resolution, and only while it&#x27;s on screen, so it stays light on phones.</dd></div><div><dt>Pixel headings, real text</dt><dd>The headings are drawn on canvas, but the text stays in the page for screen readers and for Google.</dd></div><div><dt>Generated, lightweight pages</dt><dd>A Python script builds the pages, the structured data, the sitemap and the images for social media. Fonts and libraries are bundled with the site: no external services, no cookies.</dd></div><div><dt>Respect for people who prefer less motion</dt><dd>With the system&#x27;s “reduce motion” setting on, the animations stop and all the content is visible straight away.</dd></div></dl>
+  <dl class="inc"><div><dt>A hand-written halftone</dt><dd>A GLSL shader reduces each scene to five tones with a 4×4 Bayer matrix.</dd></div><div><dt>3D objects without models</dt><dd>Coin, keys, magnifier and gears described with formulas (raymarching), with no 3D files.</dd></div><div><dt>One engine for the whole page</dt><dd>One WebGL context draws only the scenes on screen, at low resolution.</dd></div><div><dt>Pixel headings, real text</dt><dd>Drawn on canvas, but the text stays for screen readers and Google.</dd></div><div><dt>Generated, lightweight pages</dt><dd>A Python script builds pages, sitemap and previews. No outside services, no cookies.</dd></div><div><dt>Respect for people who prefer less motion</dt><dd>With «reduce motion», animations stop and everything is visible at once.</dd></div></dl>
 </section>
 
 <figure class="w-print" data-paper="1" data-seed=".19" data-ar1="1.7778" style="aspect-ratio:1.671">
@@ -188,7 +188,7 @@
 
 <section class="p-sec w-res p-split" aria-labelledby="res-h">
   <h2 class="px" id="res-h" data-text="The result"><span class="t">The result</span></h2>
-  <div class="prose"><p>A portfolio that sticks in the mind and reads well: accessibility, best practices and SEO all get full marks in Lighthouse&#x27;s automated checks. The code is public on GitHub, so anyone who&#x27;s curious can see how it&#x27;s made.</p></div>
+  <div class="prose"><p>A portfolio that sticks in the mind and reads well: full marks for accessibility, best practices and SEO in Lighthouse. The code is public on GitHub.</p></div>
 </section>
 
 <nav class="w-next" aria-label="Next project">

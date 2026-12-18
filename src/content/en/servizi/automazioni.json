@@ -2,7 +2,7 @@
   "slug": "automation",
   "name": "Automation and bots",
   "tag": "Let the computer do the repetitive work",
-  "short": "Emails, notifications, reports and replies to customers that go out automatically, taking the tasks you repeat every day off your hands.",
+  "short": "Emails, notifications and reports that send themselves.",
   "seo": {
     "title": "Process automation and bots in Zurich and Milan | Robert Musin",
     "description": "Emails, reports, notifications and customer replies that send themselves, in several languages: custom automation and bots for companies in Zurich and Milan.",
@@ -11,16 +11,16 @@
   },
   "hero": {
     "h1": "Automation and bots",
-    "lead": "Copying data from an email into a spreadsheet, working out an amount, sending the same reply for the umpteenth time: a program can do it for you. I build automation and bots for small businesses, professionals and associations.",
+    "lead": "Copying data, working out amounts, sending the same reply again: a program can do it for you. For small businesses, freelancers and clubs.",
     "h1_sub": "for the repetitive tasks of small businesses and associations"
   },
   "for": {
     "title": "Signs it's time to automate",
     "items": [
-      "You spend part of your day copying data from one program to another.",
-      "You often answer the same questions, always in the same words.",
-      "You work out amounts, deadlines or summaries by hand, following fixed rules.",
-      "You want to know straight away when something happens: a new enquiry, a free place, a signal on the chart."
+      "You copy data from one program to another.",
+      "You keep answering the same questions.",
+      "You work out amounts and deadlines by hand.",
+      "You want an alert when something happens."
     ]
   },
   "includes": {
@@ -28,35 +28,45 @@
     "items": [
       {
         "t": "Ready-made emails",
-        "d": "Confirmations and summaries that fill themselves in: in ASD Puma Admin, the email already shows the amount due, calculated automatically."
+        "d": "Confirmations with the amount already worked out, as in the ASD Puma admin app."
       },
       {
         "t": "Notifications and reports",
-        "d": "An alert when an enquiry comes in, a summary at the end of the week: the information comes to you, not the other way round."
+        "d": "An alert for every enquiry, a summary at the end of the week."
       },
       {
-        "t": "Bots that reply",
-        "d": "A bot answers repetitive questions and passes the unusual requests on to you, along with what the customer has already written."
+        "t": "Bots for replies",
+        "d": "It answers repetitive questions and passes the rest to you."
       },
       {
-        "t": "Real-time data",
-        "d": "Availability and places that update themselves, like those for the free trial on ASD Puma's website."
+        "t": "Live data",
+        "d": "Places and availability that update by themselves."
       },
       {
-        "t": "Automated analysis",
-        "d": "Programs that read data and flag what matters: OnlyScans Indicator draws buy and sell signals as arrows on the chart."
+        "t": "Automatic analysis",
+        "d": "Like the buy and sell arrows of OnlyScans Indicator."
       },
       {
         "t": "Tools that talk to each other",
-        "d": "I connect your website, management system and external services through APIs, the channels programs use to exchange data, with no copying and pasting. Often the starting point is [custom business software](services/business-software/)."
+        "d": "Website, business software and outside services connected, often starting from [custom business software](services/business-software/)."
       }
     ]
   },
   "local": {
     "title": "Every customer in their own language",
-    "text": [
-      "Automated emails go out in the customer's language: Italian, English or German, with text you approve before it goes live. The same goes for notifications, reminders and bot replies.",
-      "For a company working between Milan and Zurich, an automation can also keep the two markets separate: different price lists, currencies and email addresses, with no duplicate work by hand."
+    "items": [
+      {
+        "t": "Emails in their language",
+        "d": "Italian, English or German, with copy you approve."
+      },
+      {
+        "t": "Notifications and bots",
+        "d": "Reminders and replies follow the customer's language too."
+      },
+      {
+        "t": "Two separate markets",
+        "d": "Different price lists, currencies and addresses for Milan and Zurich."
+      }
     ]
   },
   "process": {
@@ -64,51 +74,51 @@
     "steps": [
       {
         "t": "Map",
-        "d": "We write down, step by step, how you do the task today, exceptions included."
+        "d": "How you do the task today, exceptions included."
       },
       {
         "t": "Rules",
-        "d": "We separate the steps that never change from those that need a decision from you."
+        "d": "What's always the same and what you decide."
       },
       {
         "t": "Build",
-        "d": "I build the automation and test it on real cases before switching it on."
+        "d": "I test it on real cases before switching it on."
       },
       {
-        "t": "Monitor",
-        "d": "Every automation leaves a trail, so you always know what it has done."
+        "t": "Check",
+        "d": "Every step leaves a trace."
       }
     ]
   },
   "faq": [
     {
       "q": "Which tasks can be automated?",
-      "a": "Repetitive ones that always follow the same rules: notifications, reports, confirmation emails, answers to frequently asked questions. If a task needs case-by-case decisions, it's usually best left in your hands."
+      "a": "Repetitive ones with fixed rules: notifications, reports, confirmations, frequent replies. Case-by-case decisions stay with you."
     },
     {
       "q": "Do I have to change the software I use?",
-      "a": "Not necessarily. If your programs can exchange data, I get them talking to each other. If they can't, I tell you plainly what the alternatives are."
+      "a": "Not necessarily: if your programs can exchange data, I connect them. If not, I'll tell you plainly what the alternatives are."
     },
     {
       "q": "Can a bot answer customers for me?",
-      "a": "For repetitive questions, yes: schedules, prices, how to sign up. For unusual requests, it's better for the bot to hand the conversation over to you, with the information already collected."
+      "a": "For repetitive questions, yes. For unusual requests, the bot hands the conversation over to you."
     },
     {
       "q": "Can AI be used in an automation?",
-      "a": "Yes, when it's really needed, for example to understand the meaning of a free-form message. For tasks with fixed rules, a traditional program is more predictable, and often all you need."
+      "a": "Yes, when it's really needed, for example to understand a freely written message. For fixed rules, a traditional program is enough."
     },
     {
       "q": "How much does an automation cost?",
-      "a": "It depends on how many steps it has, how many tools it connects and how often it needs to run. First we look at the task together, then I prepare a quote."
+      "a": "It depends on the steps, the tools to connect and how often it runs. We look at the task together first, then I send you a quote."
     },
     {
       "q": "What happens if an automation makes a mistake?",
-      "a": "It happens, just as it does to people. That's why I build it so that an error shows up straight away instead of going unnoticed, and can be fixed quickly."
+      "a": "It happens. I build it so an error shows up at once and gets fixed quickly."
     }
   ],
   "cta": {
     "title": "Same task,|every day?",
-    "text": "Walk me through a task that eats up your time, step by step. I'll tell you whether it can be automated, and how."
+    "text": "Describe a task that eats your time. I'll tell you if it can be automated."
   },
   "service_type": "Process automation"
 }

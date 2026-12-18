@@ -7,18 +7,18 @@
   },
   "hero": {
     "role": "Web developer e designer",
-    "lead": "Progetto e sviluppo siti, e-commerce, gestionali e automazioni su misura per attività e aziende di Milano e Zurigo. Design, codice e SEO li seguo io, dall'idea alla messa online.",
+    "lead": "Siti, e-commerce, gestionali e automazioni su misura per attività di Milano e Zurigo. Design, codice e SEO li seguo io.",
     "cta_primary": "Vedi i lavori",
     "cta_secondary": "Scrivimi",
     "frame_alt": "Un grande occhio in bianco e nero, disegnato a retino, che segue il cursore dentro una stampa incollata su un collage di carta"
   },
   "works": {
     "title": "Lavori",
-    "intro": "Nei casi studio racconto cosa serviva, cosa ho costruito e cosa permette di fare oggi. In fondo c'è anche questo sito, che si disegna mentre scorri."
+    "intro": "Cosa serviva, cosa ho costruito e cosa permette di fare oggi. In fondo c'è anche questo sito."
   },
   "services": {
     "title": "Cosa faccio",
-    "intro": "Sei servizi che spesso lavorano insieme. Per ASD Puma, per esempio, il sito raccoglie le richieste, il gestionale le mette in ordine e un'automazione prepara le email."
+    "intro": "Sei servizi che spesso lavorano insieme: per ASD Puma sito, gestionale ed email automatiche."
   },
   "band": [
     "Siti web",
@@ -29,37 +29,36 @@
   ],
   "method": {
     "title": "Come lavoro",
-    "intro": "Cinque passi. Le scelte importanti le prendiamo insieme, prima che io scriva il codice.",
+    "intro": "Cinque passi. Le scelte importanti le prendiamo insieme, prima del codice.",
     "steps": [
       {
         "title": "Ascolto",
-        "text": "Mi racconti la tua attività, a chi si rivolge il progetto e cosa deve ottenere."
+        "text": "Mi racconti l'attività e cosa deve ottenere."
       },
       {
         "title": "Progetto",
-        "text": "Struttura, testi e design: li vedi e li approvi prima che inizi lo sviluppo."
+        "text": "Struttura, testi e design da approvare."
       },
       {
         "title": "Sviluppo",
-        "text": "Scrivo il codice su misura e lo provo su telefono, tablet e computer."
+        "text": "Codice su misura, provato su ogni schermo."
       },
       {
         "title": "Lancio",
-        "text": "Pubblico il progetto, imposto la SEO tecnica e controllo velocità e accessibilità."
+        "text": "Online, con SEO tecnica, velocità e accessibilità controllate."
       },
       {
         "title": "Dopo",
-        "text": "Ti mostro come aggiornare i contenuti e resto raggiungibile per modifiche e nuove funzioni."
+        "text": "Ti mostro come aggiornarlo e resto raggiungibile."
       }
     ]
   },
   "about": {
     "title": "Chi sono",
     "paragraphs": [
-      "Sono Robert Musin, web developer e designer. Mi piace costruire strumenti da usare tutti i giorni: un sito che raccoglie richieste, un gestionale che toglie lavoro alla segreteria, un'automazione che fa da sola i compiti ripetitivi.",
-      "Lavoro da solo. La persona che ti risponde è la stessa che disegna le schermate e scrive il codice, quindi niente si perde tra un passaggio e l'altro.",
-      "Seguo soprattutto clienti a [Milano](milano/) e a [Zurigo](zurigo/). Ci vediamo di persona o in videochiamata, come ti è più comodo, e lavoro in italiano e in inglese.",
-      "Per sviluppare uso anche strumenti di intelligenza artificiale, come Claude Code: mi fanno lavorare più in fretta sulle parti ripetitive. Le scelte e il controllo finale restano miei."
+      "Sono Robert Musin, web developer e designer. Costruisco strumenti da usare ogni giorno: siti che raccolgono richieste, gestionali e automazioni che tolgono lavoro.",
+      "Lavoro da solo: chi ti risponde è chi disegna e scrive il codice. Seguo clienti a [Milano](milano/) e a [Zurigo](zurigo/), di persona o in videochiamata, in italiano e in inglese.",
+      "Uso anche l'intelligenza artificiale, come Claude Code, per le parti ripetitive. Le scelte e il controllo finale restano miei."
     ],
     "stack_title": "Strumenti che uso",
     "stack": [
@@ -81,35 +80,35 @@
     "items": [
       {
         "q": "Per chi lavori?",
-        "a": "Per attività, aziende, associazioni, professionisti e creativi, soprattutto a Milano e a Zurigo. Il punto di partenza è sempre lo stesso: come lavori tu, non un modello uguale per tutti."
+        "a": "Attività, aziende, associazioni, professionisti e creativi, soprattutto a Milano e a Zurigo."
       },
       {
         "q": "Lavori solo a Milano e a Zurigo?",
-        "a": "No. Sono i mercati che seguo di più, ma un progetto si può seguire anche a distanza, ovunque tu sia: videochiamate, anteprime da provare e un preventivo scritto. A Milano e a Zurigo, quando serve, ci vediamo di persona."
+        "a": "No: sono i mercati che seguo di più, ma lavoro anche a distanza. A Milano e a Zurigo, quando serve, ci vediamo di persona."
       },
       {
         "q": "In che lingua lavori?",
-        "a": "In italiano e in inglese. Per Zurigo preparo spesso siti in più lingue: italiano, inglese e, con testi tradotti da un professionista, tedesco. C'è anche [questo sito in inglese](en/)."
+        "a": "In italiano e in inglese. Per Zurigo preparo spesso siti anche in tedesco, con testi tradotti da un professionista. C'è anche [questo sito in inglese](en/)."
       },
       {
         "q": "Quanto costa un progetto e quanto tempo ci vuole?",
-        "a": "Dipende da cosa deve fare: quante pagine, quali funzioni (moduli, prenotazioni, un gestionale) e chi prepara testi e foto. Dopo una prima chiacchierata ti mando un preventivo scritto, con quello che comprende e le date di consegna decise insieme."
+        "a": "Dipende da pagine, funzioni e da chi prepara testi e foto. Dopo una prima chiacchierata ti mando un preventivo scritto, con le date decise insieme."
       },
       {
         "q": "Come si comincia?",
-        "a": "Scrivimi a info@robertmusin.dev: cosa fai, cosa ti serve e per quando. Se hai testi, foto o link a siti che ti piacciono, mandameli: mi aiutano a capire da dove partire."
+        "a": "Scrivimi a info@robertmusin.dev cosa fai, cosa ti serve e per quando. Testi, foto o siti che ti piacciono aiutano."
       },
       {
         "q": "Posso affidarti solo una parte del lavoro?",
-        "a": "Sì. Puoi chiedermi solo il design, solo il sito o solo un gestionale: ogni servizio sta in piedi da solo. Se in seguito vuoi aggiungere altro, parto da quello che c'è già."
+        "a": "Sì: design, sito o gestionale stanno in piedi anche da soli. Se poi vuoi aggiungere altro, parto da quello che c'è."
       },
       {
         "q": "Dove vengono pubblicati i progetti?",
-        "a": "Di solito su Cloudflare, che uso per siti, moduli e database: non c'è un server da mantenere. Prima di partire ti spiego le opzioni e cosa comportano."
+        "a": "Di solito su Cloudflare, senza un server da mantenere. Prima di partire ti spiego le opzioni."
       },
       {
         "q": "Collabori anche con agenzie, studi o team?",
-        "a": "Sì, sono disponibile per nuovi progetti e collaborazioni. Se cerchi un web developer per la tua squadra, qui trovi i lavori e su GitHub il codice: scrivimi e ne parliamo."
+        "a": "Sì, sono disponibile anche per collaborazioni. Qui trovi i lavori e su GitHub il codice: scrivimi e ne parliamo."
       }
     ]
   }

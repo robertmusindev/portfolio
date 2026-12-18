@@ -3,7 +3,7 @@
   "order": 5,
   "name": "Gestionali e CRM",
   "tag": "Clienti, ordini e appuntamenti in ordine",
-  "short": "Clienti, ordini, iscrizioni e appuntamenti in un solo gestionale web, al posto dei fogli Excel sparsi. Fatto su come lavori tu.",
+  "short": "Clienti, ordini e appuntamenti in un solo gestionale web.",
   "obj": 6,
   "k": 0,
   "seo": {
@@ -14,16 +14,16 @@
   },
   "hero": {
     "h1": "Gestionali e CRM su misura",
-    "lead": "Richieste sparse tra email e telefono, clienti in un foglio Excel, appuntamenti su un'agenda di carta. Li metto in un solo gestionale web, organizzato come lavori tu e visibile solo a chi deve usarlo.",
+    "lead": "Richieste, clienti e appuntamenti in un solo gestionale web, organizzato come lavori tu e visibile solo a chi deve usarlo.",
     "h1_sub": "al posto dei fogli Excel"
   },
   "for": {
     "title": "Fa per te se",
     "items": [
-      "Tieni clienti, ordini o iscrizioni in più fogli Excel e ogni volta cerchi quello giusto.",
-      "I programmi già pronti hanno tante funzioni, tranne quella che ti serve davvero.",
-      "Più persone lavorano sugli stessi dati e nessuno è sicuro di avere la versione aggiornata.",
-      "Il sito raccoglie richieste e vuoi ritrovarle tutte nello stesso posto, già in ordine."
+      "Hai clienti e ordini in troppi fogli Excel.",
+      "I programmi pronti non fanno quello che serve.",
+      "Più persone lavorano sugli stessi dati.",
+      "Vuoi le richieste del sito già in ordine."
     ]
   },
   "includes": {
@@ -31,35 +31,45 @@
     "items": [
       {
         "t": "Tutto in un posto",
-        "d": "Clienti, richieste, ordini e appuntamenti in un solo gestionale, invece che sparsi tra email e fogli. Se ruota intorno ai clienti, si chiama CRM."
+        "d": "Clienti, richieste, ordini e appuntamenti, invece di email e fogli sparsi."
       },
       {
         "t": "Dati e fasi su misura",
-        "d": "Le informazioni che registri davvero e le fasi che segui, come «da richiamare», «confermato» o «pagato»."
+        "d": "Le tue fasi, come «da richiamare», «confermato» o «pagato»."
       },
       {
         "t": "Collegato al sito",
-        "d": "Le richieste dei moduli entrano direttamente nel gestionale, senza copiarle a mano dalle email, come nella [Segreteria ASD Puma](lavori/segreteria-asd-puma/)."
+        "d": "I moduli arrivano già nel gestionale, come nella [Segreteria ASD Puma](lavori/segreteria-asd-puma/)."
       },
       {
         "t": "Clienti riconosciuti",
-        "d": "Se la stessa persona scrive due volte, il gestionale la riconosce dal telefono o dall'email e tiene tutto nella stessa scheda."
+        "d": "Chi scrive due volte finisce nella stessa scheda."
       },
       {
         "t": "Un database ordinato",
-        "d": "I dati stanno in un database vero (Cloudflare D1), con un archivio per le pratiche chiuse, invece che in file da copiare e ricopiare."
+        "d": "I dati su Cloudflare D1, con un archivio per le pratiche chiuse."
       },
       {
         "t": "Accesso protetto",
-        "d": "Entra solo chi è autorizzato: prima del gestionale c'è il controllo di Cloudflare Access, quindi da fuori i dati non si vedono."
+        "d": "Entra solo chi è autorizzato, con Cloudflare Access."
       }
     ]
   },
   "local": {
     "title": "Due valute, due leggi sulla privacy",
-    "text": [
-      "Un gestionale può tenere clienti e ordini in euro e in franchi, e mostrare l'interfaccia in italiano o in inglese a seconda di chi lo usa. Le date, i numeri e le valute seguono le abitudini di ogni Paese.",
-      "Dove stanno i dati e chi può entrare lo decidiamo insieme, tenendo conto del GDPR in Italia e della nLPD in Svizzera. L'accesso lo proteggo con un login per persona, come nella [segreteria di ASD Puma](lavori/segreteria-asd-puma/)."
+    "items": [
+      {
+        "t": "Euro e franchi",
+        "d": "Importi, date e numeri secondo le abitudini di ogni Paese."
+      },
+      {
+        "t": "Italiano o inglese",
+        "d": "L'interfaccia nella lingua di chi la usa."
+      },
+      {
+        "t": "GDPR e nLPD",
+        "d": "Dove stanno i dati e chi può entrare lo decidiamo insieme."
+      }
     ]
   },
   "process": {
@@ -67,23 +77,23 @@
     "steps": [
       {
         "t": "Osservo",
-        "d": "Mi mostri come lavori oggi: fogli, email, quaderni, passaggi."
+        "d": "Mi mostri come lavori oggi."
       },
       {
         "t": "Disegno",
-        "d": "Decidiamo insieme quali dati servono, quali fasi e chi vede cosa."
+        "d": "Dati, fasi e chi vede cosa."
       },
       {
         "t": "Costruisco",
-        "d": "Sviluppo il gestionale un pezzo alla volta, partendo da ciò che serve subito."
+        "d": "Un pezzo alla volta, partendo da ciò che serve subito."
       },
       {
         "t": "Trasferisco",
-        "d": "Porto dentro i dati che hai già, dove è possibile."
+        "d": "Porto dentro i dati che hai già."
       },
       {
         "t": "Accompagno",
-        "d": "Ti mostro come funziona e lo correggiamo dove il lavoro vero lo chiede."
+        "d": "Lo correggiamo sul lavoro vero."
       }
     ]
   },
@@ -94,32 +104,32 @@
   "faq": [
     {
       "q": "Meglio un gestionale su misura o un software già pronto?",
-      "a": "Un software pronto si usa subito, ma è pensato per tutti. Uno su misura ha solo quello che ti serve, organizzato come lavori tu. Conviene quando i programmi standard ti costringono a giri lunghi o a fogli Excel paralleli."
+      "a": "Un software pronto è pensato per tutti, uno su misura per come lavori tu. Conviene quando quelli standard ti costringono a giri lunghi."
     },
     {
       "q": "Posso partire dai fogli Excel che uso oggi?",
-      "a": "Sì, anzi è proprio da lì che conviene partire. Dai tuoi fogli capisco quali dati servono davvero e come li usi."
+      "a": "Sì, anzi conviene partire da lì: dai tuoi fogli capisco quali dati servono davvero."
     },
     {
       "q": "Chi può vedere i dati?",
-      "a": "Solo le persone autorizzate, e chi vede cosa lo decidiamo insieme. La Segreteria ASD Puma, per esempio, è protetta da Cloudflare Access."
+      "a": "Solo le persone autorizzate, e chi vede cosa lo decidiamo insieme."
     },
     {
       "q": "Si può collegare al sito?",
-      "a": "Sì. Nella Segreteria ASD Puma tutto quello che le famiglie mandano dal sito, dalle prove gratuite alle iscrizioni, finisce nello stesso elenco. E la stessa famiglia viene riconosciuta dal telefono o dall'email."
+      "a": "Sì: nella Segreteria ASD Puma tutto quello che arriva dal sito finisce nello stesso elenco."
     },
     {
       "q": "Devo installare qualcosa?",
-      "a": "No: è un gestionale web e si apre dal browser, come un sito. Non ci sono programmi da installare sui computer dell'ufficio."
+      "a": "No: si apre dal browser, come un sito."
     },
     {
       "q": "Si possono aggiungere funzioni dopo?",
-      "a": "Sì. Conviene partire da quello che serve subito e aggiungere il resto quando l'uso di tutti i giorni mostra cosa manca."
+      "a": "Sì: si parte da quello che serve subito e si aggiunge il resto quando il lavoro lo chiede."
     }
   ],
   "cta": {
     "title": "Mostrami|come lavori oggi",
-    "text": "Raccontami cosa tieni in fogli, email e quaderni, e chi ci lavora. Ti dico come potrebbe stare tutto in un gestionale solo."
+    "text": "Raccontami cosa tieni in fogli, email e quaderni, e chi ci lavora."
   },
   "service_type": "Sviluppo gestionali e CRM"
 }

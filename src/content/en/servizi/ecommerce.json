@@ -2,7 +2,7 @@
   "slug": "ecommerce",
   "name": "E-commerce",
   "tag": "Online shops, custom or on Shopify",
-  "short": "Online shops to sell your products, with a catalogue, a cart, card payments and orders to manage. I build them custom or on Shopify, depending on how you work.",
+  "short": "Custom or Shopify online shops, with payments and orders.",
   "seo": {
     "title": "Shopify and custom e-commerce, Zurich and Milan | Robert Musin",
     "description": "Custom or Shopify online shops for selling in Switzerland and Italy: catalogue, card and TWINT payments, prices in francs and euros, order management.",
@@ -12,15 +12,15 @@
   "hero": {
     "h1": "Custom e-commerce",
     "h1_sub": "or on Shopify, to sell your products online",
-    "lead": "An online shop should let customers buy in a few steps and let you handle orders and shipping without hassle. I build it custom when you need features of your own, or on Shopify when a ready-made dashboard makes more sense."
+    "lead": "A shop where buying takes a few steps and orders are easy to manage. Custom-built or on Shopify, depending on what you need."
   },
   "for": {
     "title": "Who an online shop is for",
     "items": [
-      "Shops and workshops that want to sell online too, starting with a few products.",
-      "Brands and creatives with a collection to present well and sell without going through a marketplace.",
-      "Businesses that sell gift vouchers, courses or registrations paid in advance.",
-      "Anyone selling in both Italy and Switzerland, with prices in euros and francs."
+      "Shops and workshops starting with a few products.",
+      "Brands and creatives without a marketplace in between.",
+      "Anyone selling gift cards, courses or sign-ups.",
+      "Anyone selling in Italy and Switzerland."
     ]
   },
   "includes": {
@@ -28,35 +28,45 @@
     "items": [
       {
         "t": "Catalogue and product pages",
-        "d": "Photos, variants, sizes and stock levels, on pages that load quickly on phones too, which is where most customers come from."
+        "d": "Photos, variants and sizes, fast on phones too."
       },
       {
         "t": "Cart and checkout",
-        "d": "Card, Apple Pay and Google Pay through Stripe or Shopify, plus TWINT for customers in Switzerland. Card details never pass through your site."
+        "d": "Card, Apple Pay and Google Pay; TWINT for Swiss customers."
       },
       {
         "t": "Orders and shipping",
-        "d": "You get a notification for every order and follow it from a dashboard: payment, shipping, and the email to the customer with the tracking number."
+        "d": "A notification for every order, and tracking for the customer."
       },
       {
-        "t": "Products you manage",
-        "d": "Prices, photos, stock and discounts are updated from a dashboard designed for people who don't code."
+        "t": "Products you can change",
+        "d": "Prices, photos and discounts from a simple dashboard."
       },
       {
-        "t": "Connected to everything else",
-        "d": "Orders and customers can flow into your [management system](services/business-software/), and an [automation](services/automation/) can prepare the invoice or notify the warehouse."
+        "t": "Connected to the rest",
+        "d": "Orders in your [business software](services/business-software/), invoices prepared by an [automation](services/automation/)."
       },
       {
         "t": "Ready for Google",
-        "d": "Product pages include the data Google reads, such as price and availability, and every page has its own title and description. To go further, there's [SEO](services/seo/)."
+        "d": "Price and availability in the data Google reads. To go further, there's [SEO](services/seo/)."
       }
     ]
   },
   "local": {
     "title": "Selling in Italy and Switzerland",
-    "text": [
-      "The same shop can show prices in euros to Italian customers and in francs to Swiss ones, with different shipping options and delivery times for each country. With Stripe or Shopify, customers in Switzerland can also pay with TWINT, which only works with prices in francs.",
-      "Shops in the EU also have to think about accessibility: since 28 June 2025 the European Accessibility Act has required a shop to be usable by people with disabilities, with microenterprises exempt. You decide VAT, duties and customs documents with your accountant; I set them up in the shop."
+    "items": [
+      {
+        "t": "Euros and francs",
+        "d": "Different prices, shipping and delivery times for each country."
+      },
+      {
+        "t": "TWINT",
+        "d": "For Swiss customers, with prices in francs, via Stripe or Shopify."
+      },
+      {
+        "t": "Accessibility",
+        "d": "Required by the European Accessibility Act since 28 June 2025. Microenterprises are exempt."
+      }
     ]
   },
   "process": {
@@ -64,55 +74,55 @@
     "steps": [
       {
         "t": "Catalogue",
-        "d": "We start from what you sell, to whom, where you ship and how you want to be paid."
+        "d": "What you sell, to whom and where you ship."
       },
       {
         "t": "Platform",
-        "d": "Together we choose custom or Shopify, with the costs of each laid out clearly."
+        "d": "Custom or Shopify, with the costs spelled out."
       },
       {
         "t": "Design",
-        "d": "You see the home page, the product page and the cart before any code is written."
+        "d": "Home, product page and cart before any code."
       },
       {
         "t": "Testing",
-        "d": "We place test orders with test payments until everything adds up."
+        "d": "Test orders until everything adds up."
       },
       {
         "t": "Launch",
-        "d": "I publish the shop and show you how to manage products and orders."
+        "d": "I put it live and show you how to run it."
       }
     ]
   },
   "faq": [
     {
       "q": "Custom e-commerce or Shopify: which is better?",
-      "a": "Shopify makes sense if you want to start quickly and manage everything from a ready-made dashboard, for a monthly subscription. Custom makes sense when you need specific features, a design that's entirely yours or a link to the management system you already use. We decide based on how many products you have and how you work."
+      "a": "Shopify if you want to start fast, with a ready-made dashboard and a subscription. Custom if you need features, design or connections of your own."
     },
     {
       "q": "How much does an online shop cost?",
-      "a": "It depends on the number of products, the variants, the payment methods and what needs connecting. After an initial chat I send you a written quote, including the ongoing costs: payment fees and, with Shopify, the subscription."
+      "a": "It depends on products, variants, payments and connections. The written quote also covers the ongoing costs: fees and, with Shopify, the subscription."
     },
     {
       "q": "Can I sell in both Italy and Switzerland?",
-      "a": "Yes. The shop can show prices in euros and francs and have different shipping for each country, and TWINT can be added for Swiss customers. VAT and duties need to be decided with your accountant; I set them up in the shop."
+      "a": "Yes: prices in euros and francs, different shipping and TWINT for Swiss customers. You decide VAT and duties with your accountant; I set them up."
     },
     {
       "q": "Where do card details go?",
-      "a": "Not to your site. Payment goes through Stripe or Shopify, which hold the card details. You see the order and the money coming in."
+      "a": "Not on your site: payment goes through Stripe or Shopify. You see the order and the money."
     },
     {
       "q": "Does my shop have to be accessible by law?",
-      "a": "Since 28 June 2025 the European Accessibility Act has required online shops in the EU to be usable by people with disabilities. Microenterprises, with fewer than 10 employees and under €2 million in turnover, are exempt, but I still build the shop to be readable, usable with a keyboard and easy to follow in the cart."
+      "a": "Since 28 June 2025 the European Accessibility Act has required it of EU online shops; microenterprises, under 10 staff and €2 million turnover, are exempt. I build it accessible anyway."
     },
     {
       "q": "Will I be able to add products myself?",
-      "a": "Yes. Whether it's custom or on Shopify, you manage products, prices and photos from a dashboard, without touching the code."
+      "a": "Yes: you manage products, prices and photos from a dashboard, without touching code."
     }
   ],
   "cta": {
     "title": "What will you|sell online?",
-    "text": "Tell me what you sell and who to. A few lines are enough, even if you don't know yet whether you want custom or Shopify: we'll work that out together."
+    "text": "Tell me what you sell and to whom. Custom or Shopify, we'll work it out together."
   },
   "service_type": "E-commerce development"
 }

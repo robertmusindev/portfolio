@@ -2,7 +2,7 @@
   "slug": "business-software",
   "name": "Business software and CRM",
   "tag": "Clients, orders and appointments, organised",
-  "short": "Clients, orders, registrations and appointments in one web-based system, instead of scattered Excel sheets. Built around the way you work.",
+  "short": "Customers, orders and appointments in one web app.",
   "seo": {
     "title": "Business software and CRM in Zurich and Milan | Robert Musin",
     "description": "Clients, orders, registrations and appointments in one web-based tool, built around the way you work. For companies in Zurich and Milan, instead of Excel.",
@@ -11,16 +11,16 @@
   },
   "hero": {
     "h1": "Custom business software and CRM",
-    "lead": "Enquiries scattered across email and phone, clients in an Excel sheet, appointments in a paper diary. I bring them together in one web-based system, organised the way you work and visible only to the people who need it.",
+    "lead": "Enquiries, customers and appointments in one web-based system, organised the way you work and visible only to the people who use it.",
     "h1_sub": "instead of Excel sheets"
   },
   "for": {
     "title": "It's for you if",
     "items": [
-      "You keep clients, orders or registrations across several Excel sheets and always have to hunt for the right one.",
-      "Off-the-shelf software has lots of features, except the one you actually need.",
-      "Several people work on the same data and nobody is sure they have the latest version.",
-      "Your website collects enquiries and you want them all in one place, already sorted."
+      "Your customers and orders sit in too many spreadsheets.",
+      "Ready-made software doesn't do what you need.",
+      "Several people work on the same data.",
+      "You want website enquiries already in order."
     ]
   },
   "includes": {
@@ -28,35 +28,45 @@
     "items": [
       {
         "t": "Everything in one place",
-        "d": "Clients, enquiries, orders and appointments in one system, instead of scattered across emails and spreadsheets. If it revolves around clients, it's called a CRM."
+        "d": "Customers, enquiries, orders and appointments, instead of scattered emails and sheets."
       },
       {
-        "t": "Your data, your stages",
-        "d": "The information you actually record and the stages you follow, such as “call back”, “confirmed” or “paid”."
+        "t": "Your own data and stages",
+        "d": "Your stages, like «to call back», «confirmed» or «paid»."
       },
       {
         "t": "Connected to your website",
-        "d": "Form submissions go straight into the system, with no copying by hand from emails, as in [ASD Puma Admin](work/asd-puma-admin/)."
+        "d": "Forms land straight in the system, as in the [ASD Puma admin app](work/asd-puma-admin/)."
       },
       {
-        "t": "Returning clients recognised",
-        "d": "If the same person gets in touch twice, the system recognises them by phone number or email and keeps everything in one record."
+        "t": "Customers recognised",
+        "d": "Someone who writes twice ends up on the same record."
       },
       {
         "t": "A tidy database",
-        "d": "Your data lives in a real database (Cloudflare D1), with an archive for closed cases, instead of in files copied over and over."
+        "d": "Data on Cloudflare D1, with an archive for closed cases."
       },
       {
         "t": "Protected access",
-        "d": "Only authorised people get in: Cloudflare Access checks everyone before they reach the system, so the data can't be seen from outside."
+        "d": "Only authorised people get in, through Cloudflare Access."
       }
     ]
   },
   "local": {
     "title": "Two currencies, two privacy laws",
-    "text": [
-      "A system can handle clients and orders in euros and francs, and show the interface in Italian or English depending on who's using it. Dates, numbers and currencies follow each country's conventions.",
-      "We decide together where the data is stored and who can access it, taking into account the GDPR in Italy and the revised Federal Act on Data Protection (nFADP) in Switzerland. I protect access with a personal login for each user, as in [ASD Puma's admin system](work/asd-puma-admin/)."
+    "items": [
+      {
+        "t": "Euros and francs",
+        "d": "Amounts, dates and numbers in each country's format."
+      },
+      {
+        "t": "Italian or English",
+        "d": "The interface in the language of whoever uses it."
+      },
+      {
+        "t": "GDPR and nFADP",
+        "d": "We decide together where the data lives and who can get in."
+      }
     ]
   },
   "process": {
@@ -64,55 +74,55 @@
     "steps": [
       {
         "t": "Observe",
-        "d": "You show me how you work today: spreadsheets, emails, notebooks and every step in between."
+        "d": "You show me how you work today."
       },
       {
         "t": "Design",
-        "d": "Together we decide which data is needed, which stages and who sees what."
+        "d": "Data, stages and who sees what."
       },
       {
         "t": "Build",
-        "d": "I develop the system one piece at a time, starting with what you need right away."
+        "d": "One piece at a time, starting with what you need now."
       },
       {
-        "t": "Migrate",
-        "d": "I bring in the data you already have, where possible."
+        "t": "Move",
+        "d": "I bring in the data you already have."
       },
       {
         "t": "Support",
-        "d": "I show you how it works and we adjust it wherever real work calls for it."
+        "d": "We adjust it as real work demands."
       }
     ]
   },
   "faq": [
     {
       "q": "Custom system or off-the-shelf software: which is better?",
-      "a": "Off-the-shelf software is ready to use straight away, but it's designed for everyone. A custom system has only what you need, organised the way you work. It's worth it when standard programs force you into workarounds or parallel Excel sheets."
+      "a": "Ready-made software is built for everyone; custom software is built for the way you work. It pays off when standard tools force you into workarounds."
     },
     {
       "q": "Can I start from the Excel sheets I use now?",
-      "a": "Yes, in fact that's the best place to start. Your spreadsheets show me which data you really need and how you use it."
+      "a": "Yes, and that's the best place to start: your spreadsheets show me which data really matters."
     },
     {
       "q": "Who can see the data?",
-      "a": "Only authorised people, and we decide together who sees what. ASD Puma Admin, for example, is protected by Cloudflare Access."
+      "a": "Only authorised people, and we decide together who sees what."
     },
     {
       "q": "Can it be connected to my website?",
-      "a": "Yes. In ASD Puma Admin, everything families send from the website, from free trial requests to registrations, ends up in the same list. And the same family is recognised by phone number or email."
+      "a": "Yes: in the ASD Puma admin app, everything that comes in from the website lands in the same list."
     },
     {
       "q": "Do I need to install anything?",
-      "a": "No. It's a web-based system that opens in the browser, like a website. There's no software to install on the office computers."
+      "a": "No: it opens in the browser, like a website."
     },
     {
       "q": "Can features be added later?",
-      "a": "Yes. It's best to start with what you need right away and add the rest when day-to-day use shows what's missing."
+      "a": "Yes: we start with what you need now and add the rest when the work calls for it."
     }
   ],
   "cta": {
     "title": "Show me|how you work",
-    "text": "Tell me what you keep in spreadsheets, emails and notebooks, and who works on it. I'll tell you how it could all fit into one system."
+    "text": "Tell me what you keep in spreadsheets, emails and notebooks, and who works on it."
   },
   "service_type": "Business software and CRM development"
 }

@@ -29,7 +29,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=a72e9bac">
+<link rel="stylesheet" href="../../assets/css/site.css?v=55c8cbea">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -153,7 +153,7 @@
   <div class="p-hero-txt">
     <p class="kind">Portfolio personale e motore grafico</p>
     <h1 class="w-h1" id="p-h"><span class="px" data-text="Portfolio in WebGL"><span class="t">Portfolio in WebGL</span></span><span class="sr">: </span><span class="w-h1-sub">dithering scritto da zero</span></h1>
-    <p class="lead">Il mio portfolio è anche un progetto tecnico: tutta la grafica viene calcolata dal browser in tempo reale e ridotta a cinque toni di grigio con un retino, come nelle vecchie stampe. Restano a colori solo gli screenshot dei lavori.</p>
+    <p class="lead">Il mio portfolio è anche un progetto tecnico: la grafica è calcolata dal browser e ridotta a cinque grigi con un retino, come nelle vecchie stampe.</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#contatti">Parliamo del tuo progetto</a>
 <a class="tlink ext" href="https://github.com/robertmusindev/portfolio" target="_blank" rel="noopener">Vedi il codice su GitHub<span class="sr">, si apre in una nuova scheda</span></a>    </div>
@@ -167,12 +167,12 @@
 
 <section class="p-sec w-ctx p-split" aria-labelledby="ctx-h">
   <h2 class="px" id="ctx-h" data-text="L&#39;idea"><span class="t">L&#39;idea</span></h2>
-  <div class="prose"><p>Volevo un sito che si riconoscesse al primo sguardo, senza usare foto prese da una banca immagini né un tema già visto. Lo stile viene dalla carta stampata: collage, retini, bordi strappati.</p><p>Il rischio era farne una vetrina lenta e difficile da leggere. Per questo la parte grafica e quella dei contenuti sono separate: il testo resta testo vero, per chi legge e per Google, e i disegni si aggiungono sopra.</p></div>
+  <div class="prose"><p>Volevo un sito che si riconoscesse al primo sguardo, con lo stile della carta stampata: collage, retini, bordi strappati.</p><p>Senza diventare lento o difficile da leggere: il testo resta testo vero, i disegni si aggiungono sopra.</p></div>
 </section>
 
 <section class="p-sec w-did" aria-labelledby="did-h">
   <h2 class="px" id="did-h" data-text="Cosa c&#39;è sotto"><span class="t">Cosa c&#39;è sotto</span></h2>
-  <dl class="inc"><div><dt>Un retino scritto a mano</dt><dd>Uno shader GLSL riduce ogni scena a cinque toni con una matrice di Bayer 4×4, la stessa tecnica delle vecchie stampanti.</dd></div><div><dt>Oggetti 3D senza modelli</dt><dd>Moneta, tasti, lente, ingranaggi e gli altri oggetti sono descritti con formule (raymarching), non con file 3D da scaricare.</dd></div><div><dt>Un solo motore per tutta la pagina</dt><dd>Un unico contesto WebGL disegna tutte le scene a bassa risoluzione e solo quando sono sullo schermo, per non pesare sul telefono.</dd></div><div><dt>Titoli in pixel, testo vero</dt><dd>I titoli sono disegnati su canvas, ma il testo resta nella pagina per i lettori di schermo e per Google.</dd></div><div><dt>Pagine generate e leggere</dt><dd>Uno script in Python costruisce le pagine, i dati strutturati, la sitemap e le immagini per i social. Font e librerie sono inclusi nel sito: nessun servizio esterno, nessun cookie.</dd></div><div><dt>Rispetto per chi preferisce meno movimento</dt><dd>Con l&#x27;opzione «riduci movimento» del sistema, le animazioni si fermano e tutto il contenuto è subito visibile.</dd></div></dl>
+  <dl class="inc"><div><dt>Un retino scritto a mano</dt><dd>Uno shader GLSL riduce ogni scena a cinque toni con una matrice di Bayer 4×4.</dd></div><div><dt>Oggetti 3D senza modelli</dt><dd>Moneta, tasti, lente e ingranaggi descritti con formule (raymarching), senza file 3D.</dd></div><div><dt>Un solo motore per tutta la pagina</dt><dd>Un contesto WebGL disegna solo le scene sullo schermo, a bassa risoluzione.</dd></div><div><dt>Titoli in pixel, testo vero</dt><dd>Disegnati su canvas, ma il testo resta per i lettori di schermo e per Google.</dd></div><div><dt>Pagine generate e leggere</dt><dd>Uno script Python crea pagine, sitemap e anteprime. Nessun servizio esterno, nessun cookie.</dd></div><div><dt>Rispetto per chi preferisce meno movimento</dt><dd>Con «riduci movimento» le animazioni si fermano e tutto è subito visibile.</dd></div></dl>
 </section>
 
 <figure class="w-print" data-paper="1" data-seed=".19" data-ar1="1.7778" style="aspect-ratio:1.671">
@@ -188,7 +188,7 @@
 
 <section class="p-sec w-res p-split" aria-labelledby="res-h">
   <h2 class="px" id="res-h" data-text="Cosa ne è uscito"><span class="t">Cosa ne è uscito</span></h2>
-  <div class="prose"><p>Un portfolio che resta in mente e si legge bene: accessibilità, buone pratiche e SEO ottengono il punteggio pieno nei controlli automatici di Lighthouse. Il codice è pubblico su GitHub, così chi vuole può vedere com&#x27;è fatto.</p></div>
+  <div class="prose"><p>Un portfolio che resta in mente e si legge bene: punteggio pieno in accessibilità, buone pratiche e SEO su Lighthouse. Il codice è pubblico su GitHub.</p></div>
 </section>
 
 <nav class="w-next" aria-label="Prossimo progetto">

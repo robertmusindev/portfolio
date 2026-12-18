@@ -2,7 +2,7 @@
   "slug": "websites",
   "name": "Websites and web apps",
   "tag": "Fast, custom-built, ready for Google",
-  "short": "Custom-built websites and web apps that load fast and are easy to update, with forms, bookings and calculators where needed.",
+  "short": "Custom websites and web apps, fast and easy to update.",
   "seo": {
     "title": "Website development in Zurich and Milan | Robert Musin",
     "description": "Custom websites and web apps for companies in Zurich and Milan: fast, multilingual when needed, hosted on Cloudflare and easy to update with a CMS.",
@@ -11,15 +11,15 @@
   },
   "hero": {
     "h1": "Custom websites and web apps",
-    "lead": "A website should do something for you: help people find you, collect enquiries, take bookings. I build it from there, with the code it needs and nothing more, and put it live on Cloudflare."
+    "lead": "A website that works for you: it gets you found and collects enquiries and bookings. Built to measure and put live on Cloudflare."
   },
   "for": {
     "title": "Who a custom website is for",
     "items": [
-      "Businesses and professionals who want their website to bring in enquiries, not just to be seen.",
-      "Associations and schools with courses, timetables, prices and registrations to keep up to date.",
-      "Companies that need a web app: a calculator, a private area, an archive you can search in the browser.",
-      "Creatives who want a portfolio they can update themselves, without calling a developer every time."
+      "Businesses that want enquiries, not just visits.",
+      "Clubs and schools with courses and sign-ups.",
+      "Companies that need a web app.",
+      "Creatives who want to update their site themselves."
     ]
   },
   "includes": {
@@ -27,35 +27,45 @@
     "items": [
       {
         "t": "Code written for you",
-        "d": "No ready-made template to adapt: only the pages and features you need, so the site stays light and loads quickly."
+        "d": "Only the pages and features you need, so the site stays light."
       },
       {
         "t": "Content you can change",
-        "d": "I connect a CMS such as Sanity, a control panel for your content: text, photos and prices can be updated without touching the code."
+        "d": "Text, photos and prices from a dashboard, without touching code."
       },
       {
         "t": "Forms, bookings, calculators",
-        "d": "Contact requests, trial sessions people can book with places counted in real time, a calculator that shows the price before anyone writes to you, as on [ASD Puma's website](work/asd-puma/)."
+        "d": "Like the calculator and free trials on [ASD Puma's website](work/asd-puma/)."
       },
       {
         "t": "Emails sent from the server",
-        "d": "The address that receives your forms never appears in the page code, so nobody can lift it from there to send you spam."
+        "d": "Your address never appears in the page, so no spam."
       },
       {
         "t": "Live on Cloudflare",
-        "d": "I publish the site, connect the domain and enable the security certificate, the one behind the padlock next to the address."
+        "d": "Domain, the security padlock and going live: I handle it."
       },
       {
         "t": "Ready for Google",
-        "d": "Every page starts with its own web address, title and description, plus a sitemap, the list of all your pages. If you want to go further, there's [SEO](services/seo/)."
+        "d": "A title, description and sitemap for every page. To go further, there's [SEO](services/seo/)."
       }
     ]
   },
   "local": {
     "title": "Several languages, different rules",
-    "text": [
-      "For a business in Milan, the site speaks Italian and follows the GDPR. In Zurich it often needs English or German too, and visitor data falls under the revised Swiss Federal Act on Data Protection (nFADP), in force since 1 September 2023. Your adviser writes the privacy notice; I publish it and set up forms and analytics to match.",
-      "I set up the languages from the start, with a separate web address for each version, so Google shows everyone the right one. We meet in person in Milan or Zurich, or on a video call, and previews come as links you can try on your phone and computer."
+    "items": [
+      {
+        "t": "One version per language",
+        "d": "Italian, English or German, each with its own address for Google."
+      },
+      {
+        "t": "GDPR and nFADP",
+        "d": "Italy and Switzerland: your adviser writes the privacy notice, I publish it."
+      },
+      {
+        "t": "In person or on video",
+        "d": "In Milan, in Zurich or online. Previews arrive as a link."
+      }
     ]
   },
   "process": {
@@ -63,55 +73,55 @@
     "steps": [
       {
         "t": "Goals",
-        "d": "You tell me about your business and what the website needs to achieve."
+        "d": "You tell me about the business and what it needs."
       },
       {
         "t": "Structure",
-        "d": "Together we decide the pages, content and features to include in the quote."
+        "d": "Pages and features, written into the quote."
       },
       {
         "t": "Design",
-        "d": "You see the screens and we refine them together before any code is written."
+        "d": "You see the screens before any code."
       },
       {
         "t": "Build",
-        "d": "I write the code and send you a preview to try, on your phone too."
+        "d": "I send you a preview to try."
       },
       {
         "t": "Launch",
-        "d": "I publish the site, double-check everything and show you how to update the content."
+        "d": "I put it live and show you how to update it."
       }
     ]
   },
   "faq": [
     {
       "q": "How much does a custom website cost?",
-      "a": "It depends on how many pages you need, the features (forms, bookings, calculators), the CMS and who prepares the copy and photos. Once I understand the project, I send you a written quote listing everything it includes."
+      "a": "It depends on the pages, the features and who prepares the copy and photos. Once I understand the project, I send you a written quote."
     },
     {
       "q": "How long does it take?",
-      "a": "It varies with the number of pages and features, but the timeline often depends on the copy and photos: until they're ready, the site can't go live. We set the dates together before we start."
+      "a": "Often the copy and photos set the pace: until they're ready, the site can't go live. We agree the dates before we start."
     },
     {
       "q": "Do you use WordPress?",
-      "a": "Usually not. I build the site from scratch, so it contains only what it needs and doesn't depend on themes and plugins that have to be kept up to date. If you want to change the content yourself, I connect a CMS such as Sanity."
+      "a": "Usually not: I build the site to measure, with no themes or plugins to keep updated. For content, I connect a CMS such as Sanity."
     },
     {
       "q": "Will I be able to update the site myself?",
-      "a": "Yes, if you need to. With a CMS you change text, photos and prices from a panel designed for people who don't code. For ASD Puma's office staff I also wrote a PDF guide."
+      "a": "Yes. With a CMS you change text, photos and prices from a dashboard made for people who don't code."
     },
     {
       "q": "What's the difference between a website and a web app?",
-      "a": "A website presents and informs. A web app works with data: bookings, calculations, records. They often go together, like ASD Puma's website and the admin system that receives its enquiries."
+      "a": "A website presents and informs; a web app works with data: bookings, calculations, records. They often go together, as for ASD Puma."
     },
     {
       "q": "Will the site work well on phones?",
-      "a": "Yes. Before launch I test it on phones, tablets and computers, and I adjust it until it reads and works well on all of them."
+      "a": "Yes: before it goes live, I test it on phones, tablets and computers."
     }
   ],
   "cta": {
     "title": "What should|your site do?",
-    "text": "Tell me what you do and what you'd like the website to do for you. A few lines are enough: we'll work out the rest together."
+    "text": "Tell me what you do and what the site should do for you. A few lines are enough."
   },
   "service_type": "Website development"
 }

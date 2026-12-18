@@ -3,7 +3,7 @@
   "order": 3,
   "name": "Saci Costruzioni",
   "kind": "Sito web e SEO locale",
-  "summary": "Per un'impresa edile della Valsassina: i servizi, dalle ristrutturazioni ai tetti, le foto dei lavori finiti divise per tipo e il preventivo da chiedere dal sito o su WhatsApp. Più la SEO per farsi trovare da chi cerca un'impresa edile in zona.",
+  "summary": "Per un'impresa edile della Valsassina: i servizi, le foto dei lavori divise per tipo, il preventivo anche su WhatsApp e la SEO locale.",
   "card": {
     "view": "print",
     "pair": true,
@@ -38,13 +38,13 @@
     "og_sub": "Sito web e SEO locale per un'impresa edile della Valsassina."
   },
   "hero": {
-    "lead": "Il sito di un'impresa edile della Valsassina: i servizi, le foto dei lavori finiti e un preventivo da chiedere in pochi secondi, più la SEO per farsi trovare da chi cerca un'impresa nella sua zona."
+    "lead": "Servizi, lavori finiti e un preventivo in pochi secondi, più la SEO per farsi trovare in Valsassina."
   },
   "context": {
     "title": "Un'impresa che lavora sul territorio",
     "text": [
-      "Saci Costruzioni è un'impresa edile di Introbio, in Valsassina, in provincia di Lecco. Si occupa di ristrutturazioni, nuove costruzioni, tetti e coperture, pavimentazioni e finiture.",
-      "I suoi clienti sono famiglie e attività della zona, che di solito cercano su Google un'impresa vicino a casa. Il sito doveva far capire subito cosa fa l'impresa, mostrare i lavori finiti e rendere facile chiedere un preventivo. E doveva comparire in quelle ricerche."
+      "Saci Costruzioni è un'impresa edile di Introbio, in Valsassina (Lecco): ristrutturazioni, nuove costruzioni, tetti, pavimenti e finiture.",
+      "I clienti la cercano su Google vicino a casa: il sito doveva comparire lì e trasformare la visita in una richiesta di preventivo."
     ]
   },
   "did": {
@@ -52,30 +52,30 @@
     "items": [
       {
         "t": "I servizi, uno per uno",
-        "d": "Ristrutturazioni, nuove costruzioni, tetti e coperture, pavimentazioni e finiture edili, raggiungibili dal menu, con le foto dei cantieri veri."
+        "d": "Ristrutturazioni, costruzioni, tetti, pavimenti e finiture, dal menu, con foto di cantieri veri."
       },
       {
         "t": "Galleria dei lavori con i filtri",
-        "d": "Le foto dei lavori finiti sono divise per tipo: ristrutturazioni, pavimenti, costruzioni e finiture. Chi cerca un bagno nuovo vede subito i bagni già rifatti."
+        "d": "Divisa per tipo: chi cerca un bagno nuovo vede subito i bagni rifatti."
       },
       {
         "t": "Preventivo a portata di mano",
-        "d": "Il pulsante per il preventivo gratuito resta sempre in alto, e quello di WhatsApp è a portata di pollice sul telefono: chi ha un lavoro da fare scrive all'impresa senza cercare un numero."
+        "d": "Il pulsante del preventivo sempre in alto, WhatsApp a portata di pollice."
       },
       {
         "t": "Perché scegliere l'impresa",
-        "d": "Una sezione mette in fila i quattro impegni che l'impresa prende con i clienti, da un solo responsabile per tutto il cantiere alla garanzia scritta nel contratto."
+        "d": "I quattro impegni dell'impresa, da un solo responsabile alla garanzia scritta."
       },
       {
         "t": "SEO locale",
-        "d": "Titoli, descrizioni e testi scritti per le ricerche della zona, dalla Valsassina al Lecchese, perché l'impresa compaia tra i primi risultati quando qualcuno cerca un'impresa edile vicino a casa."
+        "d": "Titoli e testi per le ricerche dalla Valsassina al Lecchese, per comparire tra i primi risultati."
       }
     ]
   },
   "result": {
     "title": "Cosa permette di fare oggi",
     "text": [
-      "Chi cerca un'impresa edile in zona trova i servizi, guarda i lavori già fatti e chiede un preventivo dal sito o su WhatsApp, anche la sera o nel fine settimana, senza dover telefonare in orario d'ufficio."
+      "Chi cerca un'impresa edile in zona trova i servizi, guarda i lavori e chiede un preventivo, anche la sera o nel fine settimana."
     ]
   },
   "services": [
@@ -84,7 +84,7 @@
   ],
   "cta": {
     "title": "Lavori anche tu|nella tua zona?",
-    "text": "Se i tuoi clienti ti cercano su Google vicino a casa, raccontami cosa fai e in quali zone lavori."
+    "text": "I tuoi clienti ti cercano vicino a casa? Raccontami cosa fai e dove lavori."
   },
   "h1_sub": "il sito di un'impresa edile",
   "client_ld": {

@@ -31,7 +31,7 @@
 {% if s.local %}
 <section class="p-sec p-split p-local" aria-labelledby="loc-h">
   {{ ph('h2', s.local.title, 'loc-h') }}
-  <div class="prose">{% for t in s.local.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
+  <dl class="pts">{% for it in s.local['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
 </section>
 {% endif %}
 

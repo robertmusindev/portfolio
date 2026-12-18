@@ -2,7 +2,7 @@
   "slug": "web-design",
   "name": "Web design",
   "tag": "Interfaces and a recognisable identity",
-  "short": "Clear interfaces and a recognisable identity, with a prototype you can try before any code is written.",
+  "short": "Clear, recognisable interfaces, with a prototype to try.",
   "seo": {
     "title": "Web design in Zurich and Milan | Robert Musin",
     "description": "Clear interfaces and visual identity for companies in Zurich and Milan, with a prototype to try before any code. I handle both design and development.",
@@ -11,16 +11,16 @@
   },
   "hero": {
     "h1": "Custom web design",
-    "lead": "Before writing a single line of code, I make you a prototype: you open it, click around and tell me what to change. Once you're happy with it, I move on to development, which I also handle myself.",
+    "lead": "Before any code, I make you a prototype to try. Once you're happy, I build it myself: the site goes live as you approved it.",
     "h1_sub": "to try out before the code"
   },
   "for": {
     "title": "When it pays to start with design",
     "items": [
-      "You want a site people recognise at a glance, not a template like so many others.",
-      "You're an artist or a creative and your site needs to live up to your work.",
-      "Your site needs to guide people who aren't confident online to book, sign up or get in touch.",
-      "You'd rather see and try the site before investing in development."
+      "You want a site people recognise at once.",
+      "You're an artist or a creative.",
+      "Your customers aren't confident online.",
+      "You want to try the site before it's built."
     ]
   },
   "includes": {
@@ -28,35 +28,45 @@
     "items": [
       {
         "t": "A prototype to try",
-        "d": "The main screens linked together, to open on your phone or computer. We refine them together before moving on to code."
+        "d": "Linked screens to open on a phone or a computer."
       },
       {
         "t": "Hierarchy and readability",
-        "d": "What people see first, where the eye goes, how big the text is: every page leads to a clear action."
+        "d": "Every page leads to one clear action."
       },
       {
         "t": "Visual identity",
-        "d": "Colours, typefaces and image style chosen for you and kept consistent on every page, so the site is recognisable."
+        "d": "Colours, type and images consistent on every page."
       },
       {
         "t": "Designed for phones",
-        "d": "Menus, buttons and forms that are easy to use with one finger, because many visits come from phones."
+        "d": "Menus, buttons and forms that work well with a thumb."
       },
       {
         "t": "Details that set you apart",
-        "d": "A custom cursor, an intro screen, an animation: a few elements of your own, chosen for your project rather than taken from a catalogue."
+        "d": "A cursor, an animation: a few touches, chosen for you."
       },
       {
         "t": "Design and code together",
-        "d": "I do both the design and the development, so what you approve in the prototype goes live just as you saw it. That's the job of [websites and web apps](services/websites/)."
+        "d": "I handle both, as in [websites and web apps](services/websites/)."
       }
     ]
   },
   "local": {
-    "title": "Design that works in every language",
-    "text": [
-      "An interface designed for several languages has to cope with words of different lengths: a button in German is often longer than the same button in Italian. I design the screens with the real text in each language, so there are no surprises after translation.",
-      "We look at the first ideas together, in person in Milan or Zurich or on a video call. Then you try the prototype on your own, in your own time, and send me your notes."
+    "title": "A design that works in several languages",
+    "items": [
+      {
+        "t": "Real copy",
+        "d": "I design with the words of each language: in German a button is longer."
+      },
+      {
+        "t": "First ideas together",
+        "d": "In person in Milan or Zurich, or on a video call."
+      },
+      {
+        "t": "Your own pace",
+        "d": "You try the prototype on your own and send me notes."
+      }
     ]
   },
   "process": {
@@ -64,51 +74,51 @@
     "steps": [
       {
         "t": "References",
-        "d": "You show me websites you like and tell me who your customers are."
+        "d": "Sites you like, and who your customers are."
       },
       {
         "t": "Structure",
-        "d": "We decide the pages and paths: what visitors need to find straight away."
+        "d": "What visitors need to find first."
       },
       {
         "t": "Style",
-        "d": "I suggest colours, typefaces and images, and show you how they look on a page."
+        "d": "Colours, type and images on one page."
       },
       {
         "t": "Prototype",
-        "d": "You try the linked screens and tell me what to change."
+        "d": "You try it and tell me what to change."
       },
       {
         "t": "Build",
-        "d": "Once you're happy with the prototype, I turn it into a real website."
+        "d": "The prototype becomes a real site."
       }
     ]
   },
   "faq": [
     {
       "q": "What's the difference between web design and development?",
-      "a": "Design decides how the site looks and how it's used. Development makes it actually work. I handle both, so the ideas you approve don't get lost on the way to code."
+      "a": "Design decides how the site looks and works for people; development makes it actually work. I handle both."
     },
     {
       "q": "Can I see the site before it's built?",
-      "a": "Yes, that's what the prototype is for: you try it, ask for changes and sign it off. Changing your mind at this stage is much easier than once the code is written."
+      "a": "Yes, that's what the prototype is for: changing your mind there costs far less than once the code is written."
     },
     {
       "q": "Do you start from a ready-made template?",
-      "a": "No. The interface grows out of your content and the people who'll use it: an artist's portfolio and a sports club's website have very different needs."
+      "a": "No: the interface grows out of your content and the people who use it."
     },
     {
       "q": "Do you also handle visual identity?",
-      "a": "Yes, for everything to do with the website: colours, typefaces, image style and small elements of your own, like the custom cursors on Klen's portfolio. If you already have colours and a logo, I start from those."
+      "a": "Yes: colours, type, images and a few touches of your own, like the cursors on Klen's portfolio. If you already have colours and a logo, I start from those."
     },
     {
       "q": "Does the design take Google into account?",
-      "a": "Yes. Well-ordered headings, readable text and lightweight pages help both readers and Google, which is why I think about it from the prototype stage."
+      "a": "Yes: ordered headings, readable text and light pages help readers and Google alike."
     }
   ],
   "cta": {
     "title": "Start with|a prototype",
-    "text": "Tell me who your audience is and what you want people to think when they open your site. I'll prepare the first proposal from there."
+    "text": "Tell me who you're talking to and what people should think when they open your site."
   },
   "service_type": "Web design"
 }

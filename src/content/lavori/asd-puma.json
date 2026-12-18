@@ -4,7 +4,7 @@
   "name": "ASD Puma",
   "kind": "Sito web, CMS e SEO",
   "link": "https://asdpuma.com",
-  "summary": "Per un'associazione sportiva: le pagine dei corsi e del campus estivo, un calcolatore dei prezzi e la prova gratuita da prenotare con i posti contati in tempo reale. Testi, foto e tariffe si cambiano dal CMS, senza toccare il codice.",
+  "summary": "Per un'associazione sportiva: corsi, campus estivo, un calcolatore dei prezzi e la prova gratuita con i posti contati in tempo reale.",
   "card": {
     "view": "eye",
     "k": 3,
@@ -33,13 +33,13 @@
     "og_sub": "Sito web, CMS e SEO per un'associazione sportiva dilettantistica."
   },
   "hero": {
-    "lead": "Il sito di un'associazione sportiva dilettantistica: corsi, prezzi, campus estivo e una prova gratuita che si prenota online, con i posti contati in tempo reale."
+    "lead": "Corsi, prezzi, campus estivo e una prova gratuita da prenotare online, con i posti contati in tempo reale."
   },
   "context": {
     "title": "Un'associazione con tanti corsi",
     "text": [
-      "ASD Puma è un'associazione sportiva dilettantistica di Corsico, in provincia di Milano. Organizza corsi di pattinaggio artistico a rotelle, Roller Free Style, ginnastica dolce e G.A.G. (gambe, addominali, glutei), più un campus estivo.",
-      "Con un'offerta così ampia, il sito doveva spiegare corsi e prezzi con chiarezza, far provare un corso senza giri di telefonate e restare aggiornabile dalla segreteria, senza un programmatore."
+      "ASD Puma è un'associazione sportiva di Corsico, in provincia di Milano: pattinaggio a rotelle, Roller Free Style, ginnastica dolce, G.A.G. e un campus estivo.",
+      "Il sito doveva spiegare corsi e prezzi, far provare un corso senza telefonate e restare aggiornabile dalla segreteria."
     ]
   },
   "did": {
@@ -47,35 +47,35 @@
     "items": [
       {
         "t": "Undici pagine, ognuna con il suo indirizzo",
-        "d": "Corsi, prezzario, galleria, campus estivo, contatti e le altre: ogni pagina si apre e si condivide con il suo link."
+        "d": "Corsi, prezzario, galleria, campus e contatti, ognuna da aprire e condividere."
       },
       {
         "t": "Prova gratuita con i posti contati",
-        "d": "I posti si aggiornano in tempo reale: si sceglie il corso e si prenota la prova con un modulo."
+        "d": "Si sceglie il corso e si prenota; i posti si aggiornano in tempo reale."
       },
       {
         "t": "Calcolatore dei prezzi",
-        "d": "Chi visita il sito calcola da solo quanto spende e, se vuole, manda la richiesta alla segreteria direttamente da lì."
+        "d": "Le famiglie vedono quanto spendono e mandano la richiesta da lì."
       },
       {
         "t": "Contenuti modificabili dal CMS",
-        "d": "Testi, foto, corsi, prezzi, contatti e titoli per Google si cambiano da Sanity, senza toccare il codice. Per la segreteria ho preparato una guida in PDF."
+        "d": "Testi, foto, corsi e prezzi da Sanity, con una guida in PDF per la segreteria."
       },
       {
         "t": "Quattro moduli sicuri",
-        "d": "Contatti, iscrizione al campus, richiesta dal calcolatore e prova gratuita. Le email partono dal server con Resend, e l'indirizzo che le riceve non passa mai dal browser."
+        "d": "Le email partono dal server con Resend; l'indirizzo non passa dal browser."
       },
       {
         "t": "Pronto per Google",
-        "d": "A ogni pubblicazione si generano un file HTML per pagina, con titolo e descrizione già dentro, e la sitemap da dare a Google."
+        "d": "Ogni pagina esce già con titolo e descrizione, più la sitemap."
       }
     ]
   },
   "result": {
     "title": "Cosa permette di fare oggi",
     "text": [
-      "Le famiglie trovano corsi e prezzi in pagine chiare, calcolano quanto spendono e prenotano la prova gratuita da sole, a qualsiasi ora.",
-      "La segreteria cambia un prezzo o una foto in autonomia e ritrova le richieste nel [gestionale che ho costruito dietro il sito](lavori/segreteria-asd-puma/), la Segreteria ASD Puma."
+      "Le famiglie trovano corsi e prezzi, calcolano la spesa e prenotano la prova da sole, a qualsiasi ora.",
+      "La segreteria aggiorna prezzi e foto in autonomia e ritrova le richieste nel [gestionale dietro il sito](lavori/segreteria-asd-puma/)."
     ]
   },
   "stack": [
@@ -94,7 +94,7 @@
   ],
   "cta": {
     "title": "Anche tu|hai dei corsi?",
-    "text": "Corsi, orari, prezzi e iscrizioni: se ti serve qualcosa di simile, raccontami come li gestisci oggi."
+    "text": "Corsi, orari e iscrizioni: raccontami come li gestisci oggi."
   },
   "h1_sub": "il sito di un'associazione sportiva",
   "client_ld": {

@@ -3,7 +3,7 @@
   "order": 5,
   "name": "OnlyScans Indicator",
   "kind": "Strumento di analisi",
-  "summary": "Un indicatore per le meme coin di pump.fun: i segnali di acquisto (buy) e di vendita (sell) compaiono come frecce direttamente sul grafico. È uno strumento di analisi, non un consiglio di investimento.",
+  "summary": "Un indicatore per le meme coin di pump.fun: i segnali di acquisto e di vendita compaiono come frecce sul grafico. È uno strumento di analisi, non un consiglio.",
   "card": {
     "view": "obj",
     "obj": 7,

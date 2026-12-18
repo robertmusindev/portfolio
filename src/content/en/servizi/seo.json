@@ -2,7 +2,7 @@
   "slug": "seo",
   "name": "SEO",
   "tag": "Get found on Google",
-  "short": "Structure, content and speed so that people looking for what you offer find you on Google, with no promises of top rankings.",
+  "short": "Structure, copy and speed so people find you on Google.",
   "seo": {
     "title": "SEO consultant in Zurich and Milan | Robert Musin",
     "description": "Technical SEO, content and multilingual pages to help you get found on Google in Zurich and Milan. No promises of first place: I work on what can be measured.",
@@ -11,16 +11,16 @@
   },
   "hero": {
     "h1": "SEO for websites",
-    "lead": "Nobody can guarantee you first place on Google, so be wary of anyone who promises it. What I can give you is a site Google reads easily, with copy that answers your customers' questions.",
+    "lead": "Nobody can guarantee you first place on Google. I give you a site Google reads easily, with copy that answers your customers.",
     "h1_sub": "to get found on Google by the right people"
   },
   "for": {
     "title": "You need it if",
     "items": [
-      "You're about to build a new site and want it ready for Google from day one, rather than fixing it later.",
-      "You work in a sector where customers search on Google before choosing who to go to.",
-      "Your business is tied to an area and you want Google to understand where you work and who for.",
-      "You want to change your titles and descriptions for Google yourself, as ASD Puma's office staff can from the CMS."
+      "You're about to build a new website.",
+      "Your customers look for you on Google.",
+      "You work in a specific area.",
+      "You want to edit titles and descriptions yourself."
     ]
   },
   "includes": {
@@ -28,36 +28,45 @@
     "items": [
       {
         "t": "Clear web addresses",
-        "d": "Every page has an address that's easy to read and remember, like /courses or /contact, instead of codes and numbers."
+        "d": "Like /courses or /contact, instead of codes and numbers."
       },
       {
         "t": "Titles and descriptions",
-        "d": "The text that appears in Google's results, written page by page in the words your customers use."
+        "d": "Written page by page, in your customers' words."
       },
       {
         "t": "Sitemap and structured data",
-        "d": "A list of all your pages and the key facts (who you are, what you offer, how to reach you) in a format made for Google. On [KLEN Projects](work/klen-projects/) every category has its own address and preview."
+        "d": "Who you are and what you offer, in a format for Google, as on [KLEN Projects](work/klen-projects/)."
       },
       {
         "t": "Lightweight pages",
-        "d": "Lean code and images in modern formats such as WebP and AVIF, because a slow site loses visitors and Google notices."
+        "d": "Lean code and WebP and AVIF images: a slow site loses visits."
       },
       {
         "t": "Copy that helps customers",
-        "d": "Content that answers what customers want to know, written the way they talk, instead of repeating keywords."
+        "d": "It answers their questions instead of repeating keywords."
       },
       {
         "t": "Social media previews",
-        "d": "When someone shares a page on WhatsApp or social media, it shows up with its own image and title, not an empty box."
+        "d": "On WhatsApp and social media, the page shows its image and title."
       }
     ]
   },
   "local": {
     "title": "Local and multilingual SEO",
-    "text": [
-      "People in Milan search in Italian; in Zurich they search mostly in German and English. That's why I create separate pages for each language, linked by the tags that tell Google which version to show, with titles written for how people actually search in each city.",
-      "I also set up the business details Google reads: where you work, which areas you serve and how to contact you. For a Swiss company, we decide together whether to use a .ch domain or a single domain with a folder for each language.",
-      "It works far from the big cities too: for [Saci Costruzioni](work/saci-costruzioni/), a building firm in Valsassina, I wrote titles and copy for searches in its area, so it appears among the top results."
+    "items": [
+      {
+        "t": "One page per language",
+        "d": "Italian in Milan, German and English in Zurich, linked together for Google."
+      },
+      {
+        "t": "Where you work",
+        "d": "Areas served and contact details in the business data Google reads."
+      },
+      {
+        "t": "Far from the cities too",
+        "d": "Titles and copy for local searches, as for [Saci Costruzioni](work/saci-costruzioni/) in Valsassina."
+      }
     ]
   },
   "process": {
@@ -65,55 +74,55 @@
     "steps": [
       {
         "t": "Research",
-        "d": "I find out which words your customers use to search for what you offer."
+        "d": "I find out how customers search for you."
       },
       {
         "t": "Structure",
-        "d": "One page per topic, with its own address and title."
+        "d": "One page for each topic."
       },
       {
         "t": "Content",
-        "d": "We write the copy together, starting from your customers' real questions."
+        "d": "Copy built on customers' real questions."
       },
       {
         "t": "Technical",
-        "d": "Sitemap, structured data, speed and previews, all ready before launch."
+        "d": "Sitemap, structured data, speed and previews."
       },
       {
         "t": "Checks",
-        "d": "With Search Console, Google's free tool, I check that Google reads every page."
+        "d": "I check in Search Console that Google reads it all."
       }
     ]
   },
   "faq": [
     {
       "q": "Can you guarantee me first place on Google?",
-      "a": "No, and nobody can honestly do so. Google says as much in its own guide. What I can guarantee is a well-built site, with careful work on structure, content and speed."
+      "a": "No, and nobody can honestly do that: Google says so too. What I can guarantee is a well-built site."
     },
     {
       "q": "How long before I see results?",
-      "a": "It depends on how much competition there is in your sector, the state of your site today and the content. Google first has to discover and read the pages. Timings can't be promised, but you can follow progress in Search Console."
+      "a": "It depends on the competition, the site you start from and the content. Timing can't be promised, but progress can be followed in Search Console."
     },
     {
       "q": "What's the difference between technical SEO and content?",
-      "a": "The technical side makes sure Google can read and understand the site. The content makes sure the site answers what people are looking for. Without one, the other is of little use."
+      "a": "The technical side lets Google read the site; the content answers what people search for. You need both."
     },
     {
       "q": "Can a site built with React be found on Google?",
-      "a": "Yes, if it's built with that in mind. For ASD Puma, each time the site is published, one HTML file per page is generated with the title and description already in it, plus the sitemap. For KLEN Projects the pages are prepared in advance, already complete."
+      "a": "Yes, if it's built with that in mind: for ASD Puma and KLEN Projects every page goes out complete, with its title and description."
     },
     {
       "q": "Does a local business need SEO?",
-      "a": "Yes. People looking for a service often add the city to their search. Clear pages and consistent information wherever you appear online help Google understand which area you work in."
+      "a": "Yes: people looking for a service often add the city. Clear pages and consistent details help Google understand where you work."
     },
     {
       "q": "Do I need a blog?",
-      "a": "Not always. It's worth having if your customers ask recurring questions that deserve a page of their own. Otherwise, well-made service pages are enough, one for each thing you offer."
+      "a": "Not always: it helps if customers ask recurring questions. Otherwise, good service pages are enough."
     }
   ],
   "cta": {
     "title": "Can people|find you?",
-    "text": "Tell me what you offer and who you want to reach. I'll explain what can and can't be done, without promises nobody can keep."
+    "text": "Tell me what you offer and to whom. I'll explain what can be done, with no impossible promises."
   },
   "service_type": "Search engine optimisation"
 }

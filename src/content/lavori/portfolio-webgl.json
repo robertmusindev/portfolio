@@ -5,7 +5,7 @@
   "kind": "Portfolio personale e motore grafico",
   "link": "https://github.com/robertmusindev/portfolio",
   "link_label": "Vedi il codice su GitHub",
-  "summary": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche. L'occhio, gli oggetti 3D e la carta del collage vengono ridisegnati a retino in tempo reale mentre scorri, in cinque toni di grigio.",
+  "summary": "Un motore di dithering in WebGL scritto da zero: occhio, oggetti 3D e carta ridisegnati a retino mentre scorri.",
   "card": {
     "view": "print",
     "obj": 2,
@@ -33,13 +33,13 @@
     "og_sub": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche."
   },
   "hero": {
-    "lead": "Il mio portfolio è anche un progetto tecnico: tutta la grafica viene calcolata dal browser in tempo reale e ridotta a cinque toni di grigio con un retino, come nelle vecchie stampe. Restano a colori solo gli screenshot dei lavori."
+    "lead": "Il mio portfolio è anche un progetto tecnico: la grafica è calcolata dal browser e ridotta a cinque grigi con un retino, come nelle vecchie stampe."
   },
   "context": {
     "title": "L'idea",
     "text": [
-      "Volevo un sito che si riconoscesse al primo sguardo, senza usare foto prese da una banca immagini né un tema già visto. Lo stile viene dalla carta stampata: collage, retini, bordi strappati.",
-      "Il rischio era farne una vetrina lenta e difficile da leggere. Per questo la parte grafica e quella dei contenuti sono separate: il testo resta testo vero, per chi legge e per Google, e i disegni si aggiungono sopra."
+      "Volevo un sito che si riconoscesse al primo sguardo, con lo stile della carta stampata: collage, retini, bordi strappati.",
+      "Senza diventare lento o difficile da leggere: il testo resta testo vero, i disegni si aggiungono sopra."
     ]
   },
   "did": {
@@ -47,34 +47,34 @@
     "items": [
       {
         "t": "Un retino scritto a mano",
-        "d": "Uno shader GLSL riduce ogni scena a cinque toni con una matrice di Bayer 4×4, la stessa tecnica delle vecchie stampanti."
+        "d": "Uno shader GLSL riduce ogni scena a cinque toni con una matrice di Bayer 4×4."
       },
       {
         "t": "Oggetti 3D senza modelli",
-        "d": "Moneta, tasti, lente, ingranaggi e gli altri oggetti sono descritti con formule (raymarching), non con file 3D da scaricare."
+        "d": "Moneta, tasti, lente e ingranaggi descritti con formule (raymarching), senza file 3D."
       },
       {
         "t": "Un solo motore per tutta la pagina",
-        "d": "Un unico contesto WebGL disegna tutte le scene a bassa risoluzione e solo quando sono sullo schermo, per non pesare sul telefono."
+        "d": "Un contesto WebGL disegna solo le scene sullo schermo, a bassa risoluzione."
       },
       {
         "t": "Titoli in pixel, testo vero",
-        "d": "I titoli sono disegnati su canvas, ma il testo resta nella pagina per i lettori di schermo e per Google."
+        "d": "Disegnati su canvas, ma il testo resta per i lettori di schermo e per Google."
       },
       {
         "t": "Pagine generate e leggere",
-        "d": "Uno script in Python costruisce le pagine, i dati strutturati, la sitemap e le immagini per i social. Font e librerie sono inclusi nel sito: nessun servizio esterno, nessun cookie."
+        "d": "Uno script Python crea pagine, sitemap e anteprime. Nessun servizio esterno, nessun cookie."
       },
       {
         "t": "Rispetto per chi preferisce meno movimento",
-        "d": "Con l'opzione «riduci movimento» del sistema, le animazioni si fermano e tutto il contenuto è subito visibile."
+        "d": "Con «riduci movimento» le animazioni si fermano e tutto è subito visibile."
       }
     ]
   },
   "result": {
     "title": "Cosa ne è uscito",
     "text": [
-      "Un portfolio che resta in mente e si legge bene: accessibilità, buone pratiche e SEO ottengono il punteggio pieno nei controlli automatici di Lighthouse. Il codice è pubblico su GitHub, così chi vuole può vedere com'è fatto."
+      "Un portfolio che resta in mente e si legge bene: punteggio pieno in accessibilità, buone pratiche e SEO su Lighthouse. Il codice è pubblico su GitHub."
     ]
   },
   "stack": [

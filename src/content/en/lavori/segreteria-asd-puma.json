@@ -2,7 +2,7 @@
   "slug": "asd-puma-admin",
   "name": "ASD Puma Admin",
   "kind": "Admin system and CRM",
-  "summary": "The admin system behind ASD Puma's website: free trials, enquiries and registrations in one place. It recognises the same family by phone number or email address and prepares the message with the amount due already calculated.",
+  "summary": "The admin app behind ASD Puma's website: trials, enquiries and sign-ups in one place, with the payment email ready to go.",
   "images": [
     {
       "alt": "ASD Puma Admin: the list of registrations and a family's record, with personal data blurred"
@@ -15,13 +15,13 @@
     "og_sub": "The admin system behind the website: trials, enquiries and registrations in one place."
   },
   "hero": {
-    "lead": "The web-based admin system that runs behind the website of ASD Puma, an amateur sports club. Free trials, enquiries and registrations all arrive here, and the office staff follow each one through to the email with the amount due."
+    "lead": "Free trials, enquiries and sign-ups from ASD Puma's website arrive here, through to the email with the amount to pay."
   },
   "context": {
     "title": "Behind the website, the office",
     "text": [
-      "A website that works brings in requests: free trials, questions from the contact form, camp registrations, requests from the price calculator. If they all land in one inbox, keeping track of them becomes a job in itself.",
-      "For ASD Puma I built a custom admin system, connected to the [club's website](work/asd-puma/), that receives them all and keeps those from the same family together."
+      "A website that works brings in enquiries. If they all land in one inbox, keeping track becomes a job in itself.",
+      "For ASD Puma I built an admin app connected to the [club's website](work/asd-puma/) that receives them all."
     ]
   },
   "did": {
@@ -29,40 +29,40 @@
     "items": [
       {
         "t": "All requests in one place",
-        "d": "Every request sent from the website enters the system with its own status, ready to follow up."
+        "d": "Every request from the site comes in with its status, ready to follow up."
       },
       {
         "t": "One family, one record",
-        "d": "The system recognises the same family by phone number or email, so two requests don't become two separate contacts."
+        "d": "It recognises a family by phone or email: no duplicate contacts."
       },
       {
         "t": "Emails with the amount already calculated",
-        "d": "The payment message already shows the sum to pay, calculated by the system: no adding up by hand."
+        "d": "The payment message already shows the right amount."
       },
       {
         "t": "Course venues and archive",
-        "d": "Course venues are managed from here, and closed cases go to the archive instead of disappearing."
+        "d": "Venues are managed here; closed cases go to the archive."
       },
       {
         "t": "Access for authorised people only",
-        "d": "The system is protected by Cloudflare Access: anyone without permission can't even get near the families' data."
+        "d": "Protected by Cloudflare Access: without permission, the data stays hidden."
       },
       {
         "t": "Nothing to install",
-        "d": "It runs on Cloudflare Pages Functions with a D1 database: it opens in the browser, with no software to install and no server to maintain."
+        "d": "Cloudflare Pages Functions and a D1 database: it opens in the browser."
       }
     ]
   },
   "result": {
     "title": "What it makes possible today",
     "text": [
-      "The office staff open the system and see in one place who has asked for a trial, who has signed up and where each request stands. Every family has its own record and, when needed, the payment email is already prepared.",
-      "Together with the website it forms a single system: families book and ask online, and the office finds everything already in order."
+      "The office sees in one place who asked for a trial, who signed up and where every request stands.",
+      "Together with the website it's one system: families ask online, the office finds everything in order."
     ]
   },
   "cta": {
     "title": "Enquiries|everywhere?",
-    "text": "Tell me how you handle enquiries and registrations today. We'll start from there to work out what you'd need."
+    "text": "Tell me how you handle enquiries and sign-ups today."
   },
   "h1_sub": "the admin system behind the website"
 }

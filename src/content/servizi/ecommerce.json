@@ -3,7 +3,7 @@
   "order": 2,
   "name": "E-commerce",
   "tag": "Negozi online, su misura o su Shopify",
-  "short": "Negozi online per vendere i tuoi prodotti, con catalogo, carrello, pagamenti con carta e ordini da gestire. Li costruisco su misura o su Shopify, a seconda di come lavori.",
+  "short": "Negozi online su misura o su Shopify, con pagamenti e ordini.",
   "obj": 11,
   "k": 0,
   "seo": {
@@ -15,15 +15,15 @@
   "hero": {
     "h1": "E-commerce su misura",
     "h1_sub": "o su Shopify, per vendere online i tuoi prodotti",
-    "lead": "Un negozio online deve far comprare in pochi passaggi e lasciarti gestire ordini e spedizioni senza fatica. Lo costruisco su misura quando servono funzioni tue, oppure su Shopify quando conviene un pannello già pronto."
+    "lead": "Un negozio dove si compra in pochi passaggi e gli ordini si gestiscono senza fatica. Su misura o su Shopify, a seconda di cosa ti serve."
   },
   "for": {
     "title": "A chi serve un negozio online",
     "items": [
-      "Negozi e laboratori che vogliono vendere anche online, partendo da pochi prodotti.",
-      "Marchi e creativi con una collezione da presentare bene e vendere senza passare da un marketplace.",
-      "Attività che vendono buoni regalo, corsi o iscrizioni da pagare in anticipo.",
-      "Chi vende sia in Italia sia in Svizzera, con prezzi in euro e in franchi."
+      "Negozi e laboratori che partono con pochi prodotti.",
+      "Marchi e creativi senza un marketplace di mezzo.",
+      "Chi vende buoni regalo, corsi o iscrizioni.",
+      "Chi vende in Italia e in Svizzera."
     ]
   },
   "includes": {
@@ -31,35 +31,45 @@
     "items": [
       {
         "t": "Catalogo e schede prodotto",
-        "d": "Foto, varianti, taglie e disponibilità, con schede che si aprono in fretta anche dal telefono, dove arriva la maggior parte dei clienti."
+        "d": "Foto, varianti e taglie, veloci anche dal telefono."
       },
       {
         "t": "Carrello e pagamento",
-        "d": "Carta, Apple Pay e Google Pay tramite Stripe o Shopify; per i clienti in Svizzera anche TWINT. I dati della carta non passano mai dal tuo sito."
+        "d": "Carta, Apple Pay e Google Pay; TWINT per i clienti svizzeri."
       },
       {
         "t": "Ordini e spedizioni",
-        "d": "Ogni ordine ti arriva con una notifica e lo segui da un pannello: pagamento, spedizione, email al cliente con il numero di tracciamento."
+        "d": "Una notifica per ogni ordine e il tracciamento al cliente."
       },
       {
         "t": "Prodotti che cambi tu",
-        "d": "Prezzi, foto, disponibilità e sconti si aggiornano da un pannello pensato per chi non programma."
+        "d": "Prezzi, foto e sconti da un pannello semplice."
       },
       {
         "t": "Collegato al resto",
-        "d": "Ordini e clienti possono finire nel tuo [gestionale](servizi/gestionali-crm/), e un'[automazione](servizi/automazioni/) può preparare la fattura o avvisare il magazzino."
+        "d": "Ordini nel [gestionale](servizi/gestionali-crm/), fatture preparate da un'[automazione](servizi/automazioni/)."
       },
       {
         "t": "Pronto per Google",
-        "d": "Le schede prodotto escono con i dati che Google legge, come prezzo e disponibilità, e ogni pagina ha titolo e descrizione propri. Per andare oltre c'è la [SEO](servizi/seo/)."
+        "d": "Prezzo e disponibilità nei dati che Google legge. Per andare oltre c'è la [SEO](servizi/seo/)."
       }
     ]
   },
   "local": {
     "title": "Vendere in Italia e in Svizzera",
-    "text": [
-      "Lo stesso negozio può mostrare i prezzi in euro ai clienti italiani e in franchi a quelli svizzeri, con spedizioni e tempi diversi per i due Paesi. Con Stripe o con Shopify i clienti in Svizzera possono pagare anche con TWINT, che funziona solo con prezzi in franchi.",
-      "Per i negozi dell'Unione c'è anche l'accessibilità: dal 28 giugno 2025 l'European Accessibility Act chiede che il negozio sia usabile anche da chi ha una disabilità, con l'esclusione delle microimprese. IVA, dazi e documenti doganali li decidi con il tuo commercialista; io li imposto nel negozio."
+    "items": [
+      {
+        "t": "Euro e franchi",
+        "d": "Prezzi, spedizioni e tempi diversi per i due Paesi."
+      },
+      {
+        "t": "TWINT",
+        "d": "Per i clienti svizzeri, con prezzi in franchi, tramite Stripe o Shopify."
+      },
+      {
+        "t": "Accessibilità",
+        "d": "Dal 28 giugno 2025 la chiede l'European Accessibility Act. Le microimprese sono escluse."
+      }
     ]
   },
   "process": {
@@ -67,23 +77,23 @@
     "steps": [
       {
         "t": "Catalogo",
-        "d": "Partiamo da cosa vendi, a chi, dove spedisci e come vuoi essere pagato."
+        "d": "Cosa vendi, a chi e dove spedisci."
       },
       {
         "t": "Piattaforma",
-        "d": "Scegliamo insieme se su misura o su Shopify, con i costi di ognuna messi in chiaro."
+        "d": "Su misura o Shopify, con i costi in chiaro."
       },
       {
         "t": "Design",
-        "d": "Vedi la home, la scheda prodotto e il carrello prima del codice."
+        "d": "Home, scheda prodotto e carrello prima del codice."
       },
       {
         "t": "Prove",
-        "d": "Facciamo ordini di prova, con pagamenti di prova, finché tutto torna."
+        "d": "Ordini di prova finché tutto torna."
       },
       {
         "t": "Online",
-        "d": "Pubblico il negozio e ti mostro come gestire prodotti e ordini."
+        "d": "Pubblico e ti mostro come gestirlo."
       }
     ]
   },
@@ -91,32 +101,32 @@
   "faq": [
     {
       "q": "Meglio un e-commerce su misura o Shopify?",
-      "a": "Shopify conviene se vuoi partire in fretta e gestire tutto da un pannello già pronto, con un abbonamento mensile. Su misura conviene quando servono funzioni particolari, un design tutto tuo o il collegamento con il gestionale che usi già. Decidiamo partendo da quanti prodotti hai e da come lavori."
+      "a": "Shopify se vuoi partire in fretta, con un pannello pronto e un abbonamento. Su misura se servono funzioni, design o collegamenti tutti tuoi."
     },
     {
       "q": "Quanto costa un negozio online?",
-      "a": "Dipende dal numero di prodotti, dalle varianti, dai pagamenti e da cosa va collegato. Dopo una prima chiacchierata ti mando un preventivo scritto, con anche i costi che restano nel tempo: le commissioni sui pagamenti e, con Shopify, l'abbonamento."
+      "a": "Dipende da prodotti, varianti, pagamenti e collegamenti. Il preventivo scritto comprende anche i costi che restano: commissioni e, con Shopify, l'abbonamento."
     },
     {
       "q": "Posso vendere sia in Italia sia in Svizzera?",
-      "a": "Sì. Il negozio può mostrare prezzi in euro e in franchi e avere spedizioni diverse per i due Paesi; per i clienti svizzeri si può aggiungere TWINT. IVA e dazi vanno decisi con il tuo commercialista: io li imposto nel negozio."
+      "a": "Sì: prezzi in euro e franchi, spedizioni diverse e TWINT per i clienti svizzeri. IVA e dazi li decidi con il commercialista, io li imposto."
     },
     {
       "q": "Dove finiscono i dati della carta?",
-      "a": "Non nel tuo sito: il pagamento passa da Stripe o da Shopify, che custodiscono i dati della carta. Tu vedi l'ordine e l'incasso."
+      "a": "Non nel tuo sito: il pagamento passa da Stripe o da Shopify. Tu vedi l'ordine e l'incasso."
     },
     {
       "q": "Il negozio deve essere accessibile per legge?",
-      "a": "Dal 28 giugno 2025 l'European Accessibility Act chiede agli e-commerce dell'Unione di essere usabili anche da chi ha una disabilità. Le microimprese, sotto i 10 addetti e i 2 milioni di fatturato, sono escluse, ma costruisco comunque il negozio leggibile, usabile da tastiera e chiaro nel carrello."
+      "a": "Dal 28 giugno 2025 l'European Accessibility Act lo chiede agli e-commerce dell'Unione; le microimprese, sotto i 10 addetti e i 2 milioni di fatturato, sono escluse. Io lo costruisco comunque accessibile."
     },
     {
       "q": "Potrò aggiungere prodotti da solo?",
-      "a": "Sì. Che sia su misura o su Shopify, prodotti, prezzi e foto li gestisci da un pannello, senza toccare il codice."
+      "a": "Sì: prodotti, prezzi e foto li gestisci da un pannello, senza toccare il codice."
     }
   ],
   "cta": {
     "title": "Cosa vuoi|vendere online?",
-    "text": "Raccontami cosa vendi e a chi. Bastano poche righe, anche senza sapere ancora se su misura o su Shopify: lo capiamo insieme."
+    "text": "Raccontami cosa vendi e a chi. Se su misura o su Shopify, lo capiamo insieme."
   },
   "service_type": "Realizzazione e-commerce"
 }

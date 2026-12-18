@@ -4,7 +4,7 @@
   "name": "KLEN Projects",
   "kind": "Sito portfolio, CMS e SEO",
   "link": "https://klen.graphics",
-  "summary": "Il portfolio di Klen, artista multidisciplinare: 3D, cover art, videogiochi, fotografia e grafica, più la pagina di Cry Baby, il suo sticker pubblicato ufficialmente in Counter-Strike 2. Nuovi lavori si aggiungono da un pannello e si riordinano trascinandoli.",
+  "summary": "Il portfolio di Klen, artista multidisciplinare: una pagina per ogni linguaggio e quella di Cry Baby, il suo sticker in Counter-Strike 2.",
   "card": {
     "view": "print",
     "obj": 3,
@@ -33,13 +33,13 @@
     "og_sub": "Sito portfolio con CMS per un artista multidisciplinare."
   },
   "hero": {
-    "lead": "Il portfolio di Klen, artista multidisciplinare italiano. Un sito che lascia tutto lo spazio alle immagini, con un indirizzo per ogni categoria e un pannello da cui i lavori si aggiungono e si riordinano trascinandoli."
+    "lead": "Tutto lo spazio alle immagini, una pagina per categoria e lavori da riordinare trascinandoli."
   },
   "context": {
     "title": "Un artista, tanti linguaggi",
     "text": [
-      "Klen lavora con il 3D, la cover art, i videogiochi, la fotografia e la grafica. Il suo sticker Cry Baby è stato approvato da Valve e pubblicato ufficialmente in Counter-Strike 2.",
-      "Con lavori così diversi, il portfolio doveva dare a ogni linguaggio il suo spazio e restare facile da aggiornare per Klen."
+      "Klen lavora con 3D, cover art, videogiochi, fotografia e grafica. Il suo sticker Cry Baby è pubblicato ufficialmente in Counter-Strike 2.",
+      "Il portfolio doveva dare spazio a ogni linguaggio e restare facile da aggiornare per Klen."
     ]
   },
   "did": {
@@ -47,35 +47,35 @@
     "items": [
       {
         "t": "Un indirizzo per ogni categoria",
-        "d": "3D, cover art, videogiochi, fotografia e grafica hanno ciascuna la sua pagina: si può condividere da sola e Google la legge separatamente dalle altre."
+        "d": "Ogni categoria ha la sua pagina, da condividere e che Google legge da sola."
       },
       {
         "t": "La pagina di Cry Baby",
-        "d": "Una pagina dedicata allo sticker pubblicato in Counter-Strike 2, con i link a Steam."
+        "d": "Dedicata allo sticker in Counter-Strike 2, con i link a Steam."
       },
       {
         "t": "Lavori da riordinare trascinandoli",
-        "d": "Con Sanity i lavori si caricano da un pannello e l'ordine si decide trascinandoli, come le foto in un album."
+        "d": "Da Sanity si caricano i lavori e l'ordine si decide trascinandoli."
       },
       {
         "t": "Pronto per Google e per i social",
-        "d": "Le pagine sono prerenderizzate, cioè preparate in anticipo: Google le legge senza fatica e ogni link condiviso mostra la sua anteprima."
+        "d": "Pagine preparate in anticipo: Google le legge e ogni link ha la sua anteprima."
       },
       {
         "t": "Immagini leggere",
-        "d": "Le immagini arrivano da un CDN, una rete di server distribuiti, nel formato più leggero che il browser sa aprire: WebP o AVIF."
+        "d": "Da un CDN, in WebP o AVIF, il formato più leggero che il browser apre."
       },
       {
         "t": "Dettagli con carattere",
-        "d": "Cursori personalizzati, una schermata d'ingresso e un modulo contatti: piccoli elementi pensati per Klen, invece che presi da un modello."
+        "d": "Cursori personalizzati, schermata d'ingresso e modulo contatti, pensati per Klen."
       }
     ]
   },
   "result": {
     "title": "Cosa permette di fare oggi",
     "text": [
-      "Klen carica un lavoro nuovo e lo trascina al suo posto, senza passare da me.",
-      "Ogni categoria ha un link da mandare a chi cerca un artista per un progetto preciso, e Cry Baby ha una pagina tutta sua, pronta da condividere."
+      "Klen carica un lavoro nuovo e lo mette al suo posto da solo.",
+      "Ogni categoria ha un link da mandare a chi cerca un artista, e Cry Baby ha la sua pagina."
     ]
   },
   "stack": [
@@ -91,7 +91,7 @@
   ],
   "cta": {
     "title": "Ti serve|un portfolio?",
-    "text": "Se sei un artista o un creativo, mandami il link ai tuoi lavori e raccontami come li vorresti mostrare."
+    "text": "Sei un artista o un creativo? Mandami il link ai tuoi lavori."
   },
   "h1_sub": "il portfolio di un artista multidisciplinare",
   "client_ld": {

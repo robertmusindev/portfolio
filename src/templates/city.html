@@ -18,7 +18,7 @@
 
 <section class="p-sec p-split" aria-labelledby="how-h">
   {{ ph('h2', c.how.title, 'how-h') }}
-  <div class="prose">{% for t in c.how.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
+  <dl class="pts">{% for it in c.how['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
 </section>
 
 <section class="p-sec p-inc" aria-labelledby="svc-h">

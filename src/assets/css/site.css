@@ -548,3 +548,12 @@ html:not(.js) .shot{filter:none!important}
   .js .works-track .work-note .work-txt{padding-top:0;background:none}
   .js .works-track .works-split{position:absolute;left:0;bottom:100%;margin:0 0 12px;padding:0;background:none;white-space:nowrap}
 }
+/* punti brevi al posto dei paragrafi (lingue e regole, note delle città): titolo e una riga, separati dalla riga tratteggiata */
+.pts{max-width:62ch}
+.pts>div{padding:22px 0 24px;background:var(--rule) repeat-x 0 0/4px 2px}
+.pts>div:last-child{padding-bottom:0}
+.pts dt{font-size:clamp(20px,1.6vw,26px);font-weight:800;font-stretch:118%;line-height:1.15}
+.pts dd{margin-top:10px;color:var(--c3);font-size:var(--f-lead);line-height:1.45}
+/* descrizioni brevi: un corpo più grande si legge a colpo d'occhio */
+.inc dd{font-size:18px;line-height:1.5}
+@media (max-width:900px){.inc dd,.pts dd{font-size:17px}}
