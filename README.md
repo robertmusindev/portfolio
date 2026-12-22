@@ -8,27 +8,9 @@ La cartella **`dist/`** è il sito finito, pronto da pubblicare così com'è. Tu
 
 Il sito sta su **Vercel**, collegato a questo repository: ogni push su `main` pubblica la cartella `dist/` su https://robertmusin.dev. Le impostazioni (cartella, intestazioni, cache, reindirizzamenti) sono in `vercel.json`, quindi nel pannello di Vercel non c'è niente da configurare. Il dominio principale è `robertmusin.dev`; `www.robertmusin.dev` ci rimanda.
 
-`main` pubblica anche la copia su GitHub Pages (`.github/workflows/pages.yml`): le pagine dichiarano comunque `https://robertmusin.dev/` come indirizzo ufficiale, quindi Google vede un sito solo.
+`index.html` nella radice serve solo a GitHub Pages, che pubblica il ramo `main`: rimanda al sito.
 
 La stessa cartella `dist/` funziona anche su Cloudflare Pages: `_headers` e `_redirects` sono già pronti (preset *Nessuno*, comando di build vuoto, cartella `dist`).
-
-Dopo il primo lancio: aggiungi il sito a Google Search Console e invia `https://robertmusin.dev/sitemap.xml`.
-
-## Cose da confermare
-
-- **Dominio.** Il sito dichiara `https://robertmusin.dev/` come indirizzo ufficiale (canonical, sitemap, dati strutturati). Se pubblichi altrove, cambia `url` in `src/content/site.json` e rigenera.
-- **P.IVA.** Appena c'è, mettila in `piva` dentro `src/content/site.json`: compare nel piede della pagina.
-- **Frasi da confermare**, perché parlano a nome tuo:
-  - **ASD Puma, design.** Il caso studio e la pagina Collaborazioni dicono che le pagine le ha disegnate un designer e che il codice è tuo. Se vuoi metterci il suo nome: `credits` in `src/content/lavori/asd-puma.json` e `proof` in `src/content/pagine/collab.json` (e gli stessi file in `en/`).
-  - **Collaborazioni.** "Il cliente resta mio? Sì", "Ognuno fa il suo preventivo", "posso restare dietro le quinte".
-  - **Home.** "Posso affidarti solo una parte del lavoro?", il passo "Dopo" del metodo ("resto raggiungibile"), la frase sull'intelligenza artificiale in Chi sono.
-  - **Siti web.** "Usi WordPress? Di solito no".
-  - **Per chi.** Le frasi sugli obblighi delle associazioni sportive (modello organizzativo in home, contributi pubblici oltre 10.000 €) sono riassunti: valgono come orientamento, non come consulenza.
-  - **Privacy.** Il testo descrive quello che il sito fa davvero (niente cookie, niente moduli che salvano dati, hosting su Vercel). Se aggiungi statistiche, un modulo o un altro servizio, aggiornalo; per sicurezza fallo rileggere a chi ti segue.
-  - **Zurigo e servizi.** I testi in tedesco "con un traduttore professionista".
-  - **Portfolio in WebGL.** "100 su 100 in accessibilità, buone pratiche e SEO su Lighthouse": vero alla data dell'ultima modifica, da ricontrollare se cambi le pagine.
-- **Inglese.** La versione in `/en/` è scritta da zero: rileggila una volta. I testi stanno in `src/content/en/`.
-- **GitHub.** Nel profilo e nel repository metti `https://robertmusin.dev` come sito.
 
 ## Cambiare i testi
 
