@@ -27,7 +27,7 @@ const contact = (() => {
 })();
 
 /* ---------------- the flyer: tear off a strip and the address is yours ---------------- */
-$$('.strip').forEach(b => b.addEventListener('click', async () => { const f = b.closest('.flyer'), ok = await copyText(b.dataset.copy); b.classList.add('off'); b.setAttribute('aria-disabled', 'true'); const o = $('.flyer-ok', f); if (o) o.textContent = ok ? o.dataset.done : o.dataset.fail; }));
+$$('.strip').forEach(b => b.addEventListener('click', async () => { const f = b.closest('.flyer').parentElement, ok = await copyText(b.dataset.copy); b.classList.add('off'); b.setAttribute('aria-disabled', 'true'); const o = $('.flyer-ok', f); if (o) o.textContent = ok ? o.dataset.done : o.dataset.fail; }));
 
 /* ---------------- the end of the page: the name again, and the eye closes ---------------- */
 const foot = (() => {

@@ -24,7 +24,7 @@ function loop(now) {
 const buildWood = () => $$('.wood:not(.foot-wm):not(.nf-word):not(#wm)').forEach(el => { if (!el.__wood) new Wood(el); });
 function build() {
   if (hero) hero.build(); buildWood();
-  $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', nowrap: el.id === 'mail' || !!el.closest('.others'), free: !!el.closest('.others'), shrink: el.id === 'mail' }); });
+  $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free; }, get free() { return VW > 900 && !!el.closest('.others'); } }); });
   if (works) works.build(); if (svc) svc.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
   $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
   for (const f of late) f(); late = null; ready = true;
@@ -39,7 +39,7 @@ async function boot() {
   if (E) idle(() => { const more = new Set(); if (svc) $$('#svc-list li').forEach(l => more.add('i' + l.dataset.obj)); $$('[data-poster]').forEach(e => { const o = posterOf(e).obj; if (o !== undefined) more.add('d' + o); }); E.warm(more); });
 }
 // what the page scripts (demos, lab) may use
-window.RMK = { $, $$, mk, clamp, lerp, damp, ss, mulberry, sleep, RM, FINE, Wood, View, PixelText, woodH, woodText, halftone, bayPat, tornPath, eye2d, mouse, pageT, E, DPR, BAY, ASCII, store, views, T: () => T, start: f => { if (late) late.push(f); else f(); } };
+window.RMK = { HQ, $, $$, mk, clamp, lerp, damp, ss, mulberry, sleep, RM, FINE, Wood, View, PixelText, woodH, woodText, halftone, bayPat, tornPath, eye2d, mouse, pageT, E, DPR, BAY, ASCII, store, views, T: () => T, start: f => { if (late) late.push(f); else f(); } };
 boot();
 if (location.hash) addEventListener('load', () => setTimeout(goHash, 80));
 let rzT = 0, lastW = VW;

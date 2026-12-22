@@ -18,12 +18,10 @@ const logo = (() => {
 /* ---------------- the choice of the screen ---------------- */
 $$('.retini').forEach(g => {
   const bs = $$('[data-retino]', g);
-  bs.forEach((b, n) => {
-    const i = +b.dataset.retino, c = b.appendChild(mk('canvas', 'pix')), S = 15; c.width = c.height = S; const x = c.getContext('2d'), id = x.createImageData(S, S); c.setAttribute('aria-hidden', 'true');
+  bs.forEach(b => {
+    const i = +b.dataset.retino, c = b.parentElement.appendChild(mk('canvas', 'pix')), S = 15; c.width = c.height = S; const x = c.getContext('2d'), id = x.createImageData(S, S); c.setAttribute('aria-hidden', 'true');
     for (let y = 0; y < S; y++) for (let q = 0; q < S; q++) { let v = clamp((q + (S - y)) / (S * 1.7) - .06, 0, 1), t; const X = q + .5, Y = y + .5; if (i === 0) t = (BAY[(y & 3) * 4 + (q & 3)] + .5) / 16; else if (i === 1) { const a = (X + Y) / Math.SQRT2 / 5.4 * 6.283, e = (X - Y) / Math.SQRT2 / 5.4 * 6.283; t = .5 + .25 * (Math.cos(a) + Math.cos(e)); } else if (i === 2) t = Math.abs(((Y + 1.2 * Math.sin(X * .4)) / 5 % 1 + 1) % 1 - .5) * 2; else if (i === 3) { const f = .06711056 * q * 3 + .00583715 * y * 7; t = (52.9829189 * (f - Math.floor(f))) % 1; } else { const a = [[2, 2], [8, 2], [2, 9], [8, 9]].findIndex(([a0, b0]) => q >= a0 && q < a0 + 5 && y >= b0 && y < b0 + 7); if (a < 0) { t = 2; } else { const [a0, b0] = [[2, 2], [8, 2], [2, 9], [8, 9]][a], G = ASCII[[8, 9, 4, 7][a]]; t = G[y - b0] >> (4 - (q - a0)) & 1 ? -1 : 2; } } const on = v > t ? 253 : 0, k = (y * S + q) * 4; id.data[k] = id.data[k + 1] = id.data[k + 2] = on; id.data[k + 3] = 255; }
-    x.putImageData(id, 0, 0); const set = () => { const r = b.getBoundingClientRect(); setRetino(i, r.left + r.width / 2, r.top + r.height / 2); bs.forEach(o => { o.tabIndex = o === b ? 0 : -1; }); };
-    b.setAttribute('aria-checked', String(i === screen_.b)); b.tabIndex = i === screen_.b ? 0 : -1; b.addEventListener('click', set);
-    b.addEventListener('keydown', e => { const m = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!m) return; e.preventDefault(); const o = bs[(n + m + bs.length) % bs.length]; o.focus(); o.click(); });
+    x.putImageData(id, 0, 0); b.checked = i === screen_.b; b.addEventListener('change', () => { const r = c.getBoundingClientRect(); setRetino(i, r.left + r.width / 2, r.top + r.height / 2); });
   });
 });
 

@@ -5,7 +5,7 @@
   <nav class="crumbs" aria-label="{{ ui.crumbs }}">
     <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li><a href="{{ link('', '#' ~ ui.id.services) }}">{{ ui.services }}</a></li><li aria-current="page">{{ s.name }}</li></ol>
   </nav>
-  <h1 id="p-h">{{ wood('span', s.hero.wood, None, '', s.hero.wood_narrow, '.38') }}<span class="h-sub">{{ s.hero.sub }}</span></h1>
+  <h1 id="p-h">{{ wood('span', s.hero.wood, None, '', s.hero.wood_narrow, '.38') }}<span class="sr">, </span><span class="h-sub">{{ s.hero.sub }}</span></h1>
   <div class="s-hero-b">
     <p class="lead">{{ s.hero.lead }}</p>
     <div class="hero-cta">

@@ -45,5 +45,5 @@
 
 {# scelta del retino di tutto il sito #}
 {% macro retini() -%}
-<div class="retini" role="radiogroup" aria-label="{{ ui.retino }}"><span aria-hidden="true">{{ ui.retino_short }}</span><div>{% for n in ui.retini %}<button type="button" role="radio" data-retino="{{ loop.index0 }}" aria-checked="{{ 'true' if loop.first else 'false' }}" aria-label="{{ n }}" title="{{ n }}"></button>{% endfor %}</div></div>
+<div class="retini" role="radiogroup" aria-label="{{ ui.retino }}"><span aria-hidden="true">{{ ui.retino_short }}</span><div>{% for n in ui.retini %}<label title="{{ n }}"><input type="radio" name="retino" value="{{ loop.index0 }}" data-retino="{{ loop.index0 }}" aria-label="{{ n }}"{% if loop.first %} checked{% endif %}></label>{% endfor %}</div></div>
 {%- endmacro %}

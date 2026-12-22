@@ -1,6 +1,6 @@
 /* ---------------- between one page and the next the site blinks ---------------- */
 const lids = (() => {
-  if (RM) return null; const cv = mk('canvas', 'lids pix'); cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv); const x = cv.getContext('2d'); let w = 1, h = 1, q = 4, c = 0, tgt = 0, cb = null;
+  if (RM) { store.del('rm-lids'); RT.classList.remove('came'); return null; } const cv = mk('canvas', 'lids pix'); cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv); const x = cv.getContext('2d'); let w = 1, h = 1, q = 4, c = 0, tgt = 0, cb = null;
   function fit() { q = Math.max(3, P + 1); w = Math.ceil(VW / q); h = Math.ceil(VH / q); cv.width = w; cv.height = h; cv.style.width = w * q + 'px'; cv.style.height = h * q + 'px'; draw(); }
   function draw() {
     if (c <= 0) { cv.style.visibility = 'hidden'; return; } cv.style.visibility = 'visible'; x.clearRect(0, 0, w, h);
@@ -11,7 +11,7 @@ const lids = (() => {
     if (c >= 1) { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); }
   }
   function step(dt) { if (c === tgt) return; c = tgt > c ? Math.min(tgt, c + dt / .26) : Math.max(tgt, c - dt / .5); draw(); if (c === tgt && cb) { const f = cb; cb = null; f(); } }
-  const came = store.get('rm-lids') === '1'; store.del('rm-lids'); fit(); if (came) { c = tgt = 1; draw(); }
+  const came = store.get('rm-lids') === '1'; store.del('rm-lids'); fit(); if (came) { c = tgt = 1; draw(); } RT.classList.remove('came');
   return { fit, step, came, open() { tgt = 0; }, close(f) { tgt = 1; cb = f; store.set('rm-lids', '1'); }, reset() { c = tgt = 0; cb = null; draw(); } };
 })();
 addEventListener('pageshow', e => { if (e.persisted && lids) { store.del('rm-lids'); lids.reset(); } });

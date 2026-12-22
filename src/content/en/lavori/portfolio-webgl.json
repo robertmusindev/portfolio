@@ -3,64 +3,65 @@
   "name": "WebGL portfolio",
   "kind": "Personal portfolio and graphics engine",
   "link_label": "See the code on GitHub",
-  "summary": "A dithering engine written from scratch in WebGL: the eye, 3D objects and paper redrawn as halftone as you scroll.",
+  "summary": "This site: a printing engine in WebGL written from scratch. The eye, the posters and the 3D objects all go through the screen.",
   "images": [
     {
-      "alt": "The first screen of this site: the name Robert Musin in pixels, the introduction, the buttons and the halftone eye inside a torn print"
+      "alt": "The first screen of this site: the name Robert Musin in giant letters, with the O turned into an open eye printed in halftone"
     },
     {
-      "alt": "The services section: a halftone 3D magnifying glass next to the list, with the active service highlighted"
+      "alt": "The work section: the purple KLEN poster peels off the wall and the green OnlyScans one shows underneath, with torn paper edges all around"
     }
   ],
   "seo": {
-    "title": "WebGL portfolio with dithering | Robert Musin",
-    "description": "How this portfolio is built: hand-written WebGL shaders, raymarched 3D objects and five-tone dithering, with lightweight pages that are ready for Google.",
+    "title": "WebGL portfolio: halftones, posters, 3D | Robert Musin",
+    "description": "How this site is made: a hand-written WebGL engine, five print screens, posters that tear off and 3D objects without models.",
     "og_title": "My|portfolio",
-    "og_sub": "A WebGL dithering engine written from scratch, with no graphics libraries."
+    "og_sub": "A printing engine in WebGL written from scratch, with no graphics libraries."
   },
   "hero": {
-    "lead": "My portfolio is also a technical project: the browser computes the graphics and reduces them to five greys with a halftone, like old prints."
+    "lead": "Everything you see here is printed: the eye, the posters, the objects. The browser works out the screen, live."
   },
   "context": {
     "title": "The idea",
     "text": [
-      "I wanted a site you'd recognise at a glance, in the style of print: collage, halftones, torn edges.",
-      "Without becoming slow or hard to read: the text stays real text, and the drawings sit on top."
+      "A website is something you look at. So I put an eye in my name and printed everything else in halftone, like a poster.",
+      "With one rule: stay light and readable. The text is real text, the drawings go on top."
     ]
   },
   "did": {
-    "title": "Under the hood",
+    "title": "What's underneath",
     "items": [
       {
-        "t": "A hand-written halftone",
-        "d": "A GLSL shader reduces each scene to five tones with a 4×4 Bayer matrix."
+        "t": "A living eye",
+        "d": "It follows the cursor, blinks and falls asleep. It is computed dot by dot, with no images."
       },
       {
-        "t": "3D objects without models",
-        "d": "Coin, keys, magnifier and gears described with formulas (raymarching), with no 3D files."
+        "t": "Five screens",
+        "d": "Matrix, dots, lines, grain and characters. When you switch, the new one spreads across the page."
       },
       {
-        "t": "One engine for the whole page",
-        "d": "One WebGL context draws only the scenes on screen, at low resolution."
+        "t": "Posters to tear off",
+        "d": "A 3D grid rolls up the sheet, a mask decides where the paper breaks."
       },
       {
-        "t": "Pixel headings, real text",
-        "d": "Drawn on canvas, but the text stays for screen readers and Google."
+        "t": "Four-colour printing",
+        "d": "A real page split into cyan, magenta, yellow and black, each with its own screen angle."
       },
       {
-        "t": "Generated, lightweight pages",
-        "d": "A Python script builds pages, sitemap and previews. No outside services, no cookies."
+        "t": "Objects without models",
+        "d": "The Duomo, the gears and the lens are formulas (raymarching), not 3D files."
       },
       {
-        "t": "Respect for people who prefer less motion",
-        "d": "With «reduce motion», animations stop and everything is visible at once."
+        "t": "Mindful of who is looking",
+        "d": "With “reduce motion” everything stays still. On a slow computer the dots get bigger by themselves."
       }
     ]
   },
   "result": {
-    "title": "The result",
+    "title": "What came out of it",
     "text": [
-      "A portfolio that sticks in the mind and reads well: full marks for accessibility, best practices and SEO in Lighthouse. The code is public on GitHub."
+      "A site people remember that opens fast, with 100 out of 100 for accessibility, best practices and SEO on Lighthouse.",
+      "The halftone also became a free tool: try it in the [lab](lab/)."
     ]
   },
   "stack": [
@@ -69,5 +70,9 @@
     "Python and Jinja",
     "Lenis"
   ],
-  "h1_sub": "dithering written from scratch"
+  "h1_sub": "a site printed by the browser",
+  "cta": {
+    "title": "Want a site|people remember?",
+    "text": "Complete the sentence: the email writes itself."
+  }
 }

@@ -10,7 +10,7 @@ const hero = (() => {
   const eye = new Eye({ base: .6, shut: !RM }), at = { x: 0, y: 0, r: 90 }; let wood = null, view = null, pV = -1, snap = true, on = false, dead = false, cta = 0;
   const api = { eye, sec, get p() { return pV; }, set p(v) { pV = v; }, get t() { return pT; }, start, layout, update, build }; let pT = 0;
   function build() {
-    wood = new Wood(wm, { px: VW < 700 ? 2 : 3, manual: true, always: true, amp: .6, eye: (x, y, r) => { at.x = wm.offsetLeft + x; at.y = wm.offsetTop + y; at.r = r; }, maxH: () => pin.clientHeight - wm.offsetTop - txt.offsetHeight - (pin.clientHeight - txt.offsetTop - txt.offsetHeight) - Math.max(16, pin.clientHeight * .026) });
+    wood = new Wood(wm, { px: VW < 700 ? 2 : 3, tall: true, manual: true, always: true, amp: .6, eye: (x, y, r) => { at.x = wm.offsetLeft + x; at.y = wm.offsetTop + y; at.r = r; }, maxH: () => pin.clientHeight - wm.offsetTop - txt.offsetHeight - (pin.clientHeight - txt.offsetTop - txt.offsetHeight) - Math.max(16, pin.clientHeight * .026) });
     view = new View(stage, 'eye', { seed: .37 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; placeHit();
     hit.addEventListener('click', () => { eye.poke(); if (navigator.vibrate) navigator.vibrate(12); });
     for (const b of $$('.btn', txt)) { b.addEventListener('pointerenter', () => { cta = 1; }); b.addEventListener('pointerleave', () => { cta = 0; }); }
@@ -81,7 +81,7 @@ const works = (() => {
     fresh = f === 0 ? fresh + dt : 0; const hint = q < N && f === 0 && ap < 0 ? (corner ? .1 : .036 + .02 * Math.sin(fresh * 2.4) * Math.max(0, 1 - fresh / 4)) : 0; lift = damp(lift, hint, 6, dt); const show = Math.min(N, q + (f === 0 && q < N ? lift : Math.max(0, lift * (1 - f * 8))));
     // no graphics card, or a tired one: fewer pixels before fewer frames
     if (drew && !HQ && !D.hidden) { slow = rawDt > .045 && rawDt < .5 ? slow + 1 : Math.max(0, slow - 1); if (slow > 12 && wall.d > .5) { wall.res(Math.max(.5, wall.d * .6)); slow = 0; last = -9; } }
-    if ((drew = Math.abs(show - last) > .0008 && wall.ready(show))) { wall.draw(show); last = show; }
+    if ((drew = Math.abs(show - last) > .0008 && wall.ready(show))) { wall.draw(show); last = show; if (!S.full && wall.tex.every(Boolean)) { S.full = true; worksSec.classList.add('drawn'); } }
     if (ap >= 0 && !wall.ready(show) && (held += dt) < 4) return; if (ap >= 0) { ap = Math.min(1, ap + dt / 1.05); drawAper(1 - Math.pow(1 - ap, 2.4)); if (ap >= 1) { ap = -1; aper.style.display = 'none'; } }
     // left half torn, the sheet finishes by itself
     if (lenis && FINE && Math.abs(vel) < .15 && f > .02 && q < N && r.bottom > VH * 1.02) { rest += dt; if (rest > .32) { rest = -1; const g = f > .3 ? i + 1 : i; lenis.scrollTo(g >= N ? topOf(worksSec) + N * U + 2 : g === i ? topOf(worksSec) + (i + .34) * U : yOf(g), { duration: g === i ? .7 : 1.1, easing: EIO }); } } else if (Math.abs(vel) > .15) rest = 0;
@@ -108,12 +108,12 @@ const svc = (() => {
 
 /* ---------------- method: a site printed one plate at a time ---------------- */
 const method = (() => {
-  const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), cv = $('#plates'), li = $$('#steps li'), steps = $('#steps'), intro = $('.sec-intro', sec), CMY = ['#0a0a0a', '#00a8ed', '#ed0d8c', '#ffe600', '#0a0a0a']; let pl = null, s = 0, last = '', want = false, now = -1; li.forEach((l, i) => l.style.setProperty('--c', CMY[i]));
+  const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), cv = $('#plates'), li = $$('#steps li'), steps = $('#steps'), intro = $('.sec-intro', sec), head = $('h2', sec), CMY = ['#0a0a0a', '#00a8ed', '#ed0d8c', '#ffe600', '#0a0a0a']; let pl = null, s = 0, last = '', want = false, now = -1; li.forEach((l, i) => l.style.setProperty('--c', CMY[i]));
   function load() { want = true; pl = new Plates(cv); if (!pl.gl) { pl = null; sec.classList.add('no-plates'); const im = mk('img'); im.alt = ''; im.src = sec.dataset.img; pin.appendChild(im); return; } loadImg(sec.dataset.img).then(i => { pl.image(i); last = ''; }).catch(() => {}); }
   function update(dt) {
-    const r = sec.getBoundingClientRect(); if (r.top > VH * 2.2 || r.bottom < 0) return; if (!want) load(); const t = RM ? 5 : clamp(-r.top / Math.max(1, r.height - pin.clientHeight), 0, 1) * 5.25; s = RM ? 5 : damp(s, t, 7, dt); const k = RM ? 4 : clamp(Math.floor(s), 0, li.length - 1); if (k !== now) { now = k; li.forEach((l, i) => { l.classList.toggle('now', i === k); l.classList.toggle('on', i <= k); }); }
-    if (!pl || !pl.ar || r.top > VH) return; const W = VW, H = pin.clientHeight, wide = W > 900, w = wide ? Math.min(W * .54, (H * .74) * pl.ar) : W * .78, mx = FINE ? clamp(mouse.x / W * 2 - 1, -1, 1) : 0, my = FINE ? clamp(mouse.y / H * 2 - 1, -1, 1) : 0; load.mx = damp(load.mx || 0, mx, 4, dt); load.my = damp(load.my || 0, my, 4, dt);
-    const box = wide ? { x: W * .66, y: H * .53, w } : { x: W / 2, y: (intro.offsetTop + intro.offsetHeight + steps.offsetTop) / 2 + 6, w }; const sig = [s.toFixed(3), load.mx.toFixed(2), load.my.toFixed(2), W, H].join(); if (sig === last) return; last = sig; pl.draw(W, H, Math.min(2, DPR()), Math.min(5, s), box, load.mx, load.my);
+    const r = sec.getBoundingClientRect(); if (r.top > VH * 2.2 || r.bottom < 0) return; if (!want) load(); const room = r.height - pin.clientHeight, t = RM ? 5 : (room > 60 ? clamp(-r.top / room, 0, 1) : clamp((VH * .62 - r.top) / r.height, 0, 1)) * 5.25; s = RM ? 5 : damp(s, t, 7, dt); const k = RM ? 4 : clamp(Math.floor(s), 0, li.length - 1); if (k !== now) { now = k; li.forEach((l, i) => { l.classList.toggle('now', i === k); l.classList.toggle('on', i <= k); }); }
+    if (!pl || !pl.ar || r.top > VH) return; const W = VW, H = pin.clientHeight, wide = W > 900 || W > H * 1.3, up = intro.offsetHeight ? intro : head, w = wide ? Math.min(W * .54, (H * .74) * pl.ar) : Math.min(W * .78, (steps.offsetTop - up.offsetTop - up.offsetHeight) * .78 * pl.ar), mx = FINE ? clamp(mouse.x / W * 2 - 1, -1, 1) : 0, my = FINE ? clamp(mouse.y / H * 2 - 1, -1, 1) : 0; load.mx = damp(load.mx || 0, mx, 4, dt); load.my = damp(load.my || 0, my, 4, dt);
+    const box = wide ? { x: W * .66, y: H * .53, w } : { x: W / 2, y: (up.offsetTop + up.offsetHeight + steps.offsetTop) / 2 + 6, w }; const sig = [s.toFixed(3), load.mx.toFixed(2), load.my.toFixed(2), W, H].join(); if (sig === last) return; last = sig; pl.draw(W, H, Math.min(2, DPR()), Math.min(5, s), box, load.mx, load.my);
   }
   return { update, relay() { last = ''; } };
 })();

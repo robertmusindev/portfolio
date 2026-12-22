@@ -27,6 +27,8 @@ main,.foot{position:relative;z-index:1}
 #grid{position:fixed;left:0;top:0;z-index:0;pointer-events:none}
 .skip{position:fixed;left:var(--g);top:12px;z-index:400;padding:12px 18px;background:var(--w);color:var(--k);font-weight:700;text-decoration:none;transform:translateY(-200%)}
 .skip:focus{transform:none}
+.came body::after{content:"";position:fixed;inset:0;z-index:249;background:#000;pointer-events:none;animation:gone 0s 2.5s forwards}
+@keyframes gone{to{visibility:hidden}}
 .lids{position:fixed;left:0;top:0;z-index:250;pointer-events:none;visibility:hidden}
 /* il testo sta sul nero: i puntini della griglia non passano mai tra le lettere */
 .dots p,.dots li:not(:has(*)),.dots dt,.dots dd,.dots .px>canvas,.foot p,.foot li,.foot-bottom span{background-color:var(--bg);box-shadow:0 0 0 6px var(--bg)}
@@ -49,9 +51,10 @@ html.js .px:not(.ok)>.t,html.js .wood:not(.ok)>.t{opacity:0;animation:show 0s 2.
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);font:650 16px/1.1 Archivo,sans-serif;font-stretch:112%;text-decoration:none;white-space:nowrap;isolation:isolate;cursor:pointer}
 .btn-fill{background:var(--fg);color:var(--bg)}
 .btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--fg);-webkit-mask-size:8px 8px;mask-size:8px 8px;opacity:0}
-.btn-fill::before{background:var(--dim)}
+.btn-fill::before{background:var(--bg)}
 .btn:hover::before{animation:ret .24s steps(1) forwards;opacity:1}
 .btn-line:hover{color:var(--bg);transition:color 0s .08s}
+.btn-fill:hover{color:var(--fg);transition:color 0s .08s}
 /* il riempimento avanza a retino, in quattro passi */
 @keyframes ret{
   0%{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM2 0h1v1H2zM2 2h1v1H2z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM2 0h1v1H2zM2 2h1v1H2z'/%3E%3C/svg%3E")}
@@ -137,10 +140,12 @@ html.js .logo-t{display:none}
 /* scelta del retino */
 .retini{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
 .retini div{display:flex;gap:6px}
-.retini button{width:34px;height:34px;padding:0;border:2px solid var(--line);background:#000;cursor:pointer}
-.retini button canvas{width:30px;height:30px}
-.retini button:hover{border-color:var(--mut)}
-.retini button[aria-checked=true]{border-color:var(--fg);box-shadow:0 0 0 2px var(--fg)}
+.retini label{position:relative;display:block;width:34px;height:34px}
+.retini input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.retini canvas{width:100%;height:100%;border:2px solid var(--line);background:#000}
+.retini input:hover+canvas{border-color:var(--mut)}
+.retini input:checked+canvas{border-color:var(--fg);box-shadow:0 0 0 2px var(--fg)}
+.retini input:focus-visible+canvas{outline:3px solid var(--fg);outline-offset:4px}
 @media (max-width:900px){
   .intro{height:220vh}
   .hero{grid-template-columns:1fr;gap:18px;bottom:20px}
@@ -150,7 +155,7 @@ html.js .logo-t{display:none}
   .role{font-size:clamp(21px,5.6vw,34px)}
   .hero .lead{margin-top:10px;font-size:17px}
 }
-@media (max-width:520px){.hero-side{flex-wrap:wrap}.retini button{width:30px;height:30px}.retini button canvas{width:26px;height:26px}}
+@media (max-width:520px){.hero-side{flex-wrap:wrap}.retini label{width:32px;height:32px}}
 @media (max-width:900px) and (max-height:640px){.hero .retini{display:none}}
 
 /* lavori: manifesti incollati uno sull'altro, scorrendo si strappano */
@@ -194,6 +199,7 @@ html.js .logo-t{display:none}
 }
 .shot{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 
+.works.is-wall:not(.drawn)+.svc .svc-top{background:var(--bg)}
 /* servizi: carta bianca, una goccia d'inchiostro che diventa ogni cosa */
 .svc{position:relative;z-index:4;margin-top:-100vh;background:none}
 .svc>.edge{display:none}
@@ -251,6 +257,9 @@ html.js .logo-t{display:none}
   .method-txt h2,.method-txt .sec-intro{align-self:flex-start}
   .steps li{padding:7px 0 7px 26px}.steps li::before{top:12px;width:12px;height:12px}
 }
+@media (max-width:900px) and (max-height:640px){.method-txt .sec-intro{display:none}}
+@media (max-height:520px){.method{height:auto}.method-pin{position:relative;height:620px}.method-txt .sec-intro{display:block}}
+@media (max-height:520px) and (min-width:640px){.method-txt{width:38vw}}
 /* il bordo strappato fra carta e nero */
 .edge{position:relative;z-index:3;height:120px;margin-bottom:-120px;pointer-events:none}
 .edge canvas{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -279,7 +288,7 @@ html.js .logo-t{display:none}
 .strip:hover{transform:rotate(3deg) translateY(4px)}
 .strip.off{animation:fall 1.2s cubic-bezier(.4,.05,.9,.6) forwards;pointer-events:none}
 @keyframes fall{0%{transform:none}18%{transform:rotate(9deg) translateY(8px)}100%{transform:rotate(-38deg) translate(-90px,110vh)}}
-.flyer-ok{position:absolute;left:0;right:0;bottom:-44px;text-align:center;font-weight:650;color:var(--w)}
+.flyer-ok{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-weight:650;color:var(--w)}
 @media (max-width:700px){.strips{grid-template-columns:repeat(6,minmax(0,1fr))}.strip:nth-child(n+7){display:none}}
 
 /* domande frequenti */
@@ -419,11 +428,12 @@ html.fine.moved .cur{display:block}
 .others a:hover .px,.others a:focus-visible .px{text-decoration:none}
 .others a{background:linear-gradient(var(--fg),var(--fg)) 0 100%/0 3px no-repeat;transition:background-size .3s steps(5)}
 .others a:hover,.others a:focus-visible{background-size:100% 3px}
+@media (max-width:900px){.others ul{display:block}.others a{padding:9px 0}}
 
 /* pagina servizio: titolo di legno e oggetto d'inchiostro sul bianco */
 .s-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:calc(var(--nav) + 8px) var(--g) 0;overflow-x:clip}
 .s-hero h1{margin-top:clamp(8px,1.4vh,18px);position:relative;z-index:1}
-.s-hero-b{position:relative;z-index:2;margin:auto 0 0;padding:4vh 0 7vh;width:min(40vw,560px)}
+.s-hero-b{position:relative;z-index:2;margin:auto 0 0;padding:4vh 0 max(8vh,104px);width:min(40vw,560px)}
 .s-hero .h-sub{max-width:24ch;font-size:clamp(23px,2.5vw,40px);margin-top:3.2vh}
 .s-hero .lead{color:var(--mut)}
 .s-hero .hero-cta{margin-top:28px}
@@ -604,6 +614,7 @@ html.fine.moved .cur{display:block}
 
 /* collaborazioni: il volantino in bacheca */
 .gap{height:var(--sec)}
+.k-hero .flyer-ok{bottom:14px}
 .k-hero{position:relative;display:flex;justify-content:center;padding:calc(var(--nav) + 3vh) var(--g) 8vh}
 .k-hero .flyer{width:min(100%,960px)}
 .k-hero .flyer-b{padding-top:18px;padding-bottom:24px}

@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const { $, $$, mk, clamp, damp, RM, FINE, mouse, E, DPR, pageT, views } = RMK;
+const { HQ, $, $$, mk, clamp, damp, RM, FINE, mouse, E, DPR, pageT, views } = RMK;
 const FS = `#version 300 es
 precision highp float; uniform sampler2D uI, uG; uniform vec2 uR; uniform float uT, uC, uK, uL, uA, uN, uW; uniform vec3 uInk, uPap; out vec4 o;
 float h21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
@@ -42,7 +42,7 @@ for (let y = 0; y < h; y++) { const back = y & 1; for (let q = 0; q < w; q++) { 
 mx.putImageData(id, 0, 0); return small;
 }
 function print(r, w, h, k) { const type = +val('screen'), cell = num('size') * k; if (type === 5) { const b = Math.max(1, Math.round(cell / 4)); r.draw(diffuse(Math.max(2, Math.round(w / b)), Math.max(2, Math.round(h / b))), 5, cell, w, h); } else r.draw(src, type, cell, w, h); }
-const probe = { prog: 'eye', w: 2, h: 2, px: 1, ctx: mk('canvas').getContext('2d'), seed: .3, k: 0, scr: 9, eye: { x: 0, y: 0, r: 1, open: 0, pup: .42 }, u: { S: 0, H: 0, G: 0, X: 1, zoom: 1.1, melt: 0, shad: 0, rx: .3, ry: 0 } }; let op = 0, gx = 0, gy = 0, bl = 2, spin = 0, q = .4, rest = 0;
+const probe = { prog: 'eye', w: 2, h: 2, px: 1, ctx: mk('canvas').getContext('2d'), seed: .3, k: 0, scr: 9, eye: { x: 0, y: 0, r: 1, open: 0, pup: .42 }, u: { S: 0, H: 0, G: 0, X: 1, zoom: 1.1, melt: 0, shad: 0, rx: .3, ry: 0 } }; let op = 0, gx = 0, gy = 0, bl = 2, spin = 0, q = HQ ? 1 : .4, rest = 0;
 function sample(dt) {
 if (!E) { src.width = src.height = 200; sx.fillStyle = '#777'; sx.fillRect(0, 0, 200, 200); return true; }
 const k = +val('sample'), w = Math.round(660 * q), h = Math.round(500 * q), r = cv.getBoundingClientRect(); if (src.width !== w || src.height !== h || probe.w !== w) { src.width = w; src.height = h; probe.w = w; probe.h = h; probe.ctx.canvas.width = w; probe.ctx.canvas.height = h; } probe.prog = ['eye', 'd12', 'd5'][k]; if (k !== 0) probe.eye = null; else if (!probe.eye) probe.eye = { x: 0, y: 0, r: 1, open: op, pup: .42 };
@@ -74,7 +74,7 @@ for (let j = -n; j < n; j++) for (let i = -n; i < n; i++) { const X = (i + .5) *
 down(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><path fill="${val('paper')}" d="M0 0h${w}v${h}H0z"/><path fill="${val('ink')}" d="${p}"/></svg>`], { type: 'image/svg+xml' }), 'svg');
 });
 let vis = true; new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(box); let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 160); }); size(); sync(); let first = true, fr = 0, late = 0, bad = 0, still = false, lastT = 0;
-pageT.push(dt => { if (!vis || !W) return; fr++; if (mode === 'sample') { if (dirty) lastT = RMK.T(); if (!first && !dirty && (RM || still || (!FINE && RMK.T() - lastT > 2.2))) return; if (fr & (FINE ? 1 : 3) && !first && !dirty) return; const now = performance.now(); if (now < rest) return; if (!sample(Math.min(.2, dt * 2 + late))) return; late = 0; first = false; dirty = false; print(gl, W, H, DPR()); const c = performance.now() - now; if (c > 19 && !first && ++bad > 4) still = true;  // a machine without a graphics card keeps the picture still
+pageT.push(dt => { if (!vis || !W) return; fr++; if (mode === 'sample') { if (dirty) lastT = RMK.T(); if (!first && !dirty && (RM || still || (!FINE && RMK.T() - lastT > 2.2))) return; if (fr & (FINE ? 1 : 3) && !first && !dirty) return; const now = performance.now(); if (now < rest) return; if (!sample(Math.min(.2, dt * 2 + late))) return; late = 0; first = false; dirty = false; print(gl, W, H, DPR()); const c = HQ ? 6 : performance.now() - now; if (c > 19 && !first && ++bad > 4) still = true;  // a machine without a graphics card keeps the picture still
 if (c > 9) { rest = now + c * 4; late = c * 4 / 1000; q = Math.max(.25, q * .8); } else if (c < 4.5 && q < 1) q = Math.min(1, q + .1); return; } else if (mode === 'cam') { if (!live || video.readyState < 2 || fr & 1) return; use(video, video.videoWidth, video.videoHeight, true); } else if (!dirty) return; dirty = false; print(gl, W, H, DPR()); });
 };
 RMK.start(lab);

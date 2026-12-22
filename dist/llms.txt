@@ -1,0 +1,67 @@
+# Robert Musin
+
+> Web developer e designer. Disegno e sviluppo siti, e-commerce e gestionali su misura per aziende di Milano e Zurigo.
+
+Disegno le pagine, scrivo il codice e rispondo alle email. Sono sempre io. Lavoro con aziende di Milano e Zurigo, di persona o in videochiamata, in italiano e in inglese. Per le parti ripetitive uso anche l'intelligenza artificiale. Le scelte e il controllo finale restano miei.
+
+## Servizi
+
+- [Siti web e web app](https://robertmusin.dev/servizi/siti-web/): Siti e web app su misura, veloci e facili da aggiornare.
+- [E-commerce](https://robertmusin.dev/servizi/ecommerce/): Negozi online su misura o su Shopify, con pagamenti e ordini.
+- [Web design](https://robertmusin.dev/servizi/web-design/): Interfacce chiare e riconoscibili, con un prototipo da provare.
+- [SEO](https://robertmusin.dev/servizi/seo/): Struttura, testi e velocità per farti trovare su Google.
+- [Gestionali e CRM](https://robertmusin.dev/servizi/gestionali-crm/): Clienti, ordini e appuntamenti in un solo gestionale web.
+- [Automazioni e bot](https://robertmusin.dev/servizi/automazioni/): Email, notifiche e report che partono da soli.
+
+## Lavori
+
+- [ASD Puma](https://robertmusin.dev/lavori/asd-puma/): Per un'associazione sportiva: corsi, campus estivo, un calcolatore dei prezzi e la prova gratuita con i posti contati in tempo reale.
+- [Segreteria ASD Puma](https://robertmusin.dev/lavori/segreteria-asd-puma/): Il gestionale dietro il sito di ASD Puma: prove, richieste e iscrizioni in un posto solo, con l'email di pagamento già pronta.
+- [Saci Costruzioni](https://robertmusin.dev/lavori/saci-costruzioni/): Per un'impresa edile della Valsassina: i servizi, le foto dei lavori divise per tipo, il preventivo anche su WhatsApp e la SEO locale.
+- [KLEN Projects](https://robertmusin.dev/lavori/klen-projects/): Il portfolio di Klen, artista multidisciplinare: una pagina per ogni linguaggio e quella di Cry Baby, il suo sticker in Counter-Strike 2.
+- [Portfolio in WebGL](https://robertmusin.dev/lavori/portfolio-webgl/): Questo sito: un motore di stampa in WebGL scritto da zero. Occhio, manifesti e oggetti 3D passano tutti dal retino.
+
+## Dove lavoro
+
+- [Milano](https://robertmusin.dev/milano/): Web developer a Milano, siti, e-commerce e gestionali su misura. Per attività e aziende della città. Ci vediamo di persona o in videochiamata, e segui il lavoro con anteprime da provare.
+- [Zurigo](https://robertmusin.dev/zurigo/): Web developer a Zurigo, siti in più lingue, negozi online e gestionali. Per aziende di Zurigo, anche italiane. Ci parliamo in italiano o in inglese; il tedesco lo prepara un traduttore professionista.
+
+## Contatti
+
+- Email: info@robertmusin.dev
+- GitHub: https://github.com/robertmusindev
+- [Collaborazioni](https://robertmusin.dev/collaborazioni/): Hai il design, il cliente o le foto e ti manca chi scrive il codice? Sviluppo siti, e-commerce e gestionali insieme a designer, agenzie e fotografi.
+- [Laboratorio](https://robertmusin.dev/laboratorio/): Trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII e scaricala in PNG o SVG. Gratis, nel browser: la foto resta sul tuo dispositivo.
+
+> Web developer and designer. I design and build custom websites, online shops and business software for companies in Milan and Zurich.
+
+I design the pages, write the code and answer the emails. It's always me. I work with companies in Milan and Zurich, in person or on video calls, in Italian and in English. For the repetitive parts I also use artificial intelligence. The choices and the final check stay mine.
+
+## Services
+
+- [Websites and web apps](https://robertmusin.dev/en/services/websites/): Custom websites and web apps, fast and easy to update.
+- [E-commerce](https://robertmusin.dev/en/services/ecommerce/): Custom or Shopify online shops, with payments and orders.
+- [Web design](https://robertmusin.dev/en/services/web-design/): Clear, recognisable interfaces, with a prototype to try.
+- [SEO](https://robertmusin.dev/en/services/seo/): Structure, copy and speed so people find you on Google.
+- [Business software and CRM](https://robertmusin.dev/en/services/business-software/): Customers, orders and appointments in one web app.
+- [Automation and bots](https://robertmusin.dev/en/services/automation/): Emails, notifications and reports that send themselves.
+
+## Work
+
+- [ASD Puma](https://robertmusin.dev/en/work/asd-puma/): For a sports club: courses, a summer camp, a price calculator and a free trial with places counted in real time.
+- [ASD Puma Admin](https://robertmusin.dev/en/work/asd-puma-admin/): The admin app behind ASD Puma's website: trials, enquiries and sign-ups in one place, with the payment email ready to go.
+- [Saci Costruzioni](https://robertmusin.dev/en/work/saci-costruzioni/): For a building firm in Valsassina: its services, photos of past work sorted by type, quotes on WhatsApp too, and local SEO.
+- [KLEN Projects](https://robertmusin.dev/en/work/klen-projects/): The portfolio of Klen, a multidisciplinary artist: a page for each medium and one for Cry Baby, his sticker in Counter-Strike 2.
+- [WebGL portfolio](https://robertmusin.dev/en/work/portfolio-webgl/): This site: a printing engine in WebGL written from scratch. The eye, the posters and the 3D objects all go through the screen.
+
+## Where I work
+
+- [Milan](https://robertmusin.dev/en/milan/): Web developer in Milan, custom websites, e-commerce and business software. For businesses and companies in the city. We meet in person or on a video call, and you follow the work with previews to try.
+- [Zurich](https://robertmusin.dev/en/zurich/): Web developer in Zurich, multilingual websites, online shops and business software. For companies in Zurich, Italian ones included. We talk in Italian or English; a professional translator prepares the German.
+
+## Contact
+
+- Email: info@robertmusin.dev
+- GitHub: https://github.com/robertmusindev
+- [Collaborate](https://robertmusin.dev/en/collaborate/): You have the design, the client or the photos, and nobody to write the code? I build websites, shops and business software with designers and agencies.
+- [Lab](https://robertmusin.dev/en/lab/): Turn a photo into a halftone print, dithering or ASCII characters and download it as PNG or SVG. Free, in your browser: the photo stays on your device.

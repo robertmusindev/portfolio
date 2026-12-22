@@ -52,12 +52,14 @@ const E = (() => {
 })();
 if (!E) RT.classList.add('nogl');
 
+// letters need smaller dots to stay readable
+const signs = () => screen_.b === 4 || (screen_.on && screen_.a === 4);
 /* change of screen: it spreads from a point over the whole page */
 function setRetino(i, x, y) {
   if (i === screen_.b && !screen_.on) return; screen_.a = screen_.b; screen_.b = i; screen_.x = x; screen_.y = y; screen_.r = RM ? 1e5 : 0; screen_.on = true; store.set('rm-retino', i);
-  $$('[data-retino]').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.retino === i))); views.forEach(v => { v.dirty = true; });
+  $$('[data-retino]').forEach(b => { b.checked = +b.dataset.retino === i; }); views.forEach(v => { v.dirty = true; v.fit(); });
 }
-function stepRetino(dt) { if (!screen_.on) return; screen_.r += dt * (420 + screen_.r * 2.6); if (screen_.r > Math.hypot(VW, VH) * 1.15) { screen_.a = screen_.b; screen_.on = false; } views.forEach(v => { v.dirty = true; }); }
+function stepRetino(dt) { if (!screen_.on) return; screen_.r += dt * (420 + screen_.r * 2.6); if (screen_.r > Math.hypot(VW, VH) * 1.15) { screen_.a = screen_.b; screen_.on = false; views.forEach(v => v.fit()); } views.forEach(v => { v.dirty = true; }); }
 
 /* ---------------- views ---------------- */
 const HQ = /[?&]hq\b/.test(location.search);  // ?hq keeps full detail whatever the speed
@@ -80,7 +82,7 @@ class View {
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { this.drag = false; });
   }
   fit() {
-    const full = this.o.full, r = full ? null : this.box.getBoundingClientRect(), px = this.px = (this.o.px ? this.o.px() : P) + this.extra, w = Math.max(2, Math.ceil((full ? VW : r.width) / px)), h = Math.max(2, Math.ceil((full ? VH : r.height) / px));
+    const full = this.o.full, r = full ? null : this.box.getBoundingClientRect(), px = this.px = (this.o.px ? this.o.px() : signs() ? Math.max(1, P - 1) : P) + this.extra, w = Math.max(2, Math.ceil((full ? VW : r.width) / px)), h = Math.max(2, Math.ceil((full ? VH : r.height) / px));
     if (w !== this.w || h !== this.h) { this.w = w; this.h = h; this.el.width = w; this.el.height = h; this.el.style.width = w * px + 'px'; this.el.style.height = h * px + 'px'; this.dirty = true; }
   }
   render(dt) {

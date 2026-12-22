@@ -4,71 +4,72 @@
   "name": "Portfolio in WebGL",
   "kind": "Portfolio personale e motore grafico",
   "link": "https://github.com/robertmusindev/portfolio",
-  "link_label": "Vedi il codice su GitHub",
-  "summary": "Un motore di dithering in WebGL scritto da zero: occhio, oggetti 3D e carta ridisegnati a retino mentre scorri.",
+  "link_label": "Guarda il codice su GitHub",
+  "summary": "Questo sito: un motore di stampa in WebGL scritto da zero. Occhio, manifesti e oggetti 3D passano tutti dal retino.",
   "images": [
     {
       "src": "assets/img/lavori/portfolio-webgl-home",
       "w": 1600,
       "h": 900,
-      "alt": "La prima schermata di questo sito: il nome Robert Musin in pixel, la presentazione, i pulsanti e l'occhio a retino dentro una stampa strappata"
+      "alt": "La prima schermata di questo sito: il nome Robert Musin in caratteri giganti, con la O che è un occhio aperto stampato a retino"
     },
     {
-      "src": "assets/img/lavori/portfolio-webgl-servizi",
+      "src": "assets/img/lavori/portfolio-webgl-manifesti",
       "w": 1600,
       "h": 900,
-      "alt": "La sezione dei servizi: una lente d'ingrandimento 3D a retino accanto all'elenco, con il servizio attivo in evidenza"
+      "alt": "La sezione dei lavori: il manifesto viola di KLEN si stacca dal muro e sotto compare quello verde di OnlyScans, con i bordi di carta strappata intorno"
     }
   ],
   "seo": {
-    "title": "Portfolio in WebGL con dithering | Robert Musin",
-    "description": "Com'è fatto questo portfolio: shader WebGL scritti a mano, oggetti 3D in raymarching e dithering a cinque toni, con pagine leggere e pronte per Google.",
+    "title": "Portfolio in WebGL: retini, manifesti, 3D | Robert Musin",
+    "description": "Com'è fatto questo sito: un motore WebGL scritto a mano, cinque retini di stampa, manifesti che si strappano e oggetti 3D senza modelli.",
     "og_title": "Il mio|portfolio",
-    "og_sub": "Un motore di dithering in WebGL scritto da zero, senza librerie grafiche."
+    "og_sub": "Un motore di stampa in WebGL scritto da zero, senza librerie grafiche."
   },
   "hero": {
-    "lead": "Il mio portfolio è anche un progetto tecnico: la grafica è calcolata dal browser e ridotta a cinque grigi con un retino, come nelle vecchie stampe."
+    "lead": "Tutto quello che vedi qui è stampato: l'occhio, i manifesti, gli oggetti. Il retino lo calcola il browser, in diretta."
   },
   "context": {
     "title": "L'idea",
     "text": [
-      "Volevo un sito che si riconoscesse al primo sguardo, con lo stile della carta stampata: collage, retini, bordi strappati.",
-      "Senza diventare lento o difficile da leggere: il testo resta testo vero, i disegni si aggiungono sopra."
+      "Un sito si guarda. Così ho messo un occhio nel mio nome e ho stampato tutto il resto a retino, come un manifesto.",
+      "Con una regola: restare leggero e leggibile. Il testo è testo vero, i disegni si aggiungono sopra."
     ]
   },
   "did": {
     "title": "Cosa c'è sotto",
     "items": [
       {
-        "t": "Un retino scritto a mano",
-        "d": "Uno shader GLSL riduce ogni scena a cinque toni con una matrice di Bayer 4×4."
+        "t": "Un occhio vivo",
+        "d": "Segue il cursore, sbatte le palpebre, si addormenta. È calcolato punto per punto, senza immagini."
       },
       {
-        "t": "Oggetti 3D senza modelli",
-        "d": "Moneta, tasti, lente e ingranaggi descritti con formule (raymarching), senza file 3D."
+        "t": "Cinque retini",
+        "d": "Matrice, punti, linee, grana e caratteri. Quando cambi, il nuovo si allarga su tutta la pagina."
       },
       {
-        "t": "Un solo motore per tutta la pagina",
-        "d": "Un contesto WebGL disegna solo le scene sullo schermo, a bassa risoluzione."
+        "t": "Manifesti da strappare",
+        "d": "Una griglia 3D arrotola il foglio, una maschera decide dove si rompe la carta."
       },
       {
-        "t": "Titoli in pixel, testo vero",
-        "d": "Disegnati su canvas, ma il testo resta per i lettori di schermo e per Google."
+        "t": "Quadricromia",
+        "d": "Una pagina vera divisa in ciano, magenta, giallo e nero, ognuno con il suo angolo di stampa."
       },
       {
-        "t": "Pagine generate e leggere",
-        "d": "Uno script Python crea pagine, sitemap e anteprime. Nessun servizio esterno, nessun cookie."
+        "t": "Oggetti senza modelli",
+        "d": "Il Duomo, gli ingranaggi e la lente sono formule (raymarching), non file 3D."
       },
       {
-        "t": "Rispetto per chi preferisce meno movimento",
-        "d": "Con «riduci movimento» le animazioni si fermano e tutto è subito visibile."
+        "t": "Attento a chi guarda",
+        "d": "Con «riduci movimento» tutto resta fermo. Su un computer lento i punti si ingrandiscono da soli."
       }
     ]
   },
   "result": {
     "title": "Cosa ne è uscito",
     "text": [
-      "Un portfolio che resta in mente e si legge bene: punteggio pieno in accessibilità, buone pratiche e SEO su Lighthouse. Il codice è pubblico su GitHub."
+      "Un sito che si ricorda e si apre in fretta, con 100 su 100 in accessibilità, buone pratiche e SEO su Lighthouse.",
+      "Il retino è diventato anche uno strumento gratuito: provalo nel [laboratorio](laboratorio/)."
     ]
   },
   "stack": [
@@ -83,7 +84,7 @@
     "seo"
   ],
   "personal": true,
-  "h1_sub": "dithering scritto da zero",
+  "h1_sub": "un sito stampato dal browser",
   "poster": {
     "big": "PORTFOLIO",
     "paper": "#fbfbf9",
@@ -93,5 +94,9 @@
       1,
       0.9
     ]
+  },
+  "cta": {
+    "title": "Vuoi un sito|che si ricorda?",
+    "text": "Completa la frase: l'email si scrive da sola."
   }
 }

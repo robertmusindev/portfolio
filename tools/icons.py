@@ -1,63 +1,39 @@
-"""Favicon e icone: un occhio in pixel art, gli stessi cinque toni del sito."""
+"""Favicon e icone: l'occhio del nome, disegnato con le stesse proporzioni del logo."""
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
-# 16x16: K nero, 1 carbone, 2 fumo, 3 nebbia, W bianco
-EYE = [
-    "................",
-    "................",
-    "................",
-    ".....WWWWWW.....",
-    "...WW222222WW...",
-    "..W2233333322W..",
-    ".W2233KKKK3322W.",
-    "W22233KKWK33222W",
-    "W22233KKKK33222W",
-    ".W2233KKKK3322W.",
-    "..W2233333322W..",
-    "...WW222222WW...",
-    ".....WWWWWW.....",
-    "................",
-    "................",
-    "................",
-]
-COL = {'.': (0, 0, 0), 'K': (0, 0, 0), '1': (28, 28, 28), '2': (95, 95, 95), '3': (180, 180, 180), 'W': (253, 253, 253)}
+W, K = (253, 253, 253), (0, 0, 0)
 
 
-def base():
-    im = Image.new('RGB', (16, 16))
-    for y, row in enumerate(EYE):
-        for x, c in enumerate(row):
-            im.putpixel((x, y), COL[c])
-    return im
+def quad(p0, p1, p2, n=40):
+    return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in (i / n for i in range(n + 1))]
+
+
+def eye(size, r=.47, bg=K):
+    """Un disco bianco, la mandorla nera, l'iride, la pupilla. Disegnato quattro volte più grande e poi ridotto."""
+    S = size * 4
+    im = Image.new('RGB', (S, S), bg)
+    d = ImageDraw.Draw(im)
+    c, R = S / 2, S * r
+    disc = lambda q, col: d.ellipse((c - q, c - q, c + q, c + q), fill=col)
+    disc(R, W)
+    a, h = R * .86, R * .74
+    d.polygon(quad((c - a, c), (c, c - h * 2), (c + a, c)) + quad((c + a, c), (c, c + h * 2), (c - a, c)), fill=K)
+    disc(R * .46, W)
+    disc(R * .24, K)
+    return im.resize((size, size), Image.LANCZOS)
 
 
 def svg():
-    rects = []
-    for y, row in enumerate(EYE):
-        x = 0
-        while x < 16:
-            c = row[x]
-            if c in '.K':
-                x += 1
-                continue
-            x0 = x
-            while x < 16 and row[x] == c:
-                x += 1
-            r, g, b = COL[c]
-            rects.append(f'<path d="M{x0} {y}h{x - x0}v1H{x0}z" fill="#{r:02x}{g:02x}{b:02x}"/>')
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">'
-            '<rect width="16" height="16" fill="#000"/>' + ''.join(rects) + '</svg>\n')
+    r, c = 30, 32
+    a, h = r * .86, r * .74
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M0 0h64v64H0z"/><circle cx="{c}" cy="{c}" r="{r}" fill="#fdfdfd"/>'
+            f'<path d="M{c - a:.1f} {c}Q{c} {c - 2 * h:.1f} {c + a:.1f} {c}Q{c} {c + 2 * h:.1f} {c - a:.1f} {c}z"/><circle cx="{c}" cy="{c}" r="{r * .46:.1f}" fill="#fdfdfd"/><circle cx="{c}" cy="{c}" r="{r * .24:.1f}"/></svg>\n')
 
 
 def make(out: Path):
-    im = base()
     (out / 'favicon.svg').write_text(svg(), encoding='utf-8')
-    for name, size in (('favicon-32.png', 32), ('apple-touch-icon.png', 180), ('icon-192.png', 192), ('icon-512.png', 512)):
-        k = max(1, size // 16)
-        big = im.resize((16 * k, 16 * k), Image.NEAREST)
-        canvas = Image.new('RGB', (size, size))
-        canvas.paste(big, ((size - big.width) // 2, (size - big.height) // 2))
-        canvas.save(out / name)
-    im.resize((32, 32), Image.NEAREST).save(out / 'favicon.ico', sizes=[(16, 16), (32, 32)])
+    for name, size, r in (('favicon-32.png', 32, .47), ('apple-touch-icon.png', 180, .38), ('icon-192.png', 192, .4), ('icon-512.png', 512, .4)):
+        eye(size, r).save(out / name, optimize=True)
+    eye(32).save(out / 'favicon.ico', sizes=[(16, 16), (32, 32)])

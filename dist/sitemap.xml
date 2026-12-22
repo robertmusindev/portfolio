@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://robertmusin.dev/</loc>
     <lastmod>2026-12-22</lastmod>
@@ -83,6 +83,8 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/asd-puma/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/asd-puma/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/asd-puma/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/asd-puma-home-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/asd-puma-prova-gratuita-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/lavori/segreteria-asd-puma/</loc>
@@ -90,6 +92,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/segreteria-asd-puma/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/asd-puma-admin/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/segreteria-asd-puma/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/segreteria-asd-puma-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/lavori/saci-costruzioni/</loc>
@@ -97,6 +100,9 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/saci-costruzioni/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/saci-costruzioni/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/saci-costruzioni/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/saci-costruzioni-home-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/saci-costruzioni-progetti-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/saci-costruzioni-impegni-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/lavori/klen-projects/</loc>
@@ -104,6 +110,8 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/klen-projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/klen-projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/klen-projects/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/klen-home-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/klen-cry-baby-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/lavori/portfolio-webgl/</loc>
@@ -111,6 +119,8 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/portfolio-webgl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/portfolio-webgl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/portfolio-webgl/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/portfolio-webgl-home-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/portfolio-webgl-manifesti-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/en/</loc>
@@ -195,6 +205,8 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/asd-puma/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/asd-puma/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/asd-puma/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/asd-puma-home-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/asd-puma-prova-gratuita-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/en/work/asd-puma-admin/</loc>
@@ -202,6 +214,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/segreteria-asd-puma/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/asd-puma-admin/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/segreteria-asd-puma/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/segreteria-asd-puma-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/en/work/saci-costruzioni/</loc>
@@ -209,6 +222,9 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/saci-costruzioni/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/saci-costruzioni/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/saci-costruzioni/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/saci-costruzioni-home-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/saci-costruzioni-progetti-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/saci-costruzioni-impegni-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/en/work/klen-projects/</loc>
@@ -216,6 +232,8 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/klen-projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/klen-projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/klen-projects/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/klen-home-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/klen-cry-baby-1600.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://robertmusin.dev/en/work/portfolio-webgl/</loc>
@@ -223,5 +241,7 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/portfolio-webgl/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/portfolio-webgl/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/lavori/portfolio-webgl/"/>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/portfolio-webgl-home-1600.webp</image:loc></image:image>
+    <image:image><image:loc>https://robertmusin.dev/assets/img/lavori/portfolio-webgl-manifesti-1600.webp</image:loc></image:image>
   </url>
 </urlset>

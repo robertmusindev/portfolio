@@ -104,8 +104,8 @@
       <a class="tlink" href="{{ u_page('collab') }}">{{ home.flyer.link }}</a>
     </div>
     <div class="strips">{% for i in range(9) %}<button class="strip" type="button" data-copy="{{ site.email }}"{% if loop.first %} aria-label="{{ ui.copy_mail }}"{% else %} tabindex="-1" aria-hidden="true"{% endif %}><span>{{ site.email }}</span></button>{% endfor %}</div>
-    <p class="flyer-ok" role="status" data-done="{{ home.flyer.done }}" data-fail="{{ ui.copy_fail }}"></p>
   </div>
+  <p class="flyer-ok" role="status" data-done="{{ home.flyer.done }}" data-fail="{{ ui.copy_fail }}"></p>
 </section>
 
 <section class="faq dots" id="{{ ui.id.faq }}" aria-labelledby="faq-h">

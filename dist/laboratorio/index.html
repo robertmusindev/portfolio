@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Laboratorio: retino e dithering sulle tue foto | Robert Musin</title>
-<meta name="description" content="Strumento gratuito: trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII. Tutto nel browser: la foto resta sul tuo dispositivo.">
+<title>Effetto retino e dithering online, gratis | Robert Musin</title>
+<meta name="description" content="Trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII e scaricala in PNG o SVG. Gratis, nel browser: la foto resta sul tuo dispositivo.">
 <meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://robertmusin.dev/laboratorio/">
 <link rel="alternate" hreflang="it" href="https://robertmusin.dev/laboratorio/">
@@ -17,10 +17,10 @@
 <meta property="og:site_name" content="Robert Musin">
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_GB">
-<meta property="og:title" content="Laboratorio: retino e dithering sulle tue foto">
-<meta property="og:description" content="Strumento gratuito: trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII. Tutto nel browser: la foto resta sul tuo dispositivo.">
+<meta property="og:title" content="Effetto retino e dithering online, gratis">
+<meta property="og:description" content="Trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII e scaricala in PNG o SVG. Gratis, nel browser: la foto resta sul tuo dispositivo.">
 <meta property="og:url" content="https://robertmusin.dev/laboratorio/">
-<meta property="og:image" content="https://robertmusin.dev/og/laboratorio.png">
+<meta property="og:image" content="https://robertmusin.dev/og/laboratorio.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Laboratorio di retino: Trasforma una foto in una stampa a retino. Gratis, nel browser.">
@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=b05187ba">
+<link rel="stylesheet" href="../assets/css/site.css?v=e5e759fd">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')document.documentElement.classList.add('came')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -62,8 +62,8 @@
   {
    "@type": "WebApplication",
    "@id": "https://robertmusin.dev/laboratorio/#app",
-   "name": "Laboratorio: retino e dithering sulle tue foto",
-   "description": "Strumento gratuito: trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII. Tutto nel browser: la foto resta sul tuo dispositivo.",
+   "name": "Effetto retino e dithering online, gratis",
+   "description": "Trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII e scaricala in PNG o SVG. Gratis, nel browser: la foto resta sul tuo dispositivo.",
    "url": "https://robertmusin.dev/laboratorio/",
    "applicationCategory": "MultimediaApplication",
    "operatingSystem": "Web",
@@ -83,7 +83,7 @@
    "@type": "WebPage",
    "@id": "https://robertmusin.dev/laboratorio/#pagina",
    "url": "https://robertmusin.dev/laboratorio/",
-   "name": "Laboratorio: retino e dithering sulle tue foto | Robert Musin",
+   "name": "Effetto retino e dithering online, gratis | Robert Musin",
    "isPartOf": {
     "@id": "https://robertmusin.dev/#sito"
    },
@@ -250,7 +250,7 @@
     <div class="contact-main">
       <p class="brief-t">Completa la frase: l&#39;email si scrive da sola.</p>
       <form id="brief" action="mailto:info@robertmusin.dev" method="post" enctype="text/plain" data-mail="info@robertmusin.dev" data-subject="Nuovo progetto" aria-label="Email già pronta da completare">
-        <div class="brief-s">Ciao Robert, sono <input type="text" name="nome" autocomplete="name" placeholder="il tuo nome" aria-label="il tuo nome" maxlength="60"> e mi occupo di <input type="text" name="attività" autocomplete="organization-title" placeholder="quello che fai" aria-label="quello che fai" maxlength="80">. Mi serve <select name="mi serve" aria-label="Di cosa hai bisogno"><option>un sito web</option><option>un negozio online</option><option>un nuovo design</option><option>farmi trovare su Google</option><option>un gestionale</option><option>un&#39;automazione</option><option>qualcuno che scriva il codice</option><option>un consiglio</option></select>, <select name="quando" aria-label="Per quando"><option>il prima possibile</option><option>nei prossimi mesi</option><option>senza fretta</option></select>.</div>
+        <div class="brief-s">Ciao Robert, sono <input type="text" name="nome" autocomplete="name" placeholder="il tuo nome" aria-label="il tuo nome" maxlength="60"> e mi occupo di <input type="text" name="attività" autocomplete="organization-title" placeholder="quello che fai" aria-label="quello che fai" maxlength="80">. Mi serve <select name="mi serve" aria-label="Di cosa hai bisogno"><option>un sito web</option><option>un negozio online</option><option>un nuovo design</option><option>più visibilità su Google</option><option>un gestionale</option><option>un&#39;automazione</option><option>qualcuno che scriva il codice</option><option>un consiglio</option></select>, <select name="quando" aria-label="Per quando"><option>il prima possibile</option><option>nei prossimi mesi</option><option>senza fretta</option></select>.</div>
         <div class="contact-actions">
           <button class="btn btn-fill" type="submit">Apri l&#39;email già scritta</button>
           <button class="btn btn-line" id="copy-msg" type="button" data-done="Messaggio copiato" data-fail="Copia non riuscita: seleziona il testo">Copia il messaggio</button>
@@ -300,7 +300,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../assets/js/site.js?v=ee98e487" defer></script>
-<script src="../assets/js/lab.js?v=bf184249" defer></script>
+<script src="../assets/js/site.js?v=7a64e13e" defer></script>
+<script src="../assets/js/lab.js?v=9879c4dc" defer></script>
 </body>
 </html>

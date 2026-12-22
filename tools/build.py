@@ -27,7 +27,6 @@ FINAL = Path(sys.argv[sys.argv.index('--out') + 1]) if '--out' in sys.argv else 
 OUT = FINAL.with_name(FINAL.name + '.tmp')  # si costruisce a parte e si sostituisce alla fine, così chi la sta servendo non resta mai senza file
 
 sys.path.insert(0, str(ROOT / 'tools'))
-import og  # noqa: E402  immagini per i social
 import icons  # noqa: E402  favicon
 
 
@@ -112,6 +111,8 @@ mods = sorted((SRC / 'js').glob('*.js'))
 (OUT / 'assets' / 'js' / 'site.js').write_text('/* Robert Musin, https://github.com/robertmusindev/portfolio */\n(() => {\n\'use strict\';\n' + '\n'.join(slim(m.read_text(encoding='utf-8')) for m in mods) + '\n})();\n', encoding='utf-8')
 for m in (SRC / 'js' / 'pages').glob('*.js'):  # gli script di una pagina sola: le prove dei servizi, il laboratorio
     (OUT / 'assets' / 'js' / m.name).write_text("(() => {\n'use strict';\n" + slim(m.read_text(encoding='utf-8')) + '\n})();\n', encoding='utf-8')
+# le immagini per i social sono fotografie delle pagine: le rifà tools/capture.py
+shutil.copytree(SRC / 'og', OUT / 'og')
 for extra in (SRC / 'static').glob('*'):
     shutil.copy(extra, OUT / extra.name)
 ver = {}
@@ -243,7 +244,7 @@ def render(tpl, path, ctx, L, key=None):
     page = ctx['page']
     ctx.setdefault('ld', [])
     page.setdefault('url', BASE + path)
-    page.setdefault('og', BASE + 'og/' + (path.strip('/').replace('/', '-') or 'home') + '.png')
+    page.setdefault('og', BASE + 'og/' + (path.strip('/').replace('/', '-') or 'home') + '.jpg')
     others = []
     if key:
         for O in LANGS:
@@ -299,14 +300,13 @@ def build_lang(L):
     hp = P[('home',)]
     # home
     pro = {'@type': 'ProfessionalService', '@id': BASE + '#attivita', 'name': site['name'] + ', ' + site['role'].lower(),
-           'url': BASE + hp, 'email': 'mailto:' + site['email'], 'image': BASE + 'og/home.png', 'founder': PERSON, 'knowsLanguage': site.get('languages', ['it']),
+           'url': BASE + hp, 'email': 'mailto:' + site['email'], 'image': BASE + 'og/home.jpg', 'founder': PERSON, 'knowsLanguage': site.get('languages', ['it']),
            'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': ui['services'], 'itemListElement': [
                {'@type': 'Offer', 'itemOffered': {'@id': BASE + P[('svc', s['id'])] + '#servizio', 'name': s['name']}} for s in services]}} | AREA | ADDR
     render('home.html', hp, {'page': home['seo'] | {'kind': 'home'}, 'home': home,
-                             'ld': graph(webpage(hp, home['seo']['title'], PID), pro, faq_ld(home['faq']['items']),
+                             'ld': graph(webpage(hp, home['seo']['title'], PID) | {'@type': ['WebPage', 'ProfilePage'], 'dateModified': mod(site, home, *services, *works)}, pro, faq_ld(home['faq']['items']),
                                          person=person_node | {'knowsAbout': [s['name'] for s in services] + ['WebGL']})}, L, ('home',))
     pages.append((hp, mod(site, home, *services, *works), ('home',)))
-    og.make(OUT / 'og' / ((hp.strip('/') or 'home') + '.png'), home['seo']['og_title'], home['seo']['og_sub'], SRC / 'og-art' / 'home.png')
 
     # servizi
     for s in services:
@@ -319,7 +319,6 @@ def build_lang(L):
                    webpage(path, s['seo']['title'], sid), crumbs(path, [(ui['home'], hp), (s['name'], path)]), faq_ld(s['faq']))
         render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld}, L, ('svc', s['id']))
         pages.append((path, mod(s), ('svc', s['id'])))
-        og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), s['seo']['og_title'], s['seo']['og_sub'], SRC / 'og-art' / f"servizi-{s['id']}.png")
 
     # città: dove lavoro
     for c in cities:
@@ -330,7 +329,6 @@ def build_lang(L):
         ld = graph(wp, crumbs(path, [(ui['home'], hp), (c['city'], path)]), faq_ld(c['faq']))
         render('city.html', path, {'page': c['seo'] | {'kind': 'city'}, 'c': c, 'related': related, 'cta': c.get('cta'), 'ld': ld}, L, ('city', c['id']))
         pages.append((path, mod(c), ('city', c['id'])))
-        og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), c['seo']['og_title'], c['seo']['og_sub'], SRC / 'og-art' / 'home.png')
 
     # collaborazioni
     x = C['extra']['collab']
@@ -339,7 +337,6 @@ def build_lang(L):
     ld = graph(webpage(path, x['seo']['title'], BASE + '#attivita'), crumbs(path, [(ui['home'], hp), (ui['collab'], path)]), faq_ld(x['faq']))
     render('collab.html', path, {'page': x['seo'] | {'kind': 'collab'}, 'x': x, 'related': related, 'cta': x['cta'], 'ld': ld}, L, ('page', 'collab'))
     pages.append((path, mod(x), ('page', 'collab')))
-    og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), x['seo']['og_title'], x['seo']['og_sub'], SRC / 'og-art' / 'home.png')
 
     # laboratorio: uno strumento vero, con i suoi dati per i motori di ricerca
     x = C['extra']['lab']
@@ -349,7 +346,6 @@ def build_lang(L):
     ld = graph(app, webpage(path, x['seo']['title'], BASE + path + '#app'), crumbs(path, [(ui['home'], hp), (ui['lab'], path)]), faq_ld(x['faq']))
     render('lab.html', path, {'page': x['seo'] | {'kind': 'lab'}, 'x': x, 'cta': x['cta'], 'ld': ld}, L, ('page', 'lab'))
     pages.append((path, mod(x), ('page', 'lab')))
-    og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), x['seo']['og_title'], x['seo']['og_sub'], SRC / 'og-art' / 'home.png')
 
     # lavori
     for i, w in enumerate(work_pages):
@@ -370,25 +366,37 @@ def build_lang(L):
         ld = graph(cw, webpage(path, w['seo']['title'], wid), crumbs(path, [(ui['home'], hp), (w['name'], path)]))
         render('work.html', path, {'page': w['seo'] | {'kind': 'work'}, 'w': w, 'next': nxt, 'svc': svc, 'cta': w.get('cta'), 'ld': ld}, L, ('work', w['id']))
         pages.append((path, mod(w), ('work', w['id'])))
-        og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), w['seo']['og_title'], w['seo']['og_sub'], SRC / (w['images'][0]['src'] + '-1600.webp') if w['images'] else None)
 
 
 for L in LANGS:
     build_lang(L)
 
 # 404, una sola per tutte le lingue
-render('404.html', '404/', {'page': {'title': 'Pagina non trovata | Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web developer e designer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.png'}}, LANGS[0])
+render('404.html', '404/', {'page': {'title': 'Pagina non trovata | Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web developer e designer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.jpg'}}, LANGS[0])
 shutil.rmtree(OUT / '404', ignore_errors=True)
 
 # sitemap con le versioni nelle altre lingue, robots, manifest, icone
-sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+IMGS = {('work', w['id']): [im['src'] + '-1600.webp' for im in w['images']] for w in ALL['it']['work_pages']}
 for path, lm, key in pages:
     sm.append(f'  <url>\n    <loc>{BASE}{path}</loc>\n    <lastmod>{lm}</lastmod>')
     for a in alternates(key):
         sm.append(f'    <xhtml:link rel="alternate" hreflang="{a["lang"]}" href="{a["url"]}"/>')
+    for src in IMGS.get(key, []):
+        sm.append(f'    <image:image><image:loc>{BASE}{src}</image:loc></image:image>')
     sm.append('  </url>')
 sm.append('</urlset>')
 (OUT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
+ll = [f"# {site['name']}", '']
+for L in LANGS:
+    C = ALL[L['code']]
+    u, link_ = C['site']['ui'], lambda key: BASE + C['P'][key]
+    ll += [f"> {C['home']['hero']['role']}. {C['home']['hero']['lead']}", '', f"{C['home']['about']['say']} {' '.join(plain(t) for t in C['home']['about']['paragraphs'])}", '',
+           f"## {u['services']}", ''] + [f"- [{s['name']}]({link_(('svc', s['id']))}): {s['short']}" for s in C['services']] + [
+           '', f"## {u['works']}", ''] + [f"- [{w['name']}]({link_(('work', w['id']))}): {w['summary']}" for w in C['work_pages']] + [
+           '', f"## {u['where']}", ''] + [f"- [{c['city']}]({link_(('city', c['id']))}): {c['hero']['h1']}, {c['hero']['h1_sub']}. {c['hero']['lead']}" for c in C['cities']] + [
+           '', f"## {u['contacts']}", '', f"- Email: {site['email']}", f"- GitHub: {site['github']}"] + [f"- [{u[k]}]({link_(('page', k))}): {C['extra'][k]['seo']['description']}" for k in ('collab', 'lab')] + ['']
+(OUT / 'llms.txt').write_text('\n'.join(ll), encoding='utf-8')
 (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')
 (OUT / 'site.webmanifest').write_text(json.dumps({
     'name': 'Robert Musin', 'short_name': 'Robert Musin', 'lang': 'it', 'start_url': './', 'display': 'browser',
