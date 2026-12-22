@@ -20,3 +20,10 @@
 
 /og/*
   Cache-Control: public, max-age=86400
+
+# l'indirizzo di servizio non deve comparire su Google: il sito è robertmusin.dev
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

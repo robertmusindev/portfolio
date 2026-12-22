@@ -6,11 +6,11 @@ La cartella **`dist/`** è il sito finito, pronto da pubblicare così com'è. Tu
 
 ## Pubblicarlo
 
-Il sito sta su **Vercel**, collegato a questo repository: ogni push su `main` pubblica la cartella `dist/` su https://robertmusin.dev. Le impostazioni (cartella, intestazioni, cache, reindirizzamenti) sono in `vercel.json`, quindi nel pannello di Vercel non c'è niente da configurare. Il dominio principale è `robertmusin.dev`; `www.robertmusin.dev` ci rimanda.
+Il sito sta su **Cloudflare Pages**, collegato a questo repository: ogni push su `main` pubblica la cartella `dist/` su https://robertmusin.dev, senza comandi di build. Intestazioni, cache e reindirizzamenti sono in `src/static/_headers` e `src/static/_redirects`, che la build copia in `dist/`. `www.robertmusin.dev` rimanda al dominio principale; la posta resta su OVH.
+
+Si lavora sul ramo `v3`: finché le modifiche non arrivano su `main` il sito non cambia. Ogni versione pubblicata resta nel pannello di Cloudflare e si può ripristinare da lì.
 
 `index.html` nella radice serve solo a GitHub Pages, che pubblica il ramo `main`: rimanda al sito.
-
-La stessa cartella `dist/` funziona anche su Cloudflare Pages: `_headers` e `_redirects` sono già pronti (preset *Nessuno*, comando di build vuoto, cartella `dist`).
 
 ## Cambiare i testi
 

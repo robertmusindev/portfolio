@@ -14,11 +14,11 @@
   "items": [
     { "t": "Who handles the data", "d": "Robert Musin, web developer and designer. For any question write to info@robertmusin.dev." },
     { "t": "If you write to me", "d": "I use your name, your address and what you tell me only to reply and, if we work together, to run the project. I never pass them on for advertising. I keep them as long as they serve that purpose or as long as the law asks, then I delete them." },
-    { "t": "When you open a page", "d": "Vercel, the service that hosts the website, records technical data such as your IP address to keep it running and safe: that is a legitimate interest. Vercel is based in the United States and explains how it handles this data in its privacy notice." },
+    { "t": "When you open a page", "d": "Cloudflare, the service that hosts the website, records technical data such as your IP address to keep it running and safe: that is a legitimate interest. Cloudflare is based in the United States and explains how it handles this data in its privacy notice." },
     { "t": "What stays on your device", "d": "Your browser remembers the screen you picked and whether you have already seen the opening. These are technical preferences: they never leave your device and disappear when you close the tab." },
     { "t": "Photos and webcam in the lab", "d": "Images stay in your browser. They are not uploaded anywhere." },
     { "t": "Your rights", "d": "You can ask me to see, correct or delete your data, or to stop using it: one email is enough. If my answer does not convince you, you can turn to the Italian data protection authority (Garante) or to the FDPIC in Switzerland." }
   ],
-  "vercel": "Vercel's privacy notice",
+  "host": "Cloudflare's privacy policy",
   "updated": "Last updated: 22 December 2026."
 }

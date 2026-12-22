@@ -3,11 +3,15 @@
 /servizi/ /#servizi 301
 /lavori /#lavori 301
 /lavori/ /#lavori 301
+/per /#per-chi 301
+/per/ /#per-chi 301
 /contatti /#contatti 301
 /contatti/ /#contatti 301
 /en/services /en/#services 301
 /en/services/ /en/#services 301
 /en/work /en/#work 301
 /en/work/ /en/#work 301
+/en/for /en/#who-for 301
+/en/for/ /en/#who-for 301
 /en/contact /en/#contact 301
 /en/contact/ /en/#contact 301
