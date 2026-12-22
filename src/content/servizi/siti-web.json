@@ -3,14 +3,14 @@
   "order": 1,
   "name": "Siti web e web app",
   "tag": "Veloci, su misura, pronti per Google",
-  "short": "Siti e web app su misura, veloci e facili da aggiornare.",
+  "short": "Siti vetrina e web app su misura, veloci e facili da aggiornare.",
   "obj": 2,
   "k": 0,
   "seo": {
-    "title": "Realizzazione siti web a Milano e Zurigo | Robert Musin",
-    "description": "Siti e web app su misura per aziende di Milano e Zurigo: veloci, in più lingue se serve, pubblicati su Cloudflare e facili da aggiornare con un CMS.",
+    "title": "Siti web su misura per piccole imprese | Robert Musin",
+    "description": "Siti vetrina e web app su misura per piccole imprese e professionisti: veloci, facili da aggiornare e pronti per Google. Disegno e codice li seguo io.",
     "og_title": "Siti web|su misura",
-    "og_sub": "Siti e web app veloci, facili da aggiornare e pronti per Google."
+    "og_sub": "Siti vetrina e web app veloci, facili da aggiornare e pronti per Google."
   },
   "hero": {
     "wood": "Siti web|e web app",
@@ -21,6 +21,7 @@
   "for": {
     "title": "A chi serve un sito su misura",
     "items": [
+      "Professionisti e negozi che vogliono un sito vetrina fatto bene.",
       "[Imprese edili](per/imprese-edili/) e attività che vogliono richieste, non solo visite.",
       "[Associazioni sportive](per/associazioni-sportive/) e scuole con iscrizioni.",
       "Aziende che hanno bisogno di una web app.",
@@ -69,7 +70,7 @@
       },
       {
         "t": "Di persona o in videochiamata",
-        "d": "A Milano, a Zurigo oppure online. Le anteprime arrivano via link."
+        "d": "A [Milano](milano/), a [Zurigo](zurigo/) oppure online. Le anteprime arrivano via link."
       }
     ]
   },
@@ -105,8 +106,8 @@
   ],
   "faq": [
     {
-      "q": "Quanto costa un sito su misura?",
-      "a": "Dipende da pagine, funzioni e da chi prepara testi e foto. Quando ho capito il progetto ti mando un preventivo scritto."
+      "q": "Quanto costa un sito web su misura?",
+      "a": "Dipende da pagine, funzioni e da chi prepara testi e foto. Un sito vetrina costa meno di una web app. Quando ho capito il progetto ti mando un preventivo scritto."
     },
     {
       "q": "Quanto tempo ci vuole?",
@@ -119,6 +120,14 @@
     {
       "q": "Potrò aggiornare il sito da solo?",
       "a": "Sì. Con un CMS cambi testi, foto e prezzi da un pannello pensato per chi non programma."
+    },
+    {
+      "q": "Chi si occupa della manutenzione?",
+      "a": "Non ci sono plugin da aggiornare, e testi e foto li cambi tu. Per l'assistenza o una modifica più grande mi scrivi, e rispondo io."
+    },
+    {
+      "q": "Ho già un sito: puoi rifarlo?",
+      "a": "Sì: guardo cosa funziona, tengo gli indirizzi che Google già conosce e rifaccio il resto. Lo spiego nella pagina [Web design](servizi/web-design/)."
     },
     {
       "q": "Che differenza c'è tra un sito e una web app?",

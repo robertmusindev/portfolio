@@ -4,8 +4,8 @@
   "tag": "Online shops, custom or on Shopify",
   "short": "Custom or Shopify online shops, with payments and orders.",
   "seo": {
-    "title": "Shopify and custom e-commerce, Zurich and Milan | Robert Musin",
-    "description": "Custom or Shopify online shops for selling in Switzerland and Italy: catalogue, card and TWINT payments, prices in francs and euros, order management.",
+    "title": "Shopify or custom online shops | Robert Musin",
+    "description": "Online shops on Shopify or custom-built, to sell in Switzerland and Italy: catalogue, cards and TWINT, prices in francs and euros, orders in one place.",
     "og_title": "Custom|e-commerce",
     "og_sub": "Custom or Shopify online shops for selling in Italy and Switzerland."
   },
@@ -62,7 +62,7 @@
       },
       {
         "t": "TWINT",
-        "d": "For Swiss customers, with prices in francs, via Stripe or Shopify."
+        "d": "For Swiss customers, with prices in francs, via Stripe or Shopify. Here is [how I work in Zurich](zurich/)."
       },
       {
         "t": "Accessibility",

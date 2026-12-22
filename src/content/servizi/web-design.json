@@ -3,26 +3,26 @@
   "order": 3,
   "name": "Web design",
   "tag": "Interfacce e un'identità riconoscibile",
-  "short": "Interfacce chiare e riconoscibili, con un prototipo da provare.",
+  "short": "Un sito nuovo o da rifare, con un prototipo da provare prima.",
   "obj": 3,
   "k": 0,
   "seo": {
-    "title": "Web design a Milano e Zurigo | Robert Musin",
-    "description": "Interfacce chiare e identità visiva per aziende di Milano e Zurigo, con un prototipo da provare prima del codice. Design e sviluppo li seguo io.",
-    "og_title": "Web design|su misura",
-    "og_sub": "Interfacce chiare e un prototipo da provare prima del codice."
+    "title": "Web design e restyling del sito | Robert Musin",
+    "description": "Il tuo sito sembra vecchio? Ti preparo un prototipo da aprire e provare, prima del codice. Interfacce chiare e identità visiva, per un sito nuovo o da rifare.",
+    "og_title": "Web design|e restyling",
+    "og_sub": "Per un sito nuovo o da rifare, con un prototipo da provare prima del codice."
   },
   "hero": {
     "wood": "Web design",
-    "sub": "su misura, da provare prima del codice",
-    "lead": "Ti preparo un prototipo da aprire e toccare. Quando ti convince, lo sviluppo.",
+    "sub": "per un sito nuovo o da rifare",
+    "lead": "Ti preparo un prototipo da aprire e toccare, prima del codice. Quando ti convince, lo sviluppo.",
     "wood_narrow": "Web|design"
   },
   "for": {
     "title": "Quando conviene partire dal design",
     "items": [
+      "Hai un sito, ma sembra vecchio o dal telefono si usa male.",
       "Vuoi un sito che si riconosca subito.",
-      "Sei un artista o un creativo.",
       "I tuoi clienti sono poco pratici di internet.",
       "Vuoi provare il sito prima dello sviluppo."
     ]
@@ -47,8 +47,8 @@
         "d": "Menu, pulsanti e moduli comodi da usare con un dito."
       },
       {
-        "t": "Dettagli che ti distinguono",
-        "d": "Un cursore, un'animazione: pochi elementi, scelti per te."
+        "t": "Restyling senza perdere Google",
+        "d": "Tengo gli indirizzi che già conosce, oppure li rimando a quelli nuovi."
       },
       {
         "t": "Design e codice insieme",
@@ -65,7 +65,7 @@
       },
       {
         "t": "Prime idee insieme",
-        "d": "Di persona a Milano o a Zurigo, oppure in videochiamata."
+        "d": "Di persona a [Milano](milano/) o a [Zurigo](zurigo/), oppure in videochiamata."
       },
       {
         "t": "Prototipo con calma",
@@ -104,6 +104,14 @@
   ],
   "faq": [
     {
+      "q": "Se rifaccio il sito, perdo le posizioni su Google?",
+      "a": "Può succedere, se gli indirizzi cambiano senza avvisare Google. Per questo tengo quelli che già conosce, oppure li rimando a quelli nuovi, uno per uno."
+    },
+    {
+      "q": "Quanto costa rifare un sito?",
+      "a": "Dipende da quante pagine tieni e da quante rifai. Guardo il sito di oggi e ti mando un preventivo scritto."
+    },
+    {
       "q": "Che differenza c'è tra web design e sviluppo?",
       "a": "Il design decide come appare e come si usa il sito, lo sviluppo lo fa funzionare. Li seguo entrambi."
     },
@@ -118,17 +126,13 @@
     {
       "q": "Ti occupi anche dell'identità visiva?",
       "a": "Sì: colori, caratteri, immagini e piccoli elementi propri, come i cursori del portfolio di Klen. Se hai già colori e logo, parto da quelli."
-    },
-    {
-      "q": "Il design tiene conto di Google?",
-      "a": "Sì: titoli in ordine, testi leggibili e pagine leggere aiutano chi legge e anche Google."
     }
   ],
   "cta": {
     "title": "Partiamo|da un prototipo",
     "text": "Dimmi a chi ti rivolgi e cosa devono pensare le persone aprendo il tuo sito."
   },
-  "service_type": "Web design",
+  "service_type": "Web design e restyling di siti web",
   "demo": {
     "title": "Stesso testo, due design",
     "intro": "Trascina la riga: non cambia una parola.",

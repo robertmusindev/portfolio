@@ -1,13 +1,13 @@
 {
   "seo": {
-    "title": "Robert Musin, web developer e designer a Milano e Zurigo",
-    "description": "Siti web, e-commerce, gestionali e automazioni su misura per aziende di Milano e Zurigo. Disegno, scrivo il codice e curo la SEO: parli sempre con me.",
-    "og_title": "Web developer|e designer",
-    "og_sub": "Siti, e-commerce, gestionali e automazioni su misura, per Milano e Zurigo."
+    "title": "Robert Musin, web designer e developer freelance",
+    "description": "Siti web, e-commerce e gestionali su misura per piccole imprese e professionisti, a Milano e a Zurigo. Disegno, scrivo il codice e parli sempre con me.",
+    "og_title": "Web designer|e developer",
+    "og_sub": "Siti web, e-commerce e gestionali su misura, a Milano e a Zurigo."
   },
   "hero": {
-    "role": "Web developer e designer",
-    "lead": "Disegno e sviluppo siti, e-commerce e gestionali su misura per aziende di Milano e Zurigo.",
+    "role": "Web designer e developer freelance",
+    "lead": "Disegno e sviluppo siti web, e-commerce e gestionali su misura per aziende di Milano e Zurigo.",
     "cta_primary": "Guarda i lavori",
     "cta_secondary": "Scrivimi"
   },
@@ -44,7 +44,7 @@
       },
       {
         "title": "Dopo",
-        "text": "Ti mostro come aggiornarlo e resto raggiungibile."
+        "text": "Ti mostro come aggiornarlo. Per l'assistenza mi scrivi, e rispondo io."
       }
     ]
   },
@@ -57,7 +57,7 @@
    "Sono sempre io."
   ],
     "paragraphs": [
-      "Lavoro con aziende di [Milano](milano/) e [Zurigo](zurigo/), di persona o in videochiamata, in italiano e in inglese.",
+      "Lavoro come [web designer a Milano](milano/) e [a Zurigo](zurigo/), di persona o in videochiamata, in italiano e in inglese.",
       "Per le parti ripetitive uso anche l'intelligenza artificiale. Le scelte e il controllo finale restano miei."
     ],
     "github": "Il mio codice su GitHub"
@@ -66,16 +66,20 @@
     "title": "Domande frequenti",
     "items": [
       {
-        "q": "Quanto costa un progetto?",
-        "a": "Dipende da pagine, funzioni e da chi prepara testi e foto. Dopo una prima chiacchierata ti mando un preventivo scritto."
+        "q": "Quanto costa un sito web?",
+        "a": "Dipende da pagine, funzioni e da chi prepara testi e foto. Un sito vetrina costa meno di un e-commerce o di un gestionale. Dopo una prima chiacchierata ti mando un preventivo scritto."
       },
       {
         "q": "Quanto tempo ci vuole?",
         "a": "Le date le fissiamo insieme prima di partire. Spesso le decidono testi e foto: prima arrivano, prima si va online."
       },
       {
+        "q": "Ho già un sito: puoi rifarlo?",
+        "a": "Sì. Guardo cosa funziona, tengo gli indirizzi che Google già conosce e rifaccio il resto, partendo da un prototipo da provare. Vedi [Web design](servizi/web-design/)."
+      },
+      {
         "q": "Lavori solo a Milano e a Zurigo?",
-        "a": "No: sono le città che seguo di più, ma lavoro anche a distanza. A Milano e a Zurigo ci possiamo vedere di persona."
+        "a": "No: sono le città che seguo di più, ma lavoro anche a distanza. A [Milano](milano/) e a [Zurigo](zurigo/) ci possiamo vedere di persona."
       },
       {
         "q": "In che lingua lavori?",

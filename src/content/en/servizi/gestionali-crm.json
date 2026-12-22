@@ -4,8 +4,8 @@
   "tag": "Clients, orders and appointments, organised",
   "short": "Customers, orders and appointments in one web app.",
   "seo": {
-    "title": "Business software and CRM in Zurich and Milan | Robert Musin",
-    "description": "Clients, orders, registrations and appointments in one web-based tool, built around the way you work. For companies in Zurich and Milan, instead of Excel.",
+    "title": "Custom business software instead of Excel | Robert Musin",
+    "description": "Clients, orders, registrations and appointments in web-based software built around the way you work, instead of spreadsheets. It opens in the browser.",
     "og_title": "Custom|business software",
     "og_sub": "Clients, orders and registrations in one web-based system, built around how you work."
   },
@@ -96,6 +96,10 @@
     ]
   },
   "faq": [
+    {
+      "q": "How much does custom business software cost?",
+      "a": "It depends on the data, the stages and the people who use it. You can start with the part you need now and add the rest later. First I look at how you work today, in [Milan](milan/), in [Zurich](zurich/) or on a video call."
+    },
     {
       "q": "Custom system or off-the-shelf software: which is better?",
       "a": "Ready-made software is built for everyone; custom software is built for the way you work. It pays off when standard tools force you into workarounds."

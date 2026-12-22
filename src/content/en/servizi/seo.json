@@ -4,8 +4,8 @@
   "tag": "Get found on Google",
   "short": "Structure, copy and speed so people find you on Google.",
   "seo": {
-    "title": "SEO consultant in Zurich and Milan | Robert Musin",
-    "description": "Technical SEO, content and multilingual pages to help you get found on Google in Zurich and Milan. No promises of first place: I work on what can be measured.",
+    "title": "SEO for small and local businesses | Robert Musin",
+    "description": "Technical SEO, copy and local SEO, so people looking for what you do find you on Google. No promises of first place: I work on what can be measured.",
     "og_title": "Get found|on Google",
     "og_sub": "Structure, content and speed. No promises of first place."
   },
@@ -58,7 +58,7 @@
     "items": [
       {
         "t": "One page per language",
-        "d": "Italian in Milan, German and English in Zurich, linked together for Google."
+        "d": "Italian in [Milan](milan/), German and English in [Zurich](zurich/), linked together for Google."
       },
       {
         "t": "Where you work",

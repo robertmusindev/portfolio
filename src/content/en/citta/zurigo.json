@@ -3,26 +3,26 @@
   "city": "Zurich",
   "city_alt": "Zürich",
   "seo": {
-    "title": "Web developer and designer in Zurich | Robert Musin",
-    "description": "Web developer and designer for Zurich companies: multilingual websites, e-commerce and business software, with francs, TWINT and the new Swiss privacy law.",
-    "og_title": "Web developer|in Zurich",
-    "og_sub": "Multilingual websites, e-commerce and business software for companies in Zurich."
+    "title": "Web designer in Zurich for small businesses | Robert Musin",
+    "description": "Custom websites, online shops and business software for small businesses in Zurich. We speak English or Italian, and your site can speak German too.",
+    "og_title": "Web designer|in Zurich",
+    "og_sub": "Custom websites, online shops and business software for small businesses."
   },
   "hero": {
-    "h1": "Web developer in Zurich",
-    "h1_sub": "multilingual websites, online shops and business software",
-    "lead": "For companies in Zurich, Italian ones included. We talk in Italian or English; a professional translator prepares the German."
+    "h1": "Web designer in Zurich",
+    "h1_sub": "custom websites, online shops and software for small businesses",
+    "lead": "We speak English or Italian, and your customers read their own language. We meet in Zurich or on a video call."
   },
   "how": {
     "title": "How we work together",
     "items": [
       {
         "t": "First meeting",
-        "d": "In Zurich or on a video call, in Italian or English."
+        "d": "In Zurich or on a video call, in English or Italian."
       },
       {
-        "t": "Same time zone",
-        "d": "I answer during your working hours."
+        "t": "Written quote",
+        "d": "With what's included, the languages and the dates."
       },
       {
         "t": "Previews by link",
@@ -32,19 +32,19 @@
   },
   "services_title": "What I can do for your company",
   "notes": {
-    "title": "Languages, privacy and payments",
+    "title": "Made for Switzerland",
     "items": [
       {
-        "t": "Languages",
-        "d": "One version per language, linked for Google. A professional translator prepares the German."
-      },
-      {
-        "t": "Privacy and nFADP",
-        "d": "The nFADP since 2023, plus the GDPR if you also target the EU. Your adviser writes the privacy notice."
+        "t": "Several languages",
+        "d": "One version per language, linked for Google. A professional translator writes the German."
       },
       {
         "t": "Francs and TWINT",
-        "d": "Prices in francs and TWINT, via Stripe or Shopify. See [E-commerce](services/ecommerce/)."
+        "d": "Prices in francs and euros, cards and TWINT, via Stripe or Shopify. See [E-commerce](services/ecommerce/)."
+      },
+      {
+        "t": "nFADP and GDPR",
+        "d": "The Swiss privacy law, and the European one if you also target the EU. Your adviser writes the privacy notice."
       },
       {
         "t": "Domain",
@@ -55,20 +55,28 @@
   "works_title": "Selected work",
   "faq": [
     {
+      "q": "How much does a website cost in Zurich?",
+      "a": "It depends on pages, languages and features. After the first meeting I send you a written quote, with what it includes."
+    },
+    {
       "q": "Can we meet in Zurich?",
-      "a": "Yes, for the first meeting and the key steps. The rest on video calls, in the same time zone."
+      "a": "Yes, for the first meeting and the key steps. The rest on video calls."
     },
     {
-      "q": "Do you work in German?",
-      "a": "With you, in Italian or English. The site can be in German too: a professional translates, I publish and check the layout."
+      "q": "Can the website be in German?",
+      "a": "Yes. With me you speak English or Italian; a professional translator writes the German, I publish it and check the layout."
     },
     {
-      "q": "Will the site be ready for Google in Switzerland?",
-      "a": "Yes: a page per language, titles written for how people search in Zurich, and business data. Details are on the [SEO](services/seo/) page."
+      "q": "Can you redesign the website we already have?",
+      "a": "Yes. I look at what works, keep the addresses Google already knows and rebuild the rest. How I do it is on the [Web design](services/web-design/) page."
     },
     {
-      "q": "Do you also work with Italian companies?",
-      "a": "Yes, in [Milan](milan/) and across Italy too."
+      "q": "Will people in Switzerland find the site on Google?",
+      "a": "I prepare one version per language, with titles written for how people search in Zurich. Nobody can promise first place. Details are on the [SEO](services/seo/) page."
+    },
+    {
+      "q": "Do you also work outside Zurich?",
+      "a": "Yes: in [Milan](milan/) and remotely, also for agencies that need a developer. See [Collaborate](collaborate/)."
     }
   ],
   "cta": {

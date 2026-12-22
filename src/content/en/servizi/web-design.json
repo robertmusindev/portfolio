@@ -2,24 +2,24 @@
   "slug": "web-design",
   "name": "Web design",
   "tag": "Interfaces and a recognisable identity",
-  "short": "Clear, recognisable interfaces, with a prototype to try.",
+  "short": "A new site or a redesign, with a prototype to try first.",
   "seo": {
-    "title": "Web design in Zurich and Milan | Robert Musin",
-    "description": "Clear interfaces and visual identity for companies in Zurich and Milan, with a prototype to try before any code. I handle both design and development.",
-    "og_title": "Custom|web design",
-    "og_sub": "Clear interfaces and a prototype to try before any code."
+    "title": "Web design and website redesign | Robert Musin",
+    "description": "Does your website look dated? I make a prototype you can open and try before any code. Clear interfaces and visual identity, for a new site or a redesign.",
+    "og_title": "Web design|and redesign",
+    "og_sub": "For a new site or a redesign, with a prototype to try before any code."
   },
   "hero": {
     "wood": "Web design",
-    "sub": "custom, to try before any code",
-    "lead": "I make you a prototype to open and touch. Once you are happy with it, I build it.",
+    "sub": "for a new site or a redesign",
+    "lead": "I make you a prototype to open and touch, before any code. Once you are happy with it, I build it.",
     "wood_narrow": "Web|design"
   },
   "for": {
     "title": "When it pays to start with design",
     "items": [
+      "You have a site, but it looks dated or is hard to use on a phone.",
       "You want a site people recognise at once.",
-      "You're an artist or a creative.",
       "Your customers aren't confident online.",
       "You want to try the site before it's built."
     ]
@@ -44,8 +44,8 @@
         "d": "Menus, buttons and forms that work well with a thumb."
       },
       {
-        "t": "Details that set you apart",
-        "d": "A cursor, an animation: a few touches, chosen for you."
+        "t": "A redesign that keeps Google",
+        "d": "I keep the addresses it already knows, or point them to the new ones."
       },
       {
         "t": "Design and code together",
@@ -62,7 +62,7 @@
       },
       {
         "t": "First ideas together",
-        "d": "In person in Milan or Zurich, or on a video call."
+        "d": "In person in [Milan](milan/) or [Zurich](zurich/), or on a video call."
       },
       {
         "t": "Your own pace",
@@ -97,6 +97,14 @@
   },
   "faq": [
     {
+      "q": "If I redesign my website, will I lose my Google rankings?",
+      "a": "It can happen, if the addresses change without telling Google. That's why I keep the ones it already knows, or point each of them to its new address."
+    },
+    {
+      "q": "How much does a website redesign cost?",
+      "a": "It depends on how many pages you keep and how many change. I look at today's site and send you a written quote."
+    },
+    {
       "q": "What's the difference between web design and development?",
       "a": "Design decides how the site looks and works for people; development makes it actually work. I handle both."
     },
@@ -111,17 +119,13 @@
     {
       "q": "Do you also handle visual identity?",
       "a": "Yes: colours, type, images and a few touches of your own, like the cursors on Klen's portfolio. If you already have colours and a logo, I start from those."
-    },
-    {
-      "q": "Does the design take Google into account?",
-      "a": "Yes: ordered headings, readable text and light pages help readers and Google alike."
     }
   ],
   "cta": {
     "title": "Start with|a prototype",
     "text": "Tell me who you're talking to and what people should think when they open your site."
   },
-  "service_type": "Web design",
+  "service_type": "Web design and website redesign",
   "demo": {
     "title": "Same words, two designs",
     "intro": "Drag the line: not one word changes.",

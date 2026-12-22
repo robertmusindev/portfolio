@@ -55,7 +55,8 @@
     { "q": "Does a sports club need a website?", "a": "In Italy not always. Many federations, though, ask clubs to publish their safeguarding policy and officer on the home page. And clubs that receive more than €10,000 a year from public bodies must declare it online. Check your own case with the club's adviser." },
     { "q": "Can our front desk update it alone?", "a": "Yes. Text, photos, classes and prices change from a panel, and I leave a written guide for whoever comes next." },
     { "q": "Can fees be paid online?", "a": "Yes, by connecting a payment service such as Stripe. Or the system prepares the email with the amount and the family pays by bank transfer, as with ASD Puma." },
-    { "q": "We already use other software: can you connect it?", "a": "It depends on which one. If it accepts data from outside, yes. If not, requests still reach you by email, neatly laid out." }
+    { "q": "We already use other software: can you connect it?", "a": "It depends on which one. If it accepts data from outside, yes. If not, requests still reach you by email, neatly laid out." },
+    { "q": "Can we meet at the club?", "a": "Yes, in [Milan](milan/) and across Lombardy. Otherwise on a video call." }
   ],
   "cta": {
     "title": "How many|classes?",

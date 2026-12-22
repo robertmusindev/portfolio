@@ -65,7 +65,8 @@
     { "q": "Un'associazione sportiva deve avere un sito?", "a": "Non sempre. Molte federazioni però chiedono di pubblicare in home il modello organizzativo e il responsabile contro abusi e discriminazioni. E chi riceve più di 10.000 € l'anno dalla pubblica amministrazione deve dichiararlo online. Per il tuo caso senti il consulente dell'associazione." },
     { "q": "La segreteria riesce ad aggiornarlo da sola?", "a": "Sì. Testi, foto, corsi e prezzi si cambiano da un pannello, e lascio una guida scritta per chi viene dopo." },
     { "q": "Le quote si possono pagare online?", "a": "Sì, collegando un servizio di pagamento come Stripe. Oppure il gestionale prepara l'email con l'importo e la famiglia paga con bonifico, come per ASD Puma." },
-    { "q": "Abbiamo già un gestionale: si può collegare?", "a": "Dipende da quale. Se accetta dati da fuori, sì. Altrimenti le richieste arrivano comunque ordinate per email." }
+    { "q": "Abbiamo già un gestionale: si può collegare?", "a": "Dipende da quale. Se accetta dati da fuori, sì. Altrimenti le richieste arrivano comunque ordinate per email." },
+    { "q": "Ci possiamo vedere in sede?", "a": "Sì, a [Milano](milano/) e in Lombardia. Altrimenti in videochiamata." }
   ],
   "cta": {
     "title": "Quanti corsi|avete?",

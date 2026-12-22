@@ -7,8 +7,8 @@
   "obj": 5,
   "k": 0,
   "seo": {
-    "title": "Automazioni e bot per aziende a Milano e Zurigo | Robert Musin",
-    "description": "Email, notifiche, report e risposte ai clienti che partono da sole, anche in più lingue: automazioni e bot su misura per aziende di Milano e Zurigo.",
+    "title": "Automazioni e chatbot per piccole imprese | Robert Musin",
+    "description": "Email, notifiche e risposte ai clienti che partono da sole, anche in più lingue. Automazioni e chatbot su misura, con l'intelligenza artificiale se serve.",
     "og_title": "Automazioni|e bot",
     "og_sub": "Email, notifiche e report che partono in automatico, al posto dei compiti ripetitivi."
   },
@@ -39,7 +39,7 @@
         "d": "Un avviso per ogni richiesta, un riepilogo a fine settimana."
       },
       {
-        "t": "Bot per le risposte",
+        "t": "Chatbot per le risposte",
         "d": "Risponde alle domande ripetitive e ti passa le altre."
       },
       {
@@ -69,7 +69,7 @@
       },
       {
         "t": "Due mercati separati",
-        "d": "Listini, valute e indirizzi diversi per Milano e Zurigo."
+        "d": "Listini, valute e indirizzi diversi per [Milano](milano/) e [Zurigo](zurigo/)."
       }
     ]
   },
@@ -108,8 +108,8 @@
       "a": "Non per forza: se i tuoi programmi scambiano dati, li collego. Altrimenti ti dico chiaramente le alternative."
     },
     {
-      "q": "Un bot può rispondere ai clienti al posto mio?",
-      "a": "Per le domande ripetitive sì. Per le richieste particolari il bot passa la conversazione a te."
+      "q": "Un chatbot può rispondere ai clienti al posto mio?",
+      "a": "Per le domande ripetitive sì. Per le richieste particolari il chatbot passa la conversazione a te."
     },
     {
       "q": "Si può usare l'intelligenza artificiale in un'automazione?",

@@ -63,7 +63,8 @@
     { "q": "Mi serve un sito se lavoro con il passaparola?", "a": "Sì: chi riceve il tuo nome spesso lo cerca su Google prima di chiamare. Se trova le foto dei tuoi lavori arriva già informato." },
     { "q": "In quanto tempo mi trovano su Google?", "a": "Di solito ci vuole qualche mese, e nessuno può garantire una posizione. Si comincia dai servizi e dai comuni con meno concorrenza." },
     { "q": "Chi fa le foto dei cantieri?", "a": "Vanno bene quelle del telefono, se c'è luce: ti spiego come farle. Per i lavori più belli conviene chiamare un fotografo." },
-    { "q": "Posso aggiungere i lavori da solo?", "a": "Sì. Carichi le foto da un pannello, scegli il tipo di lavoro e la galleria si aggiorna." }
+    { "q": "Posso aggiungere i lavori da solo?", "a": "Sì. Carichi le foto da un pannello, scegli il tipo di lavoro e la galleria si aggiorna." },
+    { "q": "Vieni in cantiere o in ufficio?", "a": "Sì, a [Milano](milano/) e in Lombardia. Altrimenti ci sentiamo in videochiamata e le foto me le mandi tu." }
   ],
   "cta": {
     "title": "Che lavori|fai?",

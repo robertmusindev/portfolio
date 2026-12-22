@@ -1,12 +1,12 @@
 {
   "seo": {
-    "title": "Robert Musin, web developer and designer in Milan and Zurich",
-    "description": "Custom websites, online shops, business software and automation for companies in Milan and Zurich. Design, code and SEO: you always talk to me.",
-    "og_title": "Web developer|and designer",
-    "og_sub": "Custom websites, online shops, business software and automation, for Milan and Zurich."
+    "title": "Robert Musin, freelance web designer and developer",
+    "description": "Custom websites, online shops and business software for small businesses and professionals, in Zurich and Milan. I design, I code, and you always talk to me.",
+    "og_title": "Freelance|web designer",
+    "og_sub": "Custom websites, online shops and business software, in Zurich and Milan."
   },
   "hero": {
-    "role": "Web developer and designer",
+    "role": "Freelance web designer and developer",
     "lead": "I design and build custom websites, online shops and business software for companies in Milan and Zurich.",
     "cta_primary": "See my work",
     "cta_secondary": "Get in touch"
@@ -43,7 +43,7 @@
       },
       {
         "title": "After",
-        "text": "I show you how to update it and stay within reach."
+        "text": "I show you how to update it. For support you write to me, and I answer."
       }
     ]
   },
@@ -56,7 +56,7 @@
    "It's always me."
   ],
     "paragraphs": [
-      "I work with companies in [Milan](milan/) and [Zurich](zurich/), in person or on video calls, in Italian and in English.",
+      "I work as a [web designer in Zurich](zurich/) and [in Milan](milan/), in person or on video calls, in English and in Italian.",
       "For the repetitive parts I also use artificial intelligence. The choices and the final check stay mine."
     ],
     "github": "My code on GitHub"
@@ -65,16 +65,20 @@
     "title": "Common questions",
     "items": [
       {
-        "q": "How much does a project cost?",
-        "a": "It depends on the pages, the features and who prepares the copy and photos. After a first chat I send you a written quote."
+        "q": "How much does a website cost?",
+        "a": "It depends on the pages, the features and who prepares the copy and photos. A small company website costs less than an online shop or business software. After a first chat I send you a written quote."
       },
       {
         "q": "How long does it take?",
         "a": "We set the dates together before we start. Copy and photos often decide: the sooner they arrive, the sooner we go live."
       },
       {
+        "q": "I already have a website: can you redesign it?",
+        "a": "Yes. I look at what works, keep the addresses Google already knows and rebuild the rest, starting from a prototype you can try. See [Web design](services/web-design/)."
+      },
+      {
         "q": "Do you only work in Milan and Zurich?",
-        "a": "No: they are the cities I follow most, but I also work remotely. In Milan and Zurich we can meet in person."
+        "a": "No: they are the cities I follow most, but I also work remotely. In [Milan](milan/) and [Zurich](zurich/) we can meet in person."
       },
       {
         "q": "Which languages do you work in?",

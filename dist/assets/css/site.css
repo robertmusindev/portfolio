@@ -425,6 +425,7 @@ html.fine.moved .cur{display:block}
 .crumbs [aria-current]{padding:6px 0}
 .crumbs a{display:inline-block;padding:6px 0;text-decoration:none;background:linear-gradient(var(--fg),var(--fg)) 0 calc(100% - 5px)/0 2px no-repeat;transition:background-size .28s steps(4)}
 .crumbs a:hover,.crumbs a:focus-visible{background-size:100% 2px;color:var(--fg)}
+.nb{white-space:nowrap}
 .h-sub{display:block;margin-top:14px;font-size:clamp(20px,1.9vw,30px);font-weight:650;font-stretch:112%;line-height:1.2;text-wrap:balance}
 .lab-h{margin:0;font-size:15px;font-weight:700;font-stretch:110%;color:var(--mut)}
 .p-sec{position:relative;padding:var(--sec) var(--g) 0}

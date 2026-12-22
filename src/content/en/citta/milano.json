@@ -2,15 +2,15 @@
   "slug": "milan",
   "city": "Milan",
   "seo": {
-    "title": "Web developer and designer in Milan | Robert Musin",
-    "description": "Web developer and designer for companies in Milan: custom websites, e-commerce, business software and automation. We meet in Milan or on a video call.",
-    "og_title": "Web developer|in Milan",
-    "og_sub": "Custom websites, e-commerce, business software and automation for companies in Milan."
+    "title": "English-speaking web designer in Milan | Robert Musin",
+    "description": "Custom websites, online shops and business software for international companies and professionals in Milan. We work in English, in person or on video.",
+    "og_title": "English-speaking|web designer in Milan",
+    "og_sub": "Custom websites, online shops and business software, with one person from design to code."
   },
   "hero": {
-    "h1": "Web developer in Milan",
-    "h1_sub": "custom websites, e-commerce and business software",
-    "lead": "For businesses and companies in the city. We meet in person or on a video call, and you follow the work with previews to try."
+    "h1": "English-speaking web designer in Milan",
+    "h1_sub": "custom websites, online shops and software",
+    "lead": "For international companies in the city. We work in English, and your site can speak Italian too."
   },
   "how": {
     "title": "How we work together",
@@ -31,8 +31,16 @@
   },
   "services_title": "What I can do for your business",
   "notes": {
-    "title": "Privacy, accessibility and languages",
+    "title": "Good to know in Italy",
     "items": [
+      {
+        "t": "One person to talk to",
+        "d": "The person who answers you is the one who designs and codes."
+      },
+      {
+        "t": "Two languages",
+        "d": "English and Italian, each with its own address for Google."
+      },
       {
         "t": "Privacy and cookies",
         "d": "GDPR and the Italian data protection authority's rules. Without profiling cookies, the banner stays simple."
@@ -40,34 +48,34 @@
       {
         "t": "Accessibility",
         "d": "Since 2025 the European Accessibility Act has required it of online shops. I build it into every site."
-      },
-      {
-        "t": "Multiple languages",
-        "d": "Italian and English, with an address for each language."
-      },
-      {
-        "t": "Speed",
-        "d": "On Cloudflare the site loads fast, on phones too."
       }
     ]
   },
   "works_title": "Selected work",
   "faq": [
     {
+      "q": "How much does a website cost in Milan?",
+      "a": "It depends on what it needs to do, not on the city: a small company website costs less than an online shop or business software. After the first meeting I send you a written quote, with what it includes."
+    },
+    {
       "q": "Can we meet in Milan?",
       "a": "Yes, for the first meeting and the key steps. The rest we handle on video calls."
     },
     {
-      "q": "Do you also work with companies outside Milan?",
-      "a": "Yes: Milan and [Zurich](zurich/) are where I work most, but I also work remotely."
+      "q": "Can the site be in both English and Italian?",
+      "a": "Yes: one version per language, linked together for Google. You approve the copy before it goes live."
     },
     {
-      "q": "How much does a website cost?",
-      "a": "It depends on what it needs to do, not on the city. After the first meeting, I send you a written quote."
+      "q": "Can you redesign the website we already have?",
+      "a": "Yes. I look at what works, keep the addresses Google already knows and rebuild the rest. How I do it is on the [Web design](services/web-design/) page."
     },
     {
-      "q": "Do you also handle local SEO?",
-      "a": "Yes: titles, copy and data for people searching in Milan, with one page per service. Details are on the [SEO](services/seo/) page."
+      "q": "What happens after the launch?",
+      "a": "You change text, photos and prices from a dashboard. For support or a bigger change you write to me, and I answer."
+    },
+    {
+      "q": "Do you also work outside Milan?",
+      "a": "Yes: across Lombardy, in [Zurich](zurich/) and remotely."
     }
   ],
   "cta": {

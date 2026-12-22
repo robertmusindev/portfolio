@@ -45,7 +45,8 @@
     { "q": "Isn't Instagram enough?", "a": "To be seen, often yes. The website matters when somebody has to choose you: they find the work in order, even from years ago, and a way to write to you." },
     { "q": "Can I sell my work from the site?", "a": "Yes: prints, files or one-off pieces, with a [shop](services/ecommerce/) built for you or with Shopify." },
     { "q": "Can people copy my images?", "a": "Whoever looks at a page can always save it. That's why we publish screen-sized versions, never the originals." },
-    { "q": "I only have a few finished pieces: can we start?", "a": "Yes. Ten chosen pieces beat a hundred thrown in: you add the rest later." }
+    { "q": "I only have a few finished pieces: can we start?", "a": "Yes. Ten chosen pieces beat a hundred thrown in: you add the rest later." },
+    { "q": "Do you work remotely?", "a": "Yes, almost everything can happen on a video call. In [Milan](milan/) and [Zurich](zurich/) we can meet in person." }
   ],
   "cta": {
     "title": "Show me|your work",

@@ -50,7 +50,8 @@
     { "q": "Non basta Instagram?", "a": "Per farsi vedere, spesso sì. Il sito serve quando qualcuno deve sceglierti: trova i lavori in ordine, anche quelli di anni fa, e un modo per scriverti." },
     { "q": "Posso vendere le opere dal sito?", "a": "Sì: stampe, file o pezzi unici, con un [negozio](servizi/ecommerce/) su misura o con Shopify." },
     { "q": "Qualcuno può copiare le mie immagini?", "a": "Chi guarda una pagina può sempre salvarla. Per questo si pubblicano versioni a misura di schermo, mai gli originali." },
-    { "q": "Ho pochi lavori pronti: si parte lo stesso?", "a": "Sì. Meglio dieci lavori scelti che cento messi lì: gli altri li aggiungi dopo." }
+    { "q": "Ho pochi lavori pronti: si parte lo stesso?", "a": "Sì. Meglio dieci lavori scelti che cento messi lì: gli altri li aggiungi dopo." },
+    { "q": "Lavori anche a distanza?", "a": "Sì, quasi tutto si può fare in videochiamata. A [Milano](milano/) e a [Zurigo](zurigo/) ci possiamo vedere di persona." }
   ],
   "cta": {
     "title": "Fammi vedere|i tuoi lavori",

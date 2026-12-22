@@ -52,7 +52,9 @@ async def social(browser, base, only):
         page = await ctx.new_page()
         await page.goto(base + path + '?hq')
         await page.add_style_tag(content=HIDE)
-        await page.evaluate("dispatchEvent(new Event('resize'))")
+        await page.set_viewport_size({'width': 1190, 'height': 630})  # un ridimensionamento vero: i titoli si ridisegnano alla misura giusta
+        await page.wait_for_timeout(300)
+        await page.set_viewport_size({'width': 1200, 'height': 630})
         await page.mouse.move(*((250, 106) if path in ('', 'en/') else (700, 330)))
         await page.wait_for_timeout(5200 if 'lab' in name or not path or path == 'en/' else 4200)
         im = Image.open(io.BytesIO(await page.screenshot())).convert('RGB')

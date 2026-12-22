@@ -58,7 +58,8 @@
     { "q": "Do I need a website if I work by word of mouth?", "a": "Yes: people who are given your name often look it up on Google before they call. If they find photos of your work, they arrive already informed." },
     { "q": "How long before I show up on Google?", "a": "Usually a few months, and nobody can guarantee a position. We start with the services and towns that have less competition." },
     { "q": "Who takes the photos?", "a": "Phone photos are fine if there is light: I'll explain how. For your best work it's worth calling a photographer." },
-    { "q": "Can I add new work on my own?", "a": "Yes. Upload the photos from a panel, pick the type of work and the gallery updates." }
+    { "q": "Can I add new work on my own?", "a": "Yes. Upload the photos from a panel, pick the type of work and the gallery updates." },
+    { "q": "Do you come to the site or the office?", "a": "Yes, in [Milan](milan/) and across Lombardy. Otherwise we talk on a video call and you send me the photos." }
   ],
   "cta": {
     "title": "What do|you build?",

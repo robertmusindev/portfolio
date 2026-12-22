@@ -4,15 +4,15 @@
   "city": "Milano",
   "seed": ".43",
   "seo": {
-    "title": "Web developer e designer a Milano | Robert Musin",
-    "description": "Web developer e designer per aziende di Milano: siti, e-commerce, gestionali e automazioni su misura. Ci vediamo a Milano o in videochiamata.",
-    "og_title": "Web developer|a Milano",
-    "og_sub": "Siti, e-commerce, gestionali e automazioni su misura per aziende di Milano."
+    "title": "Web designer freelance a Milano | Robert Musin",
+    "description": "Siti vetrina, e-commerce e gestionali su misura per aziende e professionisti di Milano. Un solo referente, dal design al codice, di persona o in video.",
+    "og_title": "Web designer freelance|a Milano",
+    "og_sub": "Siti vetrina, e-commerce e gestionali su misura, con un solo referente."
   },
   "hero": {
-    "h1": "Web developer a Milano",
-    "h1_sub": "siti, e-commerce e gestionali su misura",
-    "lead": "Per attività e aziende della città. Ci vediamo di persona o in videochiamata, e segui il lavoro con anteprime da provare."
+    "h1": "Web designer freelance a Milano",
+    "h1_sub": "siti web, e-commerce e gestionali su misura",
+    "lead": "Disegno il sito, scrivo il codice e lo metto online. Parli sempre con me, di persona o in videochiamata."
   },
   "how": {
     "title": "Come lavoriamo",
@@ -33,48 +33,56 @@
   },
   "services_title": "Cosa posso fare per la tua attività",
   "notes": {
-    "title": "Privacy, accessibilità e lingue",
+    "title": "Freelance o agenzia?",
     "items": [
       {
-        "t": "Privacy e cookie",
-        "d": "GDPR e regole del Garante. Senza cookie di profilazione il banner resta semplice."
+        "t": "Un solo referente",
+        "d": "Chi ti risponde è chi disegna e scrive il codice."
       },
       {
-        "t": "Accessibilità",
-        "d": "Dal 2025 l'European Accessibility Act la chiede ai negozi online. Io la curo in ogni sito."
+        "t": "Niente passaggi in mezzo",
+        "d": "Paghi il lavoro sul sito, scritto nel preventivo prima di partire."
       },
       {
-        "t": "Più lingue",
-        "d": "Italiano e inglese, con un indirizzo per ogni lingua."
+        "t": "Se serve una squadra",
+        "d": "Un fotografo, un copywriter, un altro designer: li coinvolgo io, oppure lavoro con i tuoi."
       },
       {
-        "t": "Velocità",
-        "d": "Su Cloudflare il sito si apre in fretta, anche dal telefono."
+        "t": "Quando è meglio un'agenzia",
+        "d": "Se ti servono anche campagne, eventi e tante persone insieme. Te lo dico subito."
       }
     ]
   },
   "works_title": "Alcuni lavori",
   "related": [
     "asd-puma",
-    "segreteria-asd-puma",
+    "saci-costruzioni",
     "klen-projects"
   ],
   "faq": [
     {
-      "q": "Ci possiamo incontrare a Milano?",
+      "q": "Quanto costa un sito web a Milano?",
+      "a": "Dipende da cosa deve fare, non dalla città: un sito vetrina costa meno di un e-commerce o di un gestionale. Dopo il primo incontro ti mando un preventivo scritto, con quello che comprende."
+    },
+    {
+      "q": "Ci possiamo vedere a Milano?",
       "a": "Sì, per il primo incontro e per i passaggi importanti. Il resto lo seguiamo in videochiamata."
     },
     {
-      "q": "Lavori anche con aziende fuori Milano?",
-      "a": "Sì: Milano e [Zurigo](zurigo/) sono le città che seguo di più, ma lavoro anche a distanza."
+      "q": "Ho già un sito: puoi rifarlo?",
+      "a": "Sì. Guardo cosa funziona, tengo gli indirizzi che Google già conosce e rifaccio il resto. Come lavoro lo trovi in [Web design](servizi/web-design/)."
     },
     {
-      "q": "Quanto costa un sito?",
-      "a": "Dipende da cosa deve fare, non dalla città. Dopo il primo incontro ti mando un preventivo scritto."
+      "q": "E dopo che il sito è online?",
+      "a": "Testi, foto e prezzi li cambi tu da un pannello. Per l'assistenza o una modifica più grande mi scrivi, e rispondo io."
     },
     {
-      "q": "Segui anche la SEO locale?",
-      "a": "Sì: titoli, testi e dati per chi cerca a Milano, con una pagina per servizio. I dettagli sono nella pagina [SEO](servizi/seo/)."
+      "q": "Il sito si troverà su Google?",
+      "a": "Titoli, testi e dati li scrivo per chi a Milano cerca quello che fai. Il primo posto non può prometterlo nessuno. I dettagli sono nella pagina [SEO](servizi/seo/)."
+    },
+    {
+      "q": "Lavori anche fuori Milano?",
+      "a": "Sì: nel resto della Lombardia, a [Zurigo](zurigo/) e a distanza."
     }
   ],
   "cta": {

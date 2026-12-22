@@ -12,7 +12,7 @@
     "lead": "Questo sito non usa cookie, non ti segue e non ha moduli che salvano dati."
   },
   "items": [
-    { "t": "Chi tratta i dati", "d": "Robert Musin, web developer e designer. Per qualsiasi domanda scrivi a info@robertmusin.dev." },
+    { "t": "Chi tratta i dati", "d": "Robert Musin, web designer e developer. Per qualsiasi domanda scrivi a info@robertmusin.dev." },
     { "t": "Se mi scrivi", "d": "Uso il tuo nome, il tuo indirizzo e quello che racconti solo per risponderti e, se lavoriamo insieme, per seguire il progetto. Non li passo a nessuno per pubblicità. Li tengo finché servono a questo o finché lo chiede la legge, poi li cancello." },
     { "t": "Quando apri una pagina", "d": "Cloudflare, il servizio che ospita il sito, registra dati tecnici come l'indirizzo IP per farlo funzionare e proteggerlo: è un interesse legittimo. Cloudflare ha sede negli Stati Uniti e spiega come tratta questi dati nella sua informativa." },
     { "t": "Cosa resta sul tuo dispositivo", "d": "Il browser ricorda il retino che hai scelto e se hai già visto l'apertura. Sono preferenze tecniche: non escono dal tuo dispositivo e spariscono quando chiudi la scheda." },

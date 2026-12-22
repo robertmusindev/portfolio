@@ -159,7 +159,7 @@ def md_links(text, link):
         out.append(f'<a class="ilink" href="{escape(link(target.lstrip("/"), "#" + frag if frag else "", lang))}"{" hreflang=" + chr(34) + lang + chr(34) if lang else ""}>{escape(m.group(1))}</a>')
         last = m.end()
     out.append(escape(text[last:]))
-    return Markup(''.join(out))
+    return Markup(re.sub(r'\b([Ee]-commerce)\b', r'<span class="nb">\1</span>', ''.join(out)))  # «e-commerce» non va a capo sul trattino
 
 
 def plain(text):
@@ -206,7 +206,8 @@ site_node = {'@type': 'WebSite', '@id': SID, 'name': site['name'], 'url': BASE, 
 def alternates(key):
     alt = [{'lang': L['code'], 'url': BASE + ALL[L['code']]['P'][key]} for L in LANGS if key in ALL[L['code']]['P']]
     if len(alt) > 1:
-        alt.append({'lang': 'x-default', 'url': alt[0]['url']})
+        # chi cerca in una lingua che il sito non ha (per esempio in tedesco) riceve l'inglese
+        alt.append({'lang': 'x-default', 'url': next(a['url'] for a in alt if a['lang'] == 'en')})
     return alt
 
 
@@ -317,7 +318,7 @@ def build_lang(L):
         others = [o for o in services if o['id'] != s['id']]
         sid = BASE + path + '#servizio'
         ld = graph({'@type': 'Service', '@id': sid, 'name': s['name'], 'alternateName': s['hero']['wood'].replace('|', ' ') + ' ' + s['hero']['sub'], 'serviceType': s.get('service_type', s['name']), 'description': plain(s['short']),
-                    'url': BASE + path, 'provider': PERSON, 'inLanguage': tag} | AREA,
+                    'url': BASE + path, 'provider': PERSON} | AREA,
                    webpage(path, s['seo']['title'], sid), crumbs(path, [(ui['home'], hp), (s['name'], path)]), faq_ld(s['faq']))
         render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld}, L, ('svc', s['id']))
         pages.append((path, mod(s), ('svc', s['id'])))
@@ -328,7 +329,7 @@ def build_lang(L):
         sid = BASE + path + '#servizio'
         done = {k['work']: by_slug_w[k['work']] for k in x['cases']}
         ld = graph({'@type': 'Service', '@id': sid, 'name': x['hero']['wood'].replace('|', ' '), 'serviceType': by_slug_s['siti-web'].get('service_type', by_slug_s['siti-web']['name']), 'description': plain(x['seo']['description']),
-                    'audience': {'@type': 'Audience', 'audienceType': x['name']}, 'url': BASE + path, 'provider': PERSON, 'inLanguage': tag} | AREA,
+                    'audience': {'@type': 'Audience', 'audienceType': x['name']}, 'url': BASE + path, 'provider': PERSON} | AREA,
                    webpage(path, x['seo']['title'], sid), crumbs(path, [(ui['home'], hp), (x['name'], path)]), faq_ld(x['faq']))
         render('sector.html', path, {'page': x['seo'] | {'kind': 'sector'}, 'x': x, 'by_work': done, 'others': [o for o in C['sectors'] if o['id'] != x['id']], 'cta': x['cta'], 'ld': ld}, L, ('sec', x['id']))
         pages.append((path, mod(x), ('sec', x['id'])))
@@ -338,8 +339,11 @@ def build_lang(L):
         path = P[('city', c['id'])]
         related = [by_slug_w[k] for k in c.get('related', []) if k in by_slug_w and by_slug_w[k].get('page', True)]
         city = {'@type': 'City', 'name': c['city']} | ({'alternateName': c['city_alt']} if c.get('city_alt') else {})
-        wp = webpage(path, c['seo']['title'], BASE + '#attivita') | {'about': city}
-        ld = graph(wp, crumbs(path, [(ui['home'], hp), (c['city'], path)]), faq_ld(c['faq']))
+        area = next((a for a in site.get('area', []) if a['name'] == c['city']), city)
+        svc = {'@type': 'Service', '@id': BASE + path + '#servizio', 'name': c['hero']['h1'], 'serviceType': by_slug_s['web-design'].get('service_type', 'Web design'), 'description': plain(c['seo']['description']),
+               'url': BASE + path, 'provider': PERSON, 'areaServed': area, 'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': BASE + path, 'availableLanguage': site.get('languages', ['it'])}}
+        wp = webpage(path, c['seo']['title'], BASE + path + '#servizio') | {'about': city}
+        ld = graph(svc, wp, crumbs(path, [(ui['home'], hp), (c['city'], path)]), faq_ld(c['faq']))
         render('city.html', path, {'page': c['seo'] | {'kind': 'city'}, 'c': c, 'related': related, 'cta': c.get('cta'), 'ld': ld}, L, ('city', c['id']))
         pages.append((path, mod(c), ('city', c['id'])))
 
@@ -347,7 +351,8 @@ def build_lang(L):
     x = C['extra']['collab']
     path = P[('page', 'collab')]
     related = [by_slug_w[k] for k in x['related']]
-    ld = graph(webpage(path, x['seo']['title'], BASE + '#attivita'), crumbs(path, [(ui['home'], hp), (ui['collab'], path)]), faq_ld(x['faq']))
+    svc = {'@type': 'Service', '@id': BASE + path + '#servizio', 'name': x['hero']['sub'], 'serviceType': by_slug_s['siti-web'].get('service_type', by_slug_s['siti-web']['name']), 'description': x['seo']['description'], 'url': BASE + path, 'provider': PERSON} | AREA
+    ld = graph(svc, webpage(path, x['seo']['title'], BASE + path + '#servizio'), crumbs(path, [(ui['home'], hp), (ui['collab'], path)]), faq_ld(x['faq']))
     render('collab.html', path, {'page': x['seo'] | {'kind': 'collab'}, 'x': x, 'related': related, 'cta': x['cta'], 'ld': ld}, L, ('page', 'collab'))
     pages.append((path, mod(x), ('page', 'collab')))
 
@@ -391,7 +396,7 @@ for L in LANGS:
     build_lang(L)
 
 # 404, una sola per tutte le lingue
-render('404.html', '404/', {'page': {'title': 'Pagina non trovata | Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web developer e designer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.jpg'}}, LANGS[0])
+render('404.html', '404/', {'page': {'title': 'Pagina non trovata | Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web designer e developer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.jpg'}}, LANGS[0])
 shutil.rmtree(OUT / '404', ignore_errors=True)
 
 # sitemap con le versioni nelle altre lingue, robots, manifest, icone

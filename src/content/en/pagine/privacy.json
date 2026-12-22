@@ -12,7 +12,7 @@
     "lead": "This website uses no cookies, does not follow you and has no forms that store data."
   },
   "items": [
-    { "t": "Who handles the data", "d": "Robert Musin, web developer and designer. For any question write to info@robertmusin.dev." },
+    { "t": "Who handles the data", "d": "Robert Musin, web designer and developer. For any question write to info@robertmusin.dev." },
     { "t": "If you write to me", "d": "I use your name, your address and what you tell me only to reply and, if we work together, to run the project. I never pass them on for advertising. I keep them as long as they serve that purpose or as long as the law asks, then I delete them." },
     { "t": "When you open a page", "d": "Cloudflare, the service that hosts the website, records technical data such as your IP address to keep it running and safe: that is a legitimate interest. Cloudflare is based in the United States and explains how it handles this data in its privacy notice." },
     { "t": "What stays on your device", "d": "Your browser remembers the screen you picked and whether you have already seen the opening. These are technical preferences: they never leave your device and disappear when you close the tab." },

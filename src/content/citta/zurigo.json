@@ -5,26 +5,26 @@
   "city_alt": "Zürich",
   "seed": ".62",
   "seo": {
-    "title": "Web developer e designer a Zurigo | Robert Musin",
-    "description": "Web developer e designer per aziende di Zurigo: siti, e-commerce e gestionali in più lingue, con franchi, TWINT e la nuova legge svizzera sulla privacy.",
-    "og_title": "Web developer|a Zurigo",
-    "og_sub": "Siti, e-commerce e gestionali in più lingue per aziende di Zurigo."
+    "title": "Web designer a Zurigo, in italiano | Robert Musin",
+    "description": "Siti web, e-commerce e gestionali per aziende di Zurigo. Con me parli italiano o inglese, il sito parla anche tedesco. Prezzi in franchi, TWINT e nLPD.",
+    "og_title": "Web designer a Zurigo,|in italiano",
+    "og_sub": "Siti in più lingue, negozi online e gestionali per aziende di Zurigo."
   },
   "hero": {
-    "h1": "Web developer a Zurigo",
+    "h1": "Web designer a Zurigo, in italiano",
     "h1_sub": "siti in più lingue, negozi online e gestionali",
-    "lead": "Per aziende di Zurigo, anche italiane. Ci parliamo in italiano o in inglese; il tedesco lo prepara un traduttore professionista."
+    "lead": "Con me parli italiano, i tuoi clienti leggono la loro lingua. Ci vediamo a Zurigo o in videochiamata."
   },
   "how": {
     "title": "Come lavoriamo",
     "items": [
       {
         "t": "Primo incontro",
-        "d": "A Zurigo oppure in videochiamata, in italiano o in inglese."
+        "d": "A Zurigo o in videochiamata, in italiano o in inglese."
       },
       {
-        "t": "Stesso fuso orario",
-        "d": "Rispondo nelle ore in cui lavori tu."
+        "t": "Preventivo scritto",
+        "d": "Con quello che comprende, le lingue e le date."
       },
       {
         "t": "Anteprime via link",
@@ -34,19 +34,19 @@
   },
   "services_title": "Cosa posso fare per la tua azienda",
   "notes": {
-    "title": "Lingue, privacy e pagamenti",
+    "title": "Tra Italia e Svizzera",
     "items": [
       {
-        "t": "Lingue",
-        "d": "Una versione per lingua, collegate per Google. Il tedesco lo prepara un traduttore professionista."
-      },
-      {
-        "t": "Privacy e nLPD",
-        "d": "nLPD dal 2023, e GDPR se ti rivolgi anche all'Unione. L'informativa la scrive il tuo consulente."
+        "t": "Più lingue",
+        "d": "Una versione per lingua, collegate per Google. Il tedesco lo scrive un traduttore professionista."
       },
       {
         "t": "Franchi e TWINT",
-        "d": "Prezzi in franchi e TWINT, tramite Stripe o Shopify. Vedi [E-commerce](servizi/ecommerce/)."
+        "d": "Prezzi in franchi e in euro, carte e TWINT, tramite Stripe o Shopify. Vedi [E-commerce](servizi/ecommerce/)."
+      },
+      {
+        "t": "nLPD e GDPR",
+        "d": "La legge svizzera, e quella europea se ti rivolgi anche all'Unione. L'informativa la scrive il tuo consulente."
       },
       {
         "t": "Dominio",
@@ -56,26 +56,34 @@
   },
   "works_title": "Alcuni lavori",
   "related": [
+    "klen-projects",
     "asd-puma",
-    "segreteria-asd-puma",
-    "klen-projects"
+    "segreteria-asd-puma"
   ],
   "faq": [
     {
-      "q": "Ci possiamo incontrare a Zurigo?",
-      "a": "Sì, per il primo incontro e per i passaggi importanti. Il resto in videochiamata, nello stesso fuso orario."
+      "q": "Quanto costa un sito per un'azienda di Zurigo?",
+      "a": "Dipende da pagine, lingue e funzioni. Dopo il primo incontro ti mando un preventivo scritto, con quello che comprende."
     },
     {
-      "q": "Lavori in tedesco?",
-      "a": "Con te in italiano o in inglese. Il sito anche in tedesco: traduce un professionista, io pubblico e controllo l'impaginazione."
+      "q": "Ci possiamo vedere a Zurigo?",
+      "a": "Sì, per il primo incontro e per i passaggi importanti. Il resto in videochiamata."
     },
     {
-      "q": "Il sito sarà pronto per Google in Svizzera?",
-      "a": "Sì: pagine per lingua, titoli scritti per come si cerca a Zurigo e dati sull'attività. I dettagli sono nella pagina [SEO](servizi/seo/)."
+      "q": "Il sito può essere in tedesco?",
+      "a": "Sì. Con me parli italiano o inglese; i testi in tedesco li scrive un traduttore professionista, io li pubblico e controllo l'impaginazione."
     },
     {
-      "q": "Lavori anche con aziende italiane?",
-      "a": "Sì, anche a [Milano](milano/) e nel resto d'Italia."
+      "q": "Ho un'azienda in Italia: posso vendere in Svizzera?",
+      "a": "Sì: prezzi in franchi, TWINT e spedizioni diverse per i due Paesi. IVA e dazi li decidi con il commercialista, io li imposto nel [negozio online](servizi/ecommerce/)."
+    },
+    {
+      "q": "Il sito si troverà su Google in Svizzera?",
+      "a": "Preparo una versione per lingua e titoli scritti per come si cerca a Zurigo. Il primo posto non può prometterlo nessuno. I dettagli sono nella pagina [SEO](servizi/seo/)."
+    },
+    {
+      "q": "Lavori anche in Italia?",
+      "a": "Sì, soprattutto a [Milano](milano/)."
     }
   ],
   "cta": {

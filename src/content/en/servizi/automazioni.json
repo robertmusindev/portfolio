@@ -4,8 +4,8 @@
   "tag": "Let the computer do the repetitive work",
   "short": "Emails, notifications and reports that send themselves.",
   "seo": {
-    "title": "Process automation and bots in Zurich and Milan | Robert Musin",
-    "description": "Emails, reports, notifications and customer replies that send themselves, in several languages: custom automation and bots for companies in Zurich and Milan.",
+    "title": "Automation and chatbots for small businesses | Robert Musin",
+    "description": "Emails, notifications, reports and customer replies that send themselves, in several languages. Custom automation and chatbots, with AI when it helps.",
     "og_title": "Automation|and bots",
     "og_sub": "Emails, notifications and reports that go out automatically, instead of repetitive tasks."
   },
@@ -36,8 +36,8 @@
         "d": "An alert for every enquiry, a summary at the end of the week."
       },
       {
-        "t": "Bots for replies",
-        "d": "It answers repetitive questions and passes the rest to you."
+        "t": "Chatbots for replies",
+        "d": "They answer repetitive questions and pass the rest to you."
       },
       {
         "t": "Live data",
@@ -66,7 +66,7 @@
       },
       {
         "t": "Two separate markets",
-        "d": "Different price lists, currencies and addresses for Milan and Zurich."
+        "d": "Different price lists, currencies and addresses for [Milan](milan/) and [Zurich](zurich/)."
       }
     ]
   },
@@ -101,8 +101,8 @@
       "a": "Not necessarily: if your programs can exchange data, I connect them. If not, I'll tell you plainly what the alternatives are."
     },
     {
-      "q": "Can a bot answer customers for me?",
-      "a": "For repetitive questions, yes. For unusual requests, the bot hands the conversation over to you."
+      "q": "Can a chatbot answer customers for me?",
+      "a": "For repetitive questions, yes. For unusual requests, the chatbot hands the conversation over to you."
     },
     {
       "q": "Can AI be used in an automation?",

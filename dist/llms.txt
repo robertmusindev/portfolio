@@ -1,14 +1,14 @@
 # Robert Musin
 
-> Web developer e designer. Disegno e sviluppo siti, e-commerce e gestionali su misura per aziende di Milano e Zurigo.
+> Web designer e developer freelance. Disegno e sviluppo siti web, e-commerce e gestionali su misura per aziende di Milano e Zurigo.
 
-Disegno le pagine, scrivo il codice e rispondo alle email. Sono sempre io. Lavoro con aziende di Milano e Zurigo, di persona o in videochiamata, in italiano e in inglese. Per le parti ripetitive uso anche l'intelligenza artificiale. Le scelte e il controllo finale restano miei.
+Disegno le pagine, scrivo il codice e rispondo alle email. Sono sempre io. Lavoro come web designer a Milano e a Zurigo, di persona o in videochiamata, in italiano e in inglese. Per le parti ripetitive uso anche l'intelligenza artificiale. Le scelte e il controllo finale restano miei.
 
 ## Servizi
 
-- [Siti web e web app](https://robertmusin.dev/servizi/siti-web/): Siti e web app su misura, veloci e facili da aggiornare.
+- [Siti web e web app](https://robertmusin.dev/servizi/siti-web/): Siti vetrina e web app su misura, veloci e facili da aggiornare.
 - [E-commerce](https://robertmusin.dev/servizi/ecommerce/): Negozi online su misura o su Shopify, con pagamenti e ordini.
-- [Web design](https://robertmusin.dev/servizi/web-design/): Interfacce chiare e riconoscibili, con un prototipo da provare.
+- [Web design](https://robertmusin.dev/servizi/web-design/): Un sito nuovo o da rifare, con un prototipo da provare prima.
 - [SEO](https://robertmusin.dev/servizi/seo/): Struttura, testi e velocità per farti trovare su Google.
 - [Gestionali e CRM](https://robertmusin.dev/servizi/gestionali-crm/): Clienti, ordini e appuntamenti in un solo gestionale web.
 - [Automazioni e bot](https://robertmusin.dev/servizi/automazioni/): Email, notifiche e report che partono da soli.
@@ -29,8 +29,8 @@ Disegno le pagine, scrivo il codice e rispondo alle email. Sono sempre io. Lavor
 
 ## Dove lavoro
 
-- [Milano](https://robertmusin.dev/milano/): Web developer a Milano, siti, e-commerce e gestionali su misura. Per attività e aziende della città. Ci vediamo di persona o in videochiamata, e segui il lavoro con anteprime da provare.
-- [Zurigo](https://robertmusin.dev/zurigo/): Web developer a Zurigo, siti in più lingue, negozi online e gestionali. Per aziende di Zurigo, anche italiane. Ci parliamo in italiano o in inglese; il tedesco lo prepara un traduttore professionista.
+- [Milano](https://robertmusin.dev/milano/): Web designer freelance a Milano, siti web, e-commerce e gestionali su misura. Disegno il sito, scrivo il codice e lo metto online. Parli sempre con me, di persona o in videochiamata.
+- [Zurigo](https://robertmusin.dev/zurigo/): Web designer a Zurigo, in italiano, siti in più lingue, negozi online e gestionali. Con me parli italiano, i tuoi clienti leggono la loro lingua. Ci vediamo a Zurigo o in videochiamata.
 
 ## Contatti
 
@@ -39,15 +39,15 @@ Disegno le pagine, scrivo il codice e rispondo alle email. Sono sempre io. Lavor
 - [Collaborazioni](https://robertmusin.dev/collaborazioni/): Hai il design, il cliente o le foto e ti manca chi scrive il codice? Sviluppo siti, e-commerce e gestionali insieme a designer, agenzie e fotografi.
 - [Laboratorio](https://robertmusin.dev/laboratorio/): Trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII e scaricala in PNG o SVG. Gratis, nel browser: la foto resta sul tuo dispositivo.
 
-> Web developer and designer. I design and build custom websites, online shops and business software for companies in Milan and Zurich.
+> Freelance web designer and developer. I design and build custom websites, online shops and business software for companies in Milan and Zurich.
 
-I design the pages, write the code and answer the emails. It's always me. I work with companies in Milan and Zurich, in person or on video calls, in Italian and in English. For the repetitive parts I also use artificial intelligence. The choices and the final check stay mine.
+I design the pages, write the code and answer the emails. It's always me. I work as a web designer in Zurich and in Milan, in person or on video calls, in English and in Italian. For the repetitive parts I also use artificial intelligence. The choices and the final check stay mine.
 
 ## Services
 
 - [Websites and web apps](https://robertmusin.dev/en/services/websites/): Custom websites and web apps, fast and easy to update.
 - [E-commerce](https://robertmusin.dev/en/services/ecommerce/): Custom or Shopify online shops, with payments and orders.
-- [Web design](https://robertmusin.dev/en/services/web-design/): Clear, recognisable interfaces, with a prototype to try.
+- [Web design](https://robertmusin.dev/en/services/web-design/): A new site or a redesign, with a prototype to try first.
 - [SEO](https://robertmusin.dev/en/services/seo/): Structure, copy and speed so people find you on Google.
 - [Business software and CRM](https://robertmusin.dev/en/services/business-software/): Customers, orders and appointments in one web app.
 - [Automation and bots](https://robertmusin.dev/en/services/automation/): Emails, notifications and reports that send themselves.
@@ -68,8 +68,8 @@ I design the pages, write the code and answer the emails. It's always me. I work
 
 ## Where I work
 
-- [Milan](https://robertmusin.dev/en/milan/): Web developer in Milan, custom websites, e-commerce and business software. For businesses and companies in the city. We meet in person or on a video call, and you follow the work with previews to try.
-- [Zurich](https://robertmusin.dev/en/zurich/): Web developer in Zurich, multilingual websites, online shops and business software. For companies in Zurich, Italian ones included. We talk in Italian or English; a professional translator prepares the German.
+- [Milan](https://robertmusin.dev/en/milan/): English-speaking web designer in Milan, custom websites, online shops and software. For international companies in the city. We work in English, and your site can speak Italian too.
+- [Zurich](https://robertmusin.dev/en/zurich/): Web designer in Zurich, custom websites, online shops and software for small businesses. We speak English or Italian, and your customers read their own language. We meet in Zurich or on a video call.
 
 ## Contact
 

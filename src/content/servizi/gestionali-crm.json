@@ -7,8 +7,8 @@
   "obj": 6,
   "k": 0,
   "seo": {
-    "title": "Gestionali e CRM su misura a Milano e Zurigo | Robert Musin",
-    "description": "Clienti, ordini, iscrizioni e appuntamenti in un unico strumento web, costruito sul tuo modo di lavorare. Per aziende di Milano e Zurigo, al posto di Excel.",
+    "title": "Gestionale su misura al posto di Excel | Robert Musin",
+    "description": "Clienti, ordini e appuntamenti in un gestionale web fatto sul tuo modo di lavorare, al posto dei fogli Excel. Si apre dal browser, senza installare niente.",
     "og_title": "Gestionali|su misura",
     "og_sub": "Clienti, ordini e iscrizioni in un solo gestionale web, fatto su come lavori."
   },
@@ -103,6 +103,10 @@
     "asd-puma"
   ],
   "faq": [
+    {
+      "q": "Quanto costa un gestionale su misura?",
+      "a": "Dipende da dati, fasi e persone che lo usano. Si può partire dal pezzo che serve subito e aggiungere il resto dopo. Prima guardo come lavori oggi, a [Milano](milano/), a [Zurigo](zurigo/) o in videochiamata."
+    },
     {
       "q": "Meglio un gestionale su misura o un software già pronto?",
       "a": "Un software pronto è pensato per tutti, uno su misura per come lavori tu. Conviene quando quelli standard ti costringono a giri lunghi."

@@ -7,8 +7,8 @@
   "obj": 11,
   "k": 0,
   "seo": {
-    "title": "E-commerce su misura e Shopify, Milano e Zurigo | Robert Musin",
-    "description": "Negozi online su misura o su Shopify per vendere in Italia e in Svizzera: catalogo, pagamenti con carta e TWINT, prezzi in euro e franchi, ordini.",
+    "title": "E-commerce Shopify o su misura | Robert Musin",
+    "description": "Negozi online su Shopify o su misura per vendere in Italia e in Svizzera: catalogo, carte e TWINT, prezzi in euro e in franchi, ordini in un posto solo.",
     "og_title": "E-commerce|su misura",
     "og_sub": "Negozi online su misura o su Shopify, per vendere in Italia e in Svizzera."
   },
@@ -65,7 +65,7 @@
       },
       {
         "t": "TWINT",
-        "d": "Per i clienti svizzeri, con prezzi in franchi, tramite Stripe o Shopify."
+        "d": "Per i clienti svizzeri, con prezzi in franchi, tramite Stripe o Shopify. Ecco [come lavoro a Zurigo](zurigo/)."
       },
       {
         "t": "Accessibilità",
