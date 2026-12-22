@@ -1,6 +1,6 @@
 /* ---------------- loop ---------------- */
 let tPrev = performance.now(), rawDt = 0, frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0;
-const mods = [hero, works, svc, method, pages, contact, foot].filter(Boolean);
+const mods = [hero, works, svc, method, about, pages, contact, foot].filter(Boolean);
 function loop(now) {
   const raw = rawDt = (now - tPrev) / 1000, dt = Math.min(.05, Math.max(0, raw)); tPrev = now; T += dt; if (lenis) lenis.raf(now); mouse.sp *= Math.exp(-dt * 6);
   if (ready) {
@@ -25,7 +25,7 @@ const buildWood = () => $$('.wood:not(.foot-wm):not(.nf-word):not(#wm)').forEach
 function build() {
   if (hero) hero.build(); buildWood();
   $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free; }, get free() { return VW > 900 && !!el.closest('.others'); } }); });
-  if (works) works.build(); if (svc) svc.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
+  if (works) works.build(); if (svc) svc.build(); if (about) about.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
   $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
   for (const f of late) f(); late = null; ready = true;
 }
@@ -36,7 +36,7 @@ async function boot() {
   build(); RT.classList.add('ready'); goHash(); if (lids) lids.open();
   // the eye opens as soon as its shader is ready
   if (hero) { for (let i = 0; i < 60 && E && E.prog('eye') === WAIT; i++) await sleep(30); const seen = store.get('rm-intro'); await sleep(lids && lids.came ? 160 : seen ? 60 : 420); hero.start(); store.set('rm-intro', '1'); }
-  if (E) idle(() => { const more = new Set(); if (svc) $$('#svc-list li').forEach(l => more.add('i' + l.dataset.obj)); $$('[data-poster]').forEach(e => { const o = posterOf(e).obj; if (o !== undefined) more.add('d' + o); }); E.warm(more); });
+  if (E) idle(() => { const more = new Set(); if (svc) $$('#svc-list li').forEach(l => more.add('i' + l.dataset.obj)); if (about) $$('#say span').forEach(p => more.add('m' + p.dataset.o)); $$('[data-poster]').forEach(e => { const o = posterOf(e).obj; if (o !== undefined) more.add('d' + o); }); E.warm(more); });
 }
 // what the page scripts (demos, lab) may use
 window.RMK = { HQ, $, $$, mk, clamp, lerp, damp, ss, mulberry, sleep, RM, FINE, Wood, View, PixelText, woodH, woodText, halftone, bayPat, tornPath, eye2d, mouse, pageT, E, DPR, BAY, ASCII, store, views, T: () => T, start: f => { if (late) late.push(f); else f(); } };

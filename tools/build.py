@@ -177,7 +177,7 @@ def wood_ar(text, eye=False):
             return 1.14
         p = GLY[c][2]
         a, b = max(p[0::4]) - min(p[0::4]), max(p[1::4]) - min(p[1::4])
-        return (a + (b - a) * .42) / 686
+        return (a + (b - a) * .42) / 688
     hs = [1 / (.055 * (len(line) - 1) + sum(w(c) for c in line)) for line in text.upper().split('|')]
     return round(1 / sum(h * (1.075 if i else 1) for i, h in enumerate(hs)), 3)
 

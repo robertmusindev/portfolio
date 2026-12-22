@@ -33,7 +33,7 @@ $$('.strip').forEach(b => b.addEventListener('click', async () => { const f = b.
 const foot = (() => {
   const wm = $('.foot-wm'); if (!wm) return null; const box = $('.foot-eye', wm), eye = new Eye({ base: .6 }), at = { x: 0, y: 0, r: 40 }; let view = null, wood = null;
   function build() {
-    wood = new Wood(wm, { px: VW < 700 ? 2 : 3, dur: 1.4, eye: (x, y, r) => { at.x = x; at.y = y; at.r = r; } }); place(); view = new View(box, 'eye', { seed: .12 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; box.style.pointerEvents = 'auto';
+    wood = new Wood(wm, { px: P, dur: 1.4, eye: (x, y, r) => { at.x = x; at.y = y; at.r = r; } }); place(); view = new View(box, 'eye', { seed: .12 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; box.style.pointerEvents = 'auto';
     box.addEventListener('click', () => { eye.wake = 1; goTo(0, { duration: 1.8 }); });
   }
   function place() { const r = at.r + 2; Object.assign(box.style, { inset: 'auto', left: at.x - r + 'px', top: at.y - r + 'px', width: r * 2 + 'px', height: r * 2 + 'px' }); }

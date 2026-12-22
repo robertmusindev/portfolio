@@ -39,11 +39,7 @@ void mats(float m, vec3 q, out float al, out float me, out float gl, out float e
 `,
 3: `
 #define CAMZ 4.2
-void edg(vec2 p, vec2 a, vec2 b, inout float d, inout float s){ vec2 e = b - a, w = p - a; vec2 q = w - e * clamp(dot(w, e) / dot(e, e), 0., 1.); d = min(d, dot(q, q)); bvec3 c = bvec3(p.y >= a.y, p.y < b.y, e.x * w.y > e.y * w.x); if (all(c) || all(not(c))) s *= -1.; }
-float arrow(vec2 p){ float d = dot(p, p), s = 1.;
-  edg(p, vec2(0., 0.), vec2(0., -1.45), d, s); edg(p, vec2(0., -1.45), vec2(.34, -1.12), d, s); edg(p, vec2(.34, -1.12), vec2(.58, -1.62), d, s);
-  edg(p, vec2(.58, -1.62), vec2(.8, -1.52), d, s); edg(p, vec2(.8, -1.52), vec2(.56, -1.03), d, s); edg(p, vec2(.56, -1.03), vec2(1., -1.03), d, s); edg(p, vec2(1., -1.03), vec2(0., 0.), d, s);
-  return s * sqrt(d); }
+#define ARROW
 void setup(){ OR = rY(.55 * sin(GT * .7 + uSeed * 4.) + uM.x * .4) * rX(.25 * sin(GT * .5) + uM.y * .3) * rZ(.12 * sin(GT * .3)); }
 vec2 map(vec3 p){ vec3 q = OR * p; float d2 = arrow(q.xy * 1.08 + vec2(.5, -.8)) / 1.08; return vec2(ext(d2, q.z, .13, .05), 20.); }
 void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ float d2 = arrow(q.xy * 1.08 + vec2(.5, -.8)) / 1.08; al = d2 > -.075 ? .06 : .95; me = 0.; gl = .55; em = d2 > -.075 ? 0. : .14; }
@@ -176,11 +172,10 @@ void mats(float m, vec3 q, out float al, out float me, out float gl, out float e
 #define CAMZ 5.7
 float sdR(vec2 p){
   float stem = sdB2(p - vec2(-.4, 0.), vec2(.16, .8));
-  vec2 c = vec2(.02, .36);
-  float ring = max(abs(length(p - c) - .28) - .15, -(p.x - c.x));
-  float bars = min(sdB2(p - vec2(-.14, c.y + .28), vec2(.28, .15)), sdB2(p - vec2(-.14, c.y - .28), vec2(.28, .15)));
+  // the bowl is one bent stroke: two straight runs and half a turn
+  vec2 c = p - vec2(.02, .36); float bowl = (c.x > 0. ? abs(length(c) - .28) : length(vec2(max(-c.x - .42, 0.), abs(c.y) - .28))) - .15;
   float leg = sdSeg2(p, vec2(-.05, .02), vec2(.36, -.66)) - .16;
-  return min(min(stem, min(ring, bars)), leg);
+  return min(min(stem, bowl), leg);
 }
 float sdM(vec2 p){
   float l = sdB2(p - vec2(-.64, 0.), vec2(.17, .8)), r = sdB2(p - vec2(.64, 0.), vec2(.17, .8));
@@ -191,7 +186,9 @@ void setup(){ OR = rY(.55 * sin(uS * .4 + uSeed * 6.) + uM.x * .4) * rX(.18 * si
 vec2 map(vec3 p){
   vec3 q = OR * p;
   float d = min(sdR(q.xy + vec2(.92, 0.)), sdM(q.xy - vec2(.68, 0.)));
-  return vec2(ext(d, q.z, .22, .05), 80.);
+  // blown up like a balloon: round edges, a slightly flat front
+  float r = .155; vec2 w = vec2(max(d + r, 0.), max(abs(q.z) - .07, 0.) * .8);
+  return vec2((length(w) - r) * .92, 80.);
 }
 void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = .92; me = 1.; gl = .92; em = 0.; }
 `,
@@ -226,6 +223,37 @@ void mats(float m, vec3 q, out float al, out float me, out float gl, out float e
     if (q.y > .5 && abs(q.z) < .2) al = .55;
   }
 }
+`,
+14: `
+#define CAMZ 4.4
+// an envelope full of news: a cushion with the flap folded over the front, the lower folds are two shallow grooves
+void setup(){ OR = rX(-.1 + .12 * sin(GT * .5) + uM.y * .3) * rY(.42 * sin(uS * .4 + uSeed * 6.) + uM.x * .5) * rZ(.1 + .05 * sin(GT * .4)); }
+float flap(vec2 p){ return max(p.y - .64, dot(vec2(abs(p.x), -p.y - .14), vec2(.6, .8))); }
+vec2 map(vec3 p){
+  vec3 q = OR * p; vec2 k = clamp(q.xy / vec2(1.1, .72), -1., 1.); float puff = .2 * (1. - k.x * k.x) * (1. - k.y * k.y), sz = sign(q.z), az = abs(q.z) - puff;
+  float b = sdRB(vec3(q.xy, az), vec3(1.1, .72, .1), .09), g = abs(dot(vec2(abs(q.x), q.y - .02), vec2(.55, .835)));
+  b += .035 * (1. - sst(0., .045, g)) * step(q.y, -.05) * step(0., q.z);
+  float f = ext(flap(q.xy), q.z - puff - .1, .05, .04); vec2 r = f < b ? vec2(f, 141.) : vec2(b, 140.); r.x *= .78; return r;
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = 1.; me = 1.; gl = .9; em = 0.; }
+`,
+15: `
+#define CAMZ 4.6
+// the three signs that open and close a tag, bent out of the same tube
+void setup(){ OR = rY(.6 * sin(uS * .4 + uSeed * 6.) + uM.x * .5) * rX(.16 * sin(GT * .45) + uM.y * .3) * rZ(.06 * sin(GT * .3)); }
+vec2 map(vec3 p){
+  vec3 q = OR * p; vec3 a = vec3(abs(q.x), q.yz); float d = min(sdCap(a, vec3(.74, .54, 0.), vec3(1.3, .0, 0.), .17), sdCap(a, vec3(.74, -.54, 0.), vec3(1.3, 0., 0.), .17));
+  return vec2(min(d, sdCap(q, vec3(-.24, -.72, 0.), vec3(.24, .72, 0.), .17)), 150.);
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = 1.; me = 1.; gl = .9; em = 0.; }
+`,
+16: `
+#define CAMZ 4.2
+// the pointer, blown up like a balloon
+#define ARROW
+void setup(){ OR = rY(.5 * sin(uS * .4 + uSeed * 6.) + uM.x * .5) * rX(.2 * sin(GT * .5) + uM.y * .3) * rZ(.12 * sin(GT * .3)); }
+vec2 map(vec3 p){ vec3 q = OR * p; float d = arrow(q.xy * 1.02 + vec2(.42, -.78)) / 1.02, r = .3; vec2 w = vec2(max(d + r, 0.), q.z * .92); return vec2((length(w) - r) * .9, 160.); }
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = 1.; me = 1.; gl = .9; em = 0.; }
 `,
 12: `
 #define CAMZ 6.4
@@ -299,6 +327,13 @@ void mats(float m, vec3 q, out float al, out float me, out float gl, out float e
 }
 `,
 };
+const ARROW = `
+void edg(vec2 p, vec2 a, vec2 b, inout float d, inout float s){ vec2 e = b - a, w = p - a; vec2 q = w - e * clamp(dot(w, e) / dot(e, e), 0., 1.); d = min(d, dot(q, q)); bvec3 c = bvec3(p.y >= a.y, p.y < b.y, e.x * w.y > e.y * w.x); if (all(c) || all(not(c))) s *= -1.; }
+float arrow(vec2 p){ float d = dot(p, p), s = 1.;
+  edg(p, vec2(0., 0.), vec2(0., -1.45), d, s); edg(p, vec2(0., -1.45), vec2(.34, -1.12), d, s); edg(p, vec2(.34, -1.12), vec2(.58, -1.62), d, s);
+  edg(p, vec2(.58, -1.62), vec2(.8, -1.52), d, s); edg(p, vec2(.8, -1.52), vec2(.56, -1.03), d, s); edg(p, vec2(.56, -1.03), vec2(1., -1.03), d, s); edg(p, vec2(1., -1.03), vec2(0., 0.), d, s);
+  return s * sqrt(d); }
+`;
 const OBJ_HEAD = `
 mat3 OR;
 float GT;

@@ -119,6 +119,20 @@ bool march(vec3 ro, vec3 rd, out float t, out vec2 h){ t = 0.; h = vec2(1.); for
 void turn(){ setup(); OR = OR * rX(uRot.y) * rY(uRot.x); }
 `;
 
+/* an object can melt into a drop and come back as something else; the drop keeps its size whatever the camera of the object */
+const MELT = `
+float smin(float a, float b, float k){ float h = clamp(.5 + .5 * (b - a) / k, 0., 1.); return mix(b, a, h) - k * h * (1. - h); }
+float blob(vec3 p){
+  float z = CAMZ / 4.7; p /= z;
+  float t = uT * .9, d = length(p * vec3(1., 1. - .06 * sin(t), 1.)) - .84 - .05 * sin(t * 1.3);
+  d += .11 * sin(3.1 * p.x + t * 1.4) * sin(2.7 * p.y - t) * sin(3.3 * p.z + t * .8);
+  for (int i = 0; i < 5; i++) { float f = float(i); vec3 c = vec3(sin(t * (.6 + f * .13) + f * 2.4), cos(t * (.5 + f * .11) + f * 1.7), sin(t * .7 + f * 4.1) * .6) * (1.02 + .24 * sin(t * .8 + f)); d = smin(d, length(p - c) - (.13 + .05 * sin(f * 3.)), .32); }
+  return d * .8 * z;
+}
+float meltAt(vec3 p){ return sst(0., 1., uMelt * 1.7 - .7 * (1. - (p.y * .42 + .5)) + .54 * sin(p.x * 4. + 1.) * sin(p.z * 3. + uT) * uMelt * (1. - uMelt)); }
+vec2 scene(vec3 p){ if (uMelt < .001) return map(p); if (uMelt > .999) return vec2(blob(p), 1.); vec2 h = map(p); return vec2(mix(h.x, blob(p), meltAt(p)) * .82, h.y); }
+`;
+
 /* chrome and plastic, on black */
 const DARK_FS = `
 vec2 scene(vec3 p){ return map(p); }
@@ -135,17 +149,26 @@ void main(){
   gl_FragColor = tone(v * uX);
 }`;
 
-/* black ink on white paper: the object can melt into a drop and come back as something else */
-const INK_FS = `
-float smin(float a, float b, float k){ float h = clamp(.5 + .5 * (b - a) / k, 0., 1.); return mix(b, a, h) - k * h * (1. - h); }
-float blob(vec3 p){
-  float t = uT * .9, d = length(p * vec3(1., 1. - .06 * sin(t), 1.)) - .84 - .05 * sin(t * 1.3);
-  d += .11 * sin(3.1 * p.x + t * 1.4) * sin(2.7 * p.y - t) * sin(3.3 * p.z + t * .8);
-  for (int i = 0; i < 5; i++) { float f = float(i); vec3 c = vec3(sin(t * (.6 + f * .13) + f * 2.4), cos(t * (.5 + f * .11) + f * 1.7), sin(t * .7 + f * 4.1) * .6) * (1.02 + .24 * sin(t * .8 + f)); d = smin(d, length(p - c) - (.13 + .05 * sin(f * 3.)), .32); }
-  return d * .8;
+/* liquid metal, on black: bright sky, black horizon, grey floor, like chrome lettering */
+const METAL_FS = MELT + `
+float env(vec3 r){
+  float y = r.y + .05 * sin(r.x * 3. + uT * .3), up = mix(1.02, .2, sst(.02, .85, y)), dn = mix(.02, .5, sst(.0, .95, -y));
+  float v = mix(dn, up, sst(-.015, .03, y));
+  return v + .9 * sst(.86, .95, dot(r, normalize(vec3(-.55, .62, .56)))) + .55 * sst(.93, .97, dot(r, normalize(vec3(.8, .3, .52))));
 }
-float meltAt(vec3 p){ return sst(0., 1., uMelt * 1.7 - .7 * (1. - (p.y * .42 + .5)) + .54 * sin(p.x * 4. + 1.) * sin(p.z * 3. + uT) * uMelt * (1. - uMelt)); }
-vec2 scene(vec3 p){ if (uMelt < .001) return map(p); if (uMelt > .999) return vec2(blob(p), 1.); vec2 h = map(p); return vec2(mix(h.x, blob(p), meltAt(p)) * .82, h.y); }
+void main(){
+  vec2 fc = begin(); FC = fc; GT = uT; float mn = min(uR.x, uR.y), tq = floor(uT * 16.), band = floor(fc.y / 2.);
+  fc.x += step(1. - .45 * uG, h21(vec2(band, tq))) * (h21(vec2(band, tq + 3.)) - .5) * uR.x * .3 * uG;
+  vec2 p = (fc - .5 * uR) / mn / uZoom; turn(); vec3 ro = vec3(0., 0., CAMZ), rd = normalize(vec3(p, -1.6)); float t; vec2 h;
+  if (!march(ro, rd, t, h)) { gl_FragColor = vec4(0.); return; }
+  vec3 pos = ro + rd * t, n = calcN(pos), q = OR * pos; float al, me, gl, em; mats(h.y, q, al, me, gl, em);
+  float m = uMelt < .001 ? 0. : meltAt(pos), ao = calcAO(pos, n); al = mix(al, 1., m); vec3 rf = reflect(rd, n); float fre = pow(1. - clamp(dot(n, -rd), 0., 1.), 4.);
+  float v = env(rf) * mix(ao, 1., .35) * (.12 + .88 * al) + .35 * fre * ao + .1 * al * max(dot(n, normalize(vec3(-.55, .65, .55))), 0.);
+  gl_FragColor = tone(v * uX);
+}`;
+
+/* black ink on white paper: the object can melt into a drop and come back as something else */
+const INK_FS = MELT + `
 // a dark studio with two softboxes: ink stays black, the lights draw its shape
 float env(vec3 r){ return sst(.5, .6, dot(r, normalize(vec3(-.62, .62, .48)))) * (.85 + .3 * sst(-.2, .3, sin(r.x * 9.))) + .8 * sst(.9, .93, dot(r, normalize(vec3(.92, .1, .36)))) + .16 * sst(.55, 1., -r.y) + .04; }
 void main(){
@@ -164,4 +187,4 @@ void main(){
   float v = env(rf) * mix(ao, 1., m * .6) * (.62 + .38 * fre) + .05 * dif + (1. - m) * (sst(.3, .75, em) + uX * al * (.1 + .9 * dif) * .3 * ao);
   gl_FragColor = tone(v);
 }`;
-const FS = key => key === 'eye' ? EYE_FS : COMMON + OBJ_HEAD + OBJS[key.slice(1)] + OBJ_LIB + (key[0] === 'i' ? INK_FS : DARK_FS);
+const FS = key => key === 'eye' ? EYE_FS : COMMON + OBJ_HEAD + OBJS[key.slice(1)].replace('#define ARROW', ARROW) + OBJ_LIB + (key[0] === 'i' ? INK_FS : key[0] === 'm' ? METAL_FS : DARK_FS);

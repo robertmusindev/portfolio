@@ -11,7 +11,7 @@
 .paper{color-scheme:light;--bg:var(--pap);--fg:#0a0a0a;--mut:#454545;--dim:#6a6a6a;--line:#9a9a96;--soft:#e4e4e0;background:var(--bg);color:var(--fg)}
 .ink{color-scheme:dark;--bg:#000;--fg:#fdfdfd;--mut:#b9b9b9;--dim:#8a8a8a;--line:#5f5f5f;--soft:#1c1c1c;background:var(--bg);color:var(--fg)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:calc(var(--nav) + 16px);scroll-padding-bottom:96px;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;background:#000}
+html{scroll-padding-top:calc(var(--nav) + 16px);scroll-padding-bottom:96px;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;overflow-x:clip;background:#000}
 body{margin:0;background:#000;color:var(--w);font:400 17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;font-stretch:100%;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}p,h1,h2,h3,dl,dd,figure,fieldset{margin:0}canvas{display:block}img{max-width:100%}
 ul,ol{margin:0;padding:0;list-style:none}
@@ -133,6 +133,8 @@ html.js .logo-t{display:none}
 .stage canvas{position:absolute;left:0;top:0}
 .eye-hit{position:absolute;z-index:4;border:0;padding:0;border-radius:50%;background:none}
 .hero{position:absolute;left:var(--g);right:var(--g);bottom:clamp(22px,4.6vh,48px);z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px var(--g)}
+/* the first screen is hidden during the dive, but the page keeps its main heading for screen readers */
+.hero-h{visibility:visible;pointer-events:none}
 .role{font-size:clamp(24px,2.25vw,40px)}
 .hero .lead{max-width:41ch;margin-top:14px;color:#d6d6d6}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -265,15 +267,18 @@ html.js .logo-t{display:none}
 .edge canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 
 /* chi sono */
-.about{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--g);align-items:center;padding:var(--sec) var(--g) 0}
-.about-art{position:relative;aspect-ratio:1;width:112%;margin-left:-8%}
+.about{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);gap:var(--g);align-items:center;padding:var(--sec) var(--g) 0}
+.about-art{position:relative;aspect-ratio:1;width:108%;margin-left:-8%}
 .about-art canvas{position:absolute;left:0;top:0}
 .about h2{font-size:15px;font-weight:700;font-stretch:110%;color:var(--mut)}
-.about-say{margin-top:20px;font-size:clamp(27px,3.1vw,50px);font-weight:750;font-stretch:112%;line-height:1.12;text-wrap:balance}
+.about-say{margin-top:20px;font-size:clamp(28px,3.75vw,72px);font-weight:780;font-stretch:112%;line-height:1.1;letter-spacing:-.012em}
+.about-say span{display:block;width:fit-content;transition:color .22s steps(3)}
+.about-say.seq span{color:#666}
+.about-say.seq span.on{color:#fdfdfd}
 .about-p{max-width:52ch;margin-top:24px;color:var(--mut);font-size:18px}
 .about-p+.about-p{margin-top:14px}
 .about .tlink{margin-top:18px}
-@media (max-width:900px){.about{grid-template-columns:1fr;gap:10px}.about-art{width:min(86vw,440px);margin:0 auto}}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:10px}.about-art{width:min(92vw,460px);margin:0 auto}.about-say{font-size:clamp(27px,8.1vw,46px)}}
 
 /* cerco complici: il volantino con le striscioline da strappare */
 .flyer-w{position:relative;padding:var(--sec) var(--g) 0;display:flex;justify-content:center}

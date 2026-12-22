@@ -47,7 +47,12 @@
   },
   "about": {
     "title": "Chi sono",
-    "say": "Disegno le pagine, scrivo il codice e rispondo alle email. Sono sempre io.",
+    "say": [
+   "Disegno le pagine,",
+   "scrivo il codice",
+   "e rispondo alle email.",
+   "Sono sempre io."
+  ],
     "paragraphs": [
       "Lavoro con aziende di [Milano](milano/) e [Zurigo](zurigo/), di persona o in videochiamata, in italiano e in inglese.",
       "Per le parti ripetitive uso anche l'intelligenza artificiale. Le scelte e il controllo finale restano miei."

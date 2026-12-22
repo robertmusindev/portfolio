@@ -1,5 +1,5 @@
 /* ---------------- wood type: capitals that can take any width ---------------- */
-const CAP = 686, WG = {};
+const CAP = 688, WG = {};
 for (const c in GLY) {
   const [f, e, p] = GLY[c]; let x0a = 1e9, x1a = -1e9, x0b = 1e9, x1b = -1e9;
   for (let i = 0; i < p.length; i += 4) { x0a = Math.min(x0a, p[i]); x1a = Math.max(x1a, p[i]); x0b = Math.min(x0b, p[i + 1]); x1b = Math.max(x1b, p[i + 1]); }
@@ -37,12 +37,15 @@ function woodLine(items, W, h, gap, bias) {
 // the height at which a line fills the width with letters of medium width
 const woodH = (items, W, gapK, t = .42) => { let s = gapK * (items.length - 1); for (const c of items) s += woodW(c, 1, t); return W / s; };
 
+// ink or paper, nothing in between: the edge of a letter follows the same pixels as the rest of the print
+function hard(x, w, h) { const im = x.getImageData(0, 0, w, h), d = new Uint32Array(im.data.buffer), n = d.length; let c = 0; for (let i = 0; i < n; i++) if (d[i] >>> 24 > 250) { c = d[i]; break; } if (!c) return; for (let i = 0; i < n; i++) { const v = d[i]; if (v && v !== c) d[i] = v >>> 24 > 127 ? c : 0; } x.putImageData(im, 0, 0); }
+
 const woods = [];
 const wio = new IntersectionObserver(es => { for (const e of es) { const w = e.target.__wood; w.vis = e.isIntersecting; if (w.vis && !w.o.manual) w.on = true; } }, { rootMargin: '0px 0px -8% 0px' });
 class Wood {
   constructor(el, o = {}) {
-    this.el = el; this.o = Object.assign({ px: VW < 700 ? 2 : 3, gap: .055, lead: .075, amp: .62 }, o);
-    this.c = mk('canvas', 'pix'); this.c.setAttribute('aria-hidden', 'true'); el.appendChild(this.c); this.x = this.c.getContext('2d');
+    this.el = el; this.o = Object.assign({ px: P, gap: .055, lead: .075, amp: .62 }, o);
+    this.c = mk('canvas', 'pix'); this.c.setAttribute('aria-hidden', 'true'); el.appendChild(this.c); this.x = this.c.getContext('2d', { willReadFrequently: true });
     this.vis = false; this.on = !!(o.instant || RM); this.g = this.on ? 1 : 0; this.wave = Math.random() * 6; this.amp = 0; this.sig = ''; el.__wood = this; woods.push(this); wio.observe(el); this.layout(); el.classList.add('ok');
   }
   lines() { const s = ((VW < 700 || (this.o.tall && VW < 1100 && VH > VW * 1.1)) && this.el.dataset.narrow) || this.el.dataset.wood; return s.split('|').map(l => { const a = []; for (let i = 0; i < l.length; i++) { if (l[i] === '@' && this.o.eye) a.push('@o'); else a.push(l[i]); } return a; }); }
@@ -92,7 +95,7 @@ class Wood {
     if (sig === this.sig) return; this.sig = sig;
     x.clearRect(0, 0, this.c.width, this.c.height); x.fillStyle = this.col; x.beginPath();
     for (const [it, a, b, l] of boxes) if (it.c !== ' ' && it.c !== '@o') woodPath(x, it.c, a, q(l.y + l.h), b - a, l.h / px, it.t);
-    x.fill();
+    x.fill(); hard(x, this.c.width, this.c.height);
   }
 }
 
@@ -108,7 +111,7 @@ class PixelText {
     this.layout(); el.classList.add('ok');
     (el.closest('a,button') || el).addEventListener('pointerenter', () => this.burst(o.hoverG || .5));
   }
-  font(m, fs) { m.font = `expanded ${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; if ('fontStretch' in m) m.fontStretch = 'expanded'; }  // the keyword in the shorthand is for browsers without fontStretch
+  font(m, fs) { const f = `${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; m.font = f; m.font = 'expanded ' + f; if ('fontStretch' in m) m.fontStretch = 'expanded'; }  // twice: a browser that does not know the keyword keeps the first one
   layout() {
     const cs = getComputedStyle(this.el), fz = parseFloat(cs.fontSize), s = this.o.scale || (fz > 60 ? Math.max(3, P) : fz < 27 ? Math.max(1, P - 1) : P);
     this.text = (VW < 700 && this.el.dataset.narrow) || this.text0; let fs = Math.max(6, Math.round(parseFloat(cs.fontSize) / s)); const m = this.x; this.font(m, fs);

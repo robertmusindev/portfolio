@@ -10,7 +10,7 @@ const hero = (() => {
   const eye = new Eye({ base: .6, shut: !RM }), at = { x: 0, y: 0, r: 90 }; let wood = null, view = null, pV = -1, snap = true, on = false, dead = false, cta = 0;
   const api = { eye, sec, get p() { return pV; }, set p(v) { pV = v; }, get t() { return pT; }, start, layout, update, build }; let pT = 0;
   function build() {
-    wood = new Wood(wm, { px: VW < 700 ? 2 : 3, tall: true, manual: true, always: true, amp: .6, eye: (x, y, r) => { at.x = wm.offsetLeft + x; at.y = wm.offsetTop + y; at.r = r; }, maxH: () => pin.clientHeight - wm.offsetTop - txt.offsetHeight - (pin.clientHeight - txt.offsetTop - txt.offsetHeight) - Math.max(16, pin.clientHeight * .026) });
+    wood = new Wood(wm, { px: P, tall: true, manual: true, always: true, amp: .6, eye: (x, y, r) => { at.x = wm.offsetLeft + x; at.y = wm.offsetTop + y; at.r = r; }, maxH: () => pin.clientHeight - wm.offsetTop - txt.offsetHeight - (pin.clientHeight - txt.offsetTop - txt.offsetHeight) - Math.max(16, pin.clientHeight * .026) });
     view = new View(stage, 'eye', { seed: .37 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; placeHit();
     hit.addEventListener('click', () => { eye.poke(); if (navigator.vibrate) navigator.vibrate(12); });
     for (const b of $$('.btn', txt)) { b.addEventListener('pointerenter', () => { cta = 1; }); b.addEventListener('pointerleave', () => { cta = 0; }); }
@@ -66,11 +66,11 @@ const works = (() => {
   function layout() {
     const want = VW > 900 && !RM && !!E; if (want && !wall) { wall = new Wall(cv, N); if (!wall.gl) wall = null; }
     desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); if (S.was !== desk) { S.was = desk; texts.forEach(t => { if (worksSec.contains(t.el)) t.layout(); }); } U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
-    if (desk) { d = Math.min(1.5, DPR()); wall.size(VW, pin.clientHeight, d); if (awake) compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b, { wait: later }); else { b.__card.W = 0; later(() => cio.observe(b)); } }); }
+    if (desk) { d = Math.min(1.5, DPR(), Math.sqrt(3.4e6 / (VW * pin.clientHeight))); wall.size(VW, pin.clientHeight, d); if (awake) compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b, { wait: later }); else { b.__card.W = 0; later(() => cio.observe(b)); } }); }
   }
   // sheets are drawn one at a time, when the page has nothing better to do
   async function compose(v) { const H = pin.clientHeight; for (let i = 0; i < N; i++) { const im = await posterImgs(arts[i], true); if (v !== ver || !wall) return; if (i > 1) await new Promise(r => idle(r)); if (v !== ver) return; const c = mk('canvas'); c.width = Math.round(VW * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, VW, H, P_[i], im); wall.setTex(i, c); last = -9; } }
-  function enter(now) { S.shown = true; wakeUp(); held = 0; worksSec.classList.remove('pre'); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { const a = arts[cur]; a.classList.remove('on'); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); a.classList.add('on'); const t = $('.px', a); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
+  function enter(now) { S.shown = true; wakeUp(); held = 0; worksSec.classList.remove('pre'); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { arts.forEach(w => w.classList.remove('on')); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); if (!desk) return; arts.forEach((w, k) => w.classList.toggle('on', k === cur)); const t = arts[cur] && $('.px', arts[cur]); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
   function leave() { S.shown = false; worksSec.classList.add('pre'); }
   // the pupil opens: a dithered hole that grows from the centre
   function drawAper(t) { const x = aper.getContext('2d'), w = aper.width, h = aper.height, R = Math.hypot(w, h) * .56 * t; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; for (const [k, lv] of [[14, 3], [9, 7], [5, 11], [0, 16]]) { x.fillStyle = bayPat(x, '#000', lv, 1); x.beginPath(); x.arc(w / 2, h / 2, Math.max(0, R + k), 0, 7); x.fill(); } }
@@ -89,6 +89,8 @@ const works = (() => {
   return S;
 })();
 
+// melts the current object, changes it while it is a drop, lets the next one form
+function morph(v, key, k, dt) { if (v.prog !== key) { v.u.melt = Math.min(1, v.u.melt + dt / .42); if (v.u.melt >= 1 && (!E || E.prog(key) !== WAIT)) { v.prog = key; v.k = k; } } else if (v.u.melt > 0) v.u.melt = Math.max(0, v.u.melt - dt / .8); }
 /* ---------------- services: one drop of ink for six objects ---------------- */
 const svc = (() => {
   const list = $('#svc-list'); if (!list) return null; const items = $$('li', list), box = $('#svc-stage'); let view = null, act = -1, over = -1, overY = 0, small = [];
@@ -96,11 +98,9 @@ const svc = (() => {
     view = new View(box, 'i' + items[0].dataset.obj, { seed: .5, zoom: .74, shad: .5, melt: 1 }); view.u.X = .9;
     items.forEach((li, i) => { li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = i; overY = scrollY; } }); li.addEventListener('focusin', () => { over = i; overY = scrollY; }); const v = new View($('.svc-obj', li), 'i' + li.dataset.obj, { seed: i * .13 + .2, k: +(li.dataset.k || 0), zoom: .86, shad: .38, melt: RM ? 0 : 1, px: () => 1 }); v.small = true; small.push(v); });
   }
-  // melts the current object, changes it while it is a drop, lets the next one form
-  function morph(v, obj, k, dt) { const key = 'i' + obj; if (v.prog !== key) { v.u.melt = Math.min(1, v.u.melt + dt / .42); if (v.u.melt >= 1 && (!E || E.prog(key) !== WAIT)) { v.prog = key; v.k = k; } } else if (v.u.melt > 0) v.u.melt = Math.max(0, v.u.melt - dt / .8); }
   function update(dt) {
     if (!view) return; const r = list.getBoundingClientRect(); if (r.bottom < -VH * .3 || r.top > VH * 1.4) return;
-    if (VW > 900) { if (over >= 0 && Math.abs(scrollY - overY) > 120) over = -1; let b = over; if (b < 0) { let bd = 1e9; items.forEach((li, i) => { const q = li.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - VH * .5); if (dd < bd) { bd = dd; b = i; } }); } if (b !== act) { act = b; items.forEach((li, i) => li.classList.toggle('on', i === b)); } if (RM) { view.prog = 'i' + items[act].dataset.obj; view.u.melt = 0; view.dirty = true; } else morph(view, items[act].dataset.obj, +(items[act].dataset.k || 0), dt); }
+    if (VW > 900) { if (over >= 0 && Math.abs(scrollY - overY) > 120) over = -1; let b = over; if (b < 0) { let bd = 1e9; items.forEach((li, i) => { const q = li.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - VH * .5); if (dd < bd) { bd = dd; b = i; } }); } if (b !== act) { act = b; items.forEach((li, i) => li.classList.toggle('on', i === b)); } if (RM) { view.prog = 'i' + items[act].dataset.obj; view.u.melt = 0; view.dirty = true; } else morph(view, 'i' + items[act].dataset.obj, +(items[act].dataset.k || 0), dt); }
     else for (const v of small) if (v.vis) { const q = v.box.getBoundingClientRect(); if (q.top < VH * .82) v.u.melt = Math.max(0, v.u.melt - dt / 1.1); }
   }
   return { build, update };
@@ -116,6 +116,25 @@ const method = (() => {
     const box = wide ? { x: W * .66, y: H * .53, w } : { x: W / 2, y: (up.offsetTop + up.offsetHeight + steps.offsetTop) / 2 + 6, w }; const sig = [s.toFixed(3), load.mx.toFixed(2), load.my.toFixed(2), W, H].join(); if (sig === last) return; last = sig; pl.draw(W, H, Math.min(2, DPR()), Math.min(5, s), box, load.mx, load.my);
   }
   return { update, relay() { last = ''; } };
+})();
+/* ---------------- about: what I do, one thing at a time, in the same liquid metal ---------------- */
+const about = (() => {
+  const box = $('#about-art'); if (!box) return null; const say = $('#say'), ps = $$('span', say), objs = ps.map(p => +p.dataset.o), END = objs.length - 1; let view = null, step = -1, t = 0, over = -1, off = 0, now = -1;
+  function build() {
+    view = new View(box, 'm' + (RM ? objs[END] : objs[0]), { seed: .31, melt: RM ? 0 : 1, x: 1.08, grab: true }); view.big = true; if (RM || !E) { step = END + 1; return; } say.classList.add('seq');
+    ps.forEach((p, i) => { p.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') over = i; }); p.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { over = -1; off = T; } }); p.addEventListener('click', () => { over = i; off = T; step = END + 1; }); });
+  }
+  function update(dt) {
+    if (!view || RM || !E) return; const r = box.getBoundingClientRect(); if (r.bottom < -60 || r.top > VH) return;
+    if (step < 0 && r.top + r.height * .4 < VH * .82) { step = 0; t = 0; }
+    if (step >= 0 && step < END && view.u.melt <= 0 && (t += dt) > .85) { step++; t = 0; }
+    if (step === END && view.u.melt <= 0) step++;
+    if (over >= 0 && !FINE && T - off > 3.4) over = -1;
+    const w = step < 0 ? 0 : over >= 0 ? over : step <= END ? step : END, busy = step <= END || over >= 0;
+    if (w !== now || say.busy !== busy) { now = w; say.busy = busy; say.classList.toggle('seq', busy); ps.forEach((p, i) => p.classList.toggle('on', i === w)); }
+    if (step >= 0) morph(view, 'm' + objs[w], 0, dt);
+  }
+  return { build, update };
 })();
 function edges() {  // the torn edge of a white page over the black one
   $$('.edge').forEach((el, n) => { const c = $('canvas', el), W = el.clientWidth, H = el.clientHeight, d = DPR(), x = c.getContext('2d'); if (!W) return; c.width = W * d; c.height = H * d; x.scale(d, d); const col = el.dataset.c || PAPER, rnd = mulberry(7 + n); let v = 0, y0 = H * .42; const pts = []; for (let a = -10; a <= W + 10; a += 5) { v = v * .9 + (rnd() - .5) * 11; pts.push([a, y0 + v * 1.6 + Math.sin(a / 140 + n) * 13 + (rnd() - .5) * 4]); } const shape = o => { x.beginPath(); x.moveTo(-10, -2); for (const [a, b] of pts) x.lineTo(a, b + o + (o ? (rnd() - .5) * 5 : 0)); x.lineTo(W + 10, -2); x.closePath(); x.fill(); }; x.fillStyle = '#fdfdfd'; shape(9); x.fillStyle = col; shape(0); });
