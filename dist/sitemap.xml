@@ -50,6 +50,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/servizi/automazioni/"/>
   </url>
   <url>
+    <loc>https://robertmusin.dev/per/associazioni-sportive/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/per/associazioni-sportive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/for/sports-clubs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/per/associazioni-sportive/"/>
+  </url>
+  <url>
+    <loc>https://robertmusin.dev/per/imprese-edili/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/per/imprese-edili/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/for/builders/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/per/imprese-edili/"/>
+  </url>
+  <url>
+    <loc>https://robertmusin.dev/per/artisti/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/per/artisti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/for/artists/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/per/artisti/"/>
+  </url>
+  <url>
     <loc>https://robertmusin.dev/milano/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/milano/"/>
@@ -76,6 +97,13 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/laboratorio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/lab/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/laboratorio/"/>
+  </url>
+  <url>
+    <loc>https://robertmusin.dev/privacy/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/privacy/"/>
   </url>
   <url>
     <loc>https://robertmusin.dev/lavori/asd-puma/</loc>
@@ -172,6 +200,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/servizi/automazioni/"/>
   </url>
   <url>
+    <loc>https://robertmusin.dev/en/for/sports-clubs/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/per/associazioni-sportive/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/for/sports-clubs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/per/associazioni-sportive/"/>
+  </url>
+  <url>
+    <loc>https://robertmusin.dev/en/for/builders/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/per/imprese-edili/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/for/builders/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/per/imprese-edili/"/>
+  </url>
+  <url>
+    <loc>https://robertmusin.dev/en/for/artists/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/per/artisti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/for/artists/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/per/artisti/"/>
+  </url>
+  <url>
     <loc>https://robertmusin.dev/en/milan/</loc>
     <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/milano/"/>
@@ -198,6 +247,13 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/laboratorio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/lab/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/laboratorio/"/>
+  </url>
+  <url>
+    <loc>https://robertmusin.dev/en/privacy/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="it" href="https://robertmusin.dev/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://robertmusin.dev/privacy/"/>
   </url>
   <url>
     <loc>https://robertmusin.dev/en/work/asd-puma/</loc>

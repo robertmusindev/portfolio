@@ -17,12 +17,20 @@
         {% for w in work_pages %}<li><a href="{{ u_work(w) }}">{{ w.name }}</a></li>{% endfor %}
       </ul>
     </nav>
-    <nav class="foot-col" aria-label="{{ ui.where }}">
-      <h2>{{ ui.where }}</h2>
-      <ul>
-        {% for c in cities %}<li><a href="{{ u_city(c) }}">{{ c.city }}</a></li>{% endfor %}
-      </ul>
-    </nav>
+    <div class="foot-col">
+      <nav aria-label="{{ ui.sectors }}">
+        <h2>{{ ui.sectors }}</h2>
+        <ul>
+          {% for x in sectors %}<li><a href="{{ u_sec(x) }}">{{ x.name }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+      <nav aria-label="{{ ui.where }}">
+        <h2>{{ ui.where }}</h2>
+        <ul>
+          {% for c in cities %}<li><a href="{{ u_city(c) }}">{{ c.city }}</a></li>{% endfor %}
+        </ul>
+      </nav>
+    </div>
     <div class="foot-col">
       <h2>{{ ui.contacts }}</h2>
       <ul>
@@ -35,6 +43,7 @@
   <div class="foot-wm wood" data-wood="R@BERT MUSIN" data-narrow="R@BERT|MUSIN" aria-hidden="true"><span class="t">Robert Musin</span><div class="foot-eye"><canvas class="pix"></canvas></div></div>
   <div class="foot-bottom">
     <span>© {{ site.year }} {{ site.name }}{% if site.piva %}, {{ ui.vat }} {{ site.piva }}{% endif %}</span>
+    <a href="{{ u_page('privacy') }}" class="to-top"{% if page.kind == 'privacy' %} aria-current="page"{% endif %}>{{ ui.privacy }}</a>
     <a href="#main" class="to-top">{{ ui.to_top }}</a>
   </div>
 </footer>

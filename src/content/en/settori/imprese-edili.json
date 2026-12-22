@@ -1,0 +1,68 @@
+{
+  "slug": "builders",
+  "name": "Builders",
+  "word": "Building",
+  "short": "Photos of your work, quotes and local SEO.",
+  "seo": {
+    "title": "Websites for builders and tradespeople | Robert Musin",
+    "description": "Websites for builders and tradespeople: your work sorted by type, a quote always one tap away, on WhatsApp too, and local SEO to be found nearby.",
+    "og_title": "Websites for|builders",
+    "og_sub": "Photos of your work, quotes and local SEO."
+  },
+  "hero": {
+    "wood": "Websites|for|builders",
+    "sub": "and for tradespeople who work locally",
+    "lead": "People who renovate look at photos, start to trust you and ask for a price. That is what the website is for."
+  },
+  "demo": {
+    "title": "A quote request|that explains itself",
+    "intro": "Three answers, and the request reaches you complete.",
+    "work": "What kind of work?",
+    "works": [
+      { "n": "Bathroom", "p": "a new bathroom" },
+      { "n": "Floors", "p": "new floors" },
+      { "n": "Roof", "p": "roof repairs" },
+      { "n": "Whole house", "p": "renovating a house" }
+    ],
+    "size": "How big is it?",
+    "unit": "m²",
+    "when": "When?",
+    "whens": [
+      { "n": "As soon as possible", "p": "I'd like to start as soon as possible." },
+      { "n": "This year", "p": "I'd like to finish within the year." },
+      { "n": "Just looking", "p": "For now I'm just looking." }
+    ],
+    "msg": "Hello, I'd like a quote for {work}: about {m} square metres. {when}",
+    "gets": "What you read",
+    "tile": "Each tile is one square metre.",
+    "copy": "Copy the message",
+    "copied": "Message copied"
+  },
+  "needs": {
+    "title": "What a builder needs",
+    "items": [
+      { "t": "Work sorted by type", "d": "Whoever wants a new bathroom sees the bathrooms first." },
+      { "t": "The quote always there", "d": "One button on every page, on WhatsApp too." },
+      { "t": "One page per service", "d": "Roofs, floors, renovations: each one gets found on its own." },
+      { "t": "SEO for your area", "d": "Titles and text for the towns you really work in. How [SEO](services/seo/) works." },
+      { "t": "Photos from the site", "d": "Upload them from your phone and they land in the right gallery." },
+      { "t": "Guarantees in plain sight", "d": "Who follows the job, what is put in writing, how to begin." }
+    ]
+  },
+  "cases_title": "Actually done",
+  "cases": [
+    { "text": "A builder in Valsassina, near Lecco: services, photos of the sites, quotes on WhatsApp too and local SEO." },
+    { "text": "The gallery with filters: renovations, floors, new buildings and finishes." }
+  ],
+  "faq": [
+    { "q": "Do I need a website if I work by word of mouth?", "a": "Yes: people who are given your name often look it up on Google before they call. If they find photos of your work, they arrive already informed." },
+    { "q": "How long before I show up on Google?", "a": "Usually a few months, and nobody can guarantee a position. We start with the services and towns that have less competition." },
+    { "q": "Who takes the photos?", "a": "Phone photos are fine if there is light: I'll explain how. For your best work it's worth calling a photographer." },
+    { "q": "Can I add new work on my own?", "a": "Yes. Upload the photos from a panel, pick the type of work and the gallery updates." }
+  ],
+  "cta": {
+    "title": "What do|you build?",
+    "text": "Tell me what you do and in which towns. Two lines are enough."
+  },
+  "need": "a website for my company"
+}

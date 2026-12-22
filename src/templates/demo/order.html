@@ -1,0 +1,11 @@
+{% set d = x.demo %}
+<div class="or" id="d-order" data-t="{{ d | tojson | forceescape }}">
+  <section class="or-a" aria-labelledby="or-a"><h3 id="or-a">{{ d.panel }}</h3>
+    <ol class="or-l">{% for a in d.art %}<li class="or-i paper" data-a="{{ loop.index0 }}"><canvas aria-hidden="true"></canvas><span>{{ a }}</span><span class="kan-b or-n"><button type="button" data-go="-1" aria-label="{{ d.up }}: {{ a }}"{% if loop.first %} disabled{% endif %}></button><button type="button" data-go="1" aria-label="{{ d.down }}: {{ a }}"{% if loop.last %} disabled{% endif %}></button></span></li>{% endfor %}</ol>
+  </section>
+  <section class="or-b" aria-labelledby="or-b"><h3 id="or-b">{{ d.site }}</h3>
+    <div class="or-p">{% for a in d.art %}<figure data-a="{{ loop.index0 }}"><canvas role="img" aria-label="{{ a }}"></canvas></figure>{% endfor %}</div>
+  </section>
+</div>
+<p class="d-note">{{ d.note }}</p>
+<p class="sr" role="status" id="d-order-s"></p>

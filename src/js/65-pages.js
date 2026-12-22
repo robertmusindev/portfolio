@@ -2,16 +2,17 @@
 // a print cut out by hand under a real picture: white torn border and dithered shadow
 const pio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { pio.unobserve(e.target); e.target.classList.add('in'); } }, { rootMargin: '0px 0px -14% 0px' });
 const prints = $$('.print').map(el => {
-  const c = $('canvas', el), im = $('img', el), o = { el, w: 0 }; el.style.setProperty('--a', (el.dataset.ang || 0) + 'deg'); if (RM) el.classList.add('in'); else pio.observe(el);
+  const c = $('canvas', el), im = $('img', el) || $('.who-a', el), o = { el, w: 0 }; el.style.setProperty('--a', (el.dataset.ang || 0) + 'deg'); if (RM) el.classList.add('in'); else pio.observe(el);
   o.fit = () => {
-    const W = el.clientWidth, H = im.clientHeight || Math.round(W * im.getAttribute('height') / im.getAttribute('width')); if (!W || o.w === W) return; o.w = W; const m = clamp(W * .016, 8, 20), sx = W * .012, sy = W * .016, pad = m * 2 + 4, d = Math.min(1.5, DPR()), x = c.getContext('2d'), sd = +el.dataset.seed || 1, step = Math.max(4, W / 150);
+    const W = el.clientWidth, H = im.clientHeight || Math.round(W * im.getAttribute('height') / im.getAttribute('width')); if (!W || (o.w === W && o.h === H)) return; o.w = W; o.h = H; const m = clamp(W * .016, 8, 20), sx = W * .012, sy = W * .016, pad = m * 2 + 4, d = Math.min(1.5, DPR()), x = c.getContext('2d'), sd = +el.dataset.seed || 1, step = Math.max(4, W / 150);
     c.width = (W + 2 * pad + sx) * d; c.height = (H + 2 * pad + sy) * d; Object.assign(c.style, { left: -pad + 'px', top: -pad + 'px', width: W + 2 * pad + sx + 'px', height: H + 2 * pad + sy + 'px' }); x.scale(d, d);
     const path = () => tornPath(x, pad - m, pad - m, W + 2 * m, H + 2 * m, sd, m * .55, step); x.save(); x.translate(sx, sy); path(); x.restore(); x.fillStyle = bayPat(x, '#000', 9, P); x.fill(); path(); x.fillStyle = '#fdfdfb'; x.fill();
   }; return o;
 });
-const bands = $$('.w-band').map(el => {
-  const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || (o.w === W && Math.abs(o.h - H) < 4)) return; o.w = W; o.h = H; const d = Math.min(1.5, DPR()), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); const n = Math.max(1, Math.round(H / Math.max(500, W * .62)));
-    halftone(x, W, H, el.dataset.ink2, (u, v) => { let a = 0; for (let i = 0; i <= n; i++) a = Math.max(a, 1.04 - 1.9 * Math.hypot((u - (i & 1 ? -.04 : 1.04)) * .9, (v - i / n) * H / W * .9)); return a; }, Math.max(9, W / 100)); }; return o;
+const bands = $$('.w-band,.q-hero,.who-a').map(el => {
+  const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || (o.w === W && Math.abs(o.h - H) < 4)) return; o.w = W; o.h = H; const d = Math.min(1.5, DPR()), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); const n = Math.max(1, Math.round(H / Math.max(500, W * .62))); const low = el.classList.contains('q-band');
+    const one = el.dataset.cloud && !el.classList.contains('w-band') && el.dataset.cloud.split(',').map(Number); if (one) { const k = Math.min(1, W / H), q = Math.min(1, H / W), fall = el.classList.contains('q-hero') && W > 900 ? 1.75 : 1.3; halftone(x, W, H, el.dataset.ink2, (u, v) => 1.02 - fall * Math.hypot((u - one[0]) * k, (v - one[1]) * q), Math.max(8, W / 100)); return; }
+    halftone(x, W, H, el.dataset.ink2, (u, v) => { let a = 0; for (let i = 0; i <= n; i++) a = Math.max(a, 1.04 - 1.9 * Math.hypot((u - (i & 1 ? -.04 : 1.04)) * .9, (v - i / n) * H / W * .9)); return low ? a * clamp((1 - v) * H / 260 - .12, 0, 1) : a; }, Math.max(9, W / 100)); }; return o;
 });
 $$('.rel-art').forEach(b => new Card(b));
 $$('.w-poster').forEach(b => new Card(b, { get top() { return VW > 900 ? undefined : 72; } }));

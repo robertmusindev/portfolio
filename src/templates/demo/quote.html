@@ -1,0 +1,14 @@
+{% set d = x.demo %}
+<form class="qt" id="d-quote" data-t="{{ d | tojson | forceescape }}">
+  <div class="qt-q">
+    <fieldset><legend>{{ d.work }}</legend><div class="opts">{% for w in d.works %}<label><input type="radio" name="work" value="{{ loop.index0 }}"{% if loop.first %} checked{% endif %}><span>{{ w.n }}</span></label>{% endfor %}</div></fieldset>
+    <label class="qt-r"><span>{{ d.size }}</span><b><output>8</output> {{ d.unit }}</b><input class="rng" type="range" name="m" min="3" max="120" value="8"></label>
+    <fieldset><legend>{{ d.when }}</legend><div class="opts">{% for w in d.whens %}<label><input type="radio" name="when" value="{{ loop.index0 }}"{% if loop.first %} checked{% endif %}><span>{{ w.n }}</span></label>{% endfor %}</div></fieldset>
+  </div>
+  <div class="qt-f"><canvas aria-hidden="true"></canvas><p>{{ d.tile }}</p></div>
+  <div class="qt-m">
+    <h3>{{ d.gets }}</h3>
+    <p class="qt-b paper" aria-live="polite">{{ d.msg.replace('{work}', d.works[0].p).replace('{m}', '8').replace('{when}', d.whens[0].p) }}</p>
+    <button class="btn btn-line" type="button" data-copy-msg>{{ d['copy'] }}</button>
+  </div>
+</form>

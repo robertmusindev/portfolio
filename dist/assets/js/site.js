@@ -601,6 +601,39 @@ void setup(){ OR = rY(.5 * sin(uS * .4 + uSeed * 6.) + uM.x * .5) * rX(.2 * sin(
 vec2 map(vec3 p){ vec3 q = OR * p; float d = arrow(q.xy * 1.02 + vec2(.42, -.78)) / 1.02, r = .3; vec2 w = vec2(max(d + r, 0.), q.z * .92); return vec2((length(w) - r) * .9, 160.); }
 void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = 1.; me = 1.; gl = .9; em = 0.; }
 `,
+17: `
+#define CAMZ 4.7
+void setup(){ OR = rX(-.46 + .1 * sin(GT * .5) + uM.y * .3) * rY(-.9 + .24 * sin(GT * .4 + uSeed * 6.) + uM.x * .45) * rZ(.1 + .05 * sin(GT * .33)); }
+vec2 map(vec3 p){
+vec3 q = OR * p + vec3(.22, .16, 0.); float ch = cyl(vec2(length(q.xy - vec2(.42, 0.)), q.z), .68, .36, .07), mo = sdRB(q - vec3(-.48, .47, 0.), vec3(.82, .21, .36), .06);
+float tip = sdRB(q - vec3(-1.12, .47, 0.), vec3(.2, .15, .3), .05), body = min(min(ch, mo), tip);
+float slot = sdBox(q - vec3(-.12, .62, 0.), vec3(.17, .42, .27)), bore = sdBox(q - vec3(-1.2, .47, 0.), vec3(.42, .06, .2)), in_ = cyl(vec2(length(q.xy - vec2(.42, 0.)), q.z), .56, .26, .04);
+body = max(max(body, -slot), max(-bore, -in_)); float pea = length(q - vec3(.36 + .07 * sin(GT * 2.), -.2 + .05 * sin(GT * 3.1), 0.)) - .26, lug = cyl(vec2(length(q.xy - vec2(1.12, .34)), q.z), .13, .09, .03), ring = length(vec2(length(q.yz - vec2(.52, 0.)) - .24, q.x - 1.2)) - .045;
+vec2 r = vec2(min(body, lug), 170.); if (ring < r.x) r = vec2(ring, 171.); if (pea < r.x) r = vec2(pea, 172.); r.x *= .9; return r;
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = m > 171.5 ? .5 : .95; me = 0.; gl = .8; em = 0.; }
+`,
+18: `
+#define CAMZ 4.7
+void setup(){ OR = rX(-.3 + .08 * sin(GT * .5) + uM.y * .3) * rY(.62 + .26 * sin(GT * .35 + uSeed * 6.) + uM.x * .45) * rZ(.05 * sin(GT * .4)); }
+vec2 map(vec3 p){
+vec3 q = OR * p + vec3(0., .34, .08); vec3 k = q / vec3(.92, .88, 1.08); float s = (length(k) - 1.) * .86, r0 = s;
+float w = .085, rib = max(abs(q.x) - w, s - .085), r2 = max(abs(abs(q.x) - .34) - w * .62, s - .055); float sh = min(s, min(rib, r2) + .0); sh = max(sh, -q.y); sh = max(sh, -((length(k * 1.09) - 1.) * .8));
+float br = length(q.xz / vec2(1.04, 1.22 + .22 * sst(.0, 1., q.z))) - 1.; float brim = max(max(br * .9, abs(q.y - .02 + .1 * sst(.7, 1.5, q.z)) - .045), -(length(q.xz / vec2(.86, 1.)) - 1.) * .8) - .012;
+vec2 r = vec2(sh, 180.); if (brim < r.x) r = vec2(brim, 181.); r.x *= .8; return r;
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = .95; me = 0.; gl = .85; em = 0.; }
+`,
+19: `
+#define CAMZ 5.1
+void setup(){ OR = rZ(-.28 + .06 * sin(GT * .5)) * rX(.12 + .1 * sin(GT * .4) + uM.y * .3) * rY(uS * .35 + uSeed * 6. + uM.x * .5); }
+vec2 map(vec3 p){
+vec3 q = OR * p + vec3(0., .1, 0.); float l = length(q.xz), b = cyl(vec2(l, q.y + .28), .5, .92, .05), rim = min(length(vec2(l - .49, q.y - .64)) - .045, length(vec2(l - .49, q.y + 1.2)) - .045);
+float sh = max((length(vec3(q.x, (q.y - .62) * 1.45, q.z)) - .47) * .72, -(q.y - .6)), neck = cyl(vec2(l, q.y - .99), .17, .06, .02), cap = cyl(vec2(l, q.y - 1.15), .14, .12, .035), hole = length(q - vec3(0., 1.18, .15)) - .045;
+cap = max(cap, -hole); vec2 r = vec2(b, 190.); if (rim < r.x) r = vec2(rim, 191.); if (sh < r.x) r = vec2(sh, 191.); if (min(neck, cap) < r.x) r = vec2(min(neck, cap), 192.); r.x *= .92; return r;
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ float an = atan(q.x, q.z); al = m > 191.5 ? 1. : .9; me = 0.; gl = .8; em = 0.; if (m < 190.5) { float y = q.y + .38; em = step(abs(y), .46) * (.5 + .5 * step(.0, sin(an * 2. + y * 5.))) * .9; } }
+`,
 12: `
 #define CAMZ 6.4
 void setup(){ OR = rX(.12 + uM.y * .08) * rY(.36 + .16 * sin(GT * .22) + uM.x * .3); }
@@ -1223,16 +1256,17 @@ return { build, layout, update };
 })();
 const pio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { pio.unobserve(e.target); e.target.classList.add('in'); } }, { rootMargin: '0px 0px -14% 0px' });
 const prints = $$('.print').map(el => {
-const c = $('canvas', el), im = $('img', el), o = { el, w: 0 }; el.style.setProperty('--a', (el.dataset.ang || 0) + 'deg'); if (RM) el.classList.add('in'); else pio.observe(el);
+const c = $('canvas', el), im = $('img', el) || $('.who-a', el), o = { el, w: 0 }; el.style.setProperty('--a', (el.dataset.ang || 0) + 'deg'); if (RM) el.classList.add('in'); else pio.observe(el);
 o.fit = () => {
-const W = el.clientWidth, H = im.clientHeight || Math.round(W * im.getAttribute('height') / im.getAttribute('width')); if (!W || o.w === W) return; o.w = W; const m = clamp(W * .016, 8, 20), sx = W * .012, sy = W * .016, pad = m * 2 + 4, d = Math.min(1.5, DPR()), x = c.getContext('2d'), sd = +el.dataset.seed || 1, step = Math.max(4, W / 150);
+const W = el.clientWidth, H = im.clientHeight || Math.round(W * im.getAttribute('height') / im.getAttribute('width')); if (!W || (o.w === W && o.h === H)) return; o.w = W; o.h = H; const m = clamp(W * .016, 8, 20), sx = W * .012, sy = W * .016, pad = m * 2 + 4, d = Math.min(1.5, DPR()), x = c.getContext('2d'), sd = +el.dataset.seed || 1, step = Math.max(4, W / 150);
 c.width = (W + 2 * pad + sx) * d; c.height = (H + 2 * pad + sy) * d; Object.assign(c.style, { left: -pad + 'px', top: -pad + 'px', width: W + 2 * pad + sx + 'px', height: H + 2 * pad + sy + 'px' }); x.scale(d, d);
 const path = () => tornPath(x, pad - m, pad - m, W + 2 * m, H + 2 * m, sd, m * .55, step); x.save(); x.translate(sx, sy); path(); x.restore(); x.fillStyle = bayPat(x, '#000', 9, P); x.fill(); path(); x.fillStyle = '#fdfdfb'; x.fill();
 }; return o;
 });
-const bands = $$('.w-band').map(el => {
-const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || (o.w === W && Math.abs(o.h - H) < 4)) return; o.w = W; o.h = H; const d = Math.min(1.5, DPR()), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); const n = Math.max(1, Math.round(H / Math.max(500, W * .62)));
-halftone(x, W, H, el.dataset.ink2, (u, v) => { let a = 0; for (let i = 0; i <= n; i++) a = Math.max(a, 1.04 - 1.9 * Math.hypot((u - (i & 1 ? -.04 : 1.04)) * .9, (v - i / n) * H / W * .9)); return a; }, Math.max(9, W / 100)); }; return o;
+const bands = $$('.w-band,.q-hero,.who-a').map(el => {
+const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || (o.w === W && Math.abs(o.h - H) < 4)) return; o.w = W; o.h = H; const d = Math.min(1.5, DPR()), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); const n = Math.max(1, Math.round(H / Math.max(500, W * .62))); const low = el.classList.contains('q-band');
+const one = el.dataset.cloud && !el.classList.contains('w-band') && el.dataset.cloud.split(',').map(Number); if (one) { const k = Math.min(1, W / H), q = Math.min(1, H / W), fall = el.classList.contains('q-hero') && W > 900 ? 1.75 : 1.3; halftone(x, W, H, el.dataset.ink2, (u, v) => 1.02 - fall * Math.hypot((u - one[0]) * k, (v - one[1]) * q), Math.max(8, W / 100)); return; }
+halftone(x, W, H, el.dataset.ink2, (u, v) => { let a = 0; for (let i = 0; i <= n; i++) a = Math.max(a, 1.04 - 1.9 * Math.hypot((u - (i & 1 ? -.04 : 1.04)) * .9, (v - i / n) * H / W * .9)); return low ? a * clamp((1 - v) * H / 260 - .12, 0, 1) : a; }, Math.max(9, W / 100)); }; return o;
 });
 $$('.rel-art').forEach(b => new Card(b));
 $$('.w-poster').forEach(b => new Card(b, { get top() { return VW > 900 ? undefined : 72; } }));
@@ -1328,7 +1362,7 @@ function build() {
 if (hero) hero.build(); buildWood();
 $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free; }, get free() { return VW > 900 && !!el.closest('.others'); } }); });
 if (works) works.build(); if (svc) svc.build(); if (about) about.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
-$$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
+$$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: b.dataset.grab !== '0' }); if (v.u.melt) forming(v); });
 for (const f of late) f(); late = null; ready = true;
 }
 let late = [];

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import wood, edge with context %}
+{% block main %}
+<div class="paper s-body pv">
+<section class="pv-top" aria-labelledby="p-h">
+  <nav class="crumbs" aria-label="{{ ui.crumbs }}">
+    <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li aria-current="page">{{ ui.privacy }}</li></ol>
+  </nav>
+  <h1 id="p-h">{{ wood('span', x.hero.wood, None, '', None, '.3') }}<span class="sr">, </span><span class="h-sub">{{ x.hero.sub }}</span></h1>
+</section>
+<section class="p-sec p-split">
+  <p class="pv-lead">{{ x.hero.lead }}</p>
+  <div>
+    <dl class="pts pv-l">{% for it in x['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}{% if loop.index == 3 %} <a class="ilink" href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener">{{ x.vercel }}<span class="sr">, {{ ui.new_tab }}</span></a>{% endif %}</dd></div>{% endfor %}</dl>
+    <p class="pv-u">{{ x.updated }}</p>
+  </div>
+</section>
+</div>
+{{ edge() }}
+{% endblock %}

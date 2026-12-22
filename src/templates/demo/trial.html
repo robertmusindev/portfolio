@@ -1,0 +1,14 @@
+{% set d = x.demo %}
+<form class="tr" id="d-trial" data-t="{{ d | tojson | forceescape }}">
+  <div class="tr-a paper">
+    <h3>{{ d.family }}</h3>
+    <fieldset><legend>{{ d.course }}</legend><div class="opts">{% for c in d.courses %}<label><input type="radio" name="course" value="{{ loop.index0 }}"{% if loop.first %} checked{% endif %}><span>{{ c.n }}<i>{{ c.left }} {{ d.seats if c.left != 1 else d.seat }}</i></span></label>{% endfor %}</div></fieldset>
+    <label class="tr-f"><span>{{ d.who }}</span><input type="text" name="who" value="{{ d.names[0] }}" maxlength="24" autocomplete="off"></label>
+    <button class="btn btn-fill" type="submit">{{ d.book }}</button>
+    <p class="tr-ok" role="status"></p>
+  </div>
+  <div class="tr-b">
+    <h3>{{ d.office }} <span class="kan-n">1</span></h3>
+    <ol class="tr-l"><li class="tr-i paper"><b>{{ d.first[0] }}</b><span>{{ d.courses[d.first[1]].n }}</span><em>{{ d.done }}</em></li></ol>
+  </div>
+</form>

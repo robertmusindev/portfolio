@@ -1,0 +1,73 @@
+{
+  "slug": "imprese-edili",
+  "order": 2,
+  "name": "Imprese edili",
+  "word": "Cantieri",
+  "short": "Le foto dei lavori, il preventivo e la SEO della tua zona.",
+  "obj": 18,
+  "zoom": 1.04,
+  "theme": { "paper": "#ef6a3a", "ink": "#14264a", "ink2": "#b93d12" },
+  "demo_id": "quote",
+  "seo": {
+    "title": "Siti web per imprese edili e artigiani | Robert Musin",
+    "description": "Siti per imprese edili e artigiani: i lavori divisi per tipo, il preventivo a portata di mano, anche su WhatsApp, e la SEO per farsi trovare in zona.",
+    "og_title": "Siti per|imprese edili",
+    "og_sub": "Le foto dei lavori, il preventivo e la SEO della tua zona."
+  },
+  "hero": {
+    "wood": "Siti per|imprese|edili",
+    "sub": "e per gli artigiani che lavorano in zona",
+    "lead": "Chi deve ristrutturare guarda le foto, si fida e chiede un prezzo. Il sito serve a questo."
+  },
+  "demo": {
+    "title": "Il preventivo|si spiega da solo",
+    "intro": "Tre risposte, e la richiesta ti arriva già completa.",
+    "work": "Che lavoro è?",
+    "works": [
+      { "n": "Bagno", "p": "rifare un bagno" },
+      { "n": "Pavimenti", "p": "rifare i pavimenti" },
+      { "n": "Tetto", "p": "sistemare il tetto" },
+      { "n": "Casa intera", "p": "ristrutturare casa" }
+    ],
+    "size": "Quanto è grande?",
+    "unit": "m²",
+    "when": "Quando?",
+    "whens": [
+      { "n": "Appena possibile", "p": "Vorrei partire appena possibile." },
+      { "n": "Entro l'anno", "p": "Vorrei finire entro l'anno." },
+      { "n": "Sto valutando", "p": "Per ora sto valutando." }
+    ],
+    "msg": "Buongiorno, vorrei un preventivo per {work}: circa {m} metri quadri. {when}",
+    "gets": "Quello che leggi tu",
+    "tile": "Ogni piastrella è un metro quadro.",
+    "copy": "Copia il messaggio",
+    "copied": "Messaggio copiato"
+  },
+  "needs": {
+    "title": "Cosa serve a un'impresa",
+    "items": [
+      { "t": "I lavori divisi per tipo", "d": "Chi vuole rifare il bagno vede subito i bagni." },
+      { "t": "Il preventivo sempre lì", "d": "Un pulsante in ogni pagina, anche su WhatsApp." },
+      { "t": "Una pagina per servizio", "d": "Tetti, pavimenti, ristrutturazioni: ognuna si fa trovare per conto suo." },
+      { "t": "La SEO della tua zona", "d": "Titoli e testi per i comuni dove lavori davvero. Come funziona la [SEO](servizi/seo/)." },
+      { "t": "Foto dal cantiere", "d": "Le carichi dal telefono e finiscono nella galleria giusta." },
+      { "t": "Le garanzie in chiaro", "d": "Chi segue il lavoro, cosa c'è per iscritto, come si comincia." }
+    ]
+  },
+  "cases_title": "Fatto davvero",
+  "cases": [
+    { "work": "saci-costruzioni", "img": 0, "text": "Impresa edile della Valsassina: servizi, foto dei cantieri, preventivo anche su WhatsApp e SEO locale." },
+    { "work": "saci-costruzioni", "img": 1, "text": "La galleria con i filtri: ristrutturazioni, pavimenti, costruzioni e finiture.", "same": true }
+  ],
+  "faq": [
+    { "q": "Mi serve un sito se lavoro con il passaparola?", "a": "Sì: chi riceve il tuo nome spesso lo cerca su Google prima di chiamare. Se trova le foto dei tuoi lavori arriva già informato." },
+    { "q": "In quanto tempo mi trovano su Google?", "a": "Di solito ci vuole qualche mese, e nessuno può garantire una posizione. Si comincia dai servizi e dai comuni con meno concorrenza." },
+    { "q": "Chi fa le foto dei cantieri?", "a": "Vanno bene quelle del telefono, se c'è luce: ti spiego come farle. Per i lavori più belli conviene chiamare un fotografo." },
+    { "q": "Posso aggiungere i lavori da solo?", "a": "Sì. Carichi le foto da un pannello, scegli il tipo di lavoro e la galleria si aggiorna." }
+  ],
+  "cta": {
+    "title": "Che lavori|fai?",
+    "text": "Dimmi cosa fai e in quali comuni. Bastano due righe."
+  },
+  "need": "un sito per la mia impresa"
+}

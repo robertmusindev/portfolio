@@ -18,7 +18,10 @@
     "title": "Cosa|faccio",
     "intro": "Sei servizi. Uno alla volta o tutti insieme."
   },
-  "method": {
+  "who": {
+  "title": "Per chi l'ho già fatto"
+ },
+ "method": {
     "title": "Come lavoro",
     "intro": "Un sito nasce come una stampa: una lastra alla volta.",
     "img": "assets/img/lavori/klen-home",

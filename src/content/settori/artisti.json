@@ -1,0 +1,60 @@
+{
+  "slug": "artisti",
+  "order": 3,
+  "name": "Artisti e creativi",
+  "word": "Arte",
+  "short": "Un portfolio che lascia parlare i lavori.",
+  "obj": 19,
+  "zoom": 0.86,
+  "theme": { "paper": "#b894ff", "ink": "#2410cf", "ink2": "#7d4bf0" },
+  "demo_id": "order",
+  "seo": {
+    "title": "Siti portfolio per artisti e creativi | Robert Musin",
+    "description": "Siti portfolio per artisti, illustratori e fotografi: una pagina per ogni linguaggio, immagini leggere e lavori da riordinare trascinandoli.",
+    "og_title": "Siti per|artisti",
+    "og_sub": "Portfolio per artisti, illustratori e fotografi."
+  },
+  "hero": {
+    "wood": "Siti per|artisti",
+    "sub": "illustratori, fotografi e chi vive di immagini",
+    "lead": "Il sito deve stare un passo indietro: prima si vedono i lavori, poi tutto il resto."
+  },
+  "demo": {
+    "title": "L'ordine|lo decidi tu",
+    "intro": "Trascina le opere nel pannello: il sito cambia mentre le sposti.",
+    "panel": "Il tuo pannello",
+    "site": "Il tuo sito",
+    "art": ["Sfera", "Onde", "Fiore", "Tunnel", "Occhio", "Scale"],
+    "up": "Sposta prima",
+    "down": "Sposta dopo",
+    "moved": "in posizione",
+    "note": "Le sei opere le disegna il browser in questo momento."
+  },
+  "needs": {
+    "title": "Cosa serve a un artista",
+    "items": [
+      { "t": "Una pagina per linguaggio", "d": "3D, foto, illustrazione: ognuna con il suo link da mandare." },
+      { "t": "I lavori li sposti tu", "d": "Li carichi e li metti in ordine da un pannello, senza chiamarmi." },
+      { "t": "Immagini nitide e leggere", "d": "Ogni schermo riceve la misura e il formato giusti." },
+      { "t": "Anteprime per i social", "d": "Ogni lavoro condiviso esce con la sua immagine." },
+      { "t": "Un carattere tuo", "d": "Ingresso, cursore, dettagli: disegnati su di te, non su un modello." },
+      { "t": "Contatti senza spam", "d": "Un modulo che ti arriva per email, con l'indirizzo fuori dalla pagina." }
+    ]
+  },
+  "cases_title": "Fatto davvero",
+  "cases": [
+    { "work": "klen-projects", "img": 0, "text": "Artista multidisciplinare: 3D, cover art, videogiochi, fotografia. Un link per ogni categoria." },
+    { "work": "klen-projects", "img": 1, "text": "La pagina di Cry Baby, il suo sticker in Counter-Strike 2.", "same": true }
+  ],
+  "faq": [
+    { "q": "Non basta Instagram?", "a": "Per farsi vedere, spesso sì. Il sito serve quando qualcuno deve sceglierti: trova i lavori in ordine, anche quelli di anni fa, e un modo per scriverti." },
+    { "q": "Posso vendere le opere dal sito?", "a": "Sì: stampe, file o pezzi unici, con un [negozio](servizi/ecommerce/) su misura o con Shopify." },
+    { "q": "Qualcuno può copiare le mie immagini?", "a": "Chi guarda una pagina può sempre salvarla. Per questo si pubblicano versioni a misura di schermo, mai gli originali." },
+    { "q": "Ho pochi lavori pronti: si parte lo stesso?", "a": "Sì. Meglio dieci lavori scelti che cento messi lì: gli altri li aggiungi dopo." }
+  ],
+  "cta": {
+    "title": "Fammi vedere|i tuoi lavori",
+    "text": "Un link, una cartella, due foto: partiamo da quello che fai."
+  },
+  "need": "un portfolio"
+}

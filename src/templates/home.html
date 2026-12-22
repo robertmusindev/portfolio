@@ -70,6 +70,23 @@
   </div>
 </section>
 
+{{ edge() }}
+<section class="who paper" id="{{ ui.id.sectors }}" aria-labelledby="who-h">
+  {{ ph('h2', home.who.title, 'who-h', 'h-l') }}
+  <ul class="who-l">
+    {% for x in sectors %}
+    <li class="who-c print" data-seed="{{ loop.index * 13 }}" data-ang="{{ [-1.7, 1.1, -0.8][loop.index0] }}"><canvas class="fr" aria-hidden="true"></canvas>
+      <a class="who-a" href="{{ u_sec(x) }}" style="--pa:{{ x.theme.paper }};--in:{{ x.theme.ink }}" data-ink2="{{ x.theme.ink2 }}" data-cloud="{{ ['1.05,1', '-.05,.95', '1.08,1'][loop.index0] }}">
+        <canvas class="w-dots" aria-hidden="true"></canvas>
+        <span class="who-w" aria-hidden="true">{{ wood('span', x.word) }}</span>
+        <span class="who-o obj" data-mat="i" data-obj="{{ x.obj }}" data-seed=".{{ loop.index }}6" data-shad=".42" data-grab="0" aria-hidden="true"><canvas class="pix"></canvas></span>
+        <span class="who-t"><span class="who-n">{{ x.name }}</span><span class="who-s">{{ x.short }}</span></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
 <section class="method paper" id="{{ ui.id.method }}" aria-labelledby="met-h" data-img="{{ img(home.method.img ~ '-1600.webp') }}">
   <div class="method-pin">
     <canvas id="plates" aria-hidden="true"></canvas>

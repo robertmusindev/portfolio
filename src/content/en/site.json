@@ -32,7 +32,8 @@
       "about": "about",
       "faq": "faq",
       "contact": "contact",
-      "related": "related-work"
+      "related": "related-work",
+      "sectors": "who-for"
     },
     "skip": "Skip to content",
     "home_label": "Robert Musin, go to the home page",
@@ -47,6 +48,8 @@
     "services": "Services",
     "works": "Work",
     "where": "Where I work",
+    "sectors": "Who it's for",
+    "sectors_other": "I also work for",
     "contacts": "Contact",
     "to_top": "Back to top",
     "vat": "VAT no.",
@@ -77,6 +80,7 @@
     "try_lab": "Try the lab",
     "lab": "Lab",
     "collab": "Collaborate",
+    "privacy": "Privacy",
     "copy_mail": "tear off and copy the address",
     "demo": "Try it here",
     "what": "What it is"

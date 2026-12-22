@@ -21,6 +21,12 @@ Disegno le pagine, scrivo il codice e rispondo alle email. Sono sempre io. Lavor
 - [KLEN Projects](https://robertmusin.dev/lavori/klen-projects/): Il portfolio di Klen, artista multidisciplinare: una pagina per ogni linguaggio e quella di Cry Baby, il suo sticker in Counter-Strike 2.
 - [Portfolio in WebGL](https://robertmusin.dev/lavori/portfolio-webgl/): Questo sito: un motore di stampa in WebGL scritto da zero. Occhio, manifesti e oggetti 3D passano tutti dal retino.
 
+## Per chi
+
+- [Associazioni sportive](https://robertmusin.dev/per/associazioni-sportive/): Corsi, prove gratuite, iscrizioni e una segreteria online.
+- [Imprese edili](https://robertmusin.dev/per/imprese-edili/): Le foto dei lavori, il preventivo e la SEO della tua zona.
+- [Artisti e creativi](https://robertmusin.dev/per/artisti/): Un portfolio che lascia parlare i lavori.
+
 ## Dove lavoro
 
 - [Milano](https://robertmusin.dev/milano/): Web developer a Milano, siti, e-commerce e gestionali su misura. Per attività e aziende della città. Ci vediamo di persona o in videochiamata, e segui il lavoro con anteprime da provare.
@@ -53,6 +59,12 @@ I design the pages, write the code and answer the emails. It's always me. I work
 - [Saci Costruzioni](https://robertmusin.dev/en/work/saci-costruzioni/): For a building firm in Valsassina: its services, photos of past work sorted by type, quotes on WhatsApp too, and local SEO.
 - [KLEN Projects](https://robertmusin.dev/en/work/klen-projects/): The portfolio of Klen, a multidisciplinary artist: a page for each medium and one for Cry Baby, his sticker in Counter-Strike 2.
 - [WebGL portfolio](https://robertmusin.dev/en/work/portfolio-webgl/): This site: a printing engine in WebGL written from scratch. The eye, the posters and the 3D objects all go through the screen.
+
+## Who it's for
+
+- [Sports clubs](https://robertmusin.dev/en/for/sports-clubs/): Classes, free trials, sign-ups and an online front desk.
+- [Builders](https://robertmusin.dev/en/for/builders/): Photos of your work, quotes and local SEO.
+- [Artists and creatives](https://robertmusin.dev/en/for/artists/): A portfolio that lets the work speak.
 
 ## Where I work
 

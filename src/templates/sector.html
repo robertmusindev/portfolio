@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ph, wood, shot, faq_list, edge with context %}
+{% block main %}
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:{{ x.theme.paper }};--in:{{ x.theme.ink }}" data-ink2="{{ x.theme.ink2 }}" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
+  <nav class="crumbs" aria-label="{{ ui.crumbs }}">
+    <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li><a href="{{ link('', '#' ~ ui.id.sectors) }}">{{ ui.sectors }}</a></li><li aria-current="page">{{ x.name }}</li></ol>
+  </nav>
+  <h1 id="p-h">{{ wood('span', x.hero.wood, None, '', x.hero.wood_narrow, '.5') }}<span class="sr">, </span><span class="h-sub">{{ x.hero.sub }}</span></h1>
+  <div class="s-hero-b">
+    <p class="lead">{{ x.hero.lead }}</p>
+    <div class="hero-cta">
+      <a class="btn btn-fill" href="#{{ ui.id.contact }}">{{ ui.write }}</a>
+      <a class="btn btn-line" href="#demo">{{ ui.demo }}</a>
+    </div>
+  </div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="{{ x.obj }}" data-seed=".{{ x.order }}3" data-melt="1" data-zoom="{{ x.zoom or 1.14 }}" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+</section>
+{{ edge('#000000', 'edge-f') }}
+
+<section class="demo ink dots" id="demo" aria-labelledby="demo-h">
+  <div class="demo-top">
+    {{ ph('h2', x.demo.title, 'demo-h', 'h-l') }}
+    <p class="sec-intro">{{ x.demo.intro }}</p>
+  </div>
+  {% include 'demo/' ~ x.demo_id ~ '.html' %}
+</section>
+{{ edge('#000000') }}
+
+<div class="paper s-body">
+<section class="p-sec" aria-labelledby="need-h">
+  {{ ph('h2', x.needs.title, 'need-h', 'h-l') }}
+  <dl class="inc">{% for it in x.needs['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
+</section>
+</div>
+{{ edge() }}
+
+<section class="w-band q-band" style="--pa:{{ x.theme.paper }};--in:{{ x.theme.ink }}" data-ink2="{{ x.theme.ink2 }}" id="{{ ui.id.related }}" aria-labelledby="case-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <h2 class="q-band-h px" id="case-h" data-text="{{ x.cases_title }}"><span class="t">{{ x.cases_title }}</span></h2>
+  {% for k in x.cases %}{% set w = by_work[k.work] %}
+  <div class="q-case"><figure class="print" data-seed="{{ loop.index * 7 }}" data-ang="{{ [-1.6, 1.3][loop.index0 % 2] }}"><canvas aria-hidden="true"></canvas>{{ shot(w.images[k.img], img, 'print-i', '(max-width: 900px) 90vw, 76vw') }}</figure>
+    <div class="q-case-t">{% if not k.same %}<h3>{{ w.name }}</h3>{% endif %}<p>{{ k.text }}</p>{% if not k.same %}<p class="work-links"><a class="tlink" href="{{ u_work(w) }}">{{ ui.read_case }}<span class="sr">: {{ w.name }}</span></a>{% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or ui.visit }}<span class="sr">: {{ w.name }}, {{ ui.new_tab }}</span></a>{% endif %}</p>{% endif %}</div></div>
+  {% endfor %}
+</section>
+{{ edge(x.theme.paper) }}
+
+<section class="faq dots" aria-labelledby="faq-h">
+  {{ ph('h2', ui.faq, 'faq-h', 'h-l') }}
+  {{ faq_list(x.faq) }}
+</section>
+
+<nav class="p-sec others" aria-labelledby="oth-h">
+  <h2 class="lab-h" id="oth-h">{{ ui.sectors_other }}</h2>
+  <ul>{% for o in others %}<li><a href="{{ u_sec(o) }}">{{ ph('span', o.name) }}</a></li>{% endfor %}</ul>
+</nav>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('assets/js/demo.js') }}" defer></script>
+{% endblock %}

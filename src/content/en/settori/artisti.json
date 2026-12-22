@@ -1,0 +1,55 @@
+{
+  "slug": "artists",
+  "name": "Artists and creatives",
+  "word": "Art",
+  "short": "A portfolio that lets the work speak.",
+  "seo": {
+    "title": "Portfolio websites for artists and creatives | Robert Musin",
+    "description": "Portfolio websites for artists, illustrators and photographers: one page per discipline, light images and work you reorder by dragging it.",
+    "og_title": "Websites for|artists",
+    "og_sub": "Portfolios for artists, illustrators and photographers."
+  },
+  "hero": {
+    "wood": "Websites|for artists",
+    "sub": "illustrators, photographers and people who live by images",
+    "lead": "The website should stand one step back: first the work, then everything else."
+  },
+  "demo": {
+    "title": "You decide|the order",
+    "intro": "Drag the pieces in the panel: the website changes as you move them.",
+    "panel": "Your panel",
+    "site": "Your website",
+    "art": ["Sphere", "Waves", "Flower", "Tunnel", "Eye", "Stairs"],
+    "up": "Move earlier",
+    "down": "Move later",
+    "moved": "in position",
+    "note": "Your browser is drawing these six pieces right now."
+  },
+  "needs": {
+    "title": "What an artist needs",
+    "items": [
+      { "t": "One page per discipline", "d": "3D, photos, illustration: each with its own link to send." },
+      { "t": "You move the work", "d": "Upload it and sort it from a panel, without calling me." },
+      { "t": "Sharp, light images", "d": "Every screen gets the right size and format." },
+      { "t": "Previews for social media", "d": "Every piece you share comes out with its own image." },
+      { "t": "A character of your own", "d": "Entrance, cursor, details: drawn around you, not around a template." },
+      { "t": "Contact without spam", "d": "A form that reaches you by email, with your address off the page." }
+    ]
+  },
+  "cases_title": "Actually done",
+  "cases": [
+    { "text": "A multidisciplinary artist: 3D, cover art, video games, photography. One link for each category." },
+    { "text": "The page for Cry Baby, his sticker in Counter-Strike 2." }
+  ],
+  "faq": [
+    { "q": "Isn't Instagram enough?", "a": "To be seen, often yes. The website matters when somebody has to choose you: they find the work in order, even from years ago, and a way to write to you." },
+    { "q": "Can I sell my work from the site?", "a": "Yes: prints, files or one-off pieces, with a [shop](services/ecommerce/) built for you or with Shopify." },
+    { "q": "Can people copy my images?", "a": "Whoever looks at a page can always save it. That's why we publish screen-sized versions, never the originals." },
+    { "q": "I only have a few finished pieces: can we start?", "a": "Yes. Ten chosen pieces beat a hundred thrown in: you add the rest later." }
+  ],
+  "cta": {
+    "title": "Show me|your work",
+    "text": "A link, a folder, two photos: we start from what you make."
+  },
+  "need": "a portfolio"
+}

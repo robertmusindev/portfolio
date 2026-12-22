@@ -55,7 +55,8 @@
       "about": "chi-sono",
       "faq": "domande",
       "contact": "contatti",
-      "related": "lavori-collegati"
+      "related": "lavori-collegati",
+      "sectors": "per-chi"
     },
     "skip": "Vai al contenuto",
     "home_label": "Robert Musin, vai alla home",
@@ -70,6 +71,8 @@
     "services": "Servizi",
     "works": "Lavori",
     "where": "Dove lavoro",
+    "sectors": "Per chi",
+    "sectors_other": "Lavoro anche per",
     "contacts": "Contatti",
     "to_top": "Torna su",
     "vat": "P.IVA",
@@ -100,6 +103,7 @@
     "try_lab": "Prova il laboratorio",
     "lab": "Laboratorio",
     "collab": "Collaborazioni",
+    "privacy": "Privacy",
     "copy_mail": "strappa e copia l'indirizzo",
     "demo": "Prova qui",
     "what": "Cos'è"

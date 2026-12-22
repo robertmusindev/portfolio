@@ -36,8 +36,8 @@ def load(p):
 
 # lingue: l'italiano è la base; le altre sono file con gli stessi nomi in src/content/<lingua>/ che coprono solo i testi
 LANGS = [
-    {'code': 'it', 'tag': 'it-IT', 'locale': 'it_IT', 'prefix': '', 'seg': {'svc': 'servizi', 'work': 'lavori'}},
-    {'code': 'en', 'tag': 'en', 'locale': 'en_GB', 'prefix': 'en/', 'seg': {'svc': 'services', 'work': 'work'}},
+    {'code': 'it', 'tag': 'it-IT', 'locale': 'it_IT', 'prefix': '', 'seg': {'svc': 'servizi', 'work': 'lavori', 'sec': 'per'}},
+    {'code': 'en', 'tag': 'en', 'locale': 'en_GB', 'prefix': 'en/', 'seg': {'svc': 'services', 'work': 'work', 'sec': 'for'}},
 ]
 BYCODE = {L['code']: L for L in LANGS}
 
@@ -63,7 +63,7 @@ def content(L):
         d['_src'] = [SRC / 'content' / rel] + ([tr] if L['code'] != 'it' and tr.exists() else [])
         return d
     C = {'site': ld('site.json'), 'home': ld('home.json')}
-    for k, folder in (('services', 'servizi'), ('cities', 'citta'), ('works', 'lavori')):
+    for k, folder in (('services', 'servizi'), ('cities', 'citta'), ('works', 'lavori'), ('sectors', 'settori')):
         C[k] = sorted((ld(f'{folder}/{f.name}') for f in (SRC / 'content' / folder).glob('*.json')), key=lambda d: d['order'])
     C['work_pages'] = [w for w in C['works'] if w.get('page', True)]
     C['extra'] = {f.stem: ld(f'pagine/{f.name}') | {'id': f.stem} for f in (SRC / 'content' / 'pagine').glob('*.json')}
@@ -75,6 +75,8 @@ def content(L):
         P[('work', w['id'])] = f"{L['prefix']}{L['seg']['work']}/{w['slug']}/"
     for c in C['cities']:
         P[('city', c['id'])] = f"{L['prefix']}{c['slug']}/"
+    for x in C['sectors']:
+        P[('sec', x['id'])] = f"{L['prefix']}{L['seg']['sec']}/{x['slug']}/"
     for k, x in C['extra'].items():
         P[('page', k)] = f"{L['prefix']}{x['slug']}/"
     C['P'] = P
@@ -251,9 +253,9 @@ def render(tpl, path, ctx, L, key=None):
             if O['code'] != L['code'] and key in ALL[O['code']]['P']:
                 others.append({'code': O['code'], 'label': ALL[O['code']]['site']['ui']['lang_label'], 'name': ALL[O['code']]['site']['ui']['lang_name'], 'href': to(ALL[O['code']]['P'][key])})
     html = env.get_template(tpl).render(
-        site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], works=C['works'], work_pages=C['work_pages'], extra=C['extra'], L=L,
+        site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], sectors=C['sectors'], works=C['works'], work_pages=C['work_pages'], extra=C['extra'], L=L,
         alts=alternates(key) if key else [], langs=others, locales=[O['locale'] for O in LANGS if O['code'] != L['code']],
-        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]), u_page=lambda k: to(C['P'][('page', k)]), poster=poster,
+        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]), u_sec=lambda x: to(C['P'][('sec', x['id'])]), u_page=lambda k: to(C['P'][('page', k)]), poster=poster,
         asset=asset, img=img, imgw=imgw, md=md, root=root, path=path, base=BASE, today=TODAY, preview=PREVIEW, **ctx)
     out = OUT / path / 'index.html' if path else OUT / 'index.html'
     if tpl == '404.html':
@@ -320,6 +322,17 @@ def build_lang(L):
         render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld}, L, ('svc', s['id']))
         pages.append((path, mod(s), ('svc', s['id'])))
 
+    # per chi: una pagina per ogni tipo di cliente per cui il lavoro è già stato fatto
+    for x in C['sectors']:
+        path = P[('sec', x['id'])]
+        sid = BASE + path + '#servizio'
+        done = {k['work']: by_slug_w[k['work']] for k in x['cases']}
+        ld = graph({'@type': 'Service', '@id': sid, 'name': x['hero']['wood'].replace('|', ' '), 'serviceType': by_slug_s['siti-web'].get('service_type', by_slug_s['siti-web']['name']), 'description': plain(x['seo']['description']),
+                    'audience': {'@type': 'Audience', 'audienceType': x['name']}, 'url': BASE + path, 'provider': PERSON, 'inLanguage': tag} | AREA,
+                   webpage(path, x['seo']['title'], sid), crumbs(path, [(ui['home'], hp), (x['name'], path)]), faq_ld(x['faq']))
+        render('sector.html', path, {'page': x['seo'] | {'kind': 'sector'}, 'x': x, 'by_work': done, 'others': [o for o in C['sectors'] if o['id'] != x['id']], 'cta': x['cta'], 'ld': ld}, L, ('sec', x['id']))
+        pages.append((path, mod(x), ('sec', x['id'])))
+
     # città: dove lavoro
     for c in cities:
         path = P[('city', c['id'])]
@@ -346,6 +359,12 @@ def build_lang(L):
     ld = graph(app, webpage(path, x['seo']['title'], BASE + path + '#app'), crumbs(path, [(ui['home'], hp), (ui['lab'], path)]), faq_ld(x['faq']))
     render('lab.html', path, {'page': x['seo'] | {'kind': 'lab'}, 'x': x, 'cta': x['cta'], 'ld': ld}, L, ('page', 'lab'))
     pages.append((path, mod(x), ('page', 'lab')))
+
+    # privacy
+    x = C['extra']['privacy']
+    path = P[('page', 'privacy')]
+    render('privacy.html', path, {'page': x['seo'] | {'kind': 'privacy', 'og': BASE + 'og/' + ('home' if L['code'] == 'it' else L['code']) + '.jpg'}, 'x': x, 'ld': graph(webpage(path, x['seo']['title']), crumbs(path, [(ui['home'], hp), (ui['privacy'], path)]))}, L, ('page', 'privacy'))
+    pages.append((path, mod(x), ('page', 'privacy')))
 
     # lavori
     for i, w in enumerate(work_pages):
@@ -394,6 +413,7 @@ for L in LANGS:
     ll += [f"> {C['home']['hero']['role']}. {C['home']['hero']['lead']}", '', f"{' '.join(C['home']['about']['say'])} {' '.join(plain(t) for t in C['home']['about']['paragraphs'])}", '',
            f"## {u['services']}", ''] + [f"- [{s['name']}]({link_(('svc', s['id']))}): {s['short']}" for s in C['services']] + [
            '', f"## {u['works']}", ''] + [f"- [{w['name']}]({link_(('work', w['id']))}): {w['summary']}" for w in C['work_pages']] + [
+           '', f"## {u['sectors']}", ''] + [f"- [{x['name']}]({link_(('sec', x['id']))}): {x['short']}" for x in C['sectors']] + [
            '', f"## {u['where']}", ''] + [f"- [{c['city']}]({link_(('city', c['id']))}): {c['hero']['h1']}, {c['hero']['h1_sub']}. {c['hero']['lead']}" for c in C['cities']] + [
            '', f"## {u['contacts']}", '', f"- Email: {site['email']}", f"- GitHub: {site['github']}"] + [f"- [{u[k]}]({link_(('page', k))}): {C['extra'][k]['seo']['description']}" for k in ('collab', 'lab')] + ['']
 (OUT / 'llms.txt').write_text('\n'.join(ll), encoding='utf-8')
