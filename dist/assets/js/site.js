@@ -143,7 +143,7 @@ this.g = 0; this.on = !!(o.instant || RM); this.rev = this.on ? 1 : 0; this.vis 
 this.layout(); el.classList.add('ok');
 (el.closest('a,button') || el).addEventListener('pointerenter', () => this.burst(o.hoverG || .5));
 }
-font(m, fs) { m.font = `${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; if ('fontStretch' in m) m.fontStretch = this.o.stretch || 'expanded'; }
+font(m, fs) { m.font = `expanded ${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; if ('fontStretch' in m) m.fontStretch = 'expanded'; }  // the keyword in the shorthand is for browsers without fontStretch
 layout() {
 const cs = getComputedStyle(this.el), fz = parseFloat(cs.fontSize), s = this.o.scale || (fz > 60 ? Math.max(3, P) : fz < 27 ? Math.max(1, P - 1) : P);
 this.text = (VW < 700 && this.el.dataset.narrow) || this.text0; let fs = Math.max(6, Math.round(parseFloat(cs.fontSize) / s)); const m = this.x; this.font(m, fs);
@@ -510,7 +510,7 @@ float sdR(vec2 p){
 float stem = sdB2(p - vec2(-.4, 0.), vec2(.16, .8));
 vec2 c = vec2(.02, .36);
 float ring = max(abs(length(p - c) - .28) - .15, -(p.x - c.x));
-float bars = min(sdB2(p - vec2(-.2, c.y + .28), vec2(.22, .15)), sdB2(p - vec2(-.2, c.y - .28), vec2(.22, .15)));
+float bars = min(sdB2(p - vec2(-.14, c.y + .28), vec2(.28, .15)), sdB2(p - vec2(-.14, c.y - .28), vec2(.28, .15)));
 float leg = sdSeg2(p, vec2(-.05, .02), vec2(.36, -.66)) - .16;
 return min(min(stem, min(ring, bars)), leg);
 }
@@ -1260,7 +1260,7 @@ function build() {
 if (hero) hero.build(); buildWood();
 $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free; }, get free() { return VW > 900 && !!el.closest('.others'); } }); });
 if (works) works.build(); if (svc) svc.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
-$$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
+$$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
 for (const f of late) f(); late = null; ready = true;
 }
 let late = [];
@@ -1273,6 +1273,7 @@ if (E) idle(() => { const more = new Set(); if (svc) $$('#svc-list li').forEach(
 }
 window.RMK = { HQ, $, $$, mk, clamp, lerp, damp, ss, mulberry, sleep, RM, FINE, Wood, View, PixelText, woodH, woodText, halftone, bayPat, tornPath, eye2d, mouse, pageT, E, DPR, BAY, ASCII, store, views, T: () => T, start: f => { if (late) late.push(f); else f(); } };
 boot();
+try { console.log('%c' + ['      ▄▄████████▄▄', '   ▄██▀▀  ▄▄▄▄  ▀▀██▄', '  ██▀   ██▀██▀██   ▀██', '  ██▄   ██▄██▄██   ▄██', '   ▀██▄▄  ▀▀▀▀  ▄▄██▀', '      ▀▀████████▀▀'].join('\n') + '\n\n%c' + (RT.lang === 'it' ? 'Ti ho visto. Se guardi qui, forse dovremmo lavorare insieme:' : 'I can see you. If you look in here, maybe we should work together:') + '\ninfo@robertmusin.dev', 'font:12px/1.15 monospace', 'font:14px/1.5 sans-serif'); } catch (e) { /* no console, no hello */ }
 if (location.hash) addEventListener('load', () => setTimeout(goHash, 80));
 let rzT = 0, lastW = VW;
 addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => {

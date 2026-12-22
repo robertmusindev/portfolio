@@ -390,6 +390,7 @@ html.fine.moved .cur{display:block}
 .rows li{background:var(--rule) repeat-x 0 0/4px 2px}
 .rows li:last-child{padding-bottom:2px;background:var(--rule) repeat-x 0 0/4px 2px,var(--rule) repeat-x 0 100%/4px 2px}
 .rows a,.rows-t li{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:6px var(--g);align-items:center;padding:20px 0;text-decoration:none}
+.rows-t li:last-child{padding-bottom:22px}
 .rows h3{font-size:clamp(26px,3vw,48px);transition:transform .35s steps(6)}
 .rows a:hover h3,.rows a:focus-visible h3{transform:translate3d(18px,0,0)}
 .rows .s{color:var(--mut);font-size:18px;line-height:1.45}

@@ -108,7 +108,7 @@ class PixelText {
     this.layout(); el.classList.add('ok');
     (el.closest('a,button') || el).addEventListener('pointerenter', () => this.burst(o.hoverG || .5));
   }
-  font(m, fs) { m.font = `${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; if ('fontStretch' in m) m.fontStretch = this.o.stretch || 'expanded'; }
+  font(m, fs) { m.font = `expanded ${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; if ('fontStretch' in m) m.fontStretch = 'expanded'; }  // the keyword in the shorthand is for browsers without fontStretch
   layout() {
     const cs = getComputedStyle(this.el), fz = parseFloat(cs.fontSize), s = this.o.scale || (fz > 60 ? Math.max(3, P) : fz < 27 ? Math.max(1, P - 1) : P);
     this.text = (VW < 700 && this.el.dataset.narrow) || this.text0; let fs = Math.max(6, Math.round(parseFloat(cs.fontSize) / s)); const m = this.x; this.font(m, fs);

@@ -26,7 +26,7 @@ function build() {
   if (hero) hero.build(); buildWood();
   $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free; }, get free() { return VW > 900 && !!el.closest('.others'); } }); });
   if (works) works.build(); if (svc) svc.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
-  $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
+  $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
   for (const f of late) f(); late = null; ready = true;
 }
 let late = [];
@@ -41,6 +41,8 @@ async function boot() {
 // what the page scripts (demos, lab) may use
 window.RMK = { HQ, $, $$, mk, clamp, lerp, damp, ss, mulberry, sleep, RM, FINE, Wood, View, PixelText, woodH, woodText, halftone, bayPat, tornPath, eye2d, mouse, pageT, E, DPR, BAY, ASCII, store, views, T: () => T, start: f => { if (late) late.push(f); else f(); } };
 boot();
+// for whoever opens the console
+try { console.log('%c' + ['      ▄▄████████▄▄', '   ▄██▀▀  ▄▄▄▄  ▀▀██▄', '  ██▀   ██▀██▀██   ▀██', '  ██▄   ██▄██▄██   ▄██', '   ▀██▄▄  ▀▀▀▀  ▄▄██▀', '      ▀▀████████▀▀'].join('\n') + '\n\n%c' + (RT.lang === 'it' ? 'Ti ho visto. Se guardi qui, forse dovremmo lavorare insieme:' : 'I can see you. If you look in here, maybe we should work together:') + '\ninfo@robertmusin.dev', 'font:12px/1.15 monospace', 'font:14px/1.5 sans-serif'); } catch (e) { /* no console, no hello */ }
 if (location.hash) addEventListener('load', () => setTimeout(goHash, 80));
 let rzT = 0, lastW = VW;
 addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => {

@@ -178,7 +178,7 @@ float sdR(vec2 p){
   float stem = sdB2(p - vec2(-.4, 0.), vec2(.16, .8));
   vec2 c = vec2(.02, .36);
   float ring = max(abs(length(p - c) - .28) - .15, -(p.x - c.x));
-  float bars = min(sdB2(p - vec2(-.2, c.y + .28), vec2(.22, .15)), sdB2(p - vec2(-.2, c.y - .28), vec2(.22, .15)));
+  float bars = min(sdB2(p - vec2(-.14, c.y + .28), vec2(.28, .15)), sdB2(p - vec2(-.14, c.y - .28), vec2(.28, .15)));
   float leg = sdSeg2(p, vec2(-.05, .02), vec2(.36, -.66)) - .16;
   return min(min(stem, min(ring, bars)), leg);
 }

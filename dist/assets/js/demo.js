@@ -72,7 +72,7 @@ if (!RM) li.animate([{ transform: 'translateY(-70px) rotate(-7deg)', opacity: 0 
 });
 }
 function flow(box) {
-const t = JSON.parse(box.dataset.t), li = $$('li', box), go = $('button', box), end = $('.flow-end'), view = new View($('#flow-obj', box), 'd5', { seed: .2, zoom: 1.4, grab: true }); let run = false, push = 0; const say = s => { end.textContent = s; };
+const t = JSON.parse(box.dataset.t), li = $$('li', box), go = $('button', box), end = $('.flow-end'), view = new View($('#flow-obj', box), 'd5', { seed: .2, zoom: 1.4, x: 1.25, grab: true }); let run = false, push = 0; const say = s => { end.textContent = s; };
 say(''); pageT.push(dt => { push = damp(push, run ? 1 : 0, 3, dt); view.spin += dt * push * 9; });
 go.addEventListener('click', async () => {
 if (run) return; run = true; go.setAttribute('aria-disabled', 'true'); go.textContent = t.running; say(''); li.forEach(l => { l.classList.remove('on'); $('i', l).textContent = ''; }); const t0 = performance.now();
