@@ -1,63 +1,49 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, work_art with context %}
+{% from '_macros.html' import ph, wood, rel_card, faq_list, edge with context %}
 {% block main %}
-<nav class="crumbs" aria-label="{{ ui.crumbs }}">
-  <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li aria-current="page">{{ c.city }}</li></ol>
-</nav>
-<section class="p-hero" aria-labelledby="p-h">
-  <div class="p-hero-txt">
-    <h1 class="w-h1" id="p-h">{{ ph('span', c.hero.h1) }}<span class="sr">: </span><span class="w-h1-sub">{{ c.hero.h1_sub }}</span></h1>
+<section class="c-hero" aria-labelledby="p-h">
+  <nav class="crumbs" aria-label="{{ ui.crumbs }}">
+    <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li aria-current="page">{{ c.city }}</li></ol>
+  </nav>
+  <div class="c-word wood" data-wood="{{ c.city | upper }}" data-maxh=".46" aria-hidden="true"><span class="t">{{ c.city }}</span></div>
+  <div class="c-obj obj" data-mat="d" data-obj="{{ c.obj }}" data-seed="{{ c.seed }}" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="c-txt dots">
+    <h1 id="p-h">{{ ph('span', c.hero.h1) }}<span class="sr">: </span><span class="h-sub">{{ c.hero.h1_sub }}</span></h1>
     <p class="lead">{{ c.hero.lead }}</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#{{ ui.id.contact }}">{{ ui.write }}</a>
       <a class="btn btn-line" href="#{{ ui.id.related }}">{{ ui.see_works }}</a>
     </div>
   </div>
-  <div class="p-hero-art" data-eye="{{ c.eye }}" data-seed="{{ c.seed }}" aria-hidden="true"><canvas class="pix"></canvas></div>
+</section>
+{{ edge('#000000') }}
+<div class="paper s-body">
+<section class="p-sec" aria-labelledby="how-h">
+  {{ ph('h2', c.how.title, 'how-h', 'h-l') }}
+  <ol class="cmyk cmyk-3">{% for it in c.how['items'] %}<li><h3>{{ it.t }}</h3><p>{{ md(it.d) }}</p></li>{% endfor %}</ol>
 </section>
 
-<section class="p-sec p-split" aria-labelledby="how-h">
-  {{ ph('h2', c.how.title, 'how-h') }}
-  <dl class="pts">{% for it in c.how['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
+<section class="p-sec" aria-labelledby="svc-h">
+  {{ ph('h2', c.services_title, 'svc-h', 'h-l') }}
+  <ul class="rows">
+    {% for sv in services %}<li><a href="{{ u_svc(sv) }}">{{ ph('h3', sv.name) }}<span class="s">{{ sv.short }}</span></a></li>{% endfor %}
+  </ul>
 </section>
 
-<section class="p-sec p-inc" aria-labelledby="svc-h">
-  {{ ph('h2', c.services_title, 'svc-h') }}
-  <dl class="inc">
-    {% for sv in services %}<div><dt><a class="ilink" href="{{ u_svc(sv) }}">{{ sv.name }}</a></dt><dd>{{ sv.short }}</dd></div>{% endfor %}
-  </dl>
+<section class="p-sec p-split" aria-labelledby="notes-h">
+  {{ ph('h2', c.notes.title, 'notes-h', 'h-m') }}
+  <dl class="pts">{% for it in c.notes['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
+</section>
+</div>
+{{ edge() }}
+
+<section class="p-sec p-rel dots" id="{{ ui.id.related }}" aria-labelledby="rel-h">
+  {{ ph('h2', c.works_title, 'rel-h', 'h-l') }}
+  <div class="rel rel-{{ related | length }}">{% for w in related %}{{ rel_card(w, img) }}{% endfor %}</div>
 </section>
 
-<section class="p-sec p-inc" aria-labelledby="notes-h">
-  {{ ph('h2', c.notes.title, 'notes-h') }}
-  <dl class="inc">
-    {% for it in c.notes['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}
-  </dl>
-</section>
-
-<section class="p-sec p-rel" id="{{ ui.id.related }}" aria-labelledby="rel-h">
-  {{ ph('h2', c.works_title, 'rel-h') }}
-  <div class="rel">
-    {% for w in related %}
-    <article class="rel-card">
-      {{ work_art(w, img) }}
-      {{ ph('h3', w.name) }}
-      <p class="kind">{{ w.kind }}</p>
-      <p><a class="tlink" href="{{ u_work(w) }}">{{ ui.read_case }}<span class="sr">: {{ w.name }}</span></a></p>
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="faq p-sec" aria-labelledby="faq-h">
-  {{ ph('h2', ui.faq, 'faq-h') }}
-  <div class="faq-list">
-    {% for f in c.faq %}
-    <details class="qa">
-      <summary><span>{{ f.q }}</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>{{ md(f.a) }}</p></div>
-    </details>
-    {% endfor %}
-  </div>
+<section class="faq dots" aria-labelledby="faq-h">
+  {{ ph('h2', ui.faq, 'faq-h', 'h-l') }}
+  {{ faq_list(c.faq) }}
 </section>
 {% endblock %}

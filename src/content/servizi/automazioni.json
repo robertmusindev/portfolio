@@ -13,9 +13,9 @@
     "og_sub": "Email, notifiche e report che partono in automatico, al posto dei compiti ripetitivi."
   },
   "hero": {
-    "h1": "Automazioni e bot",
-    "lead": "Copiare dati, calcolare importi, mandare sempre la stessa risposta: lo fa un programma al posto tuo. Per piccole imprese, professionisti e associazioni.",
-    "h1_sub": "per i compiti ripetitivi di piccole imprese e associazioni"
+    "wood": "Automazioni|e bot",
+    "sub": "per i compiti che si ripetono",
+    "lead": "Copiare dati, calcolare importi, mandare sempre la stessa risposta: lo fa un programma al posto tuo."
   },
   "for": {
     "title": "Segnali che è ora di automatizzare",
@@ -127,5 +127,37 @@
     "title": "Cosa ripeti|ogni giorno?",
     "text": "Descrivimi un compito che ti porta via tempo. Ti dico se si può automatizzare."
   },
-  "service_type": "Automazione dei processi"
+  "service_type": "Automazione dei processi",
+  "demo": {
+    "title": "Fallo partire",
+    "intro": "Un cliente si iscrive a un corso. Il resto succede da solo.",
+    "go": "Iscrivi un cliente",
+    "again": "Ancora una volta",
+    "running": "In corso",
+    "sec": "s",
+    "steps": [
+      [
+        "Il modulo arriva",
+        "Sara, due lezioni a settimana"
+      ],
+      [
+        "La scheda si crea",
+        "Cliente già conosciuta: niente doppioni"
+      ],
+      [
+        "L'importo si calcola",
+        "2 lezioni × 4 settimane × 12 € = 96 €"
+      ],
+      [
+        "L'email parte",
+        "«Ciao Sara, ecco il riepilogo: 96 €»"
+      ],
+      [
+        "Tu ricevi un avviso",
+        "Nuova iscrizione: Sara"
+      ]
+    ],
+    "end": "E tu, intanto? Niente.",
+    "note": "Dati inventati, tempi veri di questa pagina."
+  }
 }

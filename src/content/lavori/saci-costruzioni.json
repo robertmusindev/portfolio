@@ -4,13 +4,6 @@
   "name": "Saci Costruzioni",
   "kind": "Sito web e SEO locale",
   "summary": "Per un'impresa edile della Valsassina: i servizi, le foto dei lavori divise per tipo, il preventivo anche su WhatsApp e la SEO locale.",
-  "card": {
-    "view": "print",
-    "pair": true,
-    "seed": 0.58,
-    "obj": 4,
-    "obj2": 2
-  },
   "images": [
     {
       "src": "assets/img/lavori/saci-costruzioni-home",
@@ -90,5 +83,15 @@
   "client_ld": {
     "@type": "GeneralContractor",
     "name": "Saci Costruzioni"
+  },
+  "poster": {
+    "big": "SACI",
+    "paper": "#ef6a3a",
+    "ink": "#14264a",
+    "ink2": "#b93d12",
+    "cloud": [
+      1.05,
+      -0.1
+    ]
   }
 }

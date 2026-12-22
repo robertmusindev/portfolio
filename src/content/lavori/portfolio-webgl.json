@@ -6,12 +6,6 @@
   "link": "https://github.com/robertmusindev/portfolio",
   "link_label": "Vedi il codice su GitHub",
   "summary": "Un motore di dithering in WebGL scritto da zero: occhio, oggetti 3D e carta ridisegnati a retino mentre scorri.",
-  "card": {
-    "view": "print",
-    "obj": 2,
-    "seed": 0.85,
-    "pair": true
-  },
   "images": [
     {
       "src": "assets/img/lavori/portfolio-webgl-home",
@@ -89,5 +83,15 @@
     "seo"
   ],
   "personal": true,
-  "h1_sub": "dithering scritto da zero"
+  "h1_sub": "dithering scritto da zero",
+  "poster": {
+    "big": "PORTFOLIO",
+    "paper": "#fbfbf9",
+    "ink": "#0a0a0a",
+    "ink2": "#9b9b9b",
+    "cloud": [
+      1,
+      0.9
+    ]
+  }
 }

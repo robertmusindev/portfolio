@@ -1,0 +1,115 @@
+{
+  "slug": "lab",
+  "seo": {
+    "title": "Free halftone, dithering and ASCII photo tool | Robert Musin",
+    "description": "Free tool: turn a photo into a halftone print, dithering or ASCII characters. Everything runs in your browser, so the photo stays on your device.",
+    "og_title": "The halftone|lab",
+    "og_sub": "Turn a photo into a halftone print. Free, in your browser."
+  },
+  "hero": {
+    "wood": "The lab",
+    "sub": "turn a photo into a halftone print",
+    "lead": "It is the same ink this site is printed with. Pick a photo, the rest happens in your browser."
+  },
+  "tool": {
+    "open": "Choose a photo",
+    "cam": "Use the webcam",
+    "stop": "Stop the webcam",
+    "snap": "Take the shot",
+    "sample": "To try it out",
+    "screen": "Screen",
+    "screens": [
+      "Matrix",
+      "Dots",
+      "Lines",
+      "Grain",
+      "Characters",
+      "Diffusion"
+    ],
+    "size": "Size",
+    "contrast": "Contrast",
+    "light": "Light",
+    "angle": "Angle",
+    "ink": "Ink",
+    "paper": "Paper",
+    "invert": "Negative",
+    "save": "Download PNG",
+    "badfile": "This file is not an image your browser can open. Try a JPG, PNG or WebP.",
+    "nocam": "The webcam is not available: check the browser permissions, or choose a photo.",
+    "canvas": "Your halftone image",
+    "private": "The photo is not uploaded anywhere.",
+    "inks": [
+      "Black",
+      "Blue",
+      "Red",
+      "Green",
+      "Purple"
+    ],
+    "papers": [
+      "White",
+      "Pink",
+      "Yellow",
+      "Orange",
+      "Green",
+      "Lilac"
+    ],
+    "file": "halftone",
+    "samples": [
+      "Eye",
+      "Duomo",
+      "Gears"
+    ],
+    "svg": "Download SVG"
+  },
+  "words": {
+    "title": "What you are looking at",
+    "items": [
+      {
+        "t": "Matrix",
+        "d": "Ordered dithering with the Bayer matrix: the chequered look of the first computers."
+      },
+      {
+        "t": "Dots",
+        "d": "Newspaper halftone: bigger dots where more ink is needed."
+      },
+      {
+        "t": "Lines",
+        "d": "Lines that swell in the shadows, as in engravings and on banknotes."
+      },
+      {
+        "t": "Grain",
+        "d": "Dots scattered without a grid, like film grain."
+      },
+      {
+        "t": "Characters",
+        "d": "ASCII art: each square becomes the letter that looks most like it."
+      },
+      {
+        "t": "Diffusion",
+        "d": "Floyd and Steinberg, 1976: the error of each dot is passed to its neighbours."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is it free?",
+      "a": "Yes, with no sign-up and no watermark."
+    },
+    {
+      "q": "Where do my photos go?",
+      "a": "Nowhere: everything is computed in your browser and the photo never leaves your device."
+    },
+    {
+      "q": "Can I use the images for work?",
+      "a": "Yes, if the original photo is yours or you have permission to use it."
+    },
+    {
+      "q": "Want something like this on your site?",
+      "a": "A configurator, a preview, a small tool for your customers: they are [web apps](services/websites/), and I build them."
+    }
+  ],
+  "cta": {
+    "title": "An idea|like this?",
+    "text": "Complete the sentence: the email writes itself."
+  }
+}

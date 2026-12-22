@@ -13,9 +13,9 @@
     "og_sub": "Clienti, ordini e iscrizioni in un solo gestionale web, fatto su come lavori."
   },
   "hero": {
-    "h1": "Gestionali e CRM su misura",
-    "lead": "Richieste, clienti e appuntamenti in un solo gestionale web, organizzato come lavori tu e visibile solo a chi deve usarlo.",
-    "h1_sub": "al posto dei fogli Excel"
+    "wood": "Gestionali|e CRM",
+    "sub": "su misura, al posto dei fogli Excel",
+    "lead": "Richieste, clienti e appuntamenti in un solo posto, organizzato come lavori tu."
   },
   "for": {
     "title": "Fa per te se",
@@ -131,5 +131,43 @@
     "title": "Mostrami|come lavori oggi",
     "text": "Raccontami cosa tieni in fogli, email e quaderni, e chi ci lavora."
   },
-  "service_type": "Sviluppo gestionali e CRM"
+  "service_type": "Sviluppo gestionali e CRM",
+  "demo": {
+    "title": "Sposta una richiesta",
+    "intro": "Una bacheca di prova: trascina le schede, oppure usa le frecce.",
+    "cols": [
+      "Da richiamare",
+      "Confermato",
+      "Pagato"
+    ],
+    "new": "Arriva una richiesta dal sito",
+    "next": "Avanti",
+    "prev": "Indietro",
+    "empty": "Niente qui",
+    "cards": [
+      [
+        "Anna, corso di ceramica",
+        0
+      ],
+      [
+        "Studio Lami, preventivo",
+        0
+      ],
+      [
+        "Marco, prova gratuita",
+        1
+      ],
+      [
+        "Bottega Neri, ordine",
+        2
+      ]
+    ],
+    "more": [
+      "Giulia, sopralluogo",
+      "Teo, corso di vela",
+      "Bar Aurora, sito nuovo",
+      "Irene, preventivo tetto"
+    ],
+    "names": "Nomi inventati. In un gestionale vero ci sono i tuoi clienti, e li vedi solo tu."
+  }
 }

@@ -5,13 +5,6 @@
   "kind": "Sito web, CMS e SEO",
   "link": "https://asdpuma.com",
   "summary": "Per un'associazione sportiva: corsi, campus estivo, un calcolatore dei prezzi e la prova gratuita con i posti contati in tempo reale.",
-  "card": {
-    "view": "eye",
-    "k": 3,
-    "seed": 0.21,
-    "obj": 6,
-    "obj2": 3
-  },
   "images": [
     {
       "src": "assets/img/lavori/asd-puma-home",
@@ -89,7 +82,6 @@
   ],
   "services": [
     "siti-web",
-    "web-design",
     "seo"
   ],
   "cta": {
@@ -101,5 +93,19 @@
     "@type": "SportsOrganization",
     "name": "ASD Puma",
     "url": "https://asdpuma.com"
+  },
+  "poster": {
+    "big": "PUMA",
+    "paper": "#ff4fc0",
+    "ink": "#0a0a0a",
+    "ink2": "#c4107f",
+    "cloud": [
+      1.05,
+      1.1
+    ]
+  },
+  "credits": {
+    "t": "Design",
+    "d": "Di un designer con cui collaboro. Il codice è mio."
   }
 }

@@ -2,15 +2,14 @@
 {% from '_macros.html' import ph with context %}
 {% block main %}
 <section class="nf" aria-labelledby="nf-h">
-  <div class="nf-eye" id="nf-eye" aria-hidden="true"><canvas class="pix"></canvas></div>
-  {{ ph('h1', 'Pagina|non trovata', 'nf-h') }}
-  <p class="lead">L'indirizzo che hai aperto non esiste o è stato spostato. Da qui puoi tornare alla home o scrivermi.</p>
-  <div class="hero-cta"><a class="btn btn-fill" href="{{ link('') }}">Torna alla home</a><a class="btn btn-line" href="mailto:{{ site.email }}">Scrivimi</a></div>
-  <p class="nf-en" lang="en">Page not found. <a class="tlink" href="/en/" hreflang="en">Go to the English home page</a></p>
-  <ul class="nf-links">
-    <li><a class="tlink" href="{{ link('', '#lavori') }}">Lavori</a></li>
-    <li><a class="tlink" href="{{ link('', '#servizi') }}">Servizi</a></li>
-    <li><a class="tlink" href="{{ link('', '#contatti') }}">Contatti</a></li>
-  </ul>
+  <div class="nf-word wood" id="nf-word" data-wood="4@4" aria-hidden="true"><span class="t">404</span><div class="nf-eye"><canvas class="pix"></canvas></div></div>
+  <div class="nf-b dots">
+    <div>
+      {{ ph('h1', 'Qui non si vede niente', 'nf-h', 'h-m') }}
+      <p class="lead">La pagina non esiste o ha cambiato indirizzo.</p>
+      <p class="nf-en" lang="en">Nothing to see here. <a class="ilink" href="/en/" hreflang="en">Go to the English home page</a></p>
+    </div>
+    <div class="hero-cta"><a class="btn btn-fill" href="{{ link('') }}">Torna alla home</a><a class="btn btn-line" href="{{ link('', '#lavori') }}">Guarda i lavori</a></div>
+  </div>
 </section>
 {% endblock %}

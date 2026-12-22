@@ -1,120 +1,115 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import work_art, ph with context %}
+{% from '_macros.html' import ph, wood, shot, poster_art, faq_list, edge, retini with context %}
 {% block main %}
 <section class="intro" id="top" aria-labelledby="hero-h">
-  <div class="intro-pin">
-    <div class="stage" id="stage"><canvas id="eye" class="pix" aria-hidden="true"></canvas></div>
-    <div class="hero" id="hero">
-      <h1 class="hero-h" id="hero-h">
-        <span class="wordmark px" data-text="ROBERT MUSIN" data-narrow="ROBERT|MUSIN"><span class="t">Robert Musin,</span></span>
-        <span class="role px" data-text="{{ home.hero.role }}"><span class="t">{{ home.hero.role | lower }}</span></span>
-      </h1>
-      <div class="hero-body">
+  <div class="intro-pin" id="pin">
+    <div class="wm wood" id="wm" data-wood="R@BERT|MUSIN" data-narrow="R@B|ERT|MUSIN" aria-hidden="true"><span class="t">Robert Musin</span></div>
+    <div class="stage" id="stage" aria-hidden="true"><canvas class="pix"></canvas></div>
+    <div class="hero dots" id="hero">
+      <div class="hero-say">
+        <h1 class="hero-h" id="hero-h"><span class="sr">Robert Musin, </span><span class="role px" data-text="{{ home.hero.role }}"><span class="t">{{ home.hero.role }}</span></span></h1>
         <p class="lead">{{ home.hero.lead }}</p>
+      </div>
+      <div class="hero-side">
+        {{ retini() }}
         <div class="hero-cta">
           <a class="btn btn-fill" href="#{{ ui.id.works }}">{{ home.hero.cta_primary }}</a>
           <a class="btn btn-line" href="#{{ ui.id.contact }}">{{ home.hero.cta_secondary }}</a>
         </div>
       </div>
-      <div class="hero-foot">
-        <nav class="hero-recent" aria-label="{{ ui.recent }}">
-          <h2>{{ ui.recent }}</h2>
-          <ul>{% for w in work_pages[:3] %}<li><a href="{{ u_work(w) }}">{{ w.name }}</a></li>{% endfor %}</ul>
-        </nav>
-        <p class="avail">{{ site.availability }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="works ink" id="{{ ui.id.works }}" aria-labelledby="works-h">
+  <div class="works-pin" id="wpin">
+    <canvas class="wall" id="wall" aria-hidden="true"></canvas>
+    <canvas class="aper" id="aper" aria-hidden="true"></canvas>
+    <div class="wcard">
+      <div class="works-head">
+        {{ ph('h2', home.works.title, 'works-h') }}
+        <div class="wdots" role="group" aria-label="{{ home.works.title }}">{% for w in works %}<button type="button" aria-label="{{ w.name }}" aria-current="{{ 'true' if loop.first else 'false' }}"></button>{% endfor %}</div>
       </div>
-      <div class="frame" id="frame" role="img" aria-label="{{ home.hero.frame_alt }}"></div>
-    </div>
-    <div class="floaters" aria-hidden="true">
-      <div class="fl b" style="left:43%;top:48%;width:clamp(90px,9vw,170px)" data-sp="1.5" data-obj="1"><canvas class="pix"></canvas></div>
-      <div class="fl b" style="left:49%;top:78%;width:clamp(70px,6vw,120px)" data-sp="2.2" data-obj="10" data-k="4"><canvas class="pix"></canvas></div>
-      <div class="fl f" style="left:91%;top:84%;width:clamp(80px,8vw,150px)" data-sp="1.9" data-obj="3"><canvas class="pix"></canvas></div>
-      <div class="fl f" style="left:52%;top:30%;width:clamp(60px,5vw,100px)" data-sp="2.6" data-obj="0" data-k="0" data-x=".8"><canvas class="pix"></canvas></div>
-    </div>
-  </div>
-</section>
-
-<section class="works" id="{{ ui.id.works }}" aria-labelledby="works-h">
-  <div class="works-pin">
-    <div class="works-head">
-      {{ ph('h2', home.works.title, 'works-h') }}
-      <p>{{ home.works.intro }}</p>
-      <div class="wbar" aria-hidden="true"><span class="wline"><i id="wprog"></i></span><span class="wmarks">{% for w in works %}<i></i>{% endfor %}</span></div>
-    </div>
-    <div class="works-track" id="track">
-      {% for w in works %}
-      {% set note = (w.page is defined and not w.page) and not w.images %}
-      <article class="work{{ ' work-p' if w.personal }}{{ ' work-note' if note }}">
-        {% if w.personal and (loop.first or not loop.previtem.personal) %}<p class="works-split">{{ ui.personal }}</p>{% endif %}
-        {{ work_art(w, img) }}
-        <div class="work-txt">
-          {{ ph('h3', w.name) }}
-          <p class="kind">{{ w.kind }}</p>
-          <p class="work-sum">{{ w.summary }}</p>
-          {% if not note %}
-          <p class="work-links">
-            {% if w.page is not defined or w.page %}<a class="tlink main" href="{{ u_work(w) }}">{{ ui.read_case }}<span class="sr">: {{ w.name }}</span></a>{% endif %}
-            {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or ui.visit }}<span class="sr">: {{ w.name }}, {{ ui.new_tab }}</span></a>{% endif %}
-          </p>
-          {% endif %}
-        </div>
-      </article>
-      {% endfor %}
+      <div class="works-track" id="track">
+        {% for w in works %}
+        <article class="work" data-poster="{{ poster(w) }}">
+          {{ poster_art(w, img) }}
+          <div class="work-txt">
+            {{ ph('h3', w.name) }}
+            <p class="kind">{{ w.kind }}</p>
+            <p class="work-sum">{{ w.summary }}</p>
+            {% if (w.page is not defined or w.page) or w.link %}
+            <p class="work-links">
+              {% if w.page is not defined or w.page %}<a class="tlink" href="{{ u_work(w) }}">{{ ui.read_case }}<span class="sr">: {{ w.name }}</span></a>{% endif %}
+              {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or ui.visit }}<span class="sr">: {{ w.name }}, {{ ui.new_tab }}</span></a>{% endif %}
+            </p>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>
 
-<section class="svc" id="{{ ui.id.services }}" aria-labelledby="svc-h">
-  {{ ph('h2', home.services.title, 'svc-h') }}
-  <p class="sec-intro">{{ home.services.intro }}</p>
-  <div class="svc-wrap">
-    <div class="svc-stage" id="svc-stage" aria-hidden="true"><canvas class="pix"></canvas></div>
-    <ul class="svc-list" id="svc-list">
-      {% for s in services %}
-      <li data-obj="{{ s.obj }}" data-k="{{ s.k }}">
-        <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
-        {{ ph('h3', s.name) }}
-        <p>{{ s.short }}</p>
-        <a class="tlink" href="{{ u_svc(s) }}">{{ ui.see_service }}<span class="sr">: {{ s.name }}</span></a>
-      </li>
-      {% endfor %}
-    </ul>
+<section class="svc paper" id="{{ ui.id.services }}" aria-labelledby="svc-h">
+  {{ edge('#000000') }}
+  <div class="svc-top">
+    {{ wood('h2', home.services.title, 'svc-h') }}
+    <p>{{ home.services.intro }}</p>
+  </div>
+  <div class="svc-body">
+    <div class="svc-wrap">
+      <div class="svc-stage" id="svc-stage" aria-hidden="true"><canvas class="pix"></canvas></div>
+      <ul class="svc-list" id="svc-list">
+        {% for s in services %}
+        <li data-obj="{{ s.obj }}" data-k="{{ s.k }}"><a href="{{ u_svc(s) }}"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span>{{ ph('h3', s.name) }}<span class="s">{{ s.short }}</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="method" id="{{ ui.id.method }}" aria-labelledby="met-h">
-  {{ ph('h2', home.method.title, 'met-h') }}
-  <p class="sec-intro">{{ home.method.intro }}</p>
-  <div class="steps-wrap" id="steps">
-    <span class="fuse" aria-hidden="true"><i id="fuse"></i></span>
-    <ol class="steps">
-      {% for st in home.method.steps %}
-      <li><h3>{{ st.title }}</h3><p>{{ st.text }}</p></li>
-      {% endfor %}
-    </ol>
+<section class="method paper" id="{{ ui.id.method }}" aria-labelledby="met-h" data-img="{{ img(home.method.img ~ '-1600.webp') }}">
+  <div class="method-pin">
+    <canvas id="plates" aria-hidden="true"></canvas>
+    <div class="method-txt">
+      {{ ph('h2', home.method.title, 'met-h', 'h-l') }}
+      <p class="sec-intro">{{ home.method.intro }}</p>
+      <ol class="steps" id="steps">
+        {% for st in home.method.steps %}
+        <li><h3>{{ st.title }}</h3><p>{{ st.text }}</p></li>
+        {% endfor %}
+      </ol>
+    </div>
   </div>
 </section>
+{{ edge('#e8e8e5') }}
 
-<section class="about" id="{{ ui.id.about }}" aria-labelledby="about-h">
-  <div class="about-art" data-obj="9" data-seed=".31" aria-hidden="true"><canvas class="pix"></canvas></div>
+<section class="about dots" id="{{ ui.id.about }}" aria-labelledby="about-h">
+  <div class="about-art obj" data-obj="9" data-seed=".31" aria-hidden="true"><canvas class="pix"></canvas></div>
   <div class="about-txt">
-    {{ ph('h2', home.about.title, 'about-h') }}
-    {% for para in home.about.paragraphs %}<p>{{ md(para) }}</p>{% endfor %}
-    <h3 class="stack-h">{{ home.about.stack_title }}</h3>
-    <ul class="stack">{% for t in home.about.stack %}<li>{{ t }}</li>{% endfor %}</ul>
-    <p><a class="tlink ext" href="{{ site.github }}" target="_blank" rel="me noopener">{{ home.about.github }}<span class="sr">, {{ ui.new_tab }}</span></a></p>
+    <h2 id="about-h">{{ home.about.title }}</h2>
+    <p class="about-say">{{ home.about.say }}</p>
+    {% for para in home.about.paragraphs %}<p class="about-p">{{ md(para) }}</p>{% endfor %}
+    <a class="tlink ext" href="{{ site.github }}" target="_blank" rel="me noopener">{{ home.about.github }}<span class="sr">, {{ ui.new_tab }}</span></a>
   </div>
 </section>
 
-<section class="faq" id="{{ ui.id.faq }}" aria-labelledby="faq-h">
-  {{ ph('h2', home.faq.title, 'faq-h') }}
-  <div class="faq-list">
-    {% for f in home.faq['items'] %}
-    <details class="qa">
-      <summary><span>{{ f.q }}</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>{{ md(f.a) }}</p></div>
-    </details>
-    {% endfor %}
+<section class="flyer-w" aria-labelledby="fly-h">
+  <div class="flyer paper">
+    <div class="flyer-b">
+      {{ wood('h2', home.flyer.title, 'fly-h') }}
+      <p>{{ home.flyer.text }}</p>
+      <a class="tlink" href="{{ u_page('collab') }}">{{ home.flyer.link }}</a>
+    </div>
+    <div class="strips">{% for i in range(9) %}<button class="strip" type="button" data-copy="{{ site.email }}"{% if loop.first %} aria-label="{{ ui.copy_mail }}"{% else %} tabindex="-1" aria-hidden="true"{% endif %}><span>{{ site.email }}</span></button>{% endfor %}</div>
+    <p class="flyer-ok" role="status" data-done="{{ home.flyer.done }}" data-fail="{{ ui.copy_fail }}"></p>
   </div>
+</section>
+
+<section class="faq dots" id="{{ ui.id.faq }}" aria-labelledby="faq-h">
+  {{ ph('h2', home.faq.title, 'faq-h', 'h-l') }}
+  {{ faq_list(home.faq['items']) }}
 </section>
 {% endblock %}

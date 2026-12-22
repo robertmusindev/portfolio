@@ -1,0 +1,13 @@
+{% set d = s.demo %}
+<div class="kan" id="d-kan" data-t="{{ d | tojson | forceescape }}">
+  {% for c in d.cols %}{% set i = loop.index0 %}
+  <section class="kan-c" aria-labelledby="kan-{{ i }}">
+    <h3 id="kan-{{ i }}">{{ c }} <span class="kan-n">{{ d.cards | selectattr(1, 'equalto', i) | list | length }}</span></h3>
+    <ul data-col="{{ i }}">
+      {% for k in d.cards if k[1] == i %}<li class="kan-k paper"><span>{{ k[0] }}</span><span class="kan-b"><button type="button" data-go="-1" aria-label="{{ d.prev }}: {{ k[0] }}"{% if i == 0 %} disabled{% endif %}></button><button type="button" data-go="1" aria-label="{{ d.next }}: {{ k[0] }}"{% if i == 2 %} disabled{% endif %}></button></span></li>{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+<div class="d-foot"><button class="btn btn-fill" type="button" id="d-new">{{ d.new }}</button><p class="d-note">{{ d.names }}</p></div>
+<p class="sr" role="status" id="d-kan-s"></p>

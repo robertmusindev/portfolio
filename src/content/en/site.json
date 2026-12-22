@@ -1,30 +1,27 @@
 {
   "role": "Web developer and designer",
-  "availability": "Available for new projects in Milan, in Zurich and online.",
   "nav": [
     {
-      "label": "Work",
-      "frag": "#work"
+      "id": "works",
+      "label": "Work"
     },
     {
-      "label": "Services",
-      "frag": "#services"
+      "id": "services",
+      "label": "Services"
     },
     {
-      "label": "Process",
-      "frag": "#process"
+      "id": "about",
+      "label": "About"
     },
     {
-      "label": "About",
-      "frag": "#about"
+      "page": "collab",
+      "label": "Collaborate"
     }
   ],
   "cta": "Get in touch",
   "contact": {
     "title": "What do you|want to build?",
-    "text": "A couple of lines about what you do and what you need will do. I'll reply myself, with a few questions to understand the project better.",
-    "copy": "Copy address",
-    "copied": "Address copied"
+    "text": "Complete the sentence: the email writes itself."
   },
   "base": "I work with companies and businesses in Milan and Zurich, in person or by video call.",
   "ui": {
@@ -38,7 +35,6 @@
       "related": "related-work"
     },
     "skip": "Skip to content",
-    "loading": "Loading",
     "home_label": "Robert Musin, go to the home page",
     "nav_label": "Main menu",
     "menu": "Menu",
@@ -54,12 +50,9 @@
     "contacts": "Contact",
     "to_top": "Back to top",
     "vat": "VAT no.",
-    "recent": "Recent work",
-    "personal": "Personal projects",
-    "read_case": "Read the case study",
+    "read_case": "How it's made",
     "visit": "Visit the website",
     "new_tab": "opens in a new tab",
-    "see_service": "See the service",
     "write": "Get in touch",
     "see_works": "See my work",
     "related": "Related work",
@@ -71,7 +64,55 @@
     "online_at": "Live at",
     "next": "Next project",
     "see_project": "See the project",
-    "email_me": "Send me an email",
-    "copy_fail": "Copy failed: please select the text"
+    "copy_fail": "Copy failed: please select the text",
+    "retino": "Print screen for the whole site",
+    "retino_short": "Change the screen",
+    "retini": [
+      "Matrix",
+      "Dots",
+      "Lines",
+      "Grain",
+      "Characters"
+    ],
+    "try_lab": "Try the lab",
+    "lab": "Lab",
+    "collab": "Collaborate",
+    "copy_mail": "Tear off and copy the email address",
+    "demo": "Try it here",
+    "what": "What it is"
+  },
+  "brief": {
+    "label": "Ready-made email to complete",
+    "hi": "Hi Robert, I'm",
+    "name": "your name",
+    "name_n": "name",
+    "and": "and I work in",
+    "job": "what you do",
+    "job_n": "business",
+    "need": "I need",
+    "what": "What you need",
+    "what_n": "I need",
+    "services": {
+      "siti-web": "a website",
+      "ecommerce": "an online shop",
+      "web-design": "a new design",
+      "seo": "to be found on Google",
+      "gestionali-crm": "business software",
+      "automazioni": "an automation",
+      "collab": "someone to write the code",
+      "advice": "some advice"
+    },
+    "when": "By when",
+    "when_n": "when",
+    "times": [
+      "as soon as possible",
+      "in the next few months",
+      "with no rush"
+    ],
+    "send": "Open the finished email",
+    "copy": "Copy the message",
+    "copied": "Message copied",
+    "subject": "New project",
+    "or": "Or simply write to me:"
   }
 }

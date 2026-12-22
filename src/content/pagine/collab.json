@@ -1,0 +1,89 @@
+{
+  "slug": "collaborazioni",
+  "seo": {
+    "title": "Collaborazioni per designer, agenzie e fotografi | Robert Musin",
+    "description": "Hai il design, il cliente o le foto e ti manca chi scrive il codice? Sviluppo siti, e-commerce e gestionali insieme a designer, agenzie e fotografi.",
+    "og_title": "Cerco|complici",
+    "og_sub": "Per designer, agenzie e fotografi: voi il design o il cliente, io il codice."
+  },
+  "hero": {
+    "wood": "Cerco|complici",
+    "sub": "Collaborazioni per designer, agenzie e fotografi",
+    "lead": "Tu hai l'idea, il design o il cliente. Io scrivo il codice e lo metto online.",
+    "done": "Indirizzo copiato: ci sentiamo presto."
+  },
+  "who": {
+    "title": "Con chi lavoro bene",
+    "items": [
+      {
+        "t": "Designer",
+        "d": "Mi passi le schermate: il sito va online come le hai disegnate."
+      },
+      {
+        "t": "Agenzie e studi",
+        "d": "Avete il cliente e le scadenze. Io entro dove serve, dal singolo modulo al sito intero."
+      },
+      {
+        "t": "Fotografi e videomaker",
+        "d": "Le tue immagini al centro, nitide e veloci da aprire."
+      },
+      {
+        "t": "Chi gestisce i social",
+        "d": "Una pagina pronta ad accogliere chi arriva dai post."
+      }
+    ]
+  },
+  "how": {
+    "title": "Come funziona",
+    "items": [
+      {
+        "t": "Mi racconti",
+        "d": "Un'email o una videochiamata, anche solo con un'idea."
+      },
+      {
+        "t": "Ti dico cosa serve",
+        "d": "Tempi, costi e materiali, scritti prima di partire."
+      },
+      {
+        "t": "Vedi tutto",
+        "d": "Un link sempre aggiornato, da mostrare anche al cliente."
+      },
+      {
+        "t": "Consegno",
+        "d": "Sito online e una spiegazione semplice per usarlo."
+      }
+    ]
+  },
+  "proof": {
+    "title": "È già successo",
+    "text": "[ASD Puma](lavori/asd-puma/) l'abbiamo fatto in due: un designer ha disegnato le pagine, io ho scritto il codice."
+  },
+  "works_title": "Cosa so costruire",
+  "related": [
+    "asd-puma",
+    "klen-projects",
+    "segreteria-asd-puma"
+  ],
+  "faq": [
+    {
+      "q": "Il cliente resta mio?",
+      "a": "Sì. Se lo porti tu, il rapporto resta tuo: posso parlarci anch'io oppure restare dietro le quinte."
+    },
+    {
+      "q": "Come ti passo il design?",
+      "a": "Con quello che usi: Figma, PDF o immagini. Se manca una schermata, la decidiamo insieme."
+    },
+    {
+      "q": "Come ci dividiamo il compenso?",
+      "a": "Ognuno fa il suo preventivo. Io ti mando il mio per la parte di codice, tu aggiungi il tuo."
+    },
+    {
+      "q": "Possiamo lavorare a distanza?",
+      "a": "Sì. E a [Milano](milano/) o a [Zurigo](zurigo/) ci possiamo vedere di persona."
+    }
+  ],
+  "cta": {
+    "title": "Hai già|in mente qualcosa?",
+    "text": "Completa la frase: l'email si scrive da sola."
+  }
+}

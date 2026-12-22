@@ -1,0 +1,21 @@
+{% set d = s.demo %}
+<form class="shop" id="d-shop" data-t="{{ d | tojson | forceescape }}">
+  <div class="shop-art" aria-hidden="true"><div class="shop-frame"><canvas class="pix"></canvas></div></div>
+  <div class="shop-opt">
+    <h3>{{ d.product }}</h3>
+    <p class="d-sub">{{ d.desc }}</p>
+    <fieldset><legend>{{ d.screen }}</legend><div class="opts opts-s">{% for n in ui.retini %}<label><input type="radio" name="screen" value="{{ loop.index0 }}"{% if loop.index == 2 %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div></fieldset>
+    <fieldset><legend>{{ d.size }}</legend><div class="opts">{% for n in ['30×40 cm', '50×70 cm', '70×100 cm'] %}<label><input type="radio" name="size" value="{{ loop.index0 }}"{% if loop.index == 2 %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div></fieldset>
+    <fieldset><legend>{{ d.ship }}</legend><div class="opts"><label><input type="radio" name="ship" value="it"{% if L.code == 'it' %} checked{% endif %}><span>{{ d.it }}</span></label><label><input type="radio" name="ship" value="ch"{% if L.code != 'it' %} checked{% endif %}><span>{{ d.ch }}</span></label></div></fieldset>
+    <p class="shop-price" aria-live="polite"><b id="d-price">49 €</b><span>{{ d.cost }}</span></p>
+    <button class="btn btn-fill" type="submit">{{ d.add }}</button>
+  </div>
+  <div class="receipt paper" aria-live="polite">
+    <h3>{{ d.cart }}</h3>
+    <p class="r-empty">{{ d.empty }}</p>
+    <ul class="r-list"></ul>
+    <p class="r-tot" hidden><span>{{ d.total }}</span><b id="d-tot"></b></p>
+    <div class="r-pay" hidden><button class="btn btn-fill" type="button" data-pay>{{ d.card }}</button><button class="btn btn-line" type="button" data-pay data-ch>{{ d.twint }}</button></div>
+    <div class="r-ok" hidden><p><b>{{ d.ok }}</b></p><p>{{ d.okd }}</p><button class="btn btn-line" type="button" data-again>{{ d.again }}</button></div>
+  </div>
+</form>

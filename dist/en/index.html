@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Robert Musin, web developer and designer in Milan and Zurich</title>
-<meta name="description" content="Custom websites, online shops, business software and automation for companies in Milan and Zurich. I handle design, code and SEO, from idea to launch.">
+<meta name="description" content="Custom websites, online shops, business software and automation for companies in Milan and Zurich. Design, code and SEO: you always talk to me.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://robertmusin.dev/en/">
 <link rel="alternate" hreflang="it" href="https://robertmusin.dev/">
 <link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/">
@@ -17,7 +18,7 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="it_IT">
 <meta property="og:title" content="Robert Musin, web developer and designer in Milan and Zurich">
-<meta property="og:description" content="Custom websites, online shops, business software and automation for companies in Milan and Zurich. I handle design, code and SEO, from idea to launch.">
+<meta property="og:description" content="Custom websites, online shops, business software and automation for companies in Milan and Zurich. Design, code and SEO: you always talk to me.">
 <meta property="og:url" content="https://robertmusin.dev/en/">
 <meta property="og:image" content="https://robertmusin.dev/og/en.png">
 <meta property="og:image:width" content="1200">
@@ -29,8 +30,8 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=55c8cbea">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css?v=c61ab4b7">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')document.documentElement.classList.add('came')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -161,10 +162,18 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Who do you work with?",
+     "name": "How much does a project cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Small businesses, companies, clubs, freelancers and creatives, mainly in Milan and Zurich."
+      "text": "It depends on the pages, the features and who prepares the copy and photos. After a first chat I send you a written quote."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How long does it take?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We set the dates together before we start. Copy and photos often decide: the sooner they arrive, the sooner we go live."
      }
     },
     {
@@ -172,7 +181,7 @@
      "name": "Do you only work in Milan and Zurich?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No: those are the markets I focus on, but I also work remotely. In Milan and Zurich, we can meet in person when needed."
+      "text": "No: they are the cities I follow most, but I also work remotely. In Milan and Zurich we can meet in person."
      }
     },
     {
@@ -180,15 +189,7 @@
      "name": "Which languages do you work in?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "In Italian and English. For Zurich, I often build sites in German too, with copy translated by a professional. There's also this site in Italian."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How much does a project cost, and how long does it take?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "It depends on the pages, the features and who prepares the copy and photos. After a first chat, I send you a written quote, with dates we agree together."
+      "text": "Italian and English. The site can be in German too, with copy by a professional translator. There is also this site in Italian."
      }
     },
     {
@@ -196,7 +197,7 @@
      "name": "How do we get started?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Email me at info@robertmusin.dev with what you do, what you need and by when. Copy, photos or sites you like all help."
+      "text": "With an email to info@robertmusin.dev: what you do, what you need and by when. Three lines are enough."
      }
     },
     {
@@ -204,23 +205,15 @@
      "name": "Can I hire you for just part of the work?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes: design, website or business software each stand on their own. If you want more later, I build on what's there."
+      "text": "Yes: design, website or business software each stand on their own. If you want more later, I build on what is there."
      }
     },
     {
      "@type": "Question",
-     "name": "Where are projects hosted?",
+     "name": "Do you work with agencies and designers?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Usually on Cloudflare, with no server to maintain. Before we start, I explain the options."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Do you also work with agencies, studios or teams?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Yes, I'm also open to collaborations. You'll find my work here and my code on GitHub: email me and we'll talk."
+      "text": "Yes: you bring the design or the client, I write the code. It is all on the Collaborate page."
      }
     }
    ]
@@ -231,9 +224,8 @@
 <body class="pg-home">
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="grid" class="pix" aria-hidden="true"></canvas>
-<div id="loader" role="status"><canvas class="pix" aria-hidden="true"></canvas><span class="sr">Loading</span></div>
 <header class="nav" id="nav">
-  <a class="logo px" href="../en/" data-text="ROBERT|MUSIN" aria-label="Robert Musin, go to the home page"><span class="t">ROBERT MUSIN</span></a>
+  <a class="logo" id="logo" href="../en/" aria-label="Robert Musin, go to the home page"><span class="logo-t" aria-hidden="true">Robert Musin</span></a>
   <nav class="nav-links" id="nav-links" aria-label="Main menu" data-lenis-prevent>
     <a href="../en/#work">Work</a>
     <div class="nav-sub" id="nav-sub">
@@ -250,8 +242,8 @@
         <a class="np-all" href="../en/#services">All services at a glance</a>
       </div>
     </div>
-    <a href="../en/#process">Process</a>
     <a href="../en/#about">About</a>
+    <a href="../en/collaborate/">Collaborate</a>
     <span class="menu-extra"><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></span>
     <a class="lang" href="../" hreflang="it" lang="it" aria-label="Versione italiana">IT</a>    <a class="nav-cta" href="#contact">Get in touch</a>
   </nav>
@@ -259,240 +251,215 @@
 </header>
 <main id="main">
 <section class="intro" id="top" aria-labelledby="hero-h">
-  <div class="intro-pin">
-    <div class="stage" id="stage"><canvas id="eye" class="pix" aria-hidden="true"></canvas></div>
-    <div class="hero" id="hero">
-      <h1 class="hero-h" id="hero-h">
-        <span class="wordmark px" data-text="ROBERT MUSIN" data-narrow="ROBERT|MUSIN"><span class="t">Robert Musin,</span></span>
-        <span class="role px" data-text="Web developer and designer"><span class="t">web developer and designer</span></span>
-      </h1>
-      <div class="hero-body">
-        <p class="lead">Custom websites, online shops, business software and automation for businesses in Milan and Zurich. I handle the design, the code and the SEO.</p>
+  <div class="intro-pin" id="pin">
+    <div class="wm wood" id="wm" data-wood="R@BERT|MUSIN" data-narrow="R@B|ERT|MUSIN" aria-hidden="true"><span class="t">Robert Musin</span></div>
+    <div class="stage" id="stage" aria-hidden="true"><canvas class="pix"></canvas></div>
+    <div class="hero dots" id="hero">
+      <div class="hero-say">
+        <h1 class="hero-h" id="hero-h"><span class="sr">Robert Musin, </span><span class="role px" data-text="Web developer and designer"><span class="t">Web developer and designer</span></span></h1>
+        <p class="lead">I design and build custom websites, online shops and business software for companies in Milan and Zurich.</p>
+      </div>
+      <div class="hero-side">
+        <div class="retini" role="radiogroup" aria-label="Print screen for the whole site"><span aria-hidden="true">Change the screen</span><div><button type="button" role="radio" data-retino="0" aria-checked="true" aria-label="Matrix" title="Matrix"></button><button type="button" role="radio" data-retino="1" aria-checked="false" aria-label="Dots" title="Dots"></button><button type="button" role="radio" data-retino="2" aria-checked="false" aria-label="Lines" title="Lines"></button><button type="button" role="radio" data-retino="3" aria-checked="false" aria-label="Grain" title="Grain"></button><button type="button" role="radio" data-retino="4" aria-checked="false" aria-label="Characters" title="Characters"></button></div></div>
         <div class="hero-cta">
           <a class="btn btn-fill" href="#work">See my work</a>
           <a class="btn btn-line" href="#contact">Get in touch</a>
         </div>
       </div>
-      <div class="hero-foot">
-        <nav class="hero-recent" aria-label="Recent work">
-          <h2>Recent work</h2>
-          <ul><li><a href="../en/work/asd-puma/">ASD Puma</a></li><li><a href="../en/work/asd-puma-admin/">ASD Puma Admin</a></li><li><a href="../en/work/saci-costruzioni/">Saci Costruzioni</a></li></ul>
-        </nav>
-        <p class="avail">Available for new projects in Milan, in Zurich and online.</p>
+    </div>
+  </div>
+</section>
+
+<section class="works ink" id="work" aria-labelledby="works-h">
+  <div class="works-pin" id="wpin">
+    <canvas class="wall" id="wall" aria-hidden="true"></canvas>
+    <canvas class="aper" id="aper" aria-hidden="true"></canvas>
+    <div class="wcard">
+      <div class="works-head">
+        <h2 class="px" id="works-h" data-text="Work"><span class="t">Work</span></h2>
+        <div class="wdots" role="group" aria-label="Work"><button type="button" aria-label="ASD Puma" aria-current="true"></button><button type="button" aria-label="ASD Puma Admin" aria-current="false"></button><button type="button" aria-label="Saci Costruzioni" aria-current="false"></button><button type="button" aria-label="KLEN Projects" aria-current="false"></button><button type="button" aria-label="OnlyScans Indicator" aria-current="false"></button><button type="button" aria-label="WebGL portfolio" aria-current="false"></button></div>
       </div>
-      <div class="frame" id="frame" role="img" aria-label="A large black-and-white eye in a halftone pattern that follows the cursor, inside a print pasted onto a paper collage"></div>
-    </div>
-    <div class="floaters" aria-hidden="true">
-      <div class="fl b" style="left:43%;top:48%;width:clamp(90px,9vw,170px)" data-sp="1.5" data-obj="1"><canvas class="pix"></canvas></div>
-      <div class="fl b" style="left:49%;top:78%;width:clamp(70px,6vw,120px)" data-sp="2.2" data-obj="10" data-k="4"><canvas class="pix"></canvas></div>
-      <div class="fl f" style="left:91%;top:84%;width:clamp(80px,8vw,150px)" data-sp="1.9" data-obj="3"><canvas class="pix"></canvas></div>
-      <div class="fl f" style="left:52%;top:30%;width:clamp(60px,5vw,100px)" data-sp="2.6" data-obj="0" data-k="0" data-x=".8"><canvas class="pix"></canvas></div>
-    </div>
-  </div>
-</section>
-
-<section class="works" id="work" aria-labelledby="works-h">
-  <div class="works-pin">
-    <div class="works-head">
-      <h2 class="px" id="works-h" data-text="Work"><span class="t">Work</span></h2>
-      <p>What was needed, what I built and what it makes possible today. At the end, you&#39;ll also find this site.</p>
-      <div class="wbar" aria-hidden="true"><span class="wline"><i id="wprog"></i></span><span class="wmarks"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-    </div>
-    <div class="works-track" id="track">
-      <article class="work">
-        <div class="work-art" data-eye="3" data-seed="0.21" data-ar1="2.1961" data-ar2="2.1303"><img class="shot" src="../assets/img/lavori/asd-puma-home-800.webp" srcset="../assets/img/lavori/asd-puma-home-480.webp 480w, ../assets/img/lavori/asd-puma-home-800.webp 800w, ../assets/img/lavori/asd-puma-home-1600.webp 1568w" sizes="(max-width: 900px) 88vw, 46vw" width="1568" height="714" alt="Home page of ASD Puma&#39;s website: the menu, the free trial button and the cards for the artistic skating, roller and gentle exercise courses" loading="lazy" decoding="async"><img class="shot shot2" src="../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../assets/img/lavori/asd-puma-prova-gratuita-480.webp 480w, ../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1896" height="890" alt="The free trial page on ASD Puma&#39;s website: choosing a course and the booking form" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
-
-        <div class="work-txt">
-          <h3 class="px" data-text="ASD Puma"><span class="t">ASD Puma</span></h3>
-          <p class="kind">Website, CMS and SEO</p>
-          <p class="work-sum">For a sports club: courses, a summer camp, a price calculator and a free trial with places counted in real time.</p>
-          <p class="work-links">
-<a class="tlink main" href="../en/work/asd-puma/">Read the case study<span class="sr">: ASD Puma</span></a><a class="tlink ext" href="https://asdpuma.com" target="_blank" rel="noopener">Visit the website<span class="sr">: ASD Puma, opens in a new tab</span></a>          </p>
-        </div>
-      </article>
-      <article class="work">
-        <div class="work-art" data-paper="1" data-seed="0.63" data-ar1="1.7778" style="--ar:1.6711"><img class="shot" src="../assets/img/lavori/segreteria-asd-puma-800.webp" srcset="../assets/img/lavori/segreteria-asd-puma-480.webp 480w, ../assets/img/lavori/segreteria-asd-puma-800.webp 800w, ../assets/img/lavori/segreteria-asd-puma-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1920" height="1080" alt="ASD Puma Admin: the list of registrations and a family&#39;s record, with personal data blurred" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
-
-        <div class="work-txt">
-          <h3 class="px" data-text="ASD Puma Admin"><span class="t">ASD Puma Admin</span></h3>
-          <p class="kind">Admin system and CRM</p>
-          <p class="work-sum">The admin app behind ASD Puma&#39;s website: trials, enquiries and sign-ups in one place, with the payment email ready to go.</p>
-          <p class="work-links">
-<a class="tlink main" href="../en/work/asd-puma-admin/">Read the case study<span class="sr">: ASD Puma Admin</span></a>          </p>
-        </div>
-      </article>
-      <article class="work">
-        <div class="work-art" data-obj="4" data-seed="0.58" data-print="1" data-ar1="2.108" data-ar2="2.0151"><img class="shot" src="../assets/img/lavori/saci-costruzioni-home-800.webp" srcset="../assets/img/lavori/saci-costruzioni-home-480.webp 480w, ../assets/img/lavori/saci-costruzioni-home-800.webp 800w, ../assets/img/lavori/saci-costruzioni-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="759" alt="Home page of Saci Costruzioni&#39;s website: the headline «Costruiamo il tuo spazio» over a renovated living room, the buttons for a quote and for the services, and two building-site photos for roofing and for flooring" loading="lazy" decoding="async"><img class="shot shot2" src="../assets/img/lavori/saci-costruzioni-progetti-800.webp" srcset="../assets/img/lavori/saci-costruzioni-progetti-480.webp 480w, ../assets/img/lavori/saci-costruzioni-progetti-800.webp 800w, ../assets/img/lavori/saci-costruzioni-progetti-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="794" alt="Saci Costruzioni&#39;s projects page: filters for renovations, floors, construction and finishing above photos of a renovated living room, lounge and bathroom" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
-
-        <div class="work-txt">
-          <h3 class="px" data-text="Saci Costruzioni"><span class="t">Saci Costruzioni</span></h3>
-          <p class="kind">Website and local SEO</p>
-          <p class="work-sum">For a building firm in Valsassina: its services, photos of past work sorted by type, quotes on WhatsApp too, and local SEO.</p>
-          <p class="work-links">
-<a class="tlink main" href="../en/work/saci-costruzioni/">Read the case study<span class="sr">: Saci Costruzioni</span></a>          </p>
-        </div>
-      </article>
-      <article class="work">
-        <div class="work-art" data-obj="3" data-seed="0.47" data-print="1" data-ar1="2.1305" data-ar2="2.139"><img class="shot" src="../assets/img/lavori/klen-home-800.webp" srcset="../assets/img/lavori/klen-home-480.webp 480w, ../assets/img/lavori/klen-home-800.webp 800w, ../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="751" alt="Home page of Klen&#39;s portfolio: colour illustrations in a grid and, on the left, the section menu" loading="lazy" decoding="async"><img class="shot shot2" src="../assets/img/lavori/klen-cry-baby-800.webp" srcset="../assets/img/lavori/klen-cry-baby-480.webp 480w, ../assets/img/lavori/klen-cry-baby-800.webp 800w, ../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="748" alt="The CS2 section of Klen&#39;s portfolio, dedicated to Cry Baby, the sticker released in Counter-Strike 2, with links to Steam" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
-
-        <div class="work-txt">
-          <h3 class="px" data-text="KLEN Projects"><span class="t">KLEN Projects</span></h3>
-          <p class="kind">Portfolio website, CMS and SEO</p>
-          <p class="work-sum">The portfolio of Klen, a multidisciplinary artist: a page for each medium and one for Cry Baby, his sticker in Counter-Strike 2.</p>
-          <p class="work-links">
-<a class="tlink main" href="../en/work/klen-projects/">Read the case study<span class="sr">: KLEN Projects</span></a><a class="tlink ext" href="https://klen.graphics" target="_blank" rel="noopener">Visit the website<span class="sr">: KLEN Projects, opens in a new tab</span></a>          </p>
-        </div>
-      </article>
-      <article class="work work-p work-note">
-<p class="works-split">Personal projects</p>        <div class="work-art" data-obj="7" data-seed="0.37"><canvas class="pix" aria-hidden="true"></canvas></div>
-
-        <div class="work-txt">
-          <h3 class="px" data-text="OnlyScans Indicator"><span class="t">OnlyScans Indicator</span></h3>
-          <p class="kind">Analysis tool</p>
-          <p class="work-sum">An indicator for pump.fun meme coins: buy and sell signals appear as arrows on the chart. It&#39;s an analysis tool, not advice.</p>
-        </div>
-      </article>
-      <article class="work work-p">
-        <div class="work-art" data-obj="2" data-seed="0.85" data-print="1" data-ar1="1.7778" data-ar2="1.7778"><img class="shot" src="../assets/img/lavori/portfolio-webgl-home-800.webp" srcset="../assets/img/lavori/portfolio-webgl-home-480.webp 480w, ../assets/img/lavori/portfolio-webgl-home-800.webp 800w, ../assets/img/lavori/portfolio-webgl-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="900" alt="The first screen of this site: the name Robert Musin in pixels, the introduction, the buttons and the halftone eye inside a torn print" loading="lazy" decoding="async"><img class="shot shot2" src="../assets/img/lavori/portfolio-webgl-servizi-800.webp" srcset="../assets/img/lavori/portfolio-webgl-servizi-480.webp 480w, ../assets/img/lavori/portfolio-webgl-servizi-800.webp 800w, ../assets/img/lavori/portfolio-webgl-servizi-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="900" alt="The services section: a halftone 3D magnifying glass next to the list, with the active service highlighted" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
-
-        <div class="work-txt">
-          <h3 class="px" data-text="WebGL portfolio"><span class="t">WebGL portfolio</span></h3>
-          <p class="kind">Personal portfolio and graphics engine</p>
-          <p class="work-sum">A dithering engine written from scratch in WebGL: the eye, 3D objects and paper redrawn as halftone as you scroll.</p>
-          <p class="work-links">
-<a class="tlink main" href="../en/work/portfolio-webgl/">Read the case study<span class="sr">: WebGL portfolio</span></a><a class="tlink ext" href="https://github.com/robertmusindev/portfolio" target="_blank" rel="noopener">See the code on GitHub<span class="sr">: WebGL portfolio, opens in a new tab</span></a>          </p>
-        </div>
-      </article>
+      <div class="works-track" id="track">
+        <article class="work" data-poster="{&#34;big&#34;:&#34;PUMA&#34;,&#34;paper&#34;:&#34;#ff4fc0&#34;,&#34;ink&#34;:&#34;#0a0a0a&#34;,&#34;ink2&#34;:&#34;#c4107f&#34;,&#34;cloud&#34;:[1.05,1.1]}">
+          <div class="work-art"><canvas class="poster" aria-hidden="true"></canvas><img class="shot" src="../assets/img/lavori/asd-puma-home-800.webp" srcset="../assets/img/lavori/asd-puma-home-480.webp 480w, ../assets/img/lavori/asd-puma-home-800.webp 800w, ../assets/img/lavori/asd-puma-home-1600.webp 1568w" sizes="(max-width: 900px) 82vw, 40vw" width="1568" height="714" alt="Home page of ASD Puma&#39;s website: the menu, the free trial button and the cards for the artistic skating, roller and gentle exercise courses" loading="lazy" decoding="async"><img class="shot" src="../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../assets/img/lavori/asd-puma-prova-gratuita-480.webp 480w, ../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1896" height="890" alt="The free trial page on ASD Puma&#39;s website: choosing a course and the booking form" loading="lazy" decoding="async"></div>
+          <div class="work-txt">
+            <h3 class="px" data-text="ASD Puma"><span class="t">ASD Puma</span></h3>
+            <p class="kind">Website, CMS and SEO</p>
+            <p class="work-sum">For a sports club: courses, a summer camp, a price calculator and a free trial with places counted in real time.</p>
+            <p class="work-links">
+<a class="tlink" href="../en/work/asd-puma/">How it&#39;s made<span class="sr">: ASD Puma</span></a><a class="tlink ext" href="https://asdpuma.com" target="_blank" rel="noopener">Visit the website<span class="sr">: ASD Puma, opens in a new tab</span></a>            </p>
+          </div>
+        </article>
+        <article class="work" data-poster="{&#34;big&#34;:&#34;ADMIN APP&#34;,&#34;paper&#34;:&#34;#ffc42e&#34;,&#34;ink&#34;:&#34;#0a0a0a&#34;,&#34;ink2&#34;:&#34;#f08a00&#34;,&#34;cloud&#34;:[-0.05,1.1]}">
+          <div class="work-art"><canvas class="poster" aria-hidden="true"></canvas><img class="shot" src="../assets/img/lavori/segreteria-asd-puma-800.webp" srcset="../assets/img/lavori/segreteria-asd-puma-480.webp 480w, ../assets/img/lavori/segreteria-asd-puma-800.webp 800w, ../assets/img/lavori/segreteria-asd-puma-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1920" height="1080" alt="ASD Puma Admin: the list of registrations and a family&#39;s record, with personal data blurred" loading="lazy" decoding="async"></div>
+          <div class="work-txt">
+            <h3 class="px" data-text="ASD Puma Admin"><span class="t">ASD Puma Admin</span></h3>
+            <p class="kind">Admin system and CRM</p>
+            <p class="work-sum">The admin app behind ASD Puma&#39;s website: trials, enquiries and sign-ups in one place, with the payment email ready to go.</p>
+            <p class="work-links">
+<a class="tlink" href="../en/work/asd-puma-admin/">How it&#39;s made<span class="sr">: ASD Puma Admin</span></a>            </p>
+          </div>
+        </article>
+        <article class="work" data-poster="{&#34;big&#34;:&#34;SACI&#34;,&#34;paper&#34;:&#34;#ef6a3a&#34;,&#34;ink&#34;:&#34;#14264a&#34;,&#34;ink2&#34;:&#34;#b93d12&#34;,&#34;cloud&#34;:[1.05,-0.1]}">
+          <div class="work-art"><canvas class="poster" aria-hidden="true"></canvas><img class="shot" src="../assets/img/lavori/saci-costruzioni-home-800.webp" srcset="../assets/img/lavori/saci-costruzioni-home-480.webp 480w, ../assets/img/lavori/saci-costruzioni-home-800.webp 800w, ../assets/img/lavori/saci-costruzioni-home-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="759" alt="Home page of Saci Costruzioni&#39;s website: the headline «Costruiamo il tuo spazio» over a renovated living room, the buttons for a quote and for the services, and two building-site photos for roofing and for flooring" loading="lazy" decoding="async"><img class="shot" src="../assets/img/lavori/saci-costruzioni-progetti-800.webp" srcset="../assets/img/lavori/saci-costruzioni-progetti-480.webp 480w, ../assets/img/lavori/saci-costruzioni-progetti-800.webp 800w, ../assets/img/lavori/saci-costruzioni-progetti-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="794" alt="Saci Costruzioni&#39;s projects page: filters for renovations, floors, construction and finishing above photos of a renovated living room, lounge and bathroom" loading="lazy" decoding="async"></div>
+          <div class="work-txt">
+            <h3 class="px" data-text="Saci Costruzioni"><span class="t">Saci Costruzioni</span></h3>
+            <p class="kind">Website and local SEO</p>
+            <p class="work-sum">For a building firm in Valsassina: its services, photos of past work sorted by type, quotes on WhatsApp too, and local SEO.</p>
+            <p class="work-links">
+<a class="tlink" href="../en/work/saci-costruzioni/">How it&#39;s made<span class="sr">: Saci Costruzioni</span></a>            </p>
+          </div>
+        </article>
+        <article class="work" data-poster="{&#34;big&#34;:&#34;KLEN&#34;,&#34;paper&#34;:&#34;#b894ff&#34;,&#34;ink&#34;:&#34;#2410cf&#34;,&#34;ink2&#34;:&#34;#7d4bf0&#34;,&#34;cloud&#34;:[-0.05,0.4]}">
+          <div class="work-art"><canvas class="poster" aria-hidden="true"></canvas><img class="shot" src="../assets/img/lavori/klen-home-800.webp" srcset="../assets/img/lavori/klen-home-480.webp 480w, ../assets/img/lavori/klen-home-800.webp 800w, ../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="751" alt="Home page of Klen&#39;s portfolio: colour illustrations in a grid and, on the left, the section menu" loading="lazy" decoding="async"><img class="shot" src="../assets/img/lavori/klen-cry-baby-800.webp" srcset="../assets/img/lavori/klen-cry-baby-480.webp 480w, ../assets/img/lavori/klen-cry-baby-800.webp 800w, ../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="748" alt="The CS2 section of Klen&#39;s portfolio, dedicated to Cry Baby, the sticker released in Counter-Strike 2, with links to Steam" loading="lazy" decoding="async"></div>
+          <div class="work-txt">
+            <h3 class="px" data-text="KLEN Projects"><span class="t">KLEN Projects</span></h3>
+            <p class="kind">Portfolio website, CMS and SEO</p>
+            <p class="work-sum">The portfolio of Klen, a multidisciplinary artist: a page for each medium and one for Cry Baby, his sticker in Counter-Strike 2.</p>
+            <p class="work-links">
+<a class="tlink" href="../en/work/klen-projects/">How it&#39;s made<span class="sr">: KLEN Projects</span></a><a class="tlink ext" href="https://klen.graphics" target="_blank" rel="noopener">Visit the website<span class="sr">: KLEN Projects, opens in a new tab</span></a>            </p>
+          </div>
+        </article>
+        <article class="work" data-poster="{&#34;big&#34;:&#34;ONLYSCANS&#34;,&#34;paper&#34;:&#34;#a4ee5a&#34;,&#34;ink&#34;:&#34;#0a0a0a&#34;,&#34;ink2&#34;:&#34;#4cae1b&#34;,&#34;cloud&#34;:[0.5,1.2],&#34;obj&#34;:7}">
+          <div class="work-art"><canvas class="poster" aria-hidden="true"></canvas></div>
+          <div class="work-txt">
+            <h3 class="px" data-text="OnlyScans Indicator"><span class="t">OnlyScans Indicator</span></h3>
+            <p class="kind">Analysis tool</p>
+            <p class="work-sum">An indicator for pump.fun meme coins: buy and sell signals appear as arrows on the chart. It&#39;s an analysis tool, not advice.</p>
+          </div>
+        </article>
+        <article class="work" data-poster="{&#34;big&#34;:&#34;PORTFOLIO&#34;,&#34;paper&#34;:&#34;#fbfbf9&#34;,&#34;ink&#34;:&#34;#0a0a0a&#34;,&#34;ink2&#34;:&#34;#9b9b9b&#34;,&#34;cloud&#34;:[1,0.9]}">
+          <div class="work-art"><canvas class="poster" aria-hidden="true"></canvas><img class="shot" src="../assets/img/lavori/portfolio-webgl-home-800.webp" srcset="../assets/img/lavori/portfolio-webgl-home-480.webp 480w, ../assets/img/lavori/portfolio-webgl-home-800.webp 800w, ../assets/img/lavori/portfolio-webgl-home-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="900" alt="The first screen of this site: the name Robert Musin in pixels, the introduction, the buttons and the halftone eye inside a torn print" loading="lazy" decoding="async"><img class="shot" src="../assets/img/lavori/portfolio-webgl-servizi-800.webp" srcset="../assets/img/lavori/portfolio-webgl-servizi-480.webp 480w, ../assets/img/lavori/portfolio-webgl-servizi-800.webp 800w, ../assets/img/lavori/portfolio-webgl-servizi-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="900" alt="The services section: a halftone 3D magnifying glass next to the list, with the active service highlighted" loading="lazy" decoding="async"></div>
+          <div class="work-txt">
+            <h3 class="px" data-text="WebGL portfolio"><span class="t">WebGL portfolio</span></h3>
+            <p class="kind">Personal portfolio and graphics engine</p>
+            <p class="work-sum">A dithering engine written from scratch in WebGL: the eye, 3D objects and paper redrawn as halftone as you scroll.</p>
+            <p class="work-links">
+<a class="tlink" href="../en/work/portfolio-webgl/">How it&#39;s made<span class="sr">: WebGL portfolio</span></a><a class="tlink ext" href="https://github.com/robertmusindev/portfolio" target="_blank" rel="noopener">See the code on GitHub<span class="sr">: WebGL portfolio, opens in a new tab</span></a>            </p>
+          </div>
+        </article>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="svc" id="services" aria-labelledby="svc-h">
-  <h2 class="px" id="svc-h" data-text="What I do"><span class="t">What I do</span></h2>
-  <p class="sec-intro">Six services that often work together: for ASD Puma, a website, an admin system and automatic emails.</p>
-  <div class="svc-wrap">
-    <div class="svc-stage" id="svc-stage" aria-hidden="true"><canvas class="pix"></canvas></div>
-    <ul class="svc-list" id="svc-list">
-      <li data-obj="2" data-k="0">
-        <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
-        <h3 class="px" data-text="Websites and web apps"><span class="t">Websites and web apps</span></h3>
-        <p>Custom websites and web apps, fast and easy to update.</p>
-        <a class="tlink" href="../en/services/websites/">See the service<span class="sr">: Websites and web apps</span></a>
-      </li>
-      <li data-obj="11" data-k="0">
-        <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
-        <h3 class="px" data-text="E-commerce"><span class="t">E-commerce</span></h3>
-        <p>Custom or Shopify online shops, with payments and orders.</p>
-        <a class="tlink" href="../en/services/ecommerce/">See the service<span class="sr">: E-commerce</span></a>
-      </li>
-      <li data-obj="3" data-k="0">
-        <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
-        <h3 class="px" data-text="Web design"><span class="t">Web design</span></h3>
-        <p>Clear, recognisable interfaces, with a prototype to try.</p>
-        <a class="tlink" href="../en/services/web-design/">See the service<span class="sr">: Web design</span></a>
-      </li>
-      <li data-obj="4" data-k="0">
-        <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
-        <h3 class="px" data-text="SEO"><span class="t">SEO</span></h3>
-        <p>Structure, copy and speed so people find you on Google.</p>
-        <a class="tlink" href="../en/services/seo/">See the service<span class="sr">: SEO</span></a>
-      </li>
-      <li data-obj="6" data-k="0">
-        <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
-        <h3 class="px" data-text="Business software and CRM"><span class="t">Business software and CRM</span></h3>
-        <p>Customers, orders and appointments in one web app.</p>
-        <a class="tlink" href="../en/services/business-software/">See the service<span class="sr">: Business software and CRM</span></a>
-      </li>
-      <li data-obj="5" data-k="0">
-        <div class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
-        <h3 class="px" data-text="Automation and bots"><span class="t">Automation and bots</span></h3>
-        <p>Emails, notifications and reports that send themselves.</p>
-        <a class="tlink" href="../en/services/automation/">See the service<span class="sr">: Automation and bots</span></a>
-      </li>
-    </ul>
+<section class="svc paper" id="services" aria-labelledby="svc-h">
+  <div class="edge" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
+  <div class="svc-top">
+    <h2 class="wood" id="svc-h" data-wood="WHAT|I DO"><span class="t">What I do</span></h2>
+    <p>Six services. One at a time or all together.</p>
+  </div>
+  <div class="svc-body">
+    <div class="svc-wrap">
+      <div class="svc-stage" id="svc-stage" aria-hidden="true"><canvas class="pix"></canvas></div>
+      <ul class="svc-list" id="svc-list">
+        <li data-obj="2" data-k="0"><a href="../en/services/websites/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Websites and web apps"><span class="t">Websites and web apps</span></h3><span class="s">Custom websites and web apps, fast and easy to update.</span></a></li>
+        <li data-obj="11" data-k="0"><a href="../en/services/ecommerce/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="E-commerce"><span class="t">E-commerce</span></h3><span class="s">Custom or Shopify online shops, with payments and orders.</span></a></li>
+        <li data-obj="3" data-k="0"><a href="../en/services/web-design/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Web design"><span class="t">Web design</span></h3><span class="s">Clear, recognisable interfaces, with a prototype to try.</span></a></li>
+        <li data-obj="4" data-k="0"><a href="../en/services/seo/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="SEO"><span class="t">SEO</span></h3><span class="s">Structure, copy and speed so people find you on Google.</span></a></li>
+        <li data-obj="6" data-k="0"><a href="../en/services/business-software/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Business software and CRM"><span class="t">Business software and CRM</span></h3><span class="s">Customers, orders and appointments in one web app.</span></a></li>
+        <li data-obj="5" data-k="0"><a href="../en/services/automation/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Automation and bots"><span class="t">Automation and bots</span></h3><span class="s">Emails, notifications and reports that send themselves.</span></a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="method" id="process" aria-labelledby="met-h">
-  <h2 class="px" id="met-h" data-text="How I work"><span class="t">How I work</span></h2>
-  <p class="sec-intro">Five steps. We make the important decisions together, before any code.</p>
-  <div class="steps-wrap" id="steps">
-    <span class="fuse" aria-hidden="true"><i id="fuse"></i></span>
-    <ol class="steps">
-      <li><h3>Listen</h3><p>You tell me about the business and what it needs.</p></li>
-      <li><h3>Plan</h3><p>Structure, copy and design for you to approve.</p></li>
-      <li><h3>Build</h3><p>Custom code, tested on every screen.</p></li>
-      <li><h3>Launch</h3><p>Live, with technical SEO, speed and accessibility checked.</p></li>
-      <li><h3>Support</h3><p>I show you how to update it and stay on hand.</p></li>
-    </ol>
+<section class="method paper" id="process" aria-labelledby="met-h" data-img="../assets/img/lavori/klen-home-1600.webp">
+  <div class="method-pin">
+    <canvas id="plates" aria-hidden="true"></canvas>
+    <div class="method-txt">
+      <h2 class="px h-l" id="met-h" data-text="How I work"><span class="t">How I work</span></h2>
+      <p class="sec-intro">A site is made like a print: one plate at a time.</p>
+      <ol class="steps" id="steps">
+        <li><h3>Listen</h3><p>You tell me what you do and what has to happen.</p></li>
+        <li><h3>Design</h3><p>Structure, copy and design: you approve them before any code.</p></li>
+        <li><h3>Build</h3><p>Custom code, with previews to try.</p></li>
+        <li><h3>Launch</h3><p>Live: fast, accessible, ready for Google.</p></li>
+        <li><h3>After</h3><p>I show you how to update it and stay within reach.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
+<div class="edge" data-c="#e8e8e5" aria-hidden="true"><canvas></canvas></div>
 
-<section class="about" id="about" aria-labelledby="about-h">
-  <div class="about-art" data-obj="9" data-seed=".31" aria-hidden="true"><canvas class="pix"></canvas></div>
+<section class="about dots" id="about" aria-labelledby="about-h">
+  <div class="about-art obj" data-obj="9" data-seed=".31" aria-hidden="true"><canvas class="pix"></canvas></div>
   <div class="about-txt">
-    <h2 class="px" id="about-h" data-text="About me"><span class="t">About me</span></h2>
-<p>I&#x27;m Robert Musin, a web developer and designer. I build tools people use every day: websites that collect enquiries, business software and automation that take work off your plate.</p><p>I work on my own: the person who answers you designs the screens and writes the code. I work with clients in <a class="ilink" href="../en/milan/">Milan</a> and <a class="ilink" href="../en/zurich/">Zurich</a>, in person or on video calls, in Italian and English.</p><p>I also use AI, such as Claude Code, for the repetitive parts. The decisions and the final review stay with me.</p>    <h3 class="stack-h">Tools I use</h3>
-    <ul class="stack"><li>HTML, CSS and JavaScript</li><li>TypeScript</li><li>React and Vite</li><li>Tailwind CSS</li><li>WebGL and GLSL</li><li>Sanity</li><li>Cloudflare Pages, Workers, D1 and Access</li><li>Resend</li><li>Python</li><li>Git and GitHub</li></ul>
-    <p><a class="tlink ext" href="https://github.com/robertmusindev" target="_blank" rel="me noopener">My code on GitHub<span class="sr">, opens in a new tab</span></a></p>
+    <h2 id="about-h">About me</h2>
+    <p class="about-say">I design the pages, write the code and answer the emails. It is always me.</p>
+<p class="about-p">I work with companies in <a class="ilink" href="../en/milan/">Milan</a> and <a class="ilink" href="../en/zurich/">Zurich</a>, in person or on video calls, in Italian and in English.</p><p class="about-p">For the repetitive parts I also use artificial intelligence. The choices and the final check stay mine.</p>    <a class="tlink ext" href="https://github.com/robertmusindev" target="_blank" rel="me noopener">My code on GitHub<span class="sr">, opens in a new tab</span></a>
   </div>
 </section>
 
-<section class="faq" id="faq" aria-labelledby="faq-h">
-  <h2 class="px" id="faq-h" data-text="Common questions"><span class="t">Common questions</span></h2>
-  <div class="faq-list">
-    <details class="qa">
-      <summary><span>Who do you work with?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Small businesses, companies, clubs, freelancers and creatives, mainly in Milan and Zurich.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Do you only work in Milan and Zurich?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>No: those are the markets I focus on, but I also work remotely. In Milan and Zurich, we can meet in person when needed.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Which languages do you work in?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>In Italian and English. For Zurich, I often build sites in German too, with copy translated by a professional. There&#x27;s also <a class="ilink" href="../" hreflang="it">this site in Italian</a>.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>How much does a project cost, and how long does it take?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>It depends on the pages, the features and who prepares the copy and photos. After a first chat, I send you a written quote, with dates we agree together.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>How do we get started?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Email me at info@robertmusin.dev with what you do, what you need and by when. Copy, photos or sites you like all help.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Can I hire you for just part of the work?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Yes: design, website or business software each stand on their own. If you want more later, I build on what&#x27;s there.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Where are projects hosted?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Usually on Cloudflare, with no server to maintain. Before we start, I explain the options.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Do you also work with agencies, studios or teams?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Yes, I&#x27;m also open to collaborations. You&#x27;ll find my work here and my code on GitHub: email me and we&#x27;ll talk.</p></div>
-    </details>
+<section class="flyer-w" aria-labelledby="fly-h">
+  <div class="flyer paper">
+    <div class="flyer-b">
+      <h2 class="wood" id="fly-h" data-wood="ACCOMPLICES|WANTED"><span class="t">Accomplices wanted</span></h2>
+      <p>Designers, agencies, photographers: you bring the idea or the client, I bring the code.</p>
+      <a class="tlink" href="../en/collaborate/">How it works</a>
+    </div>
+    <div class="strips"><button class="strip" type="button" data-copy="info@robertmusin.dev" aria-label="Tear off and copy the email address"><span>info@robertmusin.dev</span></button><button class="strip" type="button" data-copy="info@robertmusin.dev" tabindex="-1" aria-hidden="true"><span>info@robertmusin.dev</span></button><button class="strip" type="button" data-copy="info@robertmusin.dev" tabindex="-1" aria-hidden="true"><span>info@robertmusin.dev</span></button><button class="strip" type="button" data-copy="info@robertmusin.dev" tabindex="-1" aria-hidden="true"><span>info@robertmusin.dev</span></button><button class="strip" type="button" data-copy="info@robertmusin.dev" tabindex="-1" aria-hidden="true"><span>info@robertmusin.dev</span></button><button class="strip" type="button" data-copy="info@robertmusin.dev" tabindex="-1" aria-hidden="true"><span>info@robertmusin.dev</span></button><button class="strip" type="button" data-copy="info@robertmusin.dev" tabindex="-1" aria-hidden="true"><span>info@robertmusin.dev</span></button><button class="strip" type="button" data-copy="info@robertmusin.dev" tabindex="-1" aria-hidden="true"><span>info@robertmusin.dev</span></button><button class="strip" type="button" data-copy="info@robertmusin.dev" tabindex="-1" aria-hidden="true"><span>info@robertmusin.dev</span></button></div>
+    <p class="flyer-ok" role="status" data-done="Address copied: talk soon." data-fail="Copy failed: please select the text"></p>
   </div>
 </section>
-<section class="contact" id="contact" aria-labelledby="ct-h">
-  <div class="contact-main">
-    <h2 class="px" id="ct-h" data-text="What do you|want to build?"><span class="t">What do you want to build?</span></h2>
-    <p class="contact-txt">A couple of lines about what you do and what you need will do. I&#39;ll reply myself, with a few questions to understand the project better.</p>
-    <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
-    <div class="contact-actions">
-      <a class="btn btn-fill" href="mailto:info@robertmusin.dev">Send me an email</a>
-      <button class="btn btn-line copy" id="copy" type="button" data-done="Address copied" data-fail="Copy failed: please select the text">Copy address</button>
-      <a class="tlink ext" href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, opens in a new tab</span></a>
+
+<section class="faq dots" id="faq" aria-labelledby="faq-h">
+  <h2 class="px h-l" id="faq-h" data-text="Common questions"><span class="t">Common questions</span></h2>
+  <div class="faq-list">
+  <details class="qa">
+    <summary><span>How much does a project cost?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>It depends on the pages, the features and who prepares the copy and photos. After a first chat I send you a written quote.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>How long does it take?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>We set the dates together before we start. Copy and photos often decide: the sooner they arrive, the sooner we go live.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>Do you only work in Milan and Zurich?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>No: they are the cities I follow most, but I also work remotely. In Milan and Zurich we can meet in person.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>Which languages do you work in?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>Italian and English. The site can be in German too, with copy by a professional translator. There is also <a class="ilink" href="../" hreflang="it">this site in Italian</a>.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>How do we get started?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>With an email to info@robertmusin.dev: what you do, what you need and by when. Three lines are enough.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>Can I hire you for just part of the work?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>Yes: design, website or business software each stand on their own. If you want more later, I build on what is there.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>Do you work with agencies and designers?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>Yes: you bring the design or the client, I write the code. It is all on the <a class="ilink" href="../en/collaborate/">Collaborate</a> page.</p></div>
+  </details>
+</div>
+</section>
+<section class="contact dots" id="contact" aria-labelledby="ct-h">
+  <h2 class="wood" id="ct-h" data-wood="WHAT DO YOU|WANT TO BUILD?"><span class="t">What do you want to build?</span></h2>
+  <div class="contact-grid">
+    <div class="contact-main">
+      <p class="brief-t">Complete the sentence: the email writes itself.</p>
+      <form id="brief" action="mailto:info@robertmusin.dev" method="post" enctype="text/plain" data-mail="info@robertmusin.dev" data-subject="New project" aria-label="Ready-made email to complete">
+        <div class="brief-s">Hi Robert, I&#39;m <input type="text" name="name" autocomplete="name" placeholder="your name" aria-label="your name" maxlength="60"> and I work in <input type="text" name="business" autocomplete="organization-title" placeholder="what you do" aria-label="what you do" maxlength="80">. I need <select name="I need" aria-label="What you need"><option>a website</option><option>an online shop</option><option>a new design</option><option>to be found on Google</option><option>business software</option><option>an automation</option><option>someone to write the code</option><option>some advice</option></select>, <select name="when" aria-label="By when"><option>as soon as possible</option><option>in the next few months</option><option>with no rush</option></select>.</div>
+        <div class="contact-actions">
+          <button class="btn btn-fill" type="submit">Open the finished email</button>
+          <button class="btn btn-line" id="copy-msg" type="button" data-done="Message copied" data-fail="Copy failed: please select the text">Copy the message</button>
+        </div>
+      </form>
+      <p class="mail-l">Or simply write to me:</p>
+      <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
     </div>
+    <div class="eye-big" id="eye-big" aria-hidden="true"><canvas class="pix"></canvas></div>
   </div>
-  <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section></main>
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="foot-logo px" href="../en/" data-text="ROBERT|MUSIN"><span class="t">Robert Musin</span></a>
+      <h2>Robert Musin</h2>
       <p>Web developer and designer. I work with companies and businesses in Milan and Zurich, in person or by video call.</p>
+      <a class="btn btn-line" href="../en/lab/">Try the lab</a>
     </div>
     <nav class="foot-col" aria-label="Services">
       <h2>Services</h2>
@@ -513,17 +480,18 @@
       <h2>Contact</h2>
       <ul>
         <li><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a></li>
-        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></li>
+        <li><a href="../en/collaborate/">Collaborate</a></li>
+        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, opens in a new tab</span></a></li>
       </ul>
     </div>
   </div>
+  <div class="foot-wm wood" data-wood="R@BERT MUSIN" data-narrow="R@BERT|MUSIN" aria-hidden="true"><span class="t">Robert Musin</span><div class="foot-eye"><canvas class="pix"></canvas></div></div>
   <div class="foot-bottom">
     <span>© 2026 Robert Musin</span>
     <a href="#main" class="to-top">Back to top</a>
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
-<script src="../assets/js/tex.js?v=e6bfc755" defer></script>
 <script src="../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../assets/js/site.js?v=cf4a14c6" defer></script>
+<script src="../assets/js/site.js?v=b6010cd2" defer></script>
 </body>
 </html>

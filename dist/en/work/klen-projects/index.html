@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KLEN Projects, portfolio website for an artist | Robert Musin</title>
 <meta name="description" content="The portfolio of the artist Klen: 3D, cover art, video games and photography, with work reordered by dragging and pages ready for Google and social media.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://robertmusin.dev/en/work/klen-projects/">
 <link rel="alternate" hreflang="it" href="https://robertmusin.dev/lavori/klen-projects/">
 <link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/work/klen-projects/">
@@ -29,8 +30,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=55c8cbea">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=c61ab4b7">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')document.documentElement.classList.add('came')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -126,7 +127,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="grid" class="pix" aria-hidden="true"></canvas>
 <header class="nav" id="nav">
-  <a class="logo px" href="../../../en/" data-text="ROBERT|MUSIN" aria-label="Robert Musin, go to the home page"><span class="t">ROBERT MUSIN</span></a>
+  <a class="logo" id="logo" href="../../../en/" aria-label="Robert Musin, go to the home page"><span class="logo-t" aria-hidden="true">Robert Musin</span></a>
   <nav class="nav-links" id="nav-links" aria-label="Main menu" data-lenis-prevent>
     <a href="../../../en/#work" aria-current="true">Work</a>
     <div class="nav-sub" id="nav-sub">
@@ -143,86 +144,81 @@
         <a class="np-all" href="../../../en/#services">All services at a glance</a>
       </div>
     </div>
-    <a href="../../../en/#process">Process</a>
     <a href="../../../en/#about">About</a>
+    <a href="../../../en/collaborate/">Collaborate</a>
     <span class="menu-extra"><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></span>
     <a class="lang" href="../../../lavori/klen-projects/" hreflang="it" lang="it" aria-label="Versione italiana">IT</a>    <a class="nav-cta" href="#contact">Get in touch</a>
   </nav>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
 </header>
 <main id="main">
-<nav class="crumbs" aria-label="You are here">
-  <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#work">Work</a></li><li aria-current="page">KLEN Projects</li></ol>
-</nav>
-<section class="p-hero w-hero" aria-labelledby="p-h">
-  <div class="p-hero-txt">
-    <p class="kind">Portfolio website, CMS and SEO</p>
-    <h1 class="w-h1" id="p-h"><span class="px" data-text="KLEN Projects"><span class="t">KLEN Projects</span></span><span class="sr">: </span><span class="w-h1-sub">a multidisciplinary artist&#39;s portfolio</span></h1>
-    <p class="lead">All the space goes to the images, with a page per category and work reordered by dragging.</p>
-    <div class="hero-cta">
-      <a class="btn btn-fill" href="#contact">Let&#39;s talk about your project</a>
-<a class="tlink ext" href="https://klen.graphics" target="_blank" rel="noopener">Visit the website<span class="sr">, opens in a new tab</span></a>    </div>
-  </div>
-  <div class="w-cover"><div class="work-art" data-obj="3" data-seed="0.47" data-print="1" data-ar1="2.1305" data-ar2="2.139"><img class="shot" src="../../../assets/img/lavori/klen-home-800.webp" srcset="../../../assets/img/lavori/klen-home-480.webp 480w, ../../../assets/img/lavori/klen-home-800.webp 800w, ../../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="751" alt="" fetchpriority="high" decoding="async"><img class="shot shot2" src="../../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../../assets/img/lavori/klen-cry-baby-480.webp 480w, ../../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="748" alt="" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
-</div>
+<section class="w-hero" aria-labelledby="p-h" data-poster="{&#34;big&#34;:&#34;KLEN&#34;,&#34;paper&#34;:&#34;#b894ff&#34;,&#34;ink&#34;:&#34;#2410cf&#34;,&#34;ink2&#34;:&#34;#7d4bf0&#34;,&#34;cloud&#34;:[-0.05,0.4]}">
+  <div class="w-poster"><canvas class="poster" aria-hidden="true"></canvas><img class="shot" src="../../../assets/img/lavori/klen-home-800.webp" srcset="../../../assets/img/lavori/klen-home-480.webp 480w, ../../../assets/img/lavori/klen-home-800.webp 800w, ../../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="100vw" width="1600" height="751" alt="" fetchpriority="high" decoding="async"><img class="shot" src="../../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../../assets/img/lavori/klen-cry-baby-480.webp 480w, ../../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="100vw" width="1600" height="748" alt="" fetchpriority="high" decoding="async"></div>
+  <div class="wcard">
+    <nav class="crumbs" aria-label="You are here">
+      <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#work">Work</a></li><li aria-current="page">KLEN Projects</li></ol>
+    </nav>
+    <h1 id="p-h"><span class="px" data-text="KLEN Projects"><span class="t">KLEN Projects</span></span><span class="sr">: </span><span class="h-sub">a multidisciplinary artist&#39;s portfolio</span></h1>
+    <p class="work-sum">All the space goes to the images, with a page per category and work reordered by dragging.</p>
+<p class="work-links"><a class="tlink ext" href="https://klen.graphics" target="_blank" rel="noopener">Visit the website<span class="sr">, opens in a new tab</span></a></p>  </div>
 </section>
 
+<div class="paper w-body">
 <dl class="w-meta">
-<div><dt>Services</dt><dd><a href="../../../en/services/websites/">Websites and web apps</a><span class="sr">, </span><a href="../../../en/services/web-design/">Web design</a><span class="sr">, </span><a href="../../../en/services/seo/">SEO</a></dd></div><div><dt>Tools</dt><dd>React 19, Vite, Sanity, Cloudflare Pages</dd></div><div><dt>Live at</dt><dd><a href="https://klen.graphics" target="_blank" rel="noopener">klen.graphics<span class="sr">, opens in a new tab</span></a></dd></div></dl>
+  <div><dt>What it is</dt><dd>Portfolio website, CMS and SEO</dd></div>
+<div><dt>Services</dt><dd><a class="ilink" href="../../../en/services/websites/">Websites and web apps</a>, <a class="ilink" href="../../../en/services/web-design/">Web design</a>, <a class="ilink" href="../../../en/services/seo/">SEO</a></dd></div><div><dt>Tools</dt><dd>React 19, Vite, Sanity, Cloudflare Pages</dd></div></dl>
 
-<section class="p-sec w-ctx p-split" aria-labelledby="ctx-h">
-  <h2 class="px" id="ctx-h" data-text="One artist, many media"><span class="t">One artist, many media</span></h2>
+<section class="p-sec p-split" aria-labelledby="ctx-h">
+  <h2 class="px h-m" id="ctx-h" data-text="One artist, many media"><span class="t">One artist, many media</span></h2>
   <div class="prose"><p>Klen works in 3D, cover art, video games, photography and graphics. His Cry Baby sticker is officially in Counter-Strike 2.</p><p>The portfolio had to give each medium its own space and stay easy for Klen to update.</p></div>
 </section>
+</div>
 
-<section class="p-sec w-did" aria-labelledby="did-h">
-  <h2 class="px" id="did-h" data-text="What I did"><span class="t">What I did</span></h2>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
+<div class="w-band" style="--pa:#b894ff" data-ink2="#7d4bf0" data-cloud="-0.05,0.4"><canvas class="w-dots" aria-hidden="true"></canvas>
+<figure class="print" data-seed="7" data-ang="-1.6"><canvas aria-hidden="true"></canvas><img class="print-i" src="../../../assets/img/lavori/klen-home-800.webp" srcset="../../../assets/img/lavori/klen-home-480.webp 480w, ../../../assets/img/lavori/klen-home-800.webp 800w, ../../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 76vw" width="1600" height="751" alt="Home page of Klen&#39;s portfolio: colour illustrations in a grid and, on the left, the section menu" loading="lazy" decoding="async"></figure>
+<figure class="print" data-seed="14" data-ang="1.3"><canvas aria-hidden="true"></canvas><img class="print-i" src="../../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../../assets/img/lavori/klen-cry-baby-480.webp 480w, ../../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 76vw" width="1600" height="748" alt="The CS2 section of Klen&#39;s portfolio, dedicated to Cry Baby, the sticker released in Counter-Strike 2, with links to Steam" loading="lazy" decoding="async"></figure>
+</div>
+<div class="edge edge-f" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
+<div class="paper w-body">
+<section class="p-sec" aria-labelledby="did-h">
+  <h2 class="px h-l" id="did-h" data-text="What I did"><span class="t">What I did</span></h2>
   <dl class="inc"><div><dt>An address for each category</dt><dd>Each category has its own page, to share and for Google to read on its own.</dd></div><div><dt>The Cry Baby page</dt><dd>A page for the Counter-Strike 2 sticker, with links to Steam.</dd></div><div><dt>Drag-and-drop ordering</dt><dd>Work is uploaded in Sanity and ordered by dragging.</dd></div><div><dt>Ready for Google and social media</dt><dd>Pages are prepared in advance: Google reads them and every link has its preview.</dd></div><div><dt>Lightweight images</dt><dd>From a CDN, in WebP or AVIF, the lightest format the browser can open.</dd></div><div><dt>Details with character</dt><dd>Custom cursors, an intro screen and a contact form, designed for Klen.</dd></div></dl>
 </section>
 
-<figure class="w-print" data-paper="1" data-seed=".19" data-ar1="2.1305" style="aspect-ratio:2.003">
-  <img class="shot" src="../../../assets/img/lavori/klen-home-800.webp" srcset="../../../assets/img/lavori/klen-home-480.webp 480w, ../../../assets/img/lavori/klen-home-800.webp 800w, ../../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="751" alt="Home page of Klen&#39;s portfolio: colour illustrations in a grid and, on the left, the section menu" loading="lazy" decoding="async">
-  <canvas class="pix" aria-hidden="true"></canvas>
-  <figcaption aria-hidden="true">Home page of Klen&#39;s portfolio: colour illustrations in a grid and, on the left, the section menu</figcaption>
-</figure>
-<figure class="w-print" data-paper="1" data-seed=".29" data-ar1="2.139" style="aspect-ratio:2.011">
-  <img class="shot" src="../../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../../assets/img/lavori/klen-cry-baby-480.webp 480w, ../../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 94vw, 88vw" width="1600" height="748" alt="The CS2 section of Klen&#39;s portfolio, dedicated to Cry Baby, the sticker released in Counter-Strike 2, with links to Steam" loading="lazy" decoding="async">
-  <canvas class="pix" aria-hidden="true"></canvas>
-  <figcaption aria-hidden="true">The CS2 section of Klen&#39;s portfolio, dedicated to Cry Baby, the sticker released in Counter-Strike 2, with links to Steam</figcaption>
-</figure>
+<section class="p-sec w-res" aria-labelledby="res-h">
+  <h2 class="lab-h" id="res-h">What it makes possible today</h2>
+<p>Klen uploads new work and puts it in place himself.</p><p>Each category has a link to send to anyone looking for an artist, and Cry Baby has its own page.</p></section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
-<section class="p-sec w-res p-split" aria-labelledby="res-h">
-  <h2 class="px" id="res-h" data-text="What it makes possible today"><span class="t">What it makes possible today</span></h2>
-  <div class="prose"><p>Klen uploads new work and puts it in place himself.</p><p>Each category has a link to send to anyone looking for an artist, and Cry Baby has its own page.</p></div>
-</section>
-
-<nav class="w-next" aria-label="Next project">
-  <a href="../../../en/work/portfolio-webgl/">
-<img class="w-next-img" src="../../../assets/img/lavori/portfolio-webgl-home-480.webp" srcset="../../../assets/img/lavori/portfolio-webgl-home-480.webp 480w, ../../../assets/img/lavori/portfolio-webgl-home-800.webp 800w" sizes="(max-width: 900px) 40vw, 18vw" width="1600" height="900" alt="" loading="lazy" decoding="async">    <span class="w-next-t">
-      <span class="w-next-l">Next project</span>
-      <span class="px w-next-n" data-text="WebGL portfolio"><span class="t">WebGL portfolio</span></span>
-      <span class="tlink">See the project</span>
-    </span>
-  </a>
+<nav class="w-next" aria-label="Next project" data-poster="{&#34;big&#34;:&#34;PORTFOLIO&#34;,&#34;paper&#34;:&#34;#fbfbf9&#34;,&#34;ink&#34;:&#34;#0a0a0a&#34;,&#34;ink2&#34;:&#34;#9b9b9b&#34;,&#34;cloud&#34;:[1,0.9]}">
+  <a href="../../../en/work/portfolio-webgl/"><canvas class="poster" aria-hidden="true"></canvas><span class="w-next-t"><span class="kind">Next project</span><span class="px" data-text="WebGL portfolio"><span class="t">WebGL portfolio</span></span></span></a>
 </nav>
-<section class="contact" id="contact" aria-labelledby="ct-h">
-  <div class="contact-main">
-    <h2 class="px" id="ct-h" data-text="Need a|portfolio?"><span class="t">Need a portfolio?</span></h2>
-    <p class="contact-txt">Are you an artist or a creative? Send me a link to your work.</p>
-    <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
-    <div class="contact-actions">
-      <a class="btn btn-fill" href="mailto:info@robertmusin.dev">Send me an email</a>
-      <button class="btn btn-line copy" id="copy" type="button" data-done="Address copied" data-fail="Copy failed: please select the text">Copy address</button>
-      <a class="tlink ext" href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, opens in a new tab</span></a>
+<section class="contact dots" id="contact" aria-labelledby="ct-h">
+  <h2 class="wood" id="ct-h" data-wood="NEED A|PORTFOLIO?"><span class="t">Need a portfolio?</span></h2>
+  <div class="contact-grid">
+    <div class="contact-main">
+      <p class="brief-t">Are you an artist or a creative? Send me a link to your work.</p>
+      <form id="brief" action="mailto:info@robertmusin.dev" method="post" enctype="text/plain" data-mail="info@robertmusin.dev" data-subject="New project" aria-label="Ready-made email to complete">
+        <div class="brief-s">Hi Robert, I&#39;m <input type="text" name="name" autocomplete="name" placeholder="your name" aria-label="your name" maxlength="60"> and I work in <input type="text" name="business" autocomplete="organization-title" placeholder="what you do" aria-label="what you do" maxlength="80">. I need <select name="I need" aria-label="What you need"><option>a website</option><option>an online shop</option><option>a new design</option><option>to be found on Google</option><option>business software</option><option>an automation</option><option>someone to write the code</option><option>some advice</option></select>, <select name="when" aria-label="By when"><option>as soon as possible</option><option>in the next few months</option><option>with no rush</option></select>.</div>
+        <div class="contact-actions">
+          <button class="btn btn-fill" type="submit">Open the finished email</button>
+          <button class="btn btn-line" id="copy-msg" type="button" data-done="Message copied" data-fail="Copy failed: please select the text">Copy the message</button>
+        </div>
+      </form>
+      <p class="mail-l">Or simply write to me:</p>
+      <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
     </div>
+    <div class="eye-big" id="eye-big" aria-hidden="true"><canvas class="pix"></canvas></div>
   </div>
-  <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section></main>
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="foot-logo px" href="../../../en/" data-text="ROBERT|MUSIN"><span class="t">Robert Musin</span></a>
+      <h2>Robert Musin</h2>
       <p>Web developer and designer. I work with companies and businesses in Milan and Zurich, in person or by video call.</p>
+      <a class="btn btn-line" href="../../../en/lab/">Try the lab</a>
     </div>
     <nav class="foot-col" aria-label="Services">
       <h2>Services</h2>
@@ -243,17 +239,18 @@
       <h2>Contact</h2>
       <ul>
         <li><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a></li>
-        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></li>
+        <li><a href="../../../en/collaborate/">Collaborate</a></li>
+        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, opens in a new tab</span></a></li>
       </ul>
     </div>
   </div>
+  <div class="foot-wm wood" data-wood="R@BERT MUSIN" data-narrow="R@BERT|MUSIN" aria-hidden="true"><span class="t">Robert Musin</span><div class="foot-eye"><canvas class="pix"></canvas></div></div>
   <div class="foot-bottom">
     <span>© 2026 Robert Musin</span>
     <a href="#main" class="to-top">Back to top</a>
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
-<script src="../../../assets/js/tex.js?v=e6bfc755" defer></script>
 <script src="../../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../../../assets/js/site.js?v=cf4a14c6" defer></script>
+<script src="../../../assets/js/site.js?v=b6010cd2" defer></script>
 </body>
 </html>

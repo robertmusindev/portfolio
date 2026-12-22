@@ -1,0 +1,47 @@
+/* ---------------- loop ---------------- */
+let tPrev = performance.now(), frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0, boost = 0;
+const HQ = /[?&]hq\b/.test(location.search);  // ?hq keeps full detail whatever the speed
+const mods = [hero, works, svc, method, pages, contact, foot].filter(Boolean);
+function loop(now) {
+  const raw = (now - tPrev) / 1000, dt = Math.min(.05, Math.max(0, raw)); tPrev = now; T += dt; if (lenis) lenis.raf(now); mouse.sp *= Math.exp(-dt * 6);
+  if (ready) {
+    const y = scrollY, dy = y - lastY; lastY = y; if (dy) dirY = dy; vel = vel * .82 + dy * .18; if (nav) nav.classList.toggle('solid', hero ? hero.p > .12 || y > VH * 1.2 : true);
+    stepRetino(dt); for (const m of mods) m.update(dt); grid.step(dt); if (mouse.moved) { grid.draw(false); mouse.moved = false; } frameN++; let n = 0;
+    for (const v of views) {
+      if (!v.vis || v.gate === false || (RM && !v.dirty)) continue;
+      // small objects run at half rate: cheaper, and the stepped motion suits the screen
+      if (!v.eye && !v.dirty && !v.drag && v.w * v.h < 60000 && v.hover < .5 && (frameN & 1)) { v.acc = (v.acc || 0) + dt; continue; }
+      v.dirty = v.render(dt + (v.acc || 0)) === WAIT; v.acc = 0; n++;
+    }
+    for (const w of woods) w.tick(dt); for (const t of texts) t.tick(dt); if (logo && (frameN & 1)) logo.draw(dt * 2);
+    // a slow machine gets bigger dots instead of a slow page
+    if (!HQ && n && raw < .4 && !D.hidden) { slowT = raw > .028 ? slowT + 1 : Math.max(0, slowT - 1.5); if (slowT > 70 && boost < 2) { boost++; slowT = -60; views.forEach(v => v.fit()); } }
+  }
+  cursor(dt); if (lids) lids.step(dt); requestAnimationFrame(loop);
+}
+/* ---------------- start ---------------- */
+function build() {
+  if (hero) hero.build(); $$('.wood:not(.foot-wm):not(.nf-word)').forEach(el => { if (!el.__wood) new Wood(el); });
+  $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', nowrap: el.id === 'mail' || !!el.closest('.others'), free: !!el.closest('.others'), shrink: el.id === 'mail' }); });
+  if (works) works.build(); if (svc) svc.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
+  $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
+  for (const f of late) f(); late = null; ready = true;
+}
+let late = [];
+async function boot() {
+  grid.fit(); requestAnimationFrame(loop); const keys = new Set(); if ($('#pin,#eye-big,.foot-eye')) keys.add('eye'); if (svc) $$('#svc-list li').slice(0, 2).forEach(l => keys.add('i' + l.dataset.obj)); $$('[data-obj].obj').forEach(e => keys.add((e.dataset.mat || 'd') + e.dataset.obj)); if (E) E.warm(keys);
+  const fonts = D.fonts ? Promise.race([Promise.all([D.fonts.load('800 40px Archivo'), D.fonts.load('400 16px Archivo')]), sleep(2500)]) : Promise.resolve(); await fonts; if (E) E.tex(0, glyphAtlas());
+  build(); RT.classList.add('ready'); goHash(); if (lids) lids.open();
+  // the eye opens as soon as its shader is ready
+  if (hero) { for (let i = 0; i < 60 && E && E.prog('eye') === WAIT; i++) await sleep(30); const seen = store.get('rm-intro'); await sleep(lids && lids.came ? 160 : seen ? 60 : 420); hero.start(); store.set('rm-intro', '1'); }
+  if (E) idle(() => { const more = new Set(); if (svc) $$('#svc-list li').forEach(l => more.add('i' + l.dataset.obj)); $$('[data-poster]').forEach(e => { const o = posterOf(e).obj; if (o !== undefined) more.add('d' + o); }); E.warm(more); });
+}
+// what the page scripts (demos, lab) may use
+window.RMK = { $, $$, mk, clamp, lerp, damp, ss, mulberry, sleep, RM, FINE, Wood, View, PixelText, woodH, woodText, halftone, bayPat, tornPath, eye2d, mouse, pageT, E, DPR, BAY, ASCII, store, views, T: () => T, start: f => { if (late) late.push(f); else f(); } };
+boot();
+if (location.hash) addEventListener('load', () => setTimeout(goHash, 80));
+let rzT = 0, lastW = VW;
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => {
+  VW = innerWidth; VH = innerHeight; P = pick(); SP = Math.round(36 / P); RT.style.setProperty('--px', P + 'px'); const wide = Math.abs(VW - lastW) > 2; lastW = VW; grid.fit(); if (lids) lids.fit();
+  if (wide) { texts.forEach(t => t.layout()); woods.forEach(w => { if (w.el.id !== 'wm') w.layout(); }); } if (hero) hero.layout(); views.forEach(v => v.fit()); if (works && (wide || works.desk)) works.layout(); if (foot && wide) foot.layout(); if (contact) contact.refit(); if (method) method.relay(); if (wide) { edges(); cards.forEach(c => { if (!c.box.classList.contains('work-art')) cio.observe(c.box); }); } pages.layout();
+}, 140); });

@@ -10,9 +10,9 @@
     "og_sub": "Custom or Shopify online shops for selling in Italy and Switzerland."
   },
   "hero": {
-    "h1": "Custom e-commerce",
-    "h1_sub": "or on Shopify, to sell your products online",
-    "lead": "A shop where buying takes a few steps and orders are easy to manage. Custom-built or on Shopify, depending on what you need."
+    "wood": "E-commerce",
+    "sub": "custom or on Shopify, to sell online",
+    "lead": "A shop where buying takes a few steps and orders are easy to manage."
   },
   "for": {
     "title": "Who an online shop is for",
@@ -124,5 +124,27 @@
     "title": "What will you|sell online?",
     "text": "Tell me what you sell and to whom. Custom or Shopify, we'll work it out together."
   },
-  "service_type": "E-commerce development"
+  "service_type": "E-commerce development",
+  "demo": {
+    "title": "Buy something",
+    "intro": "It is a test shop: no payment, no data saved.",
+    "product": "“Eye” print",
+    "desc": "One eye, five screens. Pick yours.",
+    "screen": "Screen",
+    "size": "Size",
+    "ship": "Shipping to",
+    "it": "Italy",
+    "ch": "Switzerland",
+    "add": "Add to cart",
+    "cart": "Cart",
+    "empty": "Still empty.",
+    "remove": "Remove",
+    "total": "Total",
+    "card": "Pay by card",
+    "twint": "Pay with TWINT",
+    "ok": "Test order received",
+    "okd": "In a real shop, the email to the customer and the alert to you would go out now.",
+    "again": "Start again",
+    "cost": "shipping included"
+  }
 }

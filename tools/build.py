@@ -6,7 +6,6 @@
 
 Richiede Python 3.9+, Jinja2 e Pillow (pip install jinja2 pillow).
 """
-import base64
 import hashlib
 import json
 import re
@@ -68,6 +67,7 @@ def content(L):
     for k, folder in (('services', 'servizi'), ('cities', 'citta'), ('works', 'lavori')):
         C[k] = sorted((ld(f'{folder}/{f.name}') for f in (SRC / 'content' / folder).glob('*.json')), key=lambda d: d['order'])
     C['work_pages'] = [w for w in C['works'] if w.get('page', True)]
+    C['extra'] = {f.stem: ld(f'pagine/{f.name}') | {'id': f.stem} for f in (SRC / 'content' / 'pagine').glob('*.json')}
     # percorsi di ogni pagina in questa lingua, con una chiave comune per collegare le traduzioni
     P = {('home',): L['prefix']}
     for s in C['services']:
@@ -76,6 +76,8 @@ def content(L):
         P[('work', w['id'])] = f"{L['prefix']}{L['seg']['work']}/{w['slug']}/"
     for c in C['cities']:
         P[('city', c['id'])] = f"{L['prefix']}{c['slug']}/"
+    for k, x in C['extra'].items():
+        P[('page', k)] = f"{L['prefix']}{x['slug']}/"
     C['P'] = P
     return C
 
@@ -89,17 +91,27 @@ if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
 
-# assets, con un'impronta nel nome della query per non servire file vecchi dalla cache
+# assets, con un'impronta nella richiesta per non servire file vecchi dalla cache
 shutil.copytree(SRC / 'assets', OUT / 'assets')
-if not PREVIEW:
-    tex = (OUT / 'assets' / 'js' / 'tex.js').read_text()
-    (OUT / 'assets' / 'img' / 'tex').mkdir(parents=True, exist_ok=True)
-    urls = {}
-    for key in ('col', 'gear'):
-        data = base64.b64decode(re.search(key + r':"data:image/webp;base64,([^"]+)"', tex).group(1))
-        (OUT / 'assets' / 'img' / 'tex' / f'{key}.webp').write_bytes(data)
-        urls[key] = f'assets/img/tex/{key}.webp?v=' + hashlib.sha1(data).hexdigest()[:8]
-    (OUT / 'assets' / 'js' / 'tex.js').write_text('window.TEX=' + json.dumps(urls) + ';\n')
+
+
+def slim(js):
+    """Toglie i commenti su riga intera e i rientri: il codice resta leggibile, il file più leggero."""
+    out = []
+    for line in js.split('\n'):
+        t = line.strip()
+        if not t or t.startswith('//') or (t.startswith('/*') and t.endswith('*/')):
+            continue
+        out.append(t)
+    return '\n'.join(out)
+
+
+# il JavaScript è diviso in moduli numerati: qui diventano un file solo, chiuso in un blocco
+mods = sorted((SRC / 'js').glob('*.js'))
+(OUT / 'assets' / 'js').mkdir(parents=True, exist_ok=True)
+(OUT / 'assets' / 'js' / 'site.js').write_text('/* Robert Musin, https://github.com/robertmusindev/portfolio */\n(() => {\n\'use strict\';\n' + '\n'.join(slim(m.read_text(encoding='utf-8')) for m in mods) + '\n})();\n', encoding='utf-8')
+for m in (SRC / 'js' / 'pages').glob('*.js'):  # gli script di una pagina sola: le prove dei servizi, il laboratorio
+    (OUT / 'assets' / 'js' / m.name).write_text("(() => {\n'use strict';\n" + slim(m.read_text(encoding='utf-8')) + '\n})();\n', encoding='utf-8')
 for extra in (SRC / 'static').glob('*'):
     shutil.copy(extra, OUT / extra.name)
 ver = {}
@@ -154,6 +166,12 @@ def plain(text):
 env = Environment(loader=FileSystemLoader(SRC / 'templates'), autoescape=select_autoescape(['html']), trim_blocks=True, lstrip_blocks=True)
 env.filters['tojson_ld'] = lambda o: json.dumps(o, ensure_ascii=False, indent=1).replace('</', '<\\/')
 env.filters['plain'] = plain
+
+
+def poster(w):
+    """Il manifesto di un lavoro, da leggere in JavaScript: nome, carta, inchiostri."""
+    return json.dumps(w['poster'], ensure_ascii=False, separators=(',', ':'))
+
 
 pages = []  # (percorso, data dell'ultima modifica, chiave comune alle lingue) per la sitemap
 
@@ -213,9 +231,9 @@ def render(tpl, path, ctx, L, key=None):
             if O['code'] != L['code'] and key in ALL[O['code']]['P']:
                 others.append({'code': O['code'], 'label': ALL[O['code']]['site']['ui']['lang_label'], 'name': ALL[O['code']]['site']['ui']['lang_name'], 'href': to(ALL[O['code']]['P'][key])})
     html = env.get_template(tpl).render(
-        site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], works=C['works'], work_pages=C['work_pages'], L=L,
+        site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], works=C['works'], work_pages=C['work_pages'], extra=C['extra'], L=L,
         alts=alternates(key) if key else [], langs=others, locales=[O['locale'] for O in LANGS if O['code'] != L['code']],
-        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]),
+        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]), u_page=lambda k: to(C['P'][('page', k)]), poster=poster,
         asset=asset, img=img, imgw=imgw, md=md, root=root, path=path, base=BASE, today=TODAY, preview=PREVIEW, **ctx)
     out = OUT / path / 'index.html' if path else OUT / 'index.html'
     if tpl == '404.html':
@@ -265,7 +283,7 @@ def build_lang(L):
            'url': BASE + hp, 'email': 'mailto:' + site['email'], 'image': BASE + 'og/home.png', 'founder': PERSON, 'knowsLanguage': site.get('languages', ['it']),
            'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': ui['services'], 'itemListElement': [
                {'@type': 'Offer', 'itemOffered': {'@id': BASE + P[('svc', s['id'])] + '#servizio', 'name': s['name']}} for s in services]}} | AREA | ADDR
-    render('home.html', hp, {'page': home['seo'] | {'kind': 'home', 'loader': True}, 'home': home,
+    render('home.html', hp, {'page': home['seo'] | {'kind': 'home'}, 'home': home,
                              'ld': graph(webpage(hp, home['seo']['title'], PID), pro, faq_ld(home['faq']['items']),
                                          person=person_node | {'knowsAbout': [s['name'] for s in services] + ['WebGL']})}, L, ('home',))
     pages.append((hp, mod(site, home, *services, *works), ('home',)))
@@ -277,7 +295,7 @@ def build_lang(L):
         related = [by_slug_w[k] for k in s.get('related', []) if k in by_slug_w and by_slug_w[k].get('page', True)]
         others = [o for o in services if o['id'] != s['id']]
         sid = BASE + path + '#servizio'
-        ld = graph({'@type': 'Service', '@id': sid, 'name': s['name'], 'alternateName': s['hero']['h1'] + (' ' + s['hero']['h1_sub'] if s['hero'].get('h1_sub') else ''), 'serviceType': s.get('service_type', s['name']), 'description': plain(s['short']),
+        ld = graph({'@type': 'Service', '@id': sid, 'name': s['name'], 'alternateName': s['hero']['wood'].replace('|', ' ') + ' ' + s['hero']['sub'], 'serviceType': s.get('service_type', s['name']), 'description': plain(s['short']),
                     'url': BASE + path, 'provider': PERSON, 'inLanguage': tag} | AREA,
                    webpage(path, s['seo']['title'], sid), crumbs(path, [(ui['home'], hp), (s['name'], path)]), faq_ld(s['faq']))
         render('service.html', path, {'page': s['seo'] | {'kind': 'service'}, 's': s, 'related': related, 'others': others, 'cta': s.get('cta'), 'ld': ld}, L, ('svc', s['id']))
@@ -294,6 +312,25 @@ def build_lang(L):
         render('city.html', path, {'page': c['seo'] | {'kind': 'city'}, 'c': c, 'related': related, 'cta': c.get('cta'), 'ld': ld}, L, ('city', c['id']))
         pages.append((path, mod(c), ('city', c['id'])))
         og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), c['seo']['og_title'], c['seo']['og_sub'], SRC / 'og-art' / 'home.png')
+
+    # collaborazioni
+    x = C['extra']['collab']
+    path = P[('page', 'collab')]
+    related = [by_slug_w[k] for k in x['related']]
+    ld = graph(webpage(path, x['seo']['title'], BASE + '#attivita'), crumbs(path, [(ui['home'], hp), (ui['collab'], path)]), faq_ld(x['faq']))
+    render('collab.html', path, {'page': x['seo'] | {'kind': 'collab'}, 'x': x, 'related': related, 'cta': x['cta'], 'ld': ld}, L, ('page', 'collab'))
+    pages.append((path, mod(x), ('page', 'collab')))
+    og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), x['seo']['og_title'], x['seo']['og_sub'], SRC / 'og-art' / 'home.png')
+
+    # laboratorio: uno strumento vero, con i suoi dati per i motori di ricerca
+    x = C['extra']['lab']
+    path = P[('page', 'lab')]
+    app = {'@type': 'WebApplication', '@id': BASE + path + '#app', 'name': x['seo']['title'].split(' | ')[0], 'description': x['seo']['description'], 'url': BASE + path, 'applicationCategory': 'MultimediaApplication',
+           'operatingSystem': 'Web', 'browserRequirements': 'JavaScript', 'inLanguage': tag, 'isAccessibleForFree': True, 'author': PERSON, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'}}
+    ld = graph(app, webpage(path, x['seo']['title'], BASE + path + '#app'), crumbs(path, [(ui['home'], hp), (ui['lab'], path)]), faq_ld(x['faq']))
+    render('lab.html', path, {'page': x['seo'] | {'kind': 'lab'}, 'x': x, 'cta': x['cta'], 'ld': ld}, L, ('page', 'lab'))
+    pages.append((path, mod(x), ('page', 'lab')))
+    og.make(OUT / 'og' / (path.strip('/').replace('/', '-') + '.png'), x['seo']['og_title'], x['seo']['og_sub'], SRC / 'og-art' / 'home.png')
 
     # lavori
     for i, w in enumerate(work_pages):

@@ -1,14 +1,21 @@
+{% from '_macros.html' import wood, ph with context %}
 {% set ct = cta if cta is defined and cta else site.contact %}
-<section class="contact" id="{{ ui.id.contact }}" aria-labelledby="ct-h">
-  <div class="contact-main">
-    <h2 class="px" id="ct-h" data-text="{{ ct.title }}"><span class="t">{{ ct.title | replace('|', ' ') }}</span></h2>
-    <p class="contact-txt">{{ ct.text }}</p>
-    <a class="mail px" id="mail" href="mailto:{{ site.email }}" data-text="{{ site.email }}"><span class="t">{{ site.email }}</span></a>
-    <div class="contact-actions">
-      <a class="btn btn-fill" href="mailto:{{ site.email }}">{{ ui.email_me }}</a>
-      <button class="btn btn-line copy" id="copy" type="button" data-done="{{ site.contact['copied'] }}" data-fail="{{ ui.copy_fail }}">{{ site.contact['copy'] }}</button>
-      <a class="tlink ext" href="{{ site.github }}" rel="me noopener" target="_blank">GitHub<span class="sr">, {{ ui.new_tab }}</span></a>
+{% set b = site.brief %}
+<section class="contact dots" id="{{ ui.id.contact }}" aria-labelledby="ct-h">
+  {{ wood('h2', ct.title, 'ct-h') }}
+  <div class="contact-grid">
+    <div class="contact-main">
+      <p class="brief-t">{{ ct.text }}</p>
+      <form id="brief" action="mailto:{{ site.email }}" method="post" enctype="text/plain" data-mail="{{ site.email }}" data-subject="{{ b.subject }}" aria-label="{{ b.label }}">
+        <div class="brief-s">{{ b.hi }} <input type="text" name="{{ b.name_n }}" autocomplete="name" placeholder="{{ b.name }}" aria-label="{{ b.name }}" maxlength="60"> {{ b.and }} <input type="text" name="{{ b.job_n }}" autocomplete="organization-title" placeholder="{{ b.job }}" aria-label="{{ b.job }}" maxlength="80">. {{ b.need }} <select name="{{ b.what_n }}" aria-label="{{ b.what }}">{% for k, v in b.services.items() %}<option{% if (s is defined and k == s.id) or (page.kind == k) %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>, <select name="{{ b.when_n }}" aria-label="{{ b.when }}">{% for v in b.times %}<option>{{ v }}</option>{% endfor %}</select>.</div>
+        <div class="contact-actions">
+          <button class="btn btn-fill" type="submit">{{ b.send }}</button>
+          <button class="btn btn-line" id="copy-msg" type="button" data-done="{{ b.copied }}" data-fail="{{ ui.copy_fail }}">{{ b['copy'] }}</button>
+        </div>
+      </form>
+      <p class="mail-l">{{ b.or }}</p>
+      <a class="mail px" id="mail" href="mailto:{{ site.email }}" data-text="{{ site.email }}"><span class="t">{{ site.email }}</span></a>
     </div>
+    <div class="eye-big" id="eye-big" aria-hidden="true"><canvas class="pix"></canvas></div>
   </div>
-  <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>

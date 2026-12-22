@@ -6,35 +6,28 @@
   "github": "https://github.com/robertmusindev",
   "piva": "",
   "year": 2026,
-  "availability": "Disponibile per nuovi progetti a Milano, a Zurigo e online.",
   "nav": [
     {
-      "label": "Lavori",
-      "href": "",
-      "frag": "#lavori"
+      "id": "works",
+      "label": "Lavori"
     },
     {
-      "label": "Servizi",
-      "href": "",
-      "frag": "#servizi"
+      "id": "services",
+      "label": "Servizi"
     },
     {
-      "label": "Metodo",
-      "href": "",
-      "frag": "#metodo"
+      "id": "about",
+      "label": "Chi sono"
     },
     {
-      "label": "Chi sono",
-      "href": "",
-      "frag": "#chi-sono"
+      "page": "collab",
+      "label": "Collaborazioni"
     }
   ],
   "cta": "Scrivimi",
   "contact": {
     "title": "Cosa vuoi|costruire?",
-    "text": "Bastano due righe su cosa fai e cosa ti serve. Ti rispondo io, con qualche domanda per capire meglio il progetto.",
-    "copy": "Copia indirizzo",
-    "copied": "Indirizzo copiato"
+    "text": "Completa la frase: l'email si scrive da sola."
   },
   "base": "Lavoro con aziende e attività di Milano e Zurigo, di persona o in videochiamata.",
   "area": [
@@ -65,7 +58,6 @@
       "related": "lavori-collegati"
     },
     "skip": "Vai al contenuto",
-    "loading": "Caricamento in corso",
     "home_label": "Robert Musin, vai alla home",
     "nav_label": "Menu principale",
     "menu": "Menu",
@@ -81,14 +73,11 @@
     "contacts": "Contatti",
     "to_top": "Torna su",
     "vat": "P.IVA",
-    "recent": "Lavori recenti",
-    "personal": "Progetti personali",
-    "read_case": "Leggi il caso studio",
+    "read_case": "Come è fatto",
     "visit": "Visita il sito",
     "new_tab": "si apre in una nuova scheda",
-    "see_service": "Vedi il servizio",
     "write": "Scrivimi",
-    "see_works": "Vedi i lavori",
+    "see_works": "Guarda i lavori",
     "related": "Lavori collegati",
     "faq": "Domande frequenti",
     "other_services": "Altri servizi",
@@ -98,7 +87,55 @@
     "online_at": "Online su",
     "next": "Prossimo progetto",
     "see_project": "Vedi il progetto",
-    "email_me": "Scrivimi un'email",
-    "copy_fail": "Copia non riuscita: seleziona il testo"
+    "copy_fail": "Copia non riuscita: seleziona il testo",
+    "retino": "Retino di stampa di tutto il sito",
+    "retino_short": "Cambia retino",
+    "retini": [
+      "Matrice",
+      "Punti",
+      "Linee",
+      "Grana",
+      "Caratteri"
+    ],
+    "try_lab": "Prova il laboratorio",
+    "lab": "Laboratorio",
+    "collab": "Collaborazioni",
+    "copy_mail": "Strappa e copia l'indirizzo email",
+    "demo": "Prova qui",
+    "what": "Cos'è"
+  },
+  "brief": {
+    "label": "Email già pronta da completare",
+    "hi": "Ciao Robert, sono",
+    "name": "il tuo nome",
+    "name_n": "nome",
+    "and": "e mi occupo di",
+    "job": "quello che fai",
+    "job_n": "attività",
+    "need": "Mi serve",
+    "what": "Di cosa hai bisogno",
+    "what_n": "mi serve",
+    "services": {
+      "siti-web": "un sito web",
+      "ecommerce": "un negozio online",
+      "web-design": "un nuovo design",
+      "seo": "farmi trovare su Google",
+      "gestionali-crm": "un gestionale",
+      "automazioni": "un'automazione",
+      "collab": "qualcuno che scriva il codice",
+      "advice": "un consiglio"
+    },
+    "when": "Per quando",
+    "when_n": "quando",
+    "times": [
+      "il prima possibile",
+      "nei prossimi mesi",
+      "senza fretta"
+    ],
+    "send": "Apri l'email già scritta",
+    "copy": "Copia il messaggio",
+    "copied": "Messaggio copiato",
+    "subject": "Nuovo progetto",
+    "or": "Oppure scrivimi e basta:"
   }
 }

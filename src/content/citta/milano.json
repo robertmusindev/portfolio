@@ -2,7 +2,6 @@
   "slug": "milano",
   "order": 1,
   "city": "Milano",
-  "eye": 2,
   "seed": ".43",
   "seo": {
     "title": "Web developer e designer a Milano | Robert Musin",
@@ -81,5 +80,6 @@
   "cta": {
     "title": "Raccontami|il progetto",
     "text": "Scrivimi due righe su cosa fai e cosa ti serve. Se vuoi, ci vediamo a Milano."
-  }
+  },
+  "obj": 12
 }

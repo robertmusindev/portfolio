@@ -10,9 +10,9 @@
     "og_sub": "Emails, notifications and reports that go out automatically, instead of repetitive tasks."
   },
   "hero": {
-    "h1": "Automation and bots",
-    "lead": "Copying data, working out amounts, sending the same reply again: a program can do it for you. For small businesses, freelancers and clubs.",
-    "h1_sub": "for the repetitive tasks of small businesses and associations"
+    "wood": "Automation|and bots",
+    "sub": "for the tasks that keep repeating",
+    "lead": "Copying data, working out amounts, sending the same reply again: a program does it for you."
   },
   "for": {
     "title": "Signs it's time to automate",
@@ -120,5 +120,37 @@
     "title": "Same task,|every day?",
     "text": "Describe a task that eats your time. I'll tell you if it can be automated."
   },
-  "service_type": "Process automation"
+  "service_type": "Process automation",
+  "demo": {
+    "title": "Set it off",
+    "intro": "A customer signs up for a class. The rest happens by itself.",
+    "go": "Sign up a customer",
+    "again": "Once more",
+    "running": "Running",
+    "sec": "s",
+    "steps": [
+      [
+        "The form arrives",
+        "Sara, two classes a week"
+      ],
+      [
+        "The record is created",
+        "Already a customer: no duplicates"
+      ],
+      [
+        "The amount is worked out",
+        "2 classes × 4 weeks × €12 = €96"
+      ],
+      [
+        "The email goes out",
+        "“Hi Sara, here is your summary: €96”"
+      ],
+      [
+        "You get an alert",
+        "New sign-up: Sara"
+      ]
+    ],
+    "end": "And you, meanwhile? Nothing.",
+    "note": "Made-up data, real timing of this page."
+  }
 }

@@ -3,19 +3,47 @@
 <{{ tag }} class="px{{ ' ' ~ cls if cls }}"{% if id %} id="{{ id }}"{% endif %} data-text="{{ text }}"><span class="t">{{ text | replace('|', ' ') }}</span></{{ tag }}>
 {%- endmacro %}
 
-{% macro shot(im, img, cls='shot', sizes='(max-width: 900px) 88vw, 46vw', lazy=True, high=False, alt=True) -%}
-<img class="{{ cls }}" src="{{ img(im.src ~ '-800.webp') }}" srcset="{{ img(im.src ~ '-480.webp') }} {{ imgw(im.src ~ '-480.webp') }}w, {{ img(im.src ~ '-800.webp') }} {{ imgw(im.src ~ '-800.webp') }}w, {{ img(im.src ~ '-1600.webp') }} {{ imgw(im.src ~ '-1600.webp') }}w" sizes="{{ sizes }}" width="{{ im.w }}" height="{{ im.h }}" alt="{{ im.alt if alt else '' }}"{% if lazy %} loading="lazy"{% endif %}{% if high %} fetchpriority="high"{% endif %} decoding="async">
+{# titolo in caratteri di legno, a tutta larghezza: «|» va a capo #}
+{% macro wood(tag, text, id=None, cls="", narrow=None, maxh=None) -%}
+<{{ tag }} class="wood{{ ' ' ~ cls if cls }}"{% if id %} id="{{ id }}"{% endif %} data-wood="{{ text | upper }}"{% if narrow %} data-narrow="{{ narrow | upper }}"{% endif %}{% if maxh %} data-maxh="{{ maxh }}"{% endif %}><span class="t">{{ text | replace('|', ' ') }}</span></{{ tag }}>
 {%- endmacro %}
 
-{% macro work_art(w, img, lazy=True) -%}
-{% set c = w.card %}
-{% if c.view == 'paper' %}
-<div class="work-art" data-paper="1" data-seed="{{ c.seed }}" data-ar1="{{ (w.images[0].w / w.images[0].h) | round(4) }}" style="--ar:{{ (w.images[0].w / w.images[0].h * 0.94) | round(4) }}">{{ shot(w.images[0], img, lazy=lazy, high=not lazy, alt=lazy) }}<canvas class="pix" aria-hidden="true"></canvas></div>
-{% elif c.view == 'eye' %}
-<div class="work-art" data-eye="{{ c.k }}" data-seed="{{ c.seed }}" data-ar1="{{ (w.images[0].w / w.images[0].h) | round(4) }}" data-ar2="{{ (w.images[1].w / w.images[1].h) | round(4) }}">{{ shot(w.images[0], img, lazy=lazy, high=not lazy, alt=lazy) }}{{ shot(w.images[1], img, 'shot shot2', lazy=lazy, alt=lazy) }}<canvas class="pix" aria-hidden="true"></canvas></div>
-{% elif c.view == 'print' %}
-<div class="work-art" data-obj="{{ c.obj }}" data-seed="{{ c.seed }}" data-print="1" data-ar1="{{ (w.images[0].w / w.images[0].h) | round(4) }}"{% if w.images | length > 1 and c.pair %} data-ar2="{{ (w.images[1].w / w.images[1].h) | round(4) }}"{% endif %}>{{ shot(w.images[0], img, lazy=lazy, high=not lazy, alt=lazy) }}{% if w.images | length > 1 and c.pair %}{{ shot(w.images[1], img, 'shot shot2', lazy=lazy, alt=lazy) }}{% endif %}<canvas class="pix" aria-hidden="true"></canvas></div>
-{% else %}
-<div class="work-art" data-obj="{{ c.obj }}" data-seed="{{ c.seed }}"><canvas class="pix" aria-hidden="true"></canvas></div>
-{% endif %}
+{% macro shot(im, img, cls='shot', sizes='(max-width: 900px) 82vw, 40vw', lazy=True, alt=True) -%}
+<img class="{{ cls }}" src="{{ img(im.src ~ '-800.webp') }}" srcset="{{ img(im.src ~ '-480.webp') }} {{ imgw(im.src ~ '-480.webp') }}w, {{ img(im.src ~ '-800.webp') }} {{ imgw(im.src ~ '-800.webp') }}w, {{ img(im.src ~ '-1600.webp') }} {{ imgw(im.src ~ '-1600.webp') }}w" sizes="{{ sizes }}" width="{{ im.w }}" height="{{ im.h }}" alt="{{ im.alt if alt else '' }}"{% if lazy %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async">
+{%- endmacro %}
+
+{# il manifesto di un lavoro: carta colorata, nome gigante e schermate vere. Senza JavaScript restano le schermate #}
+{% macro poster_art(w, img, alt=True, cls='work-art') -%}
+<div class="{{ cls }}"><canvas class="poster" aria-hidden="true"></canvas>{% for im in w.images[:2] %}{{ shot(im, img, alt=alt) }}{% endfor %}</div>
+{%- endmacro %}
+
+{% macro rel_card(w, img) -%}
+<article class="rel-card" data-poster="{{ poster(w) }}">
+  <a href="{{ u_work(w) }}">
+    {{ poster_art(w, img, False, 'rel-art') }}
+    {{ ph('h3', w.name) }}
+    <p class="kind">{{ w.kind }}</p>
+  </a>
+</article>
+{%- endmacro %}
+
+{% macro faq_list(items) -%}
+<div class="faq-list">
+  {% for f in items %}
+  <details class="qa">
+    <summary><span>{{ f.q }}</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>{{ md(f.a) }}</p></div>
+  </details>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{# le due inquadrature del bordo strappato fra un foglio e l'altro #}
+{% macro edge(col='#fbfbf9', cls='') -%}
+<div class="edge{{ ' ' ~ cls if cls }}" data-c="{{ col }}" aria-hidden="true"><canvas></canvas></div>
+{%- endmacro %}
+
+{# scelta del retino di tutto il sito #}
+{% macro retini() -%}
+<div class="retini" role="radiogroup" aria-label="{{ ui.retino }}"><span aria-hidden="true">{{ ui.retino_short }}</span><div>{% for n in ui.retini %}<button type="button" role="radio" data-retino="{{ loop.index0 }}" aria-checked="{{ 'true' if loop.first else 'false' }}" aria-label="{{ n }}" title="{{ n }}"></button>{% endfor %}</div></div>
 {%- endmacro %}

@@ -1,0 +1,7 @@
+{% set d = s.demo %}
+<div class="d-weigh" id="d-weigh" data-dec="{{ d.dec }}" data-files="{{ d.files }}" data-cookie="{{ d.cookie }}">
+  {% for w in ['000 KB', '0' ~ d.dec ~ '00 S', '0 ' ~ d.cookie | upper] %}<div class="wood dw" data-wood="{{ w }}" aria-hidden="true"></div>
+  {% endfor %}
+  <p class="sr" role="status"></p>
+</div>
+<div class="d-foot"><button class="btn btn-line" type="button" id="d-again">{{ d.again }}</button><p class="d-note">{{ d.note }}</p></div>

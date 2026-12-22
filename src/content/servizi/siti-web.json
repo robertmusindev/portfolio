@@ -13,8 +13,9 @@
     "og_sub": "Siti e web app veloci, facili da aggiornare e pronti per Google."
   },
   "hero": {
-    "h1": "Siti web e web app su misura",
-    "lead": "Un sito che lavora per te: ti fa trovare e raccoglie richieste e prenotazioni. Scritto su misura e messo online su Cloudflare."
+    "wood": "Siti web|e web app",
+    "sub": "su misura, veloci e facili da aggiornare",
+    "lead": "Un sito che lavora per te: ti fa trovare e raccoglie richieste e prenotazioni."
   },
   "for": {
     "title": "A chi serve un sito su misura",
@@ -131,5 +132,14 @@
     "title": "Cosa deve fare|il tuo sito?",
     "text": "Raccontami cosa fai e cosa dovrebbe fare il sito per te. Bastano poche righe."
   },
-  "service_type": "Realizzazione siti web"
+  "service_type": "Realizzazione siti web",
+  "demo": {
+    "title": "Quanto pesa questa pagina?",
+    "intro": "Misurata adesso, sul tuo dispositivo.",
+    "files": "file",
+    "again": "Misura di nuovo",
+    "cookie": "cookie",
+    "dec": ",",
+    "note": "Peso compresso di tutti i file della pagina, tempo prima di vedere qualcosa, cookie salvati."
+  }
 }

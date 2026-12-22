@@ -74,5 +74,9 @@
     "title": "Do you run|courses too?",
     "text": "Courses, timetables and sign-ups: tell me how you handle them today."
   },
-  "h1_sub": "a sports club's website"
+  "h1_sub": "a sports club's website",
+  "credits": {
+    "t": "Design",
+    "d": "By a designer I work with. The code is mine."
+  }
 }

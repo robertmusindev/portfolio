@@ -3,7 +3,6 @@
   "order": 2,
   "city": "Zurigo",
   "city_alt": "Zürich",
-  "eye": 1,
   "seed": ".62",
   "seo": {
     "title": "Web developer e designer a Zurigo | Robert Musin",
@@ -82,5 +81,6 @@
   "cta": {
     "title": "Parliamo|del progetto",
     "text": "Scrivimi in italiano o in inglese cosa fai e cosa ti serve. Se vuoi, ci vediamo a Zurigo."
-  }
+  },
+  "obj": 13
 }

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ph, wood, faq_list, edge with context %}
+{% set t = x.tool %}
+{% block main %}
+<section class="lab" aria-labelledby="p-h">
+  <nav class="crumbs" aria-label="{{ ui.crumbs }}">
+    <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li aria-current="page">{{ ui.lab }}</li></ol>
+  </nav>
+  <h1 id="p-h">{{ wood('span', x.hero.wood, None, '', None, '.2') }}<span class="sr">: </span><span class="h-sub">{{ x.hero.sub }}</span></h1>
+  <div class="lab-tool" id="lab" data-t="{{ t | tojson | forceescape }}">
+    <div class="lab-view" id="lab-view"><canvas id="lab-cv" role="img" aria-label="{{ t.canvas }}"></canvas><p class="lab-msg" role="status"></p></div>
+    <div class="lab-ctl">
+      <p class="lead">{{ x.hero.lead }}</p>
+      <div class="lab-src">
+        <label class="btn btn-fill">{{ t.open }}<input type="file" id="lab-file" accept="image/*"></label>
+        <button class="btn btn-line" type="button" id="lab-cam" aria-pressed="false">{{ t.cam }}</button>
+        <button class="btn btn-fill" type="button" id="lab-snap" hidden>{{ t.snap }}</button>
+      </div>
+      <fieldset><legend>{{ t.sample }}</legend><div class="opts">{% for n in t.samples %}<label><input type="radio" name="sample" value="{{ loop.index0 }}"{% if loop.first %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div></fieldset>
+      <fieldset><legend>{{ t.screen }}</legend><div class="opts">{% for n in t.screens %}<label><input type="radio" name="screen" value="{{ loop.index0 }}"{% if loop.index == 2 %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div></fieldset>
+      <div class="lab-rng">
+        <label>{{ t.size }}<input type="range" id="lab-size" min="4" max="28" step="1" value="11"></label>
+        <label>{{ t.contrast }}<input type="range" id="lab-con" min=".4" max="2.6" step=".05" value="1.2"></label>
+        <label>{{ t.light }}<input type="range" id="lab-lig" min="-.45" max=".45" step=".01" value="0"></label>
+        <label>{{ t.angle }}<input type="range" id="lab-ang" min="0" max="90" step="1" value="45"></label>
+      </div>
+      <div class="lab-col">
+        <fieldset><legend>{{ t.ink }}</legend><div class="sws">{% for c in ['#0a0a0a', '#2410cf', '#d5121e', '#0b5d2a', '#5b1aa8'] %}<label style="--c:{{ c }}"><input type="radio" name="ink" value="{{ c }}" aria-label="{{ t.inks[loop.index0] }}"{% if loop.index == 2 %} checked{% endif %}><i></i></label>{% endfor %}</div></fieldset>
+        <fieldset><legend>{{ t.paper }}</legend><div class="sws">{% for c in ['#fbfbf9', '#ff4fc0', '#ffc42e', '#ef6a3a', '#a4ee5a', '#b894ff'] %}<label style="--c:{{ c }}"><input type="radio" name="paper" value="{{ c }}" aria-label="{{ t.papers[loop.index0] }}"{% if loop.index == 2 %} checked{% endif %}><i></i></label>{% endfor %}</div></fieldset>
+      </div>
+      <label class="chk"><input type="checkbox" id="lab-inv"><i aria-hidden="true"></i>{{ t.invert }}</label>
+      <div class="lab-save"><button class="btn btn-fill" type="button" id="lab-png">{{ t.save }}</button><button class="btn btn-line" type="button" id="lab-svg">{{ t.svg }}</button></div>
+      <p class="d-note">{{ t.private }}</p>
+    </div>
+  </div>
+</section>
+{{ edge('#000000') }}
+<div class="paper s-body">
+<section class="p-sec" aria-labelledby="wrd-h">
+  {{ ph('h2', x.words.title, 'wrd-h', 'h-l') }}
+  <dl class="inc">{% for it in x.words['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}</dl>
+</section>
+</div>
+{{ edge() }}
+
+<section class="faq dots" aria-labelledby="faq-h">
+  {{ ph('h2', ui.faq, 'faq-h', 'h-l') }}
+  {{ faq_list(x.faq) }}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ asset('assets/js/lab.js') }}" defer></script>
+{% endblock %}

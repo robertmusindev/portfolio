@@ -1,0 +1,12 @@
+{% set d = s.demo %}
+<div class="flow" id="d-flow" data-t="{{ d | tojson | forceescape }}">
+  <div class="flow-go">
+    <div class="flow-obj" id="flow-obj" aria-hidden="true"><canvas class="pix"></canvas></div>
+    <button class="btn btn-fill" type="button">{{ d.go }}</button>
+  </div>
+  <ol class="flow-l">
+    {% for st in d.steps %}<li><b>{{ st[0] }}</b><span>{{ st[1] }}</span><i></i></li>{% endfor %}
+  </ol>
+</div>
+<p class="flow-end" role="status" data-t="{{ d.end }}">{{ d.end }}</p>
+<p class="d-note">{{ d.note }}</p>

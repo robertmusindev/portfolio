@@ -64,5 +64,8 @@
     "title": "Enquiries|everywhere?",
     "text": "Tell me how you handle enquiries and sign-ups today."
   },
-  "h1_sub": "the admin system behind the website"
+  "h1_sub": "the admin system behind the website",
+  "poster": {
+    "big": "ADMIN APP"
+  }
 }

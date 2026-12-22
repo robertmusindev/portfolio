@@ -10,8 +10,9 @@
     "og_sub": "Fast websites and web apps, easy to update and ready for Google."
   },
   "hero": {
-    "h1": "Custom websites and web apps",
-    "lead": "A website that works for you: it gets you found and collects enquiries and bookings. Built to measure and put live on Cloudflare."
+    "wood": "Websites|and web apps",
+    "sub": "custom-made, fast and easy to update",
+    "lead": "A website that works for you: it gets you found and collects enquiries and bookings."
   },
   "for": {
     "title": "Who a custom website is for",
@@ -123,5 +124,14 @@
     "title": "What should|your site do?",
     "text": "Tell me what you do and what the site should do for you. A few lines are enough."
   },
-  "service_type": "Website development"
+  "service_type": "Website development",
+  "demo": {
+    "title": "How heavy is this page?",
+    "intro": "Measured right now, on your device.",
+    "files": "files",
+    "again": "Measure again",
+    "cookie": "cookies",
+    "dec": ".",
+    "note": "Compressed weight of every file on the page, time before you see something, cookies saved."
+  }
 }

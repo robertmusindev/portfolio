@@ -5,13 +5,6 @@
   "kind": "Sito portfolio, CMS e SEO",
   "link": "https://klen.graphics",
   "summary": "Il portfolio di Klen, artista multidisciplinare: una pagina per ogni linguaggio e quella di Cry Baby, il suo sticker in Counter-Strike 2.",
-  "card": {
-    "view": "print",
-    "obj": 3,
-    "seed": 0.47,
-    "pair": true,
-    "obj2": 9
-  },
   "images": [
     {
       "src": "assets/img/lavori/klen-home",
@@ -98,5 +91,15 @@
     "@type": "Person",
     "name": "Klen",
     "url": "https://klen.graphics"
+  },
+  "poster": {
+    "big": "KLEN",
+    "paper": "#b894ff",
+    "ink": "#2410cf",
+    "ink2": "#7d4bf0",
+    "cloud": [
+      -0.05,
+      0.4
+    ]
   }
 }

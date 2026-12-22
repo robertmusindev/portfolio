@@ -14,14 +14,14 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=55c8cbea">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<link rel="stylesheet" href="/assets/css/site.css?v=c61ab4b7">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')document.documentElement.classList.add('came')}catch(e){}</script>
 </head>
 <body class="pg-error">
 <a class="skip" href="#main">Vai al contenuto</a>
 <canvas id="grid" class="pix" aria-hidden="true"></canvas>
 <header class="nav" id="nav">
-  <a class="logo px" href="/" data-text="ROBERT|MUSIN" aria-label="Robert Musin, vai alla home"><span class="t">ROBERT MUSIN</span></a>
+  <a class="logo" id="logo" href="/" aria-label="Robert Musin, vai alla home"><span class="logo-t" aria-hidden="true">Robert Musin</span></a>
   <nav class="nav-links" id="nav-links" aria-label="Menu principale" data-lenis-prevent>
     <a href="/#lavori">Lavori</a>
     <div class="nav-sub" id="nav-sub">
@@ -38,8 +38,8 @@
         <a class="np-all" href="/#servizi">Tutti i servizi in breve</a>
       </div>
     </div>
-    <a href="/#metodo">Metodo</a>
     <a href="/#chi-sono">Chi sono</a>
+    <a href="/collaborazioni/">Collaborazioni</a>
     <span class="menu-extra"><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></span>
     <a class="nav-cta" href="mailto:info@robertmusin.dev">Scrivimi</a>
   </nav>
@@ -47,23 +47,23 @@
 </header>
 <main id="main">
 <section class="nf" aria-labelledby="nf-h">
-  <div class="nf-eye" id="nf-eye" aria-hidden="true"><canvas class="pix"></canvas></div>
-  <h1 class="px" id="nf-h" data-text="Pagina|non trovata"><span class="t">Pagina non trovata</span></h1>
-  <p class="lead">L'indirizzo che hai aperto non esiste o è stato spostato. Da qui puoi tornare alla home o scrivermi.</p>
-  <div class="hero-cta"><a class="btn btn-fill" href="/">Torna alla home</a><a class="btn btn-line" href="mailto:info@robertmusin.dev">Scrivimi</a></div>
-  <p class="nf-en" lang="en">Page not found. <a class="tlink" href="/en/" hreflang="en">Go to the English home page</a></p>
-  <ul class="nf-links">
-    <li><a class="tlink" href="/#lavori">Lavori</a></li>
-    <li><a class="tlink" href="/#servizi">Servizi</a></li>
-    <li><a class="tlink" href="/#contatti">Contatti</a></li>
-  </ul>
+  <div class="nf-word wood" id="nf-word" data-wood="4@4" aria-hidden="true"><span class="t">404</span><div class="nf-eye"><canvas class="pix"></canvas></div></div>
+  <div class="nf-b dots">
+    <div>
+      <h1 class="px h-m" id="nf-h" data-text="Qui non si vede niente"><span class="t">Qui non si vede niente</span></h1>
+      <p class="lead">La pagina non esiste o ha cambiato indirizzo.</p>
+      <p class="nf-en" lang="en">Nothing to see here. <a class="ilink" href="/en/" hreflang="en">Go to the English home page</a></p>
+    </div>
+    <div class="hero-cta"><a class="btn btn-fill" href="/">Torna alla home</a><a class="btn btn-line" href="/#lavori">Guarda i lavori</a></div>
+  </div>
 </section>
 </main>
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="foot-logo px" href="/" data-text="ROBERT|MUSIN"><span class="t">Robert Musin</span></a>
+      <h2>Robert Musin</h2>
       <p>Web developer e designer. Lavoro con aziende e attività di Milano e Zurigo, di persona o in videochiamata.</p>
+      <a class="btn btn-line" href="/laboratorio/">Prova il laboratorio</a>
     </div>
     <nav class="foot-col" aria-label="Servizi">
       <h2>Servizi</h2>
@@ -84,16 +84,18 @@
       <h2>Contatti</h2>
       <ul>
         <li><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a></li>
-        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></li>
+        <li><a href="/collaborazioni/">Collaborazioni</a></li>
+        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, si apre in una nuova scheda</span></a></li>
       </ul>
     </div>
   </div>
+  <div class="foot-wm wood" data-wood="R@BERT MUSIN" data-narrow="R@BERT|MUSIN" aria-hidden="true"><span class="t">Robert Musin</span><div class="foot-eye"><canvas class="pix"></canvas></div></div>
   <div class="foot-bottom">
     <span>© 2026 Robert Musin</span>
     <a href="#main" class="to-top">Torna su</a>
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="/assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="/assets/js/site.js?v=cf4a14c6" defer></script>
+<script src="/assets/js/site.js?v=b6010cd2" defer></script>
 </body>
 </html>

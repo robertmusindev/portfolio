@@ -1,0 +1,21 @@
+{% set d = s.demo %}
+<div class="ba" id="d-ba">
+  <div class="ba-b">
+    <p><b>{{ d.brand }}</b></p>
+    <p>{% for n in d.nav %}<u>{{ n }}</u>{% if not loop.last %} | {% endif %}{% endfor %}</p>
+    <h3>{{ d.h }}</h3>
+    <p>{{ d.p }}</p>
+    <p><u>{{ d.cta }}</u></p>
+    <p>{{ d.hours }}</p>
+  </div>
+  <div class="ba-a" aria-hidden="true">
+    <canvas class="ba-loaf"></canvas>
+    <div class="ba-nav"><b>{{ d.brand }}</b><span>{% for n in d.nav %}<i>{{ n }}</i>{% endfor %}</span></div>
+    <p class="ba-h">{{ d.h }}</p>
+    <div class="ba-low"><p>{{ d.p }}</p><span class="ba-cta">{{ d.cta }}</span><p class="ba-hr">{{ d.hours }}</p></div>
+  </div>
+  <span class="ba-l ba-l1" aria-hidden="true">{{ d.before }}</span><span class="ba-l ba-l2" aria-hidden="true">{{ d.after }}</span>
+  <i class="ba-bar" aria-hidden="true"></i>
+  <input type="range" min="0" max="100" step=".5" value="50" aria-label="{{ d.slider }}">
+</div>
+<p class="d-note">{{ d.note }}</p>

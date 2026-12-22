@@ -10,9 +10,9 @@
     "og_sub": "Clear interfaces and a prototype to try before any code."
   },
   "hero": {
-    "h1": "Custom web design",
-    "lead": "Before any code, I make you a prototype to try. Once you're happy, I build it myself: the site goes live as you approved it.",
-    "h1_sub": "to try out before the code"
+    "wood": "Web design",
+    "sub": "custom, to try before any code",
+    "lead": "I make you a prototype to open and touch. Once you are happy with it, I build it."
   },
   "for": {
     "title": "When it pays to start with design",
@@ -120,5 +120,23 @@
     "title": "Start with|a prototype",
     "text": "Tell me who you're talking to and what people should think when they open your site."
   },
-  "service_type": "Web design"
+  "service_type": "Web design",
+  "demo": {
+    "title": "Same words, two designs",
+    "intro": "Drag the line: not one word changes.",
+    "slider": "Before and after comparison",
+    "before": "Before",
+    "after": "After",
+    "brand": "Forno Levante",
+    "h": "The bread you smelled as a child",
+    "p": "We knead at night and bake at six. Sourdough, three flours, a wood-fired oven.",
+    "cta": "Book tomorrow’s bread",
+    "nav": [
+      "Bread",
+      "Cakes",
+      "The bakery"
+    ],
+    "hours": "Open Tuesday to Saturday, 6 am to 1 pm.",
+    "note": "The bakery is made up, the difference is not."
+  }
 }

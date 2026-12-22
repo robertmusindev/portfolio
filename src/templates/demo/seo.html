@@ -1,0 +1,17 @@
+{% set d = s.demo %}
+<div class="serp" id="d-serp" data-t="{{ d | tojson | forceescape }}">
+  <div class="serp-in">
+    <label><span>{{ d.what }}</span><input type="text" name="what" value="{{ d.whatv }}" maxlength="60" autocomplete="off"></label>
+    <label><span>{{ d.where }}</span><input type="text" name="where" value="{{ d.wherev }}" maxlength="40" autocomplete="off"></label>
+    <label><span>{{ d.name }}</span><input type="text" name="name" value="{{ d.namev }}" maxlength="50" autocomplete="off"></label>
+  </div>
+  <div class="serp-out">
+    <div class="serp-card">
+      <p class="g-site"><i aria-hidden="true"></i><span><b></b><small></small></span></p>
+      <p class="g-t"></p>
+      <p class="g-d"></p>
+    </div>
+    <div class="serp-rule"><canvas aria-hidden="true"></canvas><p><span>{{ d.lab }}</span> <b role="status"></b></p></div>
+  </div>
+</div>
+<p class="d-note">{{ d.note }}</p>

@@ -1,0 +1,115 @@
+{
+  "slug": "laboratorio",
+  "seo": {
+    "title": "Laboratorio: retino e dithering sulle tue foto | Robert Musin",
+    "description": "Strumento gratuito: trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII. Tutto nel browser: la foto resta sul tuo dispositivo.",
+    "og_title": "Laboratorio|di retino",
+    "og_sub": "Trasforma una foto in una stampa a retino. Gratis, nel browser."
+  },
+  "hero": {
+    "wood": "Laboratorio",
+    "sub": "trasforma una foto in una stampa a retino",
+    "lead": "È lo stesso inchiostro di questo sito. Scegli una foto, il resto succede nel tuo browser."
+  },
+  "tool": {
+    "open": "Scegli una foto",
+    "cam": "Usa la webcam",
+    "stop": "Ferma la webcam",
+    "snap": "Scatta",
+    "sample": "Per provare",
+    "screen": "Retino",
+    "screens": [
+      "Matrice",
+      "Punti",
+      "Linee",
+      "Grana",
+      "Caratteri",
+      "Diffusione"
+    ],
+    "size": "Grandezza",
+    "contrast": "Contrasto",
+    "light": "Luce",
+    "angle": "Angolo",
+    "ink": "Inchiostro",
+    "paper": "Carta",
+    "invert": "Negativo",
+    "save": "Scarica in PNG",
+    "badfile": "Questo file non è un'immagine che il browser sa aprire. Prova con JPG, PNG o WebP.",
+    "nocam": "La webcam non è disponibile: controlla i permessi del browser, oppure scegli una foto.",
+    "canvas": "La tua immagine a retino",
+    "private": "La foto non viene caricata da nessuna parte.",
+    "inks": [
+      "Nero",
+      "Blu",
+      "Rosso",
+      "Verde",
+      "Viola"
+    ],
+    "papers": [
+      "Bianco",
+      "Rosa",
+      "Giallo",
+      "Arancio",
+      "Verde",
+      "Lilla"
+    ],
+    "file": "retino",
+    "samples": [
+      "Occhio",
+      "Duomo",
+      "Ingranaggi"
+    ],
+    "svg": "Scarica in SVG"
+  },
+  "words": {
+    "title": "Cosa stai guardando",
+    "items": [
+      {
+        "t": "Matrice",
+        "d": "Dithering ordinato, con la matrice di Bayer: il disegno a quadretti dei primi computer."
+      },
+      {
+        "t": "Punti",
+        "d": "Il mezzotono dei giornali: punti più grandi dove serve più inchiostro."
+      },
+      {
+        "t": "Linee",
+        "d": "Righe che si allargano nelle ombre, come nelle incisioni e sulle banconote."
+      },
+      {
+        "t": "Grana",
+        "d": "Punti sparsi senza una griglia, come la grana della pellicola."
+      },
+      {
+        "t": "Caratteri",
+        "d": "ASCII art: ogni quadretto diventa la lettera che gli somiglia di più."
+      },
+      {
+        "t": "Diffusione",
+        "d": "Floyd e Steinberg, 1976: l'errore di ogni punto passa ai vicini."
+      }
+    ]
+  },
+  "faq": [
+    {
+      "q": "È gratis?",
+      "a": "Sì, senza registrazione e senza filigrana."
+    },
+    {
+      "q": "Dove finiscono le mie foto?",
+      "a": "Da nessuna parte: il calcolo avviene nel tuo browser e la foto non lascia il dispositivo."
+    },
+    {
+      "q": "Posso usare le immagini per lavoro?",
+      "a": "Sì, se la foto di partenza è tua o hai il permesso di usarla."
+    },
+    {
+      "q": "Ne vuoi uno così sul tuo sito?",
+      "a": "Un configuratore, un'anteprima, un piccolo strumento per i tuoi clienti: sono [web app](servizi/siti-web/), e le costruisco."
+    }
+  ],
+  "cta": {
+    "title": "Un'idea|così per te?",
+    "text": "Completa la frase: l'email si scrive da sola."
+  }
+}

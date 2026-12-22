@@ -5,11 +5,6 @@
   "kind": "Gestionale web e CRM",
   "link": "",
   "summary": "Il gestionale dietro il sito di ASD Puma: prove, richieste e iscrizioni in un posto solo, con l'email di pagamento già pronta.",
-  "card": {
-    "view": "paper",
-    "seed": 0.63,
-    "obj": 6
-  },
   "images": [
     {
       "src": "assets/img/lavori/segreteria-asd-puma",
@@ -88,5 +83,15 @@
     "@type": "SportsOrganization",
     "name": "ASD Puma",
     "url": "https://asdpuma.com"
+  },
+  "poster": {
+    "big": "SEGRETERIA",
+    "paper": "#ffc42e",
+    "ink": "#0a0a0a",
+    "ink2": "#f08a00",
+    "cloud": [
+      -0.05,
+      1.1
+    ]
   }
 }

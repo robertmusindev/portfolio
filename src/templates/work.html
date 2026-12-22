@@ -1,61 +1,58 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, shot, work_art with context %}
+{% from '_macros.html' import ph, wood, shot, edge with context %}
 {% block main %}
-<nav class="crumbs" aria-label="{{ ui.crumbs }}">
-  <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li><a href="{{ link('', '#' ~ ui.id.works) }}">{{ ui.works }}</a></li><li aria-current="page">{{ w.name }}</li></ol>
-</nav>
-<section class="p-hero w-hero" aria-labelledby="p-h">
-  <div class="p-hero-txt">
-    <p class="kind">{{ w.kind }}</p>
-    <h1 class="w-h1" id="p-h">{{ ph('span', w.name) }}{% if w.h1_sub %}<span class="sr">: </span><span class="w-h1-sub">{{ w.h1_sub }}</span>{% endif %}</h1>
-    <p class="lead">{{ w.hero.lead }}</p>
-    <div class="hero-cta">
-      <a class="btn btn-fill" href="#{{ ui.id.contact }}">{{ ui.talk }}</a>
-      {% if w.link %}<a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or ui.visit }}<span class="sr">, {{ ui.new_tab }}</span></a>{% endif %}
-    </div>
+<section class="w-hero" aria-labelledby="p-h" data-poster="{{ poster(w) }}">
+  <div class="w-poster"><canvas class="poster" aria-hidden="true"></canvas>{% for im in w.images[:2] %}{{ shot(im, img, 'shot', '100vw', False, False) }}{% endfor %}</div>
+  <div class="wcard">
+    <nav class="crumbs" aria-label="{{ ui.crumbs }}">
+      <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li><a href="{{ link('', '#' ~ ui.id.works) }}">{{ ui.works }}</a></li><li aria-current="page">{{ w.name }}</li></ol>
+    </nav>
+    <h1 id="p-h">{{ ph('span', w.name) }}{% if w.h1_sub %}<span class="sr">: </span><span class="h-sub">{{ w.h1_sub }}</span>{% endif %}</h1>
+    <p class="work-sum">{{ w.hero.lead }}</p>
+    {% if w.link %}<p class="work-links"><a class="tlink ext" href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link_label or ui.visit }}<span class="sr">, {{ ui.new_tab }}</span></a></p>{% endif %}
   </div>
-  <div class="w-cover">{{ work_art(w, img, False) }}</div>
 </section>
 
+<div class="paper w-body">
 <dl class="w-meta">
-  {% if svc %}<div><dt>{{ ui.services }}</dt><dd>{% for s in svc %}<a href="{{ u_svc(s) }}">{{ s.name }}</a>{% if not loop.last %}<span class="sr">, </span>{% endif %}{% endfor %}</dd></div>{% endif %}
+  <div><dt>{{ ui.what }}</dt><dd>{{ w.kind }}</dd></div>
+  {% if svc %}<div><dt>{{ ui.services }}</dt><dd>{% for s in svc %}<a class="ilink" href="{{ u_svc(s) }}">{{ s.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if w.credits %}<div><dt>{{ w.credits.t }}</dt><dd>{{ md(w.credits.d) }}</dd></div>{% endif %}
   {% if w.stack %}<div><dt>{{ ui.tools }}</dt><dd>{{ w.stack | join(', ') }}</dd></div>{% endif %}
-  {% if w.link %}<div><dt>{{ ui.code if 'github.com' in w.link else ui.online_at }}</dt><dd><a href="{{ w.link }}" target="_blank" rel="noopener">{{ w.link | replace('https://', '') | replace('github.com/', 'GitHub: ') }}<span class="sr">, {{ ui.new_tab }}</span></a></dd></div>{% endif %}
 </dl>
 
-<section class="p-sec w-ctx p-split" aria-labelledby="ctx-h">
-  {{ ph('h2', w.context.title, 'ctx-h') }}
+<section class="p-sec p-split" aria-labelledby="ctx-h">
+  {{ ph('h2', w.context.title, 'ctx-h', 'h-m') }}
   <div class="prose">{% for t in w.context.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
 </section>
+</div>
 
-<section class="p-sec w-did" aria-labelledby="did-h">
-  {{ ph('h2', w.did.title, 'did-h') }}
+{% for im in w.images %}
+{% if loop.first %}
+{{ edge() }}
+<div class="w-band" style="--pa:{{ w.poster.paper }}" data-ink2="{{ w.poster.ink2 }}" data-cloud="{{ w.poster.cloud | join(',') }}"><canvas class="w-dots" aria-hidden="true"></canvas>
+{% endif %}
+<figure class="print" data-seed="{{ loop.index * 7 }}" data-ang="{{ [-1.6, 1.3, -1.1][loop.index0 % 3] }}"><canvas aria-hidden="true"></canvas>{{ shot(im, img, 'print-i', '(max-width: 900px) 90vw, 76vw') }}</figure>
+{% if loop.last %}</div>
+{{ edge('#fbfbf9', 'edge-f') }}{% endif %}
+{% endfor %}
+
+<div class="paper w-body">
+<section class="p-sec" aria-labelledby="did-h">
+  {{ ph('h2', w.did.title, 'did-h', 'h-l') }}
   <dl class="inc">{% for it in w.did['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
 </section>
 
-{% for im in w.images %}
-<figure class="w-print" data-paper="1" data-seed=".{{ loop.index }}9" data-ar1="{{ (im.w / im.h) | round(4) }}" style="aspect-ratio:{{ (im.w / im.h * 0.94) | round(3) }}">
-  {{ shot(im, img, 'shot', '(max-width: 900px) 94vw, 88vw') }}
-  <canvas class="pix" aria-hidden="true"></canvas>
-  <figcaption aria-hidden="true">{{ im.alt }}</figcaption>
-</figure>
-{% endfor %}
-
 {% if w.result %}
-<section class="p-sec w-res p-split" aria-labelledby="res-h">
-  {{ ph('h2', w.result.title, 'res-h') }}
-  <div class="prose">{% for t in w.result.text %}<p>{{ md(t) }}</p>{% endfor %}</div>
+<section class="p-sec w-res" aria-labelledby="res-h">
+  <h2 class="lab-h" id="res-h">{{ w.result.title }}</h2>
+  {% for t in w.result.text %}<p>{{ md(t) }}</p>{% endfor %}
 </section>
 {% endif %}
+</div>
+{{ edge() }}
 
-<nav class="w-next" aria-label="{{ ui.next }}">
-  <a href="{{ u_work(next) }}">
-    {% if next.images %}<img class="w-next-img" src="{{ img(next.images[0].src ~ '-480.webp') }}" srcset="{{ img(next.images[0].src ~ '-480.webp') }} 480w, {{ img(next.images[0].src ~ '-800.webp') }} 800w" sizes="(max-width: 900px) 40vw, 18vw" width="{{ next.images[0].w }}" height="{{ next.images[0].h }}" alt="" loading="lazy" decoding="async">{% endif %}
-    <span class="w-next-t">
-      <span class="w-next-l">{{ ui.next }}</span>
-      {{ ph('span', next.name, None, 'w-next-n') }}
-      <span class="tlink">{{ ui.see_project }}</span>
-    </span>
-  </a>
+<nav class="w-next" aria-label="{{ ui.next }}" data-poster="{{ poster(next) }}">
+  <a href="{{ u_work(next) }}"><canvas class="poster" aria-hidden="true"></canvas><span class="w-next-t"><span class="kind">{{ ui.next }}</span>{{ ph('span', next.name) }}</span></a>
 </nav>
 {% endblock %}

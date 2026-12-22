@@ -45,14 +45,6 @@ def quant(L):
     return out
 
 
-@lru_cache(None)
-def collage():
-    from base64 import b64decode
-    js = (ROOT / 'src' / 'assets' / 'js' / 'tex.js').read_text()
-    data = js.split('col:"data:image/webp;base64,')[1].split('"')[0]
-    return Image.open(io.BytesIO(b64decode(data))).convert('L')
-
-
 def pixel_text(draw_size, text, size, fill=4):
     """Testo disegnato a bassa risoluzione e quantizzato come nel sito."""
     f = font(size)
@@ -99,14 +91,6 @@ def make(path: Path, title: str, sub: str, art=None):
         shot = Image.open(art).convert('RGB')
     else:
         shot = None
-        pw, ph = bw - 10, bh - 20
-        crop = collage()
-        cw = crop.width * .42
-        src = crop.crop((int(crop.width * .3), int(crop.height * .18), int(crop.width * .3 + cw), int(crop.height * .18 + cw * ph / pw)))
-        src = src.resize((pw, ph), Image.BILINEAR).point(lambda v: int(v * .85))
-        d.rectangle((bx0 + 3, by0 + 4, bx0 + pw + 3, by0 + ph + 4), fill=PAL[1])
-        d.rectangle((bx0 - 2, by0 - 2, bx0 + pw + 1, by0 + ph + 1), fill=PAL[3])
-        im.paste(quant(src), (bx0, by0))
     # nome in alto e titolo
     logo = pixel_text(None, 'ROBERT MUSIN', 11)
     im.paste(logo, (int(w * .06), int(h * .1)), logo)

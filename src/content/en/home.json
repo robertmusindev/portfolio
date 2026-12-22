@@ -1,70 +1,55 @@
 {
   "seo": {
     "title": "Robert Musin, web developer and designer in Milan and Zurich",
-    "description": "Custom websites, online shops, business software and automation for companies in Milan and Zurich. I handle design, code and SEO, from idea to launch.",
+    "description": "Custom websites, online shops, business software and automation for companies in Milan and Zurich. Design, code and SEO: you always talk to me.",
     "og_title": "Web developer|and designer",
     "og_sub": "Custom websites, online shops, business software and automation, for Milan and Zurich."
   },
   "hero": {
     "role": "Web developer and designer",
-    "lead": "Custom websites, online shops, business software and automation for businesses in Milan and Zurich. I handle the design, the code and the SEO.",
+    "lead": "I design and build custom websites, online shops and business software for companies in Milan and Zurich.",
     "cta_primary": "See my work",
-    "cta_secondary": "Get in touch",
-    "frame_alt": "A large black-and-white eye in a halftone pattern that follows the cursor, inside a print pasted onto a paper collage"
+    "cta_secondary": "Get in touch"
   },
   "works": {
-    "title": "Work",
-    "intro": "What was needed, what I built and what it makes possible today. At the end, you'll also find this site."
+    "title": "Work"
   },
   "services": {
-    "title": "What I do",
-    "intro": "Six services that often work together: for ASD Puma, a website, an admin system and automatic emails."
+    "title": "What|I do",
+    "intro": "Six services. One at a time or all together."
   },
   "method": {
     "title": "How I work",
-    "intro": "Five steps. We make the important decisions together, before any code.",
+    "intro": "A site is made like a print: one plate at a time.",
     "steps": [
       {
         "title": "Listen",
-        "text": "You tell me about the business and what it needs."
+        "text": "You tell me what you do and what has to happen."
       },
       {
-        "title": "Plan",
-        "text": "Structure, copy and design for you to approve."
+        "title": "Design",
+        "text": "Structure, copy and design: you approve them before any code."
       },
       {
         "title": "Build",
-        "text": "Custom code, tested on every screen."
+        "text": "Custom code, with previews to try."
       },
       {
         "title": "Launch",
-        "text": "Live, with technical SEO, speed and accessibility checked."
+        "text": "Live: fast, accessible, ready for Google."
       },
       {
-        "title": "Support",
-        "text": "I show you how to update it and stay on hand."
+        "title": "After",
+        "text": "I show you how to update it and stay within reach."
       }
     ]
   },
   "about": {
     "title": "About me",
+    "say": "I design the pages, write the code and answer the emails. It is always me.",
     "paragraphs": [
-      "I'm Robert Musin, a web developer and designer. I build tools people use every day: websites that collect enquiries, business software and automation that take work off your plate.",
-      "I work on my own: the person who answers you designs the screens and writes the code. I work with clients in [Milan](milan/) and [Zurich](zurich/), in person or on video calls, in Italian and English.",
-      "I also use AI, such as Claude Code, for the repetitive parts. The decisions and the final review stay with me."
-    ],
-    "stack_title": "Tools I use",
-    "stack": [
-      "HTML, CSS and JavaScript",
-      "TypeScript",
-      "React and Vite",
-      "Tailwind CSS",
-      "WebGL and GLSL",
-      "Sanity",
-      "Cloudflare Pages, Workers, D1 and Access",
-      "Resend",
-      "Python",
-      "Git and GitHub"
+      "I work with companies in [Milan](milan/) and [Zurich](zurich/), in person or on video calls, in Italian and in English.",
+      "For the repetitive parts I also use artificial intelligence. The choices and the final check stay mine."
     ],
     "github": "My code on GitHub"
   },
@@ -72,37 +57,39 @@
     "title": "Common questions",
     "items": [
       {
-        "q": "Who do you work with?",
-        "a": "Small businesses, companies, clubs, freelancers and creatives, mainly in Milan and Zurich."
+        "q": "How much does a project cost?",
+        "a": "It depends on the pages, the features and who prepares the copy and photos. After a first chat I send you a written quote."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "We set the dates together before we start. Copy and photos often decide: the sooner they arrive, the sooner we go live."
       },
       {
         "q": "Do you only work in Milan and Zurich?",
-        "a": "No: those are the markets I focus on, but I also work remotely. In Milan and Zurich, we can meet in person when needed."
+        "a": "No: they are the cities I follow most, but I also work remotely. In Milan and Zurich we can meet in person."
       },
       {
         "q": "Which languages do you work in?",
-        "a": "In Italian and English. For Zurich, I often build sites in German too, with copy translated by a professional. There's also [this site in Italian](it:)."
-      },
-      {
-        "q": "How much does a project cost, and how long does it take?",
-        "a": "It depends on the pages, the features and who prepares the copy and photos. After a first chat, I send you a written quote, with dates we agree together."
+        "a": "Italian and English. The site can be in German too, with copy by a professional translator. There is also [this site in Italian](it:)."
       },
       {
         "q": "How do we get started?",
-        "a": "Email me at info@robertmusin.dev with what you do, what you need and by when. Copy, photos or sites you like all help."
+        "a": "With an email to info@robertmusin.dev: what you do, what you need and by when. Three lines are enough."
       },
       {
         "q": "Can I hire you for just part of the work?",
-        "a": "Yes: design, website or business software each stand on their own. If you want more later, I build on what's there."
+        "a": "Yes: design, website or business software each stand on their own. If you want more later, I build on what is there."
       },
       {
-        "q": "Where are projects hosted?",
-        "a": "Usually on Cloudflare, with no server to maintain. Before we start, I explain the options."
-      },
-      {
-        "q": "Do you also work with agencies, studios or teams?",
-        "a": "Yes, I'm also open to collaborations. You'll find my work here and my code on GitHub: email me and we'll talk."
+        "q": "Do you work with agencies and designers?",
+        "a": "Yes: you bring the design or the client, I write the code. It is all on the [Collaborate](collaborate/) page."
       }
     ]
+  },
+  "flyer": {
+    "title": "Accomplices|wanted",
+    "text": "Designers, agencies, photographers: you bring the idea or the client, I bring the code.",
+    "link": "How it works",
+    "done": "Address copied: talk soon."
   }
 }

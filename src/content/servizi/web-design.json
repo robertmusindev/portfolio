@@ -13,9 +13,9 @@
     "og_sub": "Interfacce chiare e un prototipo da provare prima del codice."
   },
   "hero": {
-    "h1": "Web design su misura",
-    "lead": "Prima del codice ti preparo un prototipo da provare. Quando ti convince, lo sviluppo io: il sito arriva online come l'hai approvato.",
-    "h1_sub": "da provare prima del codice"
+    "wood": "Web design",
+    "sub": "su misura, da provare prima del codice",
+    "lead": "Ti preparo un prototipo da aprire e toccare. Quando ti convince, lo sviluppo."
   },
   "for": {
     "title": "Quando conviene partire dal design",
@@ -99,7 +99,7 @@
   },
   "related": [
     "klen-projects",
-    "asd-puma"
+    "portfolio-webgl"
   ],
   "faq": [
     {
@@ -127,5 +127,23 @@
     "title": "Partiamo|da un prototipo",
     "text": "Dimmi a chi ti rivolgi e cosa devono pensare le persone aprendo il tuo sito."
   },
-  "service_type": "Web design"
+  "service_type": "Web design",
+  "demo": {
+    "title": "Stesso testo, due design",
+    "intro": "Trascina la riga: non cambia una parola.",
+    "slider": "Confronto fra prima e dopo",
+    "before": "Prima",
+    "after": "Dopo",
+    "brand": "Forno Levante",
+    "h": "Il pane che sentivi da bambino",
+    "p": "Impastiamo di notte, sforniamo alle sei. Lievito madre, tre farine, un forno a legna.",
+    "cta": "Prenota il pane di domani",
+    "nav": [
+      "Pane",
+      "Dolci",
+      "Il forno"
+    ],
+    "hours": "Aperti dal martedì al sabato, dalle 6 alle 13.",
+    "note": "Il forno è inventato, la differenza no."
+  }
 }

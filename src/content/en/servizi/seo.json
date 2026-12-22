@@ -10,9 +10,9 @@
     "og_sub": "Structure, content and speed. No promises of first place."
   },
   "hero": {
-    "h1": "SEO for websites",
-    "lead": "Nobody can guarantee you first place on Google. I give you a site Google reads easily, with copy that answers your customers.",
-    "h1_sub": "to get found on Google by the right people"
+    "wood": "SEO for|websites",
+    "sub": "to get found on Google by the right people",
+    "lead": "Nobody can guarantee you first place. I give you a site Google reads well and copy that answers your customers."
   },
   "for": {
     "title": "You need it if",
@@ -124,5 +124,21 @@
     "title": "Can people|find you?",
     "text": "Tell me what you offer and to whom. I'll explain what can be done, with no impossible promises."
   },
-  "service_type": "Search engine optimisation"
+  "service_type": "Search engine optimisation",
+  "demo": {
+    "title": "How Google sees you",
+    "intro": "Type in your business: here is how the result would look.",
+    "what": "What you do",
+    "whatv": "Handmade ceramics",
+    "where": "Where",
+    "wherev": "Zurich",
+    "name": "Your name",
+    "namev": "Argilla Studio",
+    "at": "in",
+    "dsc": "{what} {at} {where}: one-off pieces made by hand, clear prices and home delivery. See the work and write to us.",
+    "lab": "Room for the title",
+    "ok": "It all fits",
+    "no": "Too long: Google cuts it",
+    "note": "Google can change titles and descriptions. When they are well written, it often leaves them alone."
+  }
 }

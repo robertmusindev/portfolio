@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web design in Zurich and Milan | Robert Musin</title>
 <meta name="description" content="Clear interfaces and visual identity for companies in Zurich and Milan, with a prototype to try before any code. I handle both design and development.">
+<meta name="robots" content="max-image-preview:large">
 <link rel="canonical" href="https://robertmusin.dev/en/services/web-design/">
 <link rel="alternate" hreflang="it" href="https://robertmusin.dev/servizi/web-design/">
 <link rel="alternate" hreflang="en" href="https://robertmusin.dev/en/services/web-design/">
@@ -29,8 +30,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=55c8cbea">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/css/site.css?v=c61ab4b7">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')document.documentElement.classList.add('came')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -62,7 +63,7 @@
    "@type": "Service",
    "@id": "https://robertmusin.dev/en/services/web-design/#servizio",
    "name": "Web design",
-   "alternateName": "Custom web design to try out before the code",
+   "alternateName": "Web design custom, to try before any code",
    "serviceType": "Web design",
    "description": "Clear, recognisable interfaces, with a prototype to try.",
    "url": "https://robertmusin.dev/en/services/web-design/",
@@ -170,7 +171,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="grid" class="pix" aria-hidden="true"></canvas>
 <header class="nav" id="nav">
-  <a class="logo px" href="../../../en/" data-text="ROBERT|MUSIN" aria-label="Robert Musin, go to the home page"><span class="t">ROBERT MUSIN</span></a>
+  <a class="logo" id="logo" href="../../../en/" aria-label="Robert Musin, go to the home page"><span class="logo-t" aria-hidden="true">Robert Musin</span></a>
   <nav class="nav-links" id="nav-links" aria-label="Main menu" data-lenis-prevent>
     <a href="../../../en/#work">Work</a>
     <div class="nav-sub is-current" id="nav-sub">
@@ -187,121 +188,153 @@
         <a class="np-all" href="../../../en/#services">All services at a glance</a>
       </div>
     </div>
-    <a href="../../../en/#process">Process</a>
     <a href="../../../en/#about">About</a>
+    <a href="../../../en/collaborate/">Collaborate</a>
     <span class="menu-extra"><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></span>
     <a class="lang" href="../../../servizi/web-design/" hreflang="it" lang="it" aria-label="Versione italiana">IT</a>    <a class="nav-cta" href="#contact">Get in touch</a>
   </nav>
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
 </header>
 <main id="main">
-<nav class="crumbs" aria-label="You are here">
-  <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#services">Services</a></li><li aria-current="page">Web design</li></ol>
-</nav>
-<section class="p-hero" aria-labelledby="p-h">
-  <div class="p-hero-txt">
-    <h1 class="w-h1" id="p-h"><span class="px" data-text="Custom web design"><span class="t">Custom web design</span></span><span class="sr">: </span><span class="w-h1-sub">to try out before the code</span></h1>
-    <p class="lead">Before any code, I make you a prototype to try. Once you&#39;re happy, I build it myself: the site goes live as you approved it.</p>
+<section class="s-hero paper" aria-labelledby="p-h">
+  <nav class="crumbs" aria-label="You are here">
+    <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#services">Services</a></li><li aria-current="page">Web design</li></ol>
+  </nav>
+  <h1 id="p-h"><span class="wood" data-wood="WEB DESIGN" data-maxh=".38"><span class="t">Web design</span></span><span class="h-sub">custom, to try before any code</span></h1>
+  <div class="s-hero-b">
+    <p class="lead">I make you a prototype to open and touch. Once you are happy with it, I build it.</p>
     <div class="hero-cta">
       <a class="btn btn-fill" href="#contact">Get in touch</a>
-<a class="btn btn-line" href="#related-work">See my work</a>    </div>
+      <a class="btn btn-line" href="#demo">Try it here</a>
+    </div>
   </div>
-  <div class="p-hero-art" data-obj="3" data-k="0" data-seed=".37" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj obj" data-mat="i" data-obj="3" data-k="0" data-seed=".37" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+</section>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
+
+<section class="demo ink dots" id="demo" aria-labelledby="demo-h">
+  <div class="demo-top">
+    <h2 class="px h-l" id="demo-h" data-text="Same words, two designs"><span class="t">Same words, two designs</span></h2>
+    <p class="sec-intro">Drag the line: not one word changes.</p>
+  </div>
+<div class="ba" id="d-ba">
+  <div class="ba-b">
+    <p><b>Forno Levante</b></p>
+    <p><u>Bread</u> | <u>Cakes</u> | <u>The bakery</u></p>
+    <h3>The bread you smelled as a child</h3>
+    <p>We knead at night and bake at six. Sourdough, three flours, a wood-fired oven.</p>
+    <p><u>Book tomorrow’s bread</u></p>
+    <p>Open Tuesday to Saturday, 6 am to 1 pm.</p>
+  </div>
+  <div class="ba-a" aria-hidden="true">
+    <canvas class="ba-loaf"></canvas>
+    <div class="ba-nav"><b>Forno Levante</b><span><i>Bread</i><i>Cakes</i><i>The bakery</i></span></div>
+    <p class="ba-h">The bread you smelled as a child</p>
+    <div class="ba-low"><p>We knead at night and bake at six. Sourdough, three flours, a wood-fired oven.</p><span class="ba-cta">Book tomorrow’s bread</span><p class="ba-hr">Open Tuesday to Saturday, 6 am to 1 pm.</p></div>
+  </div>
+  <span class="ba-l ba-l1" aria-hidden="true">Before</span><span class="ba-l ba-l2" aria-hidden="true">After</span>
+  <i class="ba-bar" aria-hidden="true"></i>
+  <input type="range" min="0" max="100" step=".5" value="50" aria-label="Before and after comparison">
+</div>
+<p class="d-note">The bakery is made up, the difference is not.</p></section>
+<div class="edge" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body">
+<section class="p-sec s-for" aria-labelledby="for-h">
+  <h2 class="lab-h" id="for-h">When it pays to start with design</h2>
+  <ul class="big-l"><li>You want a site people recognise at once.</li><li>You&#x27;re an artist or a creative.</li><li>Your customers aren&#x27;t confident online.</li><li>You want to try the site before it&#x27;s built.</li></ul>
 </section>
 
-<section class="p-sec p-for" aria-labelledby="for-h">
-  <h2 class="px" id="for-h" data-text="When it pays to start with design"><span class="t">When it pays to start with design</span></h2>
-  <ul class="ticks"><li>You want a site people recognise at once.</li><li>You&#x27;re an artist or a creative.</li><li>Your customers aren&#x27;t confident online.</li><li>You want to try the site before it&#x27;s built.</li></ul>
-</section>
-
-<section class="p-sec p-inc" aria-labelledby="inc-h">
-  <h2 class="px" id="inc-h" data-text="Custom web design: what I design"><span class="t">Custom web design: what I design</span></h2>
+<section class="p-sec" aria-labelledby="inc-h">
+  <h2 class="px h-l" id="inc-h" data-text="Custom web design: what I design"><span class="t">Custom web design: what I design</span></h2>
   <dl class="inc">
 <div><dt>A prototype to try</dt><dd>Linked screens to open on a phone or a computer.</dd></div><div><dt>Hierarchy and readability</dt><dd>Every page leads to one clear action.</dd></div><div><dt>Visual identity</dt><dd>Colours, type and images consistent on every page.</dd></div><div><dt>Designed for phones</dt><dd>Menus, buttons and forms that work well with a thumb.</dd></div><div><dt>Details that set you apart</dt><dd>A cursor, an animation: a few touches, chosen for you.</dd></div><div><dt>Design and code together</dt><dd>I handle both, as in <a class="ilink" href="../../../en/services/websites/">websites and web apps</a>.</dd></div>  </dl>
 </section>
 
-<section class="p-sec p-split p-local" aria-labelledby="loc-h">
-  <h2 class="px" id="loc-h" data-text="A design that works in several languages"><span class="t">A design that works in several languages</span></h2>
+<section class="p-sec" aria-labelledby="pro-h">
+  <h2 class="px h-l" id="pro-h" data-text="How we work on the design"><span class="t">How we work on the design</span></h2>
+  <ol class="cmyk cmyk-5">
+<li><h3>References</h3><p>Sites you like, and who your customers are.</p></li><li><h3>Structure</h3><p>What visitors need to find first.</p></li><li><h3>Style</h3><p>Colours, type and images on one page.</p></li><li><h3>Prototype</h3><p>You try it and tell me what to change.</p></li><li><h3>Build</h3><p>The prototype becomes a real site.</p></li>  </ol>
+</section>
+
+<section class="p-sec p-split" aria-labelledby="loc-h">
+  <h2 class="px h-m" id="loc-h" data-text="A design that works in several languages"><span class="t">A design that works in several languages</span></h2>
   <dl class="pts"><div><dt>Real copy</dt><dd>I design with the words of each language: in German a button is longer.</dd></div><div><dt>First ideas together</dt><dd>In person in Milan or Zurich, or on a video call.</dd></div><div><dt>Your own pace</dt><dd>You try the prototype on your own and send me notes.</dd></div></dl>
 </section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
-<section class="method p-sec" id="process" aria-labelledby="met-h">
-  <h2 class="px" id="met-h" data-text="How we work on the design"><span class="t">How we work on the design</span></h2>
-  <div class="steps-wrap" id="steps">
-    <span class="fuse" aria-hidden="true"><i id="fuse"></i></span>
-    <ol class="steps steps-5">
-<li><h3>References</h3><p>Sites you like, and who your customers are.</p></li><li><h3>Structure</h3><p>What visitors need to find first.</p></li><li><h3>Style</h3><p>Colours, type and images on one page.</p></li><li><h3>Prototype</h3><p>You try it and tell me what to change.</p></li><li><h3>Build</h3><p>The prototype becomes a real site.</p></li>    </ol>
-  </div>
+<section class="p-sec p-rel dots" id="related-work" aria-labelledby="rel-h">
+  <h2 class="px h-l" id="rel-h" data-text="Related work"><span class="t">Related work</span></h2>
+  <div class="rel rel-2"><article class="rel-card" data-poster="{&#34;big&#34;:&#34;KLEN&#34;,&#34;paper&#34;:&#34;#b894ff&#34;,&#34;ink&#34;:&#34;#2410cf&#34;,&#34;ink2&#34;:&#34;#7d4bf0&#34;,&#34;cloud&#34;:[-0.05,0.4]}">
+  <a href="../../../en/work/klen-projects/">
+    <div class="rel-art"><canvas class="poster" aria-hidden="true"></canvas><img class="shot" src="../../../assets/img/lavori/klen-home-800.webp" srcset="../../../assets/img/lavori/klen-home-480.webp 480w, ../../../assets/img/lavori/klen-home-800.webp 800w, ../../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="751" alt="" loading="lazy" decoding="async"><img class="shot" src="../../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../../assets/img/lavori/klen-cry-baby-480.webp 480w, ../../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="748" alt="" loading="lazy" decoding="async"></div>
+    <h3 class="px" data-text="KLEN Projects"><span class="t">KLEN Projects</span></h3>
+    <p class="kind">Portfolio website, CMS and SEO</p>
+  </a>
+</article><article class="rel-card" data-poster="{&#34;big&#34;:&#34;PORTFOLIO&#34;,&#34;paper&#34;:&#34;#fbfbf9&#34;,&#34;ink&#34;:&#34;#0a0a0a&#34;,&#34;ink2&#34;:&#34;#9b9b9b&#34;,&#34;cloud&#34;:[1,0.9]}">
+  <a href="../../../en/work/portfolio-webgl/">
+    <div class="rel-art"><canvas class="poster" aria-hidden="true"></canvas><img class="shot" src="../../../assets/img/lavori/portfolio-webgl-home-800.webp" srcset="../../../assets/img/lavori/portfolio-webgl-home-480.webp 480w, ../../../assets/img/lavori/portfolio-webgl-home-800.webp 800w, ../../../assets/img/lavori/portfolio-webgl-home-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="900" alt="" loading="lazy" decoding="async"><img class="shot" src="../../../assets/img/lavori/portfolio-webgl-servizi-800.webp" srcset="../../../assets/img/lavori/portfolio-webgl-servizi-480.webp 480w, ../../../assets/img/lavori/portfolio-webgl-servizi-800.webp 800w, ../../../assets/img/lavori/portfolio-webgl-servizi-1600.webp 1600w" sizes="(max-width: 900px) 82vw, 40vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+    <h3 class="px" data-text="WebGL portfolio"><span class="t">WebGL portfolio</span></h3>
+    <p class="kind">Personal portfolio and graphics engine</p>
+  </a>
+</article></div>
 </section>
 
-<section class="p-sec p-rel" id="related-work" aria-labelledby="rel-h">
-  <h2 class="px" id="rel-h" data-text="Related work"><span class="t">Related work</span></h2>
-  <div class="rel">
-    <article class="rel-card">
-      <div class="work-art" data-obj="3" data-seed="0.47" data-print="1" data-ar1="2.1305" data-ar2="2.139"><img class="shot" src="../../../assets/img/lavori/klen-home-800.webp" srcset="../../../assets/img/lavori/klen-home-480.webp 480w, ../../../assets/img/lavori/klen-home-800.webp 800w, ../../../assets/img/lavori/klen-home-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="751" alt="Home page of Klen&#39;s portfolio: colour illustrations in a grid and, on the left, the section menu" loading="lazy" decoding="async"><img class="shot shot2" src="../../../assets/img/lavori/klen-cry-baby-800.webp" srcset="../../../assets/img/lavori/klen-cry-baby-480.webp 480w, ../../../assets/img/lavori/klen-cry-baby-800.webp 800w, ../../../assets/img/lavori/klen-cry-baby-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1600" height="748" alt="The CS2 section of Klen&#39;s portfolio, dedicated to Cry Baby, the sticker released in Counter-Strike 2, with links to Steam" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
-
-      <h3 class="px" data-text="KLEN Projects"><span class="t">KLEN Projects</span></h3>
-      <p class="kind">Portfolio website, CMS and SEO</p>
-      <p><a class="tlink" href="../../../en/work/klen-projects/">Read the case study<span class="sr">: KLEN Projects</span></a></p>
-    </article>
-    <article class="rel-card">
-      <div class="work-art" data-eye="3" data-seed="0.21" data-ar1="2.1961" data-ar2="2.1303"><img class="shot" src="../../../assets/img/lavori/asd-puma-home-800.webp" srcset="../../../assets/img/lavori/asd-puma-home-480.webp 480w, ../../../assets/img/lavori/asd-puma-home-800.webp 800w, ../../../assets/img/lavori/asd-puma-home-1600.webp 1568w" sizes="(max-width: 900px) 88vw, 46vw" width="1568" height="714" alt="Home page of ASD Puma&#39;s website: the menu, the free trial button and the cards for the artistic skating, roller and gentle exercise courses" loading="lazy" decoding="async"><img class="shot shot2" src="../../../assets/img/lavori/asd-puma-prova-gratuita-800.webp" srcset="../../../assets/img/lavori/asd-puma-prova-gratuita-480.webp 480w, ../../../assets/img/lavori/asd-puma-prova-gratuita-800.webp 800w, ../../../assets/img/lavori/asd-puma-prova-gratuita-1600.webp 1600w" sizes="(max-width: 900px) 88vw, 46vw" width="1896" height="890" alt="The free trial page on ASD Puma&#39;s website: choosing a course and the booking form" loading="lazy" decoding="async"><canvas class="pix" aria-hidden="true"></canvas></div>
-
-      <h3 class="px" data-text="ASD Puma"><span class="t">ASD Puma</span></h3>
-      <p class="kind">Website, CMS and SEO</p>
-      <p><a class="tlink" href="../../../en/work/asd-puma/">Read the case study<span class="sr">: ASD Puma</span></a></p>
-    </article>
-  </div>
-</section>
-
-<section class="faq p-sec" aria-labelledby="faq-h">
-  <h2 class="px" id="faq-h" data-text="Common questions"><span class="t">Common questions</span></h2>
+<section class="faq dots" aria-labelledby="faq-h">
+  <h2 class="px h-l" id="faq-h" data-text="Common questions"><span class="t">Common questions</span></h2>
   <div class="faq-list">
-    <details class="qa">
-      <summary><span>What&#39;s the difference between web design and development?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Design decides how the site looks and works for people; development makes it actually work. I handle both.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Can I see the site before it&#39;s built?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Yes, that&#x27;s what the prototype is for: changing your mind there costs far less than once the code is written.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Do you start from a ready-made template?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>No: the interface grows out of your content and the people who use it.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Do you also handle visual identity?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Yes: colours, type, images and a few touches of your own, like the cursors on Klen&#x27;s portfolio. If you already have colours and a logo, I start from those.</p></div>
-    </details>
-    <details class="qa">
-      <summary><span>Does the design take Google into account?</span><i aria-hidden="true"></i></summary>
-      <div class="qa-a"><p>Yes: ordered headings, readable text and light pages help readers and Google alike.</p></div>
-    </details>
-  </div>
+  <details class="qa">
+    <summary><span>What&#39;s the difference between web design and development?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>Design decides how the site looks and works for people; development makes it actually work. I handle both.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>Can I see the site before it&#39;s built?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>Yes, that&#x27;s what the prototype is for: changing your mind there costs far less than once the code is written.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>Do you start from a ready-made template?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>No: the interface grows out of your content and the people who use it.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>Do you also handle visual identity?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>Yes: colours, type, images and a few touches of your own, like the cursors on Klen&#x27;s portfolio. If you already have colours and a logo, I start from those.</p></div>
+  </details>
+  <details class="qa">
+    <summary><span>Does the design take Google into account?</span><i aria-hidden="true"></i></summary>
+    <div class="qa-a"><p>Yes: ordered headings, readable text and light pages help readers and Google alike.</p></div>
+  </details>
+</div>
 </section>
 
 <nav class="p-sec others" aria-labelledby="oth-h">
-  <h2 class="others-h" id="oth-h">Other services</h2>
-  <ul><li><a href="../../../en/services/websites/" data-obj="2">Websites and web apps</a></li><li><a href="../../../en/services/ecommerce/" data-obj="11">E-commerce</a></li><li><a href="../../../en/services/seo/" data-obj="4">SEO</a></li><li><a href="../../../en/services/business-software/" data-obj="6">Business software and CRM</a></li><li><a href="../../../en/services/automation/" data-obj="5">Automation and bots</a></li></ul>
+  <h2 class="lab-h" id="oth-h">Other services</h2>
+  <ul><li><a href="../../../en/services/websites/"><span class="px" data-text="Websites and web apps"><span class="t">Websites and web apps</span></span></a></li><li><a href="../../../en/services/ecommerce/"><span class="px" data-text="E-commerce"><span class="t">E-commerce</span></span></a></li><li><a href="../../../en/services/seo/"><span class="px" data-text="SEO"><span class="t">SEO</span></span></a></li><li><a href="../../../en/services/business-software/"><span class="px" data-text="Business software and CRM"><span class="t">Business software and CRM</span></span></a></li><li><a href="../../../en/services/automation/"><span class="px" data-text="Automation and bots"><span class="t">Automation and bots</span></span></a></li></ul>
 </nav>
-<section class="contact" id="contact" aria-labelledby="ct-h">
-  <div class="contact-main">
-    <h2 class="px" id="ct-h" data-text="Start with|a prototype"><span class="t">Start with a prototype</span></h2>
-    <p class="contact-txt">Tell me who you&#39;re talking to and what people should think when they open your site.</p>
-    <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
-    <div class="contact-actions">
-      <a class="btn btn-fill" href="mailto:info@robertmusin.dev">Send me an email</a>
-      <button class="btn btn-line copy" id="copy" type="button" data-done="Address copied" data-fail="Copy failed: please select the text">Copy address</button>
-      <a class="tlink ext" href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, opens in a new tab</span></a>
+<section class="contact dots" id="contact" aria-labelledby="ct-h">
+  <h2 class="wood" id="ct-h" data-wood="START WITH|A PROTOTYPE"><span class="t">Start with a prototype</span></h2>
+  <div class="contact-grid">
+    <div class="contact-main">
+      <p class="brief-t">Tell me who you&#39;re talking to and what people should think when they open your site.</p>
+      <form id="brief" action="mailto:info@robertmusin.dev" method="post" enctype="text/plain" data-mail="info@robertmusin.dev" data-subject="New project" aria-label="Ready-made email to complete">
+        <div class="brief-s">Hi Robert, I&#39;m <input type="text" name="name" autocomplete="name" placeholder="your name" aria-label="your name" maxlength="60"> and I work in <input type="text" name="business" autocomplete="organization-title" placeholder="what you do" aria-label="what you do" maxlength="80">. I need <select name="I need" aria-label="What you need"><option>a website</option><option>an online shop</option><option selected>a new design</option><option>to be found on Google</option><option>business software</option><option>an automation</option><option>someone to write the code</option><option>some advice</option></select>, <select name="when" aria-label="By when"><option>as soon as possible</option><option>in the next few months</option><option>with no rush</option></select>.</div>
+        <div class="contact-actions">
+          <button class="btn btn-fill" type="submit">Open the finished email</button>
+          <button class="btn btn-line" id="copy-msg" type="button" data-done="Message copied" data-fail="Copy failed: please select the text">Copy the message</button>
+        </div>
+      </form>
+      <p class="mail-l">Or simply write to me:</p>
+      <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
     </div>
+    <div class="eye-big" id="eye-big" aria-hidden="true"><canvas class="pix"></canvas></div>
   </div>
-  <div class="eye-mini" id="eye-mini" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section></main>
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a class="foot-logo px" href="../../../en/" data-text="ROBERT|MUSIN"><span class="t">Robert Musin</span></a>
+      <h2>Robert Musin</h2>
       <p>Web developer and designer. I work with companies and businesses in Milan and Zurich, in person or by video call.</p>
+      <a class="btn btn-line" href="../../../en/lab/">Try the lab</a>
     </div>
     <nav class="foot-col" aria-label="Services">
       <h2>Services</h2>
@@ -322,17 +355,19 @@
       <h2>Contact</h2>
       <ul>
         <li><a href="mailto:info@robertmusin.dev">info@robertmusin.dev</a></li>
-        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub</a></li>
+        <li><a href="../../../en/collaborate/">Collaborate</a></li>
+        <li><a href="https://github.com/robertmusindev" rel="me noopener" target="_blank">GitHub<span class="sr">, opens in a new tab</span></a></li>
       </ul>
     </div>
   </div>
+  <div class="foot-wm wood" data-wood="R@BERT MUSIN" data-narrow="R@BERT|MUSIN" aria-hidden="true"><span class="t">Robert Musin</span><div class="foot-eye"><canvas class="pix"></canvas></div></div>
   <div class="foot-bottom">
     <span>© 2026 Robert Musin</span>
     <a href="#main" class="to-top">Back to top</a>
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
-<script src="../../../assets/js/tex.js?v=e6bfc755" defer></script>
 <script src="../../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../../../assets/js/site.js?v=cf4a14c6" defer></script>
+<script src="../../../assets/js/site.js?v=b6010cd2" defer></script>
+<script src="../../../assets/js/demo.js?v=2ca68767" defer></script>
 </body>
 </html>

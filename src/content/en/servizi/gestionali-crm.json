@@ -10,9 +10,9 @@
     "og_sub": "Clients, orders and registrations in one web-based system, built around how you work."
   },
   "hero": {
-    "h1": "Custom business software and CRM",
-    "lead": "Enquiries, customers and appointments in one web-based system, organised the way you work and visible only to the people who use it.",
-    "h1_sub": "instead of Excel sheets"
+    "wood": "Business|software",
+    "sub": "and custom CRM, instead of Excel sheets",
+    "lead": "Enquiries, customers and appointments in one place, organised the way you work."
   },
   "for": {
     "title": "It's for you if",
@@ -124,5 +124,43 @@
     "title": "Show me|how you work",
     "text": "Tell me what you keep in spreadsheets, emails and notebooks, and who works on it."
   },
-  "service_type": "Business software and CRM development"
+  "service_type": "Business software and CRM development",
+  "demo": {
+    "title": "Move an enquiry",
+    "intro": "A test board: drag the cards or use the arrows.",
+    "cols": [
+      "To call back",
+      "Confirmed",
+      "Paid"
+    ],
+    "new": "An enquiry comes in",
+    "next": "Forward",
+    "prev": "Back",
+    "empty": "Nothing here",
+    "cards": [
+      [
+        "Anna, pottery class",
+        0
+      ],
+      [
+        "Studio Lami, quote",
+        0
+      ],
+      [
+        "Marco, free trial",
+        1
+      ],
+      [
+        "Bottega Neri, order",
+        2
+      ]
+    ],
+    "more": [
+      "Giulia, site visit",
+      "Teo, sailing class",
+      "Bar Aurora, new website",
+      "Irene, roof quote"
+    ],
+    "names": "Made-up names. A real one holds your customers, and only you can see them."
+  }
 }

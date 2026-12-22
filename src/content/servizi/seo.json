@@ -13,9 +13,9 @@
     "og_sub": "Struttura, contenuti e velocità. Nessuna promessa di primo posto."
   },
   "hero": {
-    "h1": "SEO per siti web",
-    "lead": "Nessuno può garantirti il primo posto su Google. Io ti do un sito che Google legge bene, con testi che rispondono ai tuoi clienti.",
-    "h1_sub": "per farti trovare su Google dalle persone giuste"
+    "wood": "SEO per|siti web",
+    "sub": "per farti trovare su Google dalle persone giuste",
+    "lead": "Nessuno può garantirti il primo posto. Io ti do un sito che Google legge bene e testi che rispondono ai tuoi clienti."
   },
   "for": {
     "title": "Ti serve se",
@@ -132,5 +132,21 @@
     "title": "Chi ti cerca,|ti trova?",
     "text": "Dimmi cosa offri e a chi. Ti spiego cosa si può fare, senza promesse impossibili."
   },
-  "service_type": "Ottimizzazione per i motori di ricerca"
+  "service_type": "Ottimizzazione per i motori di ricerca",
+  "demo": {
+    "title": "Come ti vede Google",
+    "intro": "Scrivi la tua attività: ecco l'anteprima del risultato.",
+    "what": "Cosa fai",
+    "whatv": "Ceramiche artigianali",
+    "where": "Dove",
+    "wherev": "Milano",
+    "name": "Come ti chiami",
+    "namev": "Bottega Argilla",
+    "at": "a",
+    "dsc": "{what} {at} {where}: pezzi unici fatti a mano, prezzi chiari e consegna a domicilio. Guarda i lavori e scrivici.",
+    "lab": "Spazio per il titolo",
+    "ok": "Ci sta tutto",
+    "no": "Troppo lungo: Google lo taglia",
+    "note": "Google può cambiare titolo e descrizione. Quando sono scritti bene, spesso li lascia."
+  }
 }

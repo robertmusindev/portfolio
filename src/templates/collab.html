@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% from '_macros.html' import ph, wood, rel_card, faq_list, edge with context %}
+{% block main %}
+<section class="k-hero" aria-labelledby="p-h">
+  <div class="flyer paper">
+    <div class="flyer-b">
+      <nav class="crumbs" aria-label="{{ ui.crumbs }}">
+        <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li aria-current="page">{{ ui.collab }}</li></ol>
+      </nav>
+      <h1 id="p-h">{{ wood('span', x.hero.wood, None, '', None, '.27') }}<span class="h-sub">{{ x.hero.sub }}</span></h1>
+      <p>{{ x.hero.lead }}</p>
+    </div>
+    <div class="strips">{% for i in range(9) %}<button class="strip" type="button" data-copy="{{ site.email }}"{% if loop.first %} aria-label="{{ ui.copy_mail }}"{% else %} tabindex="-1" aria-hidden="true"{% endif %}><span>{{ site.email }}</span></button>{% endfor %}</div>
+    <p class="flyer-ok" role="status" data-done="{{ x.hero.done }}" data-fail="{{ ui.copy_fail }}"></p>
+  </div>
+</section>
+
+<section class="p-sec dots" aria-labelledby="who-h">
+  {{ ph('h2', x.who.title, 'who-h', 'h-l') }}
+  <ul class="rows rows-t">{% for it in x.who['items'] %}<li>{{ ph('h3', it.t) }}<p class="s">{{ md(it.d) }}</p></li>{% endfor %}</ul>
+</section>
+<div class="gap"></div>
+{{ edge('#000000') }}
+<div class="paper s-body">
+<section class="p-sec" aria-labelledby="how-h">
+  {{ ph('h2', x.how.title, 'how-h', 'h-l') }}
+  <ol class="cmyk cmyk-4">{% for it in x.how['items'] %}<li><h3>{{ it.t }}</h3><p>{{ md(it.d) }}</p></li>{% endfor %}</ol>
+</section>
+<section class="p-sec w-res" aria-labelledby="proof-h">
+  <h2 class="lab-h" id="proof-h">{{ x.proof.title }}</h2>
+  <p>{{ md(x.proof.text) }}</p>
+</section>
+</div>
+{{ edge() }}
+
+<section class="p-sec p-rel dots" id="{{ ui.id.related }}" aria-labelledby="rel-h">
+  {{ ph('h2', x.works_title, 'rel-h', 'h-l') }}
+  <div class="rel rel-{{ related | length }}">{% for w in related %}{{ rel_card(w, img) }}{% endfor %}</div>
+</section>
+
+<section class="faq dots" aria-labelledby="faq-h">
+  {{ ph('h2', ui.faq, 'faq-h', 'h-l') }}
+  {{ faq_list(x.faq) }}
+</section>
+{% endblock %}

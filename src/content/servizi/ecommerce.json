@@ -13,9 +13,9 @@
     "og_sub": "Negozi online su misura o su Shopify, per vendere in Italia e in Svizzera."
   },
   "hero": {
-    "h1": "E-commerce su misura",
-    "h1_sub": "o su Shopify, per vendere online i tuoi prodotti",
-    "lead": "Un negozio dove si compra in pochi passaggi e gli ordini si gestiscono senza fatica. Su misura o su Shopify, a seconda di cosa ti serve."
+    "wood": "E-commerce",
+    "sub": "su misura o su Shopify, per vendere online",
+    "lead": "Un negozio dove si compra in pochi passaggi e gli ordini si gestiscono senza fatica."
   },
   "for": {
     "title": "A chi serve un negozio online",
@@ -128,5 +128,27 @@
     "title": "Cosa vuoi|vendere online?",
     "text": "Raccontami cosa vendi e a chi. Se su misura o su Shopify, lo capiamo insieme."
   },
-  "service_type": "Realizzazione e-commerce"
+  "service_type": "Realizzazione e-commerce",
+  "demo": {
+    "title": "Compra qualcosa",
+    "intro": "È un negozio di prova: nessun pagamento, nessun dato salvato.",
+    "product": "Stampa «Occhio»",
+    "desc": "Un occhio, cinque retini. Scegli il tuo.",
+    "screen": "Retino",
+    "size": "Formato",
+    "ship": "Spedizione",
+    "it": "Italia",
+    "ch": "Svizzera",
+    "add": "Aggiungi al carrello",
+    "cart": "Carrello",
+    "empty": "Ancora vuoto.",
+    "remove": "Togli",
+    "total": "Totale",
+    "card": "Paga con carta",
+    "twint": "Paga con TWINT",
+    "ok": "Ordine di prova ricevuto",
+    "okd": "In un negozio vero, adesso partono l'email al cliente e l'avviso a te.",
+    "again": "Ricomincia",
+    "cost": "spedizione inclusa"
+  }
 }
