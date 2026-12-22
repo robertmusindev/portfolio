@@ -1,0 +1,120 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/servizi",
+      "destination": "/#servizi",
+      "permanent": true
+    },
+    {
+      "source": "/servizi/",
+      "destination": "/#servizi",
+      "permanent": true
+    },
+    {
+      "source": "/lavori",
+      "destination": "/#lavori",
+      "permanent": true
+    },
+    {
+      "source": "/lavori/",
+      "destination": "/#lavori",
+      "permanent": true
+    },
+    {
+      "source": "/contatti",
+      "destination": "/#contatti",
+      "permanent": true
+    },
+    {
+      "source": "/contatti/",
+      "destination": "/#contatti",
+      "permanent": true
+    },
+    {
+      "source": "/en/services",
+      "destination": "/en/#services",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/",
+      "destination": "/en/#services",
+      "permanent": true
+    },
+    {
+      "source": "/en/work",
+      "destination": "/en/#work",
+      "permanent": true
+    },
+    {
+      "source": "/en/work/",
+      "destination": "/en/#work",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/en/#contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/contact/",
+      "destination": "/en/#contact",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(), geolocation=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(css|js|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/og/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}

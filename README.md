@@ -6,15 +6,16 @@ La cartella **`dist/`** è il sito finito, pronto da pubblicare così com'è. Tu
 
 ## Pubblicarlo
 
-**GitHub Pages.** Il workflow in `.github/workflows/pages.yml` pubblica `dist/` a ogni push su `main`. In GitHub: Settings › Pages › Source: *GitHub Actions*.
+Il sito sta su **Vercel**, collegato a questo repository: ogni push su `main` pubblica la cartella `dist/` su https://robertmusin.dev. Le impostazioni (cartella, intestazioni, cache, reindirizzamenti) sono in `vercel.json`, quindi nel pannello di Vercel non c'è niente da configurare. Il dominio principale è `robertmusin.dev`; `www.robertmusin.dev` ci rimanda.
 
-**Cloudflare Pages** (consigliato per il dominio `robertmusin.dev`). Workers & Pages › Crea › Pages › Collega a Git, scegli questo repository, preset *Nessuno*, comando di build vuoto, cartella di output `dist`. Poi in *Domini personalizzati* aggiungi `robertmusin.dev`, e fai reindirizzare `www.robertmusin.dev` e l'indirizzo `*.pages.dev` verso `https://robertmusin.dev/` (Regole › Redirect), così Google vede un solo indirizzo.
+`main` pubblica anche la copia su GitHub Pages (`.github/workflows/pages.yml`): le pagine dichiarano comunque `https://robertmusin.dev/` come indirizzo ufficiale, quindi Google vede un sito solo.
+
+La stessa cartella `dist/` funziona anche su Cloudflare Pages: `_headers` e `_redirects` sono già pronti (preset *Nessuno*, comando di build vuoto, cartella `dist`).
 
 Dopo il primo lancio: aggiungi il sito a Google Search Console e invia `https://robertmusin.dev/sitemap.xml`.
 
-## Prima di pubblicare: cose da decidere
+## Cose da confermare
 
-- **Unire il ramo `v2` in `main`.** Su GitHub: *Compare & pull request* da `v2` verso `main`, poi *Merge*. Il workflow pubblica `dist/` da solo.
 - **Dominio.** Il sito dichiara `https://robertmusin.dev/` come indirizzo ufficiale (canonical, sitemap, dati strutturati). Se pubblichi altrove, cambia `url` in `src/content/site.json` e rigenera.
 - **P.IVA.** Appena c'è, mettila in `piva` dentro `src/content/site.json`: compare nel piede della pagina.
 - **Frasi da confermare**, perché parlano a nome tuo:
