@@ -1,6 +1,6 @@
 # Robert Musin, portfolio
 
-Sito statico in italiano e in inglese: home, sei servizi, i lavori, Milano e Zurigo, le collaborazioni, un laboratorio di retino e la 404. Tutto quello che si muove è disegnato dal browser: l'occhio, i manifesti, gli oggetti 3D. Nessun servizio esterno, nessun cookie.
+Sito statico in italiano e in inglese: home, sei servizi, tre pagine per mestiere (associazioni sportive, imprese edili, artisti), i lavori, Milano e Zurigo, le collaborazioni, un laboratorio di retino, la privacy e la 404. Tutto quello che si muove è disegnato dal browser: l'occhio, i manifesti, gli oggetti 3D. Nessun servizio esterno, nessun cookie.
 
 La cartella **`dist/`** è il sito finito, pronto da pubblicare così com'è. Tutto il resto serve a generarla.
 
@@ -23,6 +23,8 @@ Dopo il primo lancio: aggiungi il sito a Google Search Console e invia `https://
   - **Collaborazioni.** "Il cliente resta mio? Sì", "Ognuno fa il suo preventivo", "posso restare dietro le quinte".
   - **Home.** "Posso affidarti solo una parte del lavoro?", il passo "Dopo" del metodo ("resto raggiungibile"), la frase sull'intelligenza artificiale in Chi sono.
   - **Siti web.** "Usi WordPress? Di solito no".
+  - **Per chi.** Le frasi sugli obblighi delle associazioni sportive (modello organizzativo in home, contributi pubblici oltre 10.000 €) sono riassunti: valgono come orientamento, non come consulenza.
+  - **Privacy.** Il testo descrive quello che il sito fa davvero (niente cookie, niente moduli che salvano dati, hosting su Vercel). Se aggiungi statistiche, un modulo o un altro servizio, aggiornalo; per sicurezza fallo rileggere a chi ti segue.
   - **Zurigo e servizi.** I testi in tedesco "con un traduttore professionista".
   - **Portfolio in WebGL.** "100 su 100 in accessibilità, buone pratiche e SEO su Lighthouse": vero alla data dell'ultima modifica, da ricontrollare se cambi le pagine.
 - **Inglese.** La versione in `/en/` è scritta da zero: rileggila una volta. I testi stanno in `src/content/en/`.
@@ -38,8 +40,9 @@ Tutti i testi stanno in `src/content/`, in file JSON:
 | `home.json` | Tutti i testi della home, titolo e descrizione per Google |
 | `servizi/*.json` | Una pagina per servizio: titolo, testi, la prova interattiva (`demo`), domande frequenti, lavori collegati |
 | `lavori/*.json` | Una pagina per lavoro: testi, immagini, strumenti, link, e il manifesto (`poster`). Con `"page": false` il lavoro compare solo in home |
+| `settori/*.json` | Le pagine «Per chi»: testi, colori della carta (`theme`), oggetto 3D (`obj`), prova interattiva (`demo_id`) e i lavori già fatti da mostrare (`cases`). Compaiono anche in home, nel menu e nel piede |
 | `citta/*.json` | Milano e Zurigo |
-| `pagine/*.json` | Collaborazioni e Laboratorio |
+| `pagine/*.json` | Collaborazioni, Laboratorio e Privacy |
 | `en/...` | La versione inglese: stessi nomi di file, ma con **solo i testi** (e lo `slug` inglese). Quello che manca resta uguale all'italiano |
 
 Nei titoli il carattere `|` manda a capo. `wood` è il titolo grande in caratteri di legno, `wood_narrow` la sua versione per il telefono. Nei testi un link si scrive `[testo](servizi/seo/)`; per portare all'altra lingua `[testo](it:)` o `[testo](en:)`.

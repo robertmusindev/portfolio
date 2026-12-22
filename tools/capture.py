@@ -47,7 +47,7 @@ async def social(browser, base, only):
         path = f.parent.relative_to(DIST).as_posix()
         path = '' if path == '.' else path + '/'
         name = path.strip('/').replace('/', '-') or 'home'
-        if only and name not in only:
+        if (only and name not in only) or 'privacy' in name:  # la privacy usa l'immagine della home
             continue
         page = await ctx.new_page()
         await page.goto(base + path + '?hq')

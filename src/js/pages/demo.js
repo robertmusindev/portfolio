@@ -118,13 +118,13 @@ function trial(f) {
 
 /* builders: three answers make a complete request, and the floor grows one tile per square metre */
 function quote(f) {
-  const t = JSON.parse(f.dataset.t), val = n => +new FormData(f).get(n), c = $('.qt-f canvas', f), out = $('output', f), msg = $('.qt-b', f), rng = $('[name=m]', f), cp = $('[data-copy-msg]', f), x = c.getContext('2d'), tiles = []; let W = 0, H = 0, tw = 60, live = false, kind = 0, wall = 0, moving = true, visible = false;
+  const t = JSON.parse(f.dataset.t), val = n => +new FormData(f).get(n), c = $('.qt-f canvas', f), out = $('[data-m]', f), msg = $('.qt-b', f), rng = $('[name=m]', f), cp = $('[data-copy-msg]', f), x = c.getContext('2d'), tiles = []; let W = 0, H = 0, tw = 60, live = false, kind = 0, wall = 0, moving = true, visible = false;
   const text = () => t.msg.replace('{work}', t.works[val('work')].p).replace('{m}', rng.value).replace('{when}', t.whens[val('when')].p);
   const layout = snap => {
     const N = +rng.value, cols = Math.ceil(Math.sqrt(N * 1.2)); while (tiles.length > N) tiles.pop(); for (let i = 0; i < N; i++) { const gx = i % cols, gy = (i / cols) | 0; if (!tiles[i]) tiles[i] = { x: gx, y: gy, z: snap ? 0 : -3.4 - Math.random() * 2.6, v: 0, t: snap ? 0 : (i % 24) * .018 }; tiles[i].gx = gx; tiles[i].gy = gy; } moving = true;
   };
-  const upd = () => { out.textContent = rng.value; msg.textContent = text(); kind = val('work'); layout(RM); }; f.addEventListener('input', upd); f.addEventListener('submit', e => e.preventDefault()); layout(true); new IntersectionObserver(e => { visible = e[0].isIntersecting; moving = true; }, { rootMargin: '60px' }).observe(c);
-  cp.addEventListener('click', async () => { const l = t.copy; let ok = true; try { await navigator.clipboard.writeText(text()); } catch (e) { ok = false; } cp.textContent = ok ? t.copied : l; setTimeout(() => { cp.textContent = l; }, 2200); });
+  const upd = () => { out.textContent = rng.value; msg.textContent = text(); kind = val('work'); layout(RM); }; f.addEventListener('input', upd); layout(true); new IntersectionObserver(e => { visible = e[0].isIntersecting; moving = true; }, { rootMargin: '60px' }).observe(c);
+  f.addEventListener('submit', async e => { e.preventDefault(); const l = t.copy; let ok = true; try { await navigator.clipboard.writeText(text()); } catch (e) { ok = false; } cp.textContent = ok ? t.copied : l; setTimeout(() => { cp.textContent = l; }, 2200); });
   const poly = (p, col) => { x.fillStyle = col; x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fill(); };
   // a hatched face: lines that follow the side of the shape
   const hatch = (a, b, cc, d, n, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); for (let i = 1; i < n; i++) { const k = i / n; x.moveTo(lerp(a[0], b[0], k), lerp(a[1], b[1], k)); x.lineTo(lerp(d[0], cc[0], k), lerp(d[1], cc[1], k)); } x.stroke(); };

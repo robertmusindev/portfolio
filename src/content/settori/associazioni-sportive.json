@@ -5,6 +5,8 @@
   "word": "Sport",
   "short": "Corsi, prove gratuite, iscrizioni e una segreteria online.",
   "obj": 17,
+  "zoom": 1.08,
+  "zoom_m": 0.84,
   "theme": { "paper": "#ff4fc0", "ink": "#0a0a0a", "ink2": "#c4107f" },
   "demo_id": "trial",
   "seo": {
@@ -69,5 +71,5 @@
     "title": "Quanti corsi|avete?",
     "text": "Raccontami come arrivano oggi le iscrizioni."
   },
-  "need": "un sito per la mia associazione"
+  "need": "un sito per l'ASD"
 }

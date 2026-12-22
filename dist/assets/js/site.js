@@ -1362,7 +1362,7 @@ function build() {
 if (hero) hero.build(); buildWood();
 $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free; }, get free() { return VW > 900 && !!el.closest('.others'); } }); });
 if (works) works.build(); if (svc) svc.build(); if (about) about.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
-$$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: b.dataset.grab !== '0' }); if (v.u.melt) forming(v); });
+$$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +((VW < 900 && b.dataset.zoomM) || b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: b.dataset.grab !== '0' }); if (v.u.melt) forming(v); });
 for (const f of late) f(); late = null; ready = true;
 }
 let late = [];

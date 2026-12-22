@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=b63d7bd9">
+<link rel="stylesheet" href="../../assets/css/site.css?v=e96cfab2">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')document.documentElement.classList.add('came')}catch(e){}</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -217,14 +217,14 @@
 <form class="qt" id="d-quote" data-t="{&#34;copied&#34;: &#34;Messaggio copiato&#34;, &#34;copy&#34;: &#34;Copia il messaggio&#34;, &#34;gets&#34;: &#34;Quello che leggi tu&#34;, &#34;intro&#34;: &#34;Tre risposte, e la richiesta ti arriva gi\u00e0 completa.&#34;, &#34;msg&#34;: &#34;Buongiorno, vorrei un preventivo per {work}: circa {m} metri quadri. {when}&#34;, &#34;size&#34;: &#34;Quanto \u00e8 grande?&#34;, &#34;tile&#34;: &#34;Ogni piastrella \u00e8 un metro quadro.&#34;, &#34;title&#34;: &#34;Il preventivo|si spiega da solo&#34;, &#34;unit&#34;: &#34;m\u00b2&#34;, &#34;when&#34;: &#34;Quando?&#34;, &#34;whens&#34;: [{&#34;n&#34;: &#34;Appena possibile&#34;, &#34;p&#34;: &#34;Vorrei partire appena possibile.&#34;}, {&#34;n&#34;: &#34;Entro l\u0027anno&#34;, &#34;p&#34;: &#34;Vorrei finire entro l\u0027anno.&#34;}, {&#34;n&#34;: &#34;Sto valutando&#34;, &#34;p&#34;: &#34;Per ora sto valutando.&#34;}], &#34;work&#34;: &#34;Che lavoro \u00e8?&#34;, &#34;works&#34;: [{&#34;n&#34;: &#34;Bagno&#34;, &#34;p&#34;: &#34;rifare un bagno&#34;}, {&#34;n&#34;: &#34;Pavimenti&#34;, &#34;p&#34;: &#34;rifare i pavimenti&#34;}, {&#34;n&#34;: &#34;Tetto&#34;, &#34;p&#34;: &#34;sistemare il tetto&#34;}, {&#34;n&#34;: &#34;Casa intera&#34;, &#34;p&#34;: &#34;ristrutturare casa&#34;}]}">
   <div class="qt-q">
     <fieldset><legend>Che lavoro è?</legend><div class="opts"><label><input type="radio" name="work" value="0" checked><span>Bagno</span></label><label><input type="radio" name="work" value="1"><span>Pavimenti</span></label><label><input type="radio" name="work" value="2"><span>Tetto</span></label><label><input type="radio" name="work" value="3"><span>Casa intera</span></label></div></fieldset>
-    <label class="qt-r"><span>Quanto è grande?</span><b><output>8</output> m²</b><input class="rng" type="range" name="m" min="3" max="120" value="8"></label>
+    <label class="qt-r"><span>Quanto è grande?</span><b><i data-m>8</i> m²</b><input class="rng" type="range" name="m" min="3" max="120" value="8"></label>
     <fieldset><legend>Quando?</legend><div class="opts"><label><input type="radio" name="when" value="0" checked><span>Appena possibile</span></label><label><input type="radio" name="when" value="1"><span>Entro l&#39;anno</span></label><label><input type="radio" name="when" value="2"><span>Sto valutando</span></label></div></fieldset>
   </div>
   <div class="qt-f"><canvas aria-hidden="true"></canvas><p>Ogni piastrella è un metro quadro.</p></div>
   <div class="qt-m">
     <h3>Quello che leggi tu</h3>
     <p class="qt-b paper" aria-live="polite">Buongiorno, vorrei un preventivo per rifare un bagno: circa 8 metri quadri. Vorrei partire appena possibile.</p>
-    <button class="btn btn-line" type="button" data-copy-msg>Copia il messaggio</button>
+    <button class="btn btn-line" type="submit" data-copy-msg>Copia il messaggio</button>
   </div>
 </form></section>
 <div class="edge" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
@@ -278,7 +278,7 @@
     <div class="contact-main">
       <p class="brief-t">Dimmi cosa fai e in quali comuni. Bastano due righe.</p>
       <form id="brief" action="mailto:info@robertmusin.dev" method="post" enctype="text/plain" data-mail="info@robertmusin.dev" data-subject="Nuovo progetto" aria-label="Email già pronta da completare">
-        <div class="brief-s">Ciao Robert, sono <input type="text" name="nome" autocomplete="name" placeholder="il tuo nome" aria-label="il tuo nome" maxlength="60"> e mi occupo di <input type="text" name="attività" autocomplete="organization-title" placeholder="quello che fai" aria-label="quello che fai" maxlength="80">. Mi serve <select name="mi serve" aria-label="Di cosa hai bisogno"><option selected>un sito per la mia impresa</option><option>un sito web</option><option>un negozio online</option><option>un nuovo design</option><option>più visibilità su Google</option><option>un gestionale</option><option>un&#39;automazione</option><option>qualcuno che scriva il codice</option><option>un consiglio</option></select>, <select name="quando" aria-label="Per quando"><option>il prima possibile</option><option>nei prossimi mesi</option><option>senza fretta</option></select>.</div>
+        <div class="brief-s">Ciao Robert, sono <input type="text" name="nome" autocomplete="name" placeholder="il tuo nome" aria-label="il tuo nome" maxlength="60"> e mi occupo di <input type="text" name="attività" autocomplete="organization-title" placeholder="quello che fai" aria-label="quello che fai" maxlength="80">. Mi serve <select name="mi serve" aria-label="Di cosa hai bisogno"><option selected>un sito per l&#39;impresa</option><option>un sito web</option><option>un negozio online</option><option>un nuovo design</option><option>più visibilità su Google</option><option>un gestionale</option><option>un&#39;automazione</option><option>qualcuno che scriva il codice</option><option>un consiglio</option></select>, <select name="quando" aria-label="Per quando"><option>il prima possibile</option><option>nei prossimi mesi</option><option>senza fretta</option></select>.</div>
         <div class="contact-actions">
           <button class="btn btn-fill" type="submit">Apri l&#39;email già scritta</button>
           <button class="btn btn-line" id="copy-msg" type="button" data-done="Messaggio copiato" data-fail="Copia non riuscita: seleziona il testo">Copia il messaggio</button>
@@ -336,7 +336,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=4b3e7811" defer></script>
-<script src="../../assets/js/site.js?v=944e6531" defer></script>
-<script src="../../assets/js/demo.js?v=17261b97" defer></script>
+<script src="../../assets/js/site.js?v=b544905d" defer></script>
+<script src="../../assets/js/demo.js?v=fbd1c21b" defer></script>
 </body>
 </html>
