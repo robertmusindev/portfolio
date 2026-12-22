@@ -25,11 +25,11 @@ const hero = (() => {
   function layout() { if (!wood) return; wood.layout(); placeHit(); }
   function start() { on = true; eye.shut = false; eye.wake = .7; eye.born = T; lifeT = T; wood.on = true; if (RM) wood.g = 1; wood.sig = ''; }
   function update(dt) {
-    if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, range = Math.max(1, r.height - PH); pT = RM ? 0 : clamp(-r.top / range, 0, 1);
+    if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, tun = works && works.tun, range = Math.max(1, worksSec ? works.top - r.top : r.height - PH); pT = RM ? 0 : clamp(-r.top / range, 0, 1);
     // the dive follows the scroll with a short lag and a speed limit: a fast flick still plays the whole zoom
     if (pV < 0 || (pT >= 1 && r.bottom <= 0)) pV = pT; else { const lim = dt / 2.6, d = (pT - pV) * (1 - Math.exp(-dt * 4)); pV += clamp(d, -lim * 1.6, lim); if (Math.abs(pT - pV) < .0004) pV = pT; }
     // with a mouse, once the dive is under way the page carries you through the pupil and stops on the works
-    if (lenis && FINE && worksSec) { if (pT < .08) snap = true; if (snap && dirY > 0 && pT > .3 && pT < .97) { snap = false; lenis.scrollTo(worksSec.offsetTop, { duration: 1.9, lock: true, easing: EIO }); } }
+    if (lenis && FINE && worksSec) { if (pT < .08) snap = true; if (snap && dirY > 0 && pT > .3 && pT < .97) { snap = false; lenis.scrollTo(scrollY + works.top, { duration: 1.9, lock: true, easing: EIO }); } }
     if (r.bottom < -40) { view.gate = false; if (works && !works.shown) works.enter(true); return; }
     const p = pV, z = clamp((p - .03) / .79, 0, 1), diag = Math.hypot(VW, PH), Z = Math.max(4, 1.62 * diag / at.r), k = Math.exp(Math.log(Z) * Math.pow(z, 1.75)), mv = ss(.02, .5, z);
     const ex = lerp(at.x, VW / 2, mv), ey = lerp(at.y, PH / 2, mv), calm = 1 - ss(.08, .45, z);
@@ -43,7 +43,8 @@ const hero = (() => {
     const f = 1 - ss(.02, .22, z); txt.style.opacity = z > 0 ? f.toFixed(3) : ''; txt.style.transition = z > 0 ? 'none' : ''; txt.style.visibility = f < .01 ? 'hidden' : '';
     view.gate = r.bottom > 0 && !(works && works.shown && pV > .97);
     // the pupil has swallowed the screen: open on the works
-    if (works) { const tall = VH > 2400; if (!works.shown && (tall || (pV >= .8 && worksSec.getBoundingClientRect().top <= PH * .2))) works.enter(tall || frameN < 4 || r.bottom <= 0); else if (works.shown && !tall && pV < .74 && !RM) works.leave(); }
+    if (tun) tun.step(dt, p, e.r * .486 * e.pup, -r.top - range);  // on a phone the pupil opens on a tunnel
+    else if (works) { const tall = VH > 2400; if (!works.shown && (tall || (pV >= .8 && works.top <= PH * .2))) works.enter(tall || frameN < 4 || r.bottom <= 0); else if (works.shown && !tall && pV < .74 && !RM) works.leave(); }
   }
   return api;
 })();
@@ -52,14 +53,14 @@ const hero = (() => {
 const worksSec = $('section.works');
 const works = (() => {
   if (!worksSec) return null; const pin = $('#wpin'), track = $('#track'), arts = $$('.work', track), N = arts.length, dots = $$('.wdots button'), card = $('.wcard'), cv = $('#wall'), aper = $('#aper');
-  let wall = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, slow = 0, drew = false, fresh = 0, awake = false, held = 0, waiting = [], cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; } };
+  let wall = null, tun = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, slow = 0, drew = false, fresh = 0, awake = false, held = 0, waiting = [], cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; }, get tun() { return desk ? null : tun; }, dive: 0, hold: 0, get top() { return worksSec.getBoundingClientRect().top + S.dive; } };  // top: where they begin, seen from the window; on a phone they lie under the whole dive
   const P_ = arts.map(posterOf); dots.forEach((b, i) => { b.style.setProperty('--c', P_[i].paper); b.addEventListener('click', () => jump(i)); }); arts.forEach((a, i) => { $('.work-art', a).style.setProperty('--pa', P_[i].paper); });
   // from scroll to sheets: each one stays whole for a while, then goes
   const sheet = s => { const i = Math.min(N, Math.floor(s)), f = s - i; return i >= N ? N : i + (f < .36 ? 0 : Math.pow((f - .36) / .64, 1.2)); };
   const yOf = i => topOf(worksSec) + (i + (i ? .16 : 0)) * U;
   function jump(i) { if (desk) goTo(i ? yOf(i) : topOf(worksSec), { duration: 1.5 }); else { const a = arts[i], pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0; track.scrollTo({ left: a.offsetLeft - pad, behavior: RM ? 'auto' : 'smooth' }); } }
   function build() {
-    if (!RM) { S.shown = false; worksSec.classList.add('pre'); worksSec.addEventListener('focusin', () => { if (!S.shown) { if (hero) hero.p = 1; enter(true); } }); }
+    if (!RM) { S.shown = false; worksSec.classList.add('pre'); worksSec.addEventListener('focusin', e => { if (!S.shown && e.target !== worksSec) { if (S.dive) scrollTo({ top: scrollY + S.top, behavior: 'instant' }); if (hero) hero.p = 1; enter(true); } }); }
     track.addEventListener('focusin', e => { const a = e.target.closest('.work'), i = arts.indexOf(a); if (desk && i >= 0 && i !== cur) { const y = yOf(i); if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } });
     track.addEventListener('scroll', () => { if (desk) return; const x = track.scrollLeft, m = track.scrollWidth - track.clientWidth; let b = 0, bd = 1e9; arts.forEach((a, i) => { const q = Math.abs(a.offsetLeft - arts[0].offsetLeft - x); if (q < bd) { bd = q; b = i; } }); if (x > m - 4) b = N - 1; mark(b); }, { passive: true });
     cv.addEventListener('click', () => { if (cur < N - 1) jump(cur + 1); else goTo(topOf(worksSec) + N * U + VH, { duration: 1.6 }); });
@@ -72,11 +73,13 @@ const works = (() => {
   function layout() {
     const want = VW > 900 && !RM && !!E; if (want && !wall) { wall = new Wall(cv, N); if (!wall.gl) wall = null; }
     desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); if (S.was !== desk) { S.was = desk; texts.forEach(t => { if (worksSec.contains(t.el)) t.layout(); }); } U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
+    const cs = getComputedStyle(RT), dv = parseFloat(cs.getPropertyValue('--dive')) || 0, hl = parseFloat(cs.getPropertyValue('--hold')) || 0, len = dv ? worksSec.offsetHeight - pin.offsetHeight : 0; S.dive = dv ? len * dv / (dv + hl) : 0; S.hold = len - S.dive; S.tall = VH > 2400;
+    const phone = !desk && !RM && !!E && !!dv; if (phone && tun) { tun.hold = S.hold; tun.fit(); } else if (phone) tun = new Tunnel({ host: $('#pin'), hold: S.hold, sec: worksSec, pin, wall: card, track, arts, dots, pop: aper, onland: () => { S.shown = true; worksSec.classList.remove('pre'); }, onleave: leave }); else if (tun) { tun.finish(); tun.pin.style.transform = ''; tun.box.remove(); tun = null; }
     if (desk) { d = Math.min(1.5, DPR(), Math.sqrt(3.4e6 / (VW * pin.clientHeight))); wall.size(VW, pin.clientHeight, d); if (awake) compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b, { wait: later }); else { b.__card.W = 0; later(() => cio.observe(b)); } }); }
   }
   // sheets are drawn one at a time, when the page has nothing better to do
   async function compose(v) { const H = pin.clientHeight; for (let i = 0; i < N; i++) { const im = await posterImgs(arts[i], true); if (v !== ver || !wall) return; if (i > 1) await new Promise(r => idle(r)); if (v !== ver) return; const c = mk('canvas'); c.width = Math.round(VW * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, VW, H, P_[i], im); wall.setTex(i, c); last = -9; } }
-  function enter(now) { S.shown = true; wakeUp(); held = 0; worksSec.classList.remove('pre'); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { arts.forEach(w => w.classList.remove('on')); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); if (!desk) return; arts.forEach((w, k) => w.classList.toggle('on', k === cur)); const t = arts[cur] && $('.px', arts[cur]); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
+  function enter(now) { S.shown = true; wakeUp(); held = 0; worksSec.classList.remove('pre'); if (tun) tun.finish(); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { arts.forEach(w => w.classList.remove('on')); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); if (!desk) return; arts.forEach((w, k) => w.classList.toggle('on', k === cur)); const t = arts[cur] && $('.px', arts[cur]); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
   function leave() { S.shown = false; worksSec.classList.add('pre'); }
   // the pupil opens: a dithered hole that grows from the centre
   function drawAper(t) { const x = aper.getContext('2d'), w = aper.width, h = aper.height, R = Math.hypot(w, h) * .56 * t; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; for (const [k, lv] of [[14, 3], [9, 7], [5, 11], [0, 16]]) { x.fillStyle = bayPat(x, '#000', lv, 1); x.beginPath(); x.arc(w / 2, h / 2, Math.max(0, R + k), 0, 7); x.fill(); } }

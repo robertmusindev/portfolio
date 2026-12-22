@@ -47,5 +47,5 @@ if (location.hash) addEventListener('load', () => setTimeout(goHash, 80));
 let rzT = 0, lastW = VW;
 addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => {
   VW = innerWidth; VH = innerHeight; P = pick(); SP = Math.round(36 / P); RT.style.setProperty('--px', P + 'px'); const wide = Math.abs(VW - lastW) > 2; lastW = VW; grid.fit(); if (lids) lids.fit();
-  if (wide) { texts.forEach(t => t.layout()); woods.forEach(w => { if (w.el.id !== 'wm') w.layout(); }); } if (hero) hero.layout(); views.forEach(v => v.fit()); if (works && (wide || works.desk)) works.layout(); if (foot && wide) foot.layout(); if (contact) contact.refit(); if (method) method.relay(); if (wide) { edges(); cards.forEach(c => { if (!c.box.classList.contains('work-art')) cio.observe(c.box); }); } pages.layout();
+  if (wide) { texts.forEach(t => t.layout()); woods.forEach(w => { if (w.el.id !== 'wm') w.layout(); }); } if (hero) hero.layout(); views.forEach(v => v.fit()); if (works && (wide || works.desk || works.tall !== (VH > 2400))) works.layout(); if (foot && wide) foot.layout(); if (contact) contact.refit(); if (method) method.relay(); if (wide) { edges(); cards.forEach(c => { if (!c.box.classList.contains('work-art')) cio.observe(c.box); }); } pages.layout();
 }, 140); });

@@ -34,8 +34,9 @@ const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 /* W, H in css px; p: { big, paper, ink, ink2, cloud }; imgs: one or two screenshots, or an object */
 function drawPoster(x, W, H, p, imgs, o = {}) {
   const land = W > H, M = land ? W * .042 : W * .055, top = o.top === undefined ? (land ? Math.max(76, H * .085) + H * .02 : W * .06) : o.top, long = p.big.length > 6, sd = p.big.length * 7 + p.big.charCodeAt(0), px = P + (land ? 1 : 0), C = p.cloud || [1.05, 1.1];
-  x.fillStyle = p.paper; x.fillRect(0, 0, W, H); if (p.ink2) halftone(x, W, H, p.ink2, (u, v) => 1.02 - 1.2 * Math.hypot((u - C[0]) * W / H * .62, v - C[1]), Math.max(land ? 11 : 8, W / 100));
-  const h = Math.min(land ? H * (o.bare ? .7 : long ? .3 : .45) : H * .46, woodH([...p.big], W - 2 * M, .05, land ? .7 : .55)); woodText(x, p.big, M, o.bare ? (H - h) * .42 : top, W - 2 * M, h, p.ink);
+  const all = o.part === undefined, paper = all || o.part < 0, glue = (i, img, cx, cy, ...a) => { if (all || o.part === i) { if (o.at) o.at[0] = [cx, cy]; photo(x, img, cx, cy, ...a); } };  // one layer at a time: -1 paper and name, 0 and 1 the pictures
+  if (paper) { x.fillStyle = p.paper; x.fillRect(0, 0, W, H); if (p.ink2) halftone(x, W, H, p.ink2, (u, v) => 1.02 - 1.2 * Math.hypot((u - C[0]) * W / H * .62, v - C[1]), Math.max(land ? 11 : 8, W / 100)); }
+  const h = Math.min(land ? H * (o.bare ? .7 : long ? .3 : .45) : H * .46, woodH([...p.big], W - 2 * M, .05, land ? .7 : .55)); if (paper) woodText(x, p.big, M, o.bare ? (H - h) * .42 : top, W - 2 * M, h, p.ink);
   if (o.bare || !imgs.length) return; const ar = i => imW(i) / imH(i);
   if (imgs[0].obj) { const s = land ? Math.min(H * .74, W * .5) : W * .98; x.imageSmoothingEnabled = false; const X = land ? W * .93 - s : (W - s) / 2, Y = land ? H * 1.0 - s : top + h * .9; x.globalAlpha = 1; x.drawImage(imgs[0].obj, X, Y, s, s); x.imageSmoothingEnabled = true; return; }
   if (land) {
@@ -44,8 +45,8 @@ function drawPoster(x, W, H, p, imgs, o = {}) {
     else { const wA = Math.min(W * .62, Hr * .94 * ar(imgs[0])), hA = wA / ar(imgs[0]); photo(x, imgs[0], W * .95 - wA * .52, y1 + hA * .53, wA, -.035, 11 + sd, px); }
   } else {
     const y1 = top + h * .78, Hr = H * .965 - y1;
-    if (imgs[1]) { const wA = Math.min(W * 1.02, Hr / (.92 / ar(imgs[0]) + .8 / ar(imgs[1]))), hA = wA / ar(imgs[0]), wB = wA * .8, hB = wB / ar(imgs[1]); photo(x, imgs[0], W * .53, y1 + hA * .52, wA, -.05, 11 + sd, px); photo(x, imgs[1], W * .57, y1 + hA * .94 + hB * .5, wB, .045, 31 + sd, px); }
-    else { const wA = Math.min(W * 1.3, Hr * .86 * ar(imgs[0])); photo(x, imgs[0], W * .08 + wA * .5, y1 + Hr * .54, wA, -.04, 11 + sd, px); }
+    if (imgs[1]) { const wA = Math.min(W * 1.02, Hr / (.92 / ar(imgs[0]) + .8 / ar(imgs[1]))), hA = wA / ar(imgs[0]), wB = wA * .8, hB = wB / ar(imgs[1]); glue(0, imgs[0], W * .53, y1 + hA * .52, wA, -.05, 11 + sd, px); glue(1, imgs[1], W * .57, y1 + hA * .94 + hB * .5, wB, .045, 31 + sd, px); }
+    else { const wA = Math.min(W * 1.3, Hr * .86 * ar(imgs[0])); glue(0, imgs[0], W * .08 + wA * .5, y1 + Hr * .54, wA, -.04, 11 + sd, px); }
   }
 }
 const loaded = {};
@@ -63,8 +64,9 @@ const cards = [];
 const cio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { cio.unobserve(e.target); e.target.__card.paint(); } }, { rootMargin: '500px 400px' });
 class Card {
   constructor(box, o = {}) { this.box = box; this.o = o; this.el = $('.poster', box); this.host = box.closest('[data-poster]'); box.__card = this; box.style.setProperty('--pa', posterOf(this.host).paper); cards.push(this); this.W = 0; if (o.wait) o.wait(() => cio.observe(box)); else cio.observe(box); }
-  async paint() {
-    const W = this.box.clientWidth, H = this.box.clientHeight; if (!W || (this.W === W && this.H === H)) return; this.W = W; this.H = H; const d = Math.min(2, DPR()), p = posterOf(this.host); const imgs = this.o.bare ? [] : await posterImgs(this.host, W * d > 900);
-    if (this.W !== W) return; const c = this.el; c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, W, H, p, imgs, Object.assign({ top: W > H ? H * .07 : W * .06 }, this.o)); this.box.classList.add('dev');
+  paint() { const W = this.box.clientWidth, H = this.box.clientHeight; if (!W || (this.W === W && this.H === H)) return this.job; this.done = false; this.W = W; this.H = H; return this.job = this.print(W, H); }
+  async print(W, H) {
+    const d = Math.min(2, DPR()), p = posterOf(this.host), imgs = this.o.bare ? [] : await posterImgs(this.host, W * d > 900);
+    if (this.W !== W) return; const c = this.el; c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, W, H, p, imgs, Object.assign({ top: W > H ? H * .07 : W * .06 }, this.o)); this.imgs = imgs; this.done = true; this.box.classList.add('dev');
   }
 }

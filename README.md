@@ -51,7 +51,7 @@ Per vederlo in locale: `cd dist && python3 -m http.server 8000`, poi apri http:/
 - `src/templates/`: le pagine in Jinja. Le prove dei servizi stanno in `demo/`.
 - `src/js/`: il motore, in moduli numerati che la build unisce in `site.js`. `pages/` contiene gli script di una pagina sola (`demo.js`, `lab.js`).
   - `10-type.js` titoli in caratteri di legno e in pixel; `20-shaders.js`, `21-objects.js`, `22-engine.js` l'occhio e gli oggetti 3D (raymarching, un solo contesto WebGL, cinque retini)
-  - `30-posters.js` i manifesti; `31-wall.js` il muro che si strappa; `32-plates.js` la quadricromia del metodo
+  - `30-posters.js` i manifesti; `45-tunnel.js` sul telefono, il tunnel di manifesti dentro la pupilla; `31-wall.js` il muro che si strappa; `32-plates.js` la quadricromia del metodo
   - `40-lids.js` le palpebre fra una pagina e l'altra; `50-home.js` le scene della home; `60-contact.js` la frase dei contatti; `70-ui.js` menu, cursore, retini; `90-main.js` il ciclo principale
 - `src/og/`: le immagini per i social, fotografate dalle pagine vere con `tools/capture.py` (serve Chrome con Playwright). Rifalle se cambi un titolo.
 - `tools/build.py`: pagine, dati strutturati (JSON-LD), `sitemap.xml`, `robots.txt`, `llms.txt`, manifest e icone (`tools/icons.py`).

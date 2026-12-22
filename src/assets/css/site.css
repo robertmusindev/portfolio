@@ -163,6 +163,11 @@ html.js .logo-t{display:none}
 }
 @media (max-width:520px){.hero-side{flex-wrap:wrap}.retini label{width:32px;height:32px}}
 @media (max-width:900px) and (max-height:640px){.hero .retini{display:none}}
+/* quando la barra del browser si ritira lo schermo si allunga: l'occhio arriva fino in fondo anche allora */
+@supports (height:100lvh){@media (max-width:900px){
+  .intro-pin{overflow:visible;clip-path:inset(0 0 calc(100svh - 100lvh) 0)}
+  .stage{bottom:calc(100svh - 100lvh)}
+}}
 
 /* lavori: manifesti incollati uno sull'altro, scorrendo si strappano */
 .works{position:relative;z-index:3;margin-top:-100vh}
@@ -189,10 +194,11 @@ html.js .logo-t{display:none}
 .work-links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
 .work-links .tlink:only-child{margin-right:auto}
 @media (max-width:900px){
-  .works{margin-top:-100vh;padding:calc(var(--nav) + 5vh) 0 11vh;background:#000}
-  .works-pin{position:static;height:auto;overflow:visible}
+  .works{margin-top:-100vh;background:#000}
+  .works-pin{position:static;height:auto;padding:calc(var(--nav) + 5vh) 0 0;overflow:visible}
+  .works::after{content:"";display:block;height:11vh}
   .wall,.aper{display:none}
-  .wcard{position:static;width:auto;min-width:0;background:none}
+  .wcard{position:static;width:auto;min-width:0;background:none;transition:none}
   .works-head{padding:0 var(--g)}
   .works-head h2{font-size:clamp(40px,12vw,72px)}
   .works-track{--cw:min(82vw,430px);display:flex;gap:18px;padding:26px var(--g) 10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);overscroll-behavior-x:contain;scrollbar-width:none}
@@ -204,6 +210,31 @@ html.js .logo-t{display:none}
   .work .kind{margin:6px 0 8px}
 }
 .shot{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* telefono: dentro la pupilla c'è un tunnel di manifesti. I lavori stanno fermi sotto l'occhio per tutta la discesa (--dive) e ancora un po' (--hold):
+   una spinta lunga del dito non li scavalca, e tornando su li si rivede nella pupilla */
+@media (max-width:900px) and (max-height:2400px) and (prefers-reduced-motion:no-preference){
+  html.js{--dive:120vh;--hold:50vh}
+  html.js .intro{height:calc(100vh + var(--dive) + var(--hold))}
+  html.js .works{margin-top:calc(-100vh - var(--dive) - var(--hold));background:none}
+  html.js .works::after{height:calc(var(--dive) + var(--hold))}
+  html.js .works-pin{position:sticky;top:0;min-height:100vh;padding-bottom:4vh;background:#000}
+  html.js .works.pre{opacity:1}
+  html.js .works.pre .works-pin{opacity:0}
+}
+.tun{position:sticky;top:0;z-index:2;height:100vh;margin-bottom:-100vh;overflow:hidden;pointer-events:none;visibility:hidden}
+.tun.on{visibility:visible}
+.tun canvas{position:absolute}
+.tun:not(.on) canvas{visibility:hidden!important}
+.tun-s{inset:0;width:100%;height:100%;image-rendering:pixelated}
+.tun-p{left:50%;top:var(--cy,50%);visibility:hidden}
+.tun.on .tun-p{will-change:transform,opacity}
+.tun-l{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.works.fly .wdots button:not(.in){opacity:0;transition:none}
+.works.fly .work-txt>p{opacity:0}
+.works.fly.told .work-txt>p{opacity:1;transition:opacity .36s steps(4)}
+.works.fly.told .work-txt>p:nth-of-type(2){transition-delay:.08s}.works.fly.told .work-txt>p:nth-of-type(3){transition-delay:.16s}
+.works.fly .wcard{will-change:transform}
+.works.fly .work:first-child{position:relative;z-index:2}
 
 .works.is-wall:not(.drawn)+.svc .svc-top{background:var(--bg)}
 /* servizi: carta bianca, una goccia d'inchiostro che diventa ogni cosa */

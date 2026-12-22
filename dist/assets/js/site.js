@@ -887,8 +887,9 @@ const id = v.ctx.getImageData(0, 0, size, size), d = id.data; for (let i = 0; i 
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function drawPoster(x, W, H, p, imgs, o = {}) {
 const land = W > H, M = land ? W * .042 : W * .055, top = o.top === undefined ? (land ? Math.max(76, H * .085) + H * .02 : W * .06) : o.top, long = p.big.length > 6, sd = p.big.length * 7 + p.big.charCodeAt(0), px = P + (land ? 1 : 0), C = p.cloud || [1.05, 1.1];
-x.fillStyle = p.paper; x.fillRect(0, 0, W, H); if (p.ink2) halftone(x, W, H, p.ink2, (u, v) => 1.02 - 1.2 * Math.hypot((u - C[0]) * W / H * .62, v - C[1]), Math.max(land ? 11 : 8, W / 100));
-const h = Math.min(land ? H * (o.bare ? .7 : long ? .3 : .45) : H * .46, woodH([...p.big], W - 2 * M, .05, land ? .7 : .55)); woodText(x, p.big, M, o.bare ? (H - h) * .42 : top, W - 2 * M, h, p.ink);
+const all = o.part === undefined, paper = all || o.part < 0, glue = (i, img, cx, cy, ...a) => { if (all || o.part === i) { if (o.at) o.at[0] = [cx, cy]; photo(x, img, cx, cy, ...a); } };  // one layer at a time: -1 paper and name, 0 and 1 the pictures
+if (paper) { x.fillStyle = p.paper; x.fillRect(0, 0, W, H); if (p.ink2) halftone(x, W, H, p.ink2, (u, v) => 1.02 - 1.2 * Math.hypot((u - C[0]) * W / H * .62, v - C[1]), Math.max(land ? 11 : 8, W / 100)); }
+const h = Math.min(land ? H * (o.bare ? .7 : long ? .3 : .45) : H * .46, woodH([...p.big], W - 2 * M, .05, land ? .7 : .55)); if (paper) woodText(x, p.big, M, o.bare ? (H - h) * .42 : top, W - 2 * M, h, p.ink);
 if (o.bare || !imgs.length) return; const ar = i => imW(i) / imH(i);
 if (imgs[0].obj) { const s = land ? Math.min(H * .74, W * .5) : W * .98; x.imageSmoothingEnabled = false; const X = land ? W * .93 - s : (W - s) / 2, Y = land ? H * 1.0 - s : top + h * .9; x.globalAlpha = 1; x.drawImage(imgs[0].obj, X, Y, s, s); x.imageSmoothingEnabled = true; return; }
 if (land) {
@@ -897,8 +898,8 @@ if (imgs[1]) { const wA = Math.min(W * .6, Hr / (.5 / ar(imgs[0]) + .68 / ar(img
 else { const wA = Math.min(W * .62, Hr * .94 * ar(imgs[0])), hA = wA / ar(imgs[0]); photo(x, imgs[0], W * .95 - wA * .52, y1 + hA * .53, wA, -.035, 11 + sd, px); }
 } else {
 const y1 = top + h * .78, Hr = H * .965 - y1;
-if (imgs[1]) { const wA = Math.min(W * 1.02, Hr / (.92 / ar(imgs[0]) + .8 / ar(imgs[1]))), hA = wA / ar(imgs[0]), wB = wA * .8, hB = wB / ar(imgs[1]); photo(x, imgs[0], W * .53, y1 + hA * .52, wA, -.05, 11 + sd, px); photo(x, imgs[1], W * .57, y1 + hA * .94 + hB * .5, wB, .045, 31 + sd, px); }
-else { const wA = Math.min(W * 1.3, Hr * .86 * ar(imgs[0])); photo(x, imgs[0], W * .08 + wA * .5, y1 + Hr * .54, wA, -.04, 11 + sd, px); }
+if (imgs[1]) { const wA = Math.min(W * 1.02, Hr / (.92 / ar(imgs[0]) + .8 / ar(imgs[1]))), hA = wA / ar(imgs[0]), wB = wA * .8, hB = wB / ar(imgs[1]); glue(0, imgs[0], W * .53, y1 + hA * .52, wA, -.05, 11 + sd, px); glue(1, imgs[1], W * .57, y1 + hA * .94 + hB * .5, wB, .045, 31 + sd, px); }
+else { const wA = Math.min(W * 1.3, Hr * .86 * ar(imgs[0])); glue(0, imgs[0], W * .08 + wA * .5, y1 + Hr * .54, wA, -.04, 11 + sd, px); }
 }
 }
 const loaded = {};
@@ -914,9 +915,10 @@ const cards = [];
 const cio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { cio.unobserve(e.target); e.target.__card.paint(); } }, { rootMargin: '500px 400px' });
 class Card {
 constructor(box, o = {}) { this.box = box; this.o = o; this.el = $('.poster', box); this.host = box.closest('[data-poster]'); box.__card = this; box.style.setProperty('--pa', posterOf(this.host).paper); cards.push(this); this.W = 0; if (o.wait) o.wait(() => cio.observe(box)); else cio.observe(box); }
-async paint() {
-const W = this.box.clientWidth, H = this.box.clientHeight; if (!W || (this.W === W && this.H === H)) return; this.W = W; this.H = H; const d = Math.min(2, DPR()), p = posterOf(this.host); const imgs = this.o.bare ? [] : await posterImgs(this.host, W * d > 900);
-if (this.W !== W) return; const c = this.el; c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, W, H, p, imgs, Object.assign({ top: W > H ? H * .07 : W * .06 }, this.o)); this.box.classList.add('dev');
+paint() { const W = this.box.clientWidth, H = this.box.clientHeight; if (!W || (this.W === W && this.H === H)) return this.job; this.done = false; this.W = W; this.H = H; return this.job = this.print(W, H); }
+async print(W, H) {
+const d = Math.min(2, DPR()), p = posterOf(this.host), imgs = this.o.bare ? [] : await posterImgs(this.host, W * d > 900);
+if (this.W !== W) return; const c = this.el; c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, W, H, p, imgs, Object.assign({ top: W > H ? H * .07 : W * .06 }, this.o)); this.imgs = imgs; this.done = true; this.box.classList.add('dev');
 }
 }
 const GL_NOISE = `
@@ -1100,6 +1102,119 @@ for (let n = 0; n < 3; n++) { x.fillStyle = PAL[2 + n]; const a = lit[n]; for (l
 }
 return { fit, draw, pulse(cx, cy) { if (!RM) pz = { x: cx / P, y: cy / P, t: 0 }; }, step(dt) { if (!pz) return; pz.t += dt; if (pz.t > 1.2) pz = null; draw(true); } };
 })();
+const DEEP = 6000, TA = 1.18, HIT = .2, TB = .58;  // depth of the last poster in px; seconds: the flight, the blow, the way back
+function nameLine(x, T_, X, Y, W, h, gapK, at, amp = .85) { const b = T_.map((_, i) => amp * Math.exp(-Math.pow(i - at, 2) / .7)); for (const it of woodLine(T_, W, h, h * gapK, b)) woodPath(x, it.c, X + it.x, Y + h, it.w, h, it.t); }
+function bill(x, W, H, p) {
+x.fillStyle = p.paper; x.fillRect(0, 0, W, H); const C = p.cloud || [1.05, 1.1]; halftone(x, W, H, p.ink2, (u, v) => .96 - 1.2 * Math.hypot((u - C[0]) * W / H * .62, v - C[1]), 8);
+const T_ = [...p.big], M = W * .055, h0 = woodH(T_, W - 2 * M, .05, .35), n = Math.max(2, Math.round((H - 2 * M) / (h0 * 1.1))), g = h0 * .1, h = (H - 2 * M - g * (n - 1)) / n;
+x.fillStyle = p.ink; x.beginPath(); for (let i = 0; i < n; i++) nameLine(x, T_, M, M + i * (h + g), W - 2 * M, h, .05, (i * 1.35 + .4) % T_.length); x.fill();
+}
+class Tunnel {
+constructor(o) {
+Object.assign(this, o); // host: the pinned opening; sec, pin, wall, track, arts, dots: the works; pop: a canvas above them; hold: how far they stay still after the dive
+this.state = 'far'; this.t = 0; this.c = 0; this.c0 = 0; this.rate = store.get('rm-tunnel') ? 1.25 : 1; this.bits = []; this.hits = 0; this.made = this.ready = false; this.quake = 0;
+const b = this.box = mk('div', 'tun'); b.setAttribute('aria-hidden', 'true'); this.sky = b.appendChild(mk('canvas', 'tun-s')); this.sx = this.sky.getContext('2d');
+this.P = this.arts.map(posterOf); const rnd = mulberry(11);
+this.way = [null, [.60, -.27, 4350, -9, -26, 7], [-.62, .27, 3500, 8, 26, -6], [.62, .25, 2650, 10, -27, -6], [-.60, -.25, 1800, -11, 27, 7], [.52, .05, 950, 6, -24, 0]];
+this.el = this.arts.map((a, i) => { const c = mk('canvas', 'tun-p'); c.style.zIndex = i || 0; return c; }); this.el.forEach(c => b.appendChild(c));
+this.stars = Array.from({ length: 84 }, (_, i) => ({ a: rnd() * 6.283, r: 70 + 560 * Math.pow(rnd(), .8), z: rnd(), col: i % 6 ? '' : this.P[i % this.P.length].paper }));
+this.sec.insertBefore(b, this.pin); this.fit();
+}
+fit() {
+const W = this.W = this.box.clientWidth, H = this.H = this.box.clientHeight, art = $('.work-art', this.arts[0]); this.cy = this.host.clientHeight / 2; this.cw = art.clientWidth; this.ch = art.clientHeight; this.q = Math.max(3, P * 1.5);
+this.sky.width = Math.ceil(W / this.q); this.sky.height = Math.ceil(H / this.q); this.wallTop = this.wall.offsetTop; this.lift = clamp(this.pin.offsetHeight - H, 0, this.hold * .3); this.made = this.ready = false; if (this.state !== 'far' && this.state !== 'in') this.finish();
+}
+async make() {
+if (this.made || !this.cw) return; this.made = true; const W = this.W, H = this.H;
+for (const i of [5, 4, 3, 2, 1, 0]) {
+const c = this.el[i]; if (!c) continue; const w = i ? this.cw : W, h = i ? this.ch : H, d = Math.min(i ? 1.25 : 1.5, DPR()); c.width = Math.round(w * d); c.height = Math.round(h * d);
+Object.assign(c.style, { width: w + 'px', height: h + 'px', marginLeft: -w / 2 + 'px', marginTop: -h / 2 + 'px' }); const x = c.getContext('2d'); x.scale(d, d);
+if (i) bill(x, w, h, this.P[i]); else { this.dots_ = this.screen(W, H); this.dots1 = this.screen(this.cw, this.ch); this.sheet(x, { x: 0, y: 0, w: W, h: H }, 0); }
+await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); if (this.W !== W) return;  // one at a time: during the dive there is no idle time to wait for
+}
+this.ready = true;
+}
+screen(W, H) { const p = this.P[0], d = Math.min(1.5, DPR()), c = mk('canvas'); c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); const C = p.cloud; halftone(x, W, H, p.ink2, (u, v) => 1.02 - 1.2 * Math.hypot((u - C[0]) * W / H * .62, v - C[1]), 8); return c; }
+sheet(x, r, k, t = 0) {
+const p = this.P[0], T_ = [...p.big], cw = this.cw, ch = this.ch, W = this.W, H = this.H; x.save(); x.beginPath(); x.rect(r.x, r.y, r.w, r.h); x.clip(); x.fillStyle = p.paper; x.fillRect(r.x, r.y, r.w, r.h);
+if (this.dots_) x.drawImage(this.dots_, r.x, r.y, r.w, r.h); if (this.dots1 && k > .35) { x.globalAlpha = ss(.35, .8, k); x.fillRect(r.x, r.y, r.w, r.h); x.drawImage(this.dots1, r.x, r.y, r.w, r.h); x.globalAlpha = 1; }
+const Mc = cw * .055, hc = Math.min(ch * .46, woodH(T_, cw - 2 * Mc, .05, .55)), tc = cw * .06, Mf = W * .045, tf = 74, n = Math.max(3, Math.round((H - tf) / (woodH(T_, W - 2 * Mf, .04, .3) * 1.55))), gf = H * .014, hf = (H - tf - Mf - gf * (n - 1)) / n;
+const M = lerp(Mf / W, Mc / cw, k) * r.w, w = r.w - 2 * M, h = lerp(hf, hc, k), fold = Math.pow(1 - Math.min(1, k / .86), 1.4), wave = (1 - k) * .85; let y = r.y + lerp(tf, tc, k); x.fillStyle = p.ink;
+x.beginPath(); nameLine(x, T_, r.x + M, y, w, h, .05, (.2 + t * 5) % 4.6 - .3, wave); x.fill(); y += h;
+for (let i = 1; i < n && fold > .02; i++) { y += gf * fold; x.save(); x.translate(r.x + M, y); x.scale(1, fold); x.beginPath(); nameLine(x, T_, 0, 0, w, hf, .05, (i * 1.15 + .2 + t * 5) % 4.6 - .3, .85); x.fill(); x.restore(); y += hf * fold; }
+x.restore();
+}
+step(dt, p, R, y) {
+if (!this.made && p > .02) this.make();
+this.climb(y); if (this.state === 'in') { this.pupil(p, R); return; } const here = y > -this.H * .2;
+if (this.state === 'far' && here && (p > .62 && y > this.hold + this.H * .3 || p > .92 && !this.ready)) { this.finish(); return; }
+const S = this.state;
+if (S === 'far') {
+if (p < .44) { this.show(false); this.c = 0; return; }
+this.show(true); this.c = damp(this.c || -1500, lerp(-1500, 700, ss(.44, .66, p)), 9, dt); if (p >= .62 && here && this.ready) { this.state = 'fly'; this.t = 0; this.c0 = this.c; } else if (p > .9 && here) { this.finish(); return; }
+} else if (S === 'fly') {
+const back = p < .58; this.t += (back ? -2.4 : 1) * dt * this.rate; if (this.t <= 0) { this.state = 'far'; return; }
+const u = clamp(this.t / TA, 0, 1), v0 = 2300 * TA, v1 = 6800 * TA, c1 = DEEP, u2 = u * u, u3 = u2 * u; this.c = (2 * u3 - 3 * u2 + 1) * this.c0 + (u3 - 2 * u2 + u) * v0 + (3 * u2 - 2 * u3) * c1 + (u3 - u2) * v1;
+if (this.t >= TA) { this.land(); return; }
+} else { this.wallStep(dt, p); return; }
+this.fly(dt, R);
+}
+show(on) { if (on === this.on) return; this.on = on; this.box.classList.toggle('on', on); if (on) { this.cy = this.host.clientHeight / 2; this.box.style.setProperty('--cy', this.cy + 'px'); } }
+fly(dt, R) {
+const { W, H, c, q } = this, F = 900, half = Math.hypot(W, H) / 2; this.box.style.clipPath = R < half ? `circle(${(R * .97).toFixed(1)}px at 50% ${this.cy.toFixed(1)}px)` : '';
+this.way.forEach((w, i) => {
+const e = this.el[i], Z = c - (w ? w[2] : DEEP), s = F / (F - Z); if (Z > 640 || s < .1) { if (!e.off) { e.off = true; e.style.visibility = 'hidden'; } return; }
+if (e.off !== false) { e.off = false; e.style.visibility = 'visible'; }
+const fog = Math.round(clamp((s - .1) / .17, 0, 1) * 8) / 8; e.style.opacity = fog;
+if (w) { const a = Math.min(0, Z) / 6000 * 1.5, X = w[0] * W, Y = w[1] * H, x = (X * Math.cos(a) - Y * Math.sin(a)) * s, y = (X * Math.sin(a) + Y * Math.cos(a)) * s; e.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${(s * .82).toFixed(4)}) perspective(700px) rotateX(${w[5]}deg) rotateY(${w[4]}deg) rotateZ(${(w[3] + Z * .009).toFixed(2)}deg)`; }
+else e.style.transform = `translate3d(0,${((H / 2 - this.cy) * s).toFixed(1)}px,0) scale(${s.toFixed(4)}) rotate(${(Z * .0062).toFixed(2)}deg)`;
+});
+const x = this.sx, w = this.sky.width, h = this.sky.height, L = 5200, cx = w / 2, cy = this.cy / q, sp = clamp((c - (this.cp === undefined ? c : this.cp)), -400, 400); this.cp = c; x.clearRect(0, 0, w, h);
+for (const k of this.stars) {
+const Z = ((k.z * L + c) % L + L) % L - L + 760, s = F / (F - Z), s2 = F / (F - Z + Math.abs(sp) * 1.6), n = s < .62 ? 1 : s < 1.7 ? 2 : 3, ca = Math.cos(k.a) * k.r / q, sa = Math.sin(k.a) * k.r / q; if (s < .17) continue;
+x.fillStyle = k.col || PAL[s < .26 ? 2 : s < .5 ? 3 : 4]; const m = Math.min(9, Math.ceil(Math.hypot(ca, sa) * (s - s2) / n) + 1); for (let j = 0; j < m; j++) { const r = lerp(s, s2, j / m), v = j ? Math.max(1, n - 1) : n; x.fillRect(Math.round(cx + ca * r - v / 2), Math.round(cy + sa * r - v / 2), v, v); }
+}
+}
+climb(y) { const k = clamp(y / Math.max(1, this.hold), 0, 1), v = Math.round(this.lift * k * (.35 + .65 * k) * 2) / 2; if (v !== this.up) { this.up = v; this.pin.style.transform = v ? `translate3d(0,${-v}px,0)` : ''; } }
+land() {
+const { sec, wall, pin, pop, W, H } = this, art = $('.work-art', this.arts[0]); this.state = 'wall'; this.t = 0; this.hits = 0; this.bits = []; this.quake = 1; store.set('rm-tunnel', '1'); if (navigator.vibrate) try { navigator.vibrate(14); } catch (e) { /* not allowed: no harm */ }
+this.track.scrollLeft = 0; sec.classList.remove('pre'); sec.classList.add('fly'); this.onland(); wall.style.transform = ''; const pr = pin.getBoundingClientRect(), ar = art.getBoundingClientRect(), wr = wall.getBoundingClientRect();
+const d = this.pd = Math.min(2, DPR()); pop.width = Math.round(W * d); pop.height = Math.round(H * d); Object.assign(pop.style, { display: 'block', top: -pr.top + 'px', width: W + 'px', height: H + 'px' }); this.px = pop.getContext('2d');
+this.to = { x: ar.left - pr.left, y: ar.top, w: ar.width, h: ar.height }; this.oc = [ar.left + ar.width / 2 - wr.left, ar.top + ar.height / 2 - wr.top]; wall.style.transformOrigin = this.oc.map(v => v.toFixed(1) + 'px').join(' ');
+this.home = this.dots.map(b => { const r = b.getBoundingClientRect(); return [r.left - pr.left + r.width / 2, r.top + r.height / 2, r.width]; });
+this.card = art.__card; this.pic = []; this.lay = [this.layer(art, -1)]; this.glue(HIT + TB + .02); if (!this.card.done) this.card.paint(); art.style.visibility = 'hidden';
+this.words = [$('.px', $('.works-head', sec)), $('.px', this.arts[0])].filter(e => e && e.__pt).map(e => e.__pt); this.words.forEach(t => { t.on = false; t.rev = 0; t.draw(); }); this.wallStep(0, 1); this.show(false);
+}
+glue(at) { if (!this.card.done || this.pic.length) return; const box = this.card.box; this.pic = this.card.imgs.slice(0, 2).map((im, i) => this.layer(box, i, this.card.imgs)); this.lay.push(...this.pic); this.q0 = at; }
+layer(art, part, imgs = []) {
+const W = art.clientWidth, H = art.clientHeight, d = Math.min(2, DPR()), c = mk('canvas', 'tun-l'), at = []; c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d);
+drawPoster(x, W, H, this.P[0], imgs, { top: W * .06, part, at }); if (part >= 0 && at[0]) { c.style.transformOrigin = at[0].map(v => v.toFixed(1) + 'px').join(' '); c.at = at[0]; c.style.visibility = 'hidden'; } art.appendChild(c); return c;
+}
+wallStep(dt, p) {
+if (p < .6) { this.finish(); return; }
+const t = this.t += dt * this.rate, { W, H, wall, to } = this, x = this.px, u = clamp((t - HIT) / TB, 0, 1), s = 1.15, e = 1 + (s + 1) * Math.pow(u - 1, 3) + s * (u - 1) * (u - 1), f = Math.min(1, 1 - Math.pow(1 - u, 3));
+x.setTransform(this.pd, 0, 0, this.pd, 0, 0); x.clearRect(0, 0, W, H); this.quake = Math.max(0, this.quake - dt / .26); const sh = this.quake * this.quake * 9, qx = Math.round((Math.random() - .5) * sh), qy = Math.round((Math.random() - .5) * sh);
+const z = Math.exp(.72 * (1 - e)), dx = W / 2 - (to.x + to.w / 2), dy = H / 2 - (to.y + to.h / 2); wall.style.transform = u < 1 || sh > .4 ? `translate3d(${(dx * (1 - e) + qx).toFixed(1)}px,${(dy * (1 - e) + qy).toFixed(1)}px,0) scale(${z.toFixed(4)})` : '';
+if (u < 1) {
+const ring = Math.exp(-t * 9) * Math.sin(t * 46) * .02 * u, r = { x: lerp(0, to.x, e) + qx, y: lerp(0, to.y, e) + qy, w: lerp(W, to.w, e), h: lerp(H, to.h, e) * (1 + ring) }; this.sheet(x, r, f, t);
+} else if (!this.set) { this.set = true; $('.work-art', this.arts[0]).style.visibility = ''; this.puff(to.x + to.w / 2, to.y + to.h * .6, to.w * .5, 12, [this.P[0].paper, this.P[0].ink2, '#fdfdfd']); }
+this.home.forEach((h, i) => { const v = clamp((t - HIT - .1 - i * .055) / .46, 0, 1), b = this.dots[i]; if (v <= 0) return; if (v >= 1) { if (b.style.opacity !== '') b.style.opacity = ''; b.classList.add('in'); return; } const g = 1 - Math.pow(1 - v, 3), a = h[2] * lerp(3.2, 1, g), X = lerp(W / 2, h[0], g) + Math.sin(v * 3.14) * (i - 2.5) * 26, Y = lerp(H / 2, h[1], g) - Math.sin(v * 3.14) * 60; x.fillStyle = this.P[i].paper; x.fillRect(Math.round(X - a / 2), Math.round(Y - a / 2), Math.round(a), Math.round(a)); });
+if (t > HIT + .3) this.words.forEach(w => { w.on = true; }); this.glue(Math.max(t, HIT + TB) + .02); const q = this.pic.length ? t - this.q0 : -1;
+this.pic.forEach((c, i) => { const v = clamp((q - i * .2) / .17, 0, 1); if (v <= 0) return; if (c.style.visibility !== 'visible') c.style.visibility = 'visible'; const g = v * v, k = lerp(1.62, 1, g), a = (i ? -12 : 10) * (1 - g); c.style.transform = v < 1 ? `scale(${k.toFixed(3)}) rotate(${a.toFixed(2)}deg)` : ''; c.style.opacity = Math.min(1, v * 3); if (v >= 1 && this.hits <= i) { this.hits = i + 1; this.quake = .62; this.puff(to.x + c.at[0], to.y + c.at[1], to.w * .46, 16, ['#fdfdfd', '#fdfdfd', this.P[0].paper, '#b4b4b4']); if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) { /* same */ } } });
+if (t > HIT + TB + .1) this.sec.classList.add('told'); this.dust(x, dt); if (this.pic.length ? q > 1.1 : t > 5) this.finish();
+}
+puff(x, y, r, n, cols) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 130 + Math.random() * 340; this.bits.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r * .8, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 120, s: this.q * (1 + (Math.random() * 2.4 | 0)), l: .3 + Math.random() * .34, c: cols[i % cols.length] }); } }
+dust(x, dt) { const q = this.q; this.bits = this.bits.filter(b => (b.l -= dt) > 0); for (const b of this.bits) { b.vy += 900 * dt; b.vx *= Math.exp(-dt * 2); b.x += b.vx * dt; b.y += b.vy * dt; const s = b.l < .14 ? q : b.s; x.fillStyle = b.c; x.fillRect(Math.round(b.x / q) * q, Math.round(b.y / q) * q, s, s); } }
+finish() {
+if (this.state === 'in') return; this.state = 'in'; this.rate = 1.25; this.show(false); this.box.style.clipPath = ''; $('.work-art', this.arts[0]).style.visibility = ''; const lay = this.lay || [], gone = () => lay.forEach(c => c.remove()); if (this.card && !this.card.done && lay.length) this.card.job.then(gone, gone); else gone(); this.lay = []; this.pic = []; this.set = false; this.bits = []; const w = this.wall.style; w.transform = w.transformOrigin = ''; this.pop.style.display = 'none'; this.dots.forEach(b => { b.style.opacity = ''; b.classList.remove('in'); });
+this.sec.classList.remove('fly', 'told', 'pre'); (this.words || []).forEach(t => { t.on = true; }); this.onland();
+}
+pupil(p, R) {
+const half = Math.hypot(this.W, this.H) / 2, s = this.pin.style, w = this.wall.style, whole = () => { if (this.cut) { this.cut = false; s.clipPath = s.pointerEvents = w.transform = w.transformOrigin = ''; } };
+if (p < .46) { whole(); this.state = 'far'; this.c = 0; this.onleave(); return; } if (R >= half || p > .82) { whole(); return; }
+const k = lerp(.16, 1, Math.pow(clamp(R / half, 0, 1), .85)); this.cut = true; s.pointerEvents = 'none'; s.clipPath = `circle(${(R * .97).toFixed(1)}px at 50% ${this.cy.toFixed(1)}px)`; w.transformOrigin = `50% ${(this.cy - this.wallTop).toFixed(1)}px`; w.transform = `scale(${k.toFixed(4)})`;
+}
+}
 const lenis = (!RM && window.Lenis) ? new window.Lenis({ lerp: .09, smoothWheel: true, wheelMultiplier: .95 }) : null;
 if (lenis) {
 const free = () => { if (lenis.isScrolling === 'smooth' && !lenis.isLocked) lenis.reset(); };
@@ -1124,9 +1239,9 @@ function placeHit() { Object.assign(hit.style, { left: at.x - at.r + 'px', top: 
 function layout() { if (!wood) return; wood.layout(); placeHit(); }
 function start() { on = true; eye.shut = false; eye.wake = .7; eye.born = T; lifeT = T; wood.on = true; if (RM) wood.g = 1; wood.sig = ''; }
 function update(dt) {
-if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, range = Math.max(1, r.height - PH); pT = RM ? 0 : clamp(-r.top / range, 0, 1);
+if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, tun = works && works.tun, range = Math.max(1, worksSec ? works.top - r.top : r.height - PH); pT = RM ? 0 : clamp(-r.top / range, 0, 1);
 if (pV < 0 || (pT >= 1 && r.bottom <= 0)) pV = pT; else { const lim = dt / 2.6, d = (pT - pV) * (1 - Math.exp(-dt * 4)); pV += clamp(d, -lim * 1.6, lim); if (Math.abs(pT - pV) < .0004) pV = pT; }
-if (lenis && FINE && worksSec) { if (pT < .08) snap = true; if (snap && dirY > 0 && pT > .3 && pT < .97) { snap = false; lenis.scrollTo(worksSec.offsetTop, { duration: 1.9, lock: true, easing: EIO }); } }
+if (lenis && FINE && worksSec) { if (pT < .08) snap = true; if (snap && dirY > 0 && pT > .3 && pT < .97) { snap = false; lenis.scrollTo(scrollY + works.top, { duration: 1.9, lock: true, easing: EIO }); } }
 if (r.bottom < -40) { view.gate = false; if (works && !works.shown) works.enter(true); return; }
 const p = pV, z = clamp((p - .03) / .79, 0, 1), diag = Math.hypot(VW, PH), Z = Math.max(4, 1.62 * diag / at.r), k = Math.exp(Math.log(Z) * Math.pow(z, 1.75)), mv = ss(.02, .5, z);
 const ex = lerp(at.x, VW / 2, mv), ey = lerp(at.y, PH / 2, mv), calm = 1 - ss(.08, .45, z);
@@ -1138,20 +1253,21 @@ wm.style.transform = z > 0 ? `translate3d(${(ex - at.x * k - wm.offsetLeft * (1 
 const far = k > 9; if (far !== dead) { dead = far; wm.style.visibility = far ? 'hidden' : ''; } hit.style.pointerEvents = z > .01 ? 'none' : '';
 const f = 1 - ss(.02, .22, z); txt.style.opacity = z > 0 ? f.toFixed(3) : ''; txt.style.transition = z > 0 ? 'none' : ''; txt.style.visibility = f < .01 ? 'hidden' : '';
 view.gate = r.bottom > 0 && !(works && works.shown && pV > .97);
-if (works) { const tall = VH > 2400; if (!works.shown && (tall || (pV >= .8 && worksSec.getBoundingClientRect().top <= PH * .2))) works.enter(tall || frameN < 4 || r.bottom <= 0); else if (works.shown && !tall && pV < .74 && !RM) works.leave(); }
+if (tun) tun.step(dt, p, e.r * .486 * e.pup, -r.top - range);  // on a phone the pupil opens on a tunnel
+else if (works) { const tall = VH > 2400; if (!works.shown && (tall || (pV >= .8 && works.top <= PH * .2))) works.enter(tall || frameN < 4 || r.bottom <= 0); else if (works.shown && !tall && pV < .74 && !RM) works.leave(); }
 }
 return api;
 })();
 const worksSec = $('section.works');
 const works = (() => {
 if (!worksSec) return null; const pin = $('#wpin'), track = $('#track'), arts = $$('.work', track), N = arts.length, dots = $$('.wdots button'), card = $('.wcard'), cv = $('#wall'), aper = $('#aper');
-let wall = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, slow = 0, drew = false, fresh = 0, awake = false, held = 0, waiting = [], cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; } };
+let wall = null, tun = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, slow = 0, drew = false, fresh = 0, awake = false, held = 0, waiting = [], cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; }, get tun() { return desk ? null : tun; }, dive: 0, hold: 0, get top() { return worksSec.getBoundingClientRect().top + S.dive; } };  // top: where they begin, seen from the window; on a phone they lie under the whole dive
 const P_ = arts.map(posterOf); dots.forEach((b, i) => { b.style.setProperty('--c', P_[i].paper); b.addEventListener('click', () => jump(i)); }); arts.forEach((a, i) => { $('.work-art', a).style.setProperty('--pa', P_[i].paper); });
 const sheet = s => { const i = Math.min(N, Math.floor(s)), f = s - i; return i >= N ? N : i + (f < .36 ? 0 : Math.pow((f - .36) / .64, 1.2)); };
 const yOf = i => topOf(worksSec) + (i + (i ? .16 : 0)) * U;
 function jump(i) { if (desk) goTo(i ? yOf(i) : topOf(worksSec), { duration: 1.5 }); else { const a = arts[i], pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0; track.scrollTo({ left: a.offsetLeft - pad, behavior: RM ? 'auto' : 'smooth' }); } }
 function build() {
-if (!RM) { S.shown = false; worksSec.classList.add('pre'); worksSec.addEventListener('focusin', () => { if (!S.shown) { if (hero) hero.p = 1; enter(true); } }); }
+if (!RM) { S.shown = false; worksSec.classList.add('pre'); worksSec.addEventListener('focusin', e => { if (!S.shown && e.target !== worksSec) { if (S.dive) scrollTo({ top: scrollY + S.top, behavior: 'instant' }); if (hero) hero.p = 1; enter(true); } }); }
 track.addEventListener('focusin', e => { const a = e.target.closest('.work'), i = arts.indexOf(a); if (desk && i >= 0 && i !== cur) { const y = yOf(i); if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } });
 track.addEventListener('scroll', () => { if (desk) return; const x = track.scrollLeft, m = track.scrollWidth - track.clientWidth; let b = 0, bd = 1e9; arts.forEach((a, i) => { const q = Math.abs(a.offsetLeft - arts[0].offsetLeft - x); if (q < bd) { bd = q; b = i; } }); if (x > m - 4) b = N - 1; mark(b); }, { passive: true });
 cv.addEventListener('click', () => { if (cur < N - 1) jump(cur + 1); else goTo(topOf(worksSec) + N * U + VH, { duration: 1.6 }); });
@@ -1164,10 +1280,12 @@ function mark(i) { if (i === cur) return; cur = i; dots.forEach((b, k) => { b.cl
 function layout() {
 const want = VW > 900 && !RM && !!E; if (want && !wall) { wall = new Wall(cv, N); if (!wall.gl) wall = null; }
 desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); if (S.was !== desk) { S.was = desk; texts.forEach(t => { if (worksSec.contains(t.el)) t.layout(); }); } U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
+const cs = getComputedStyle(RT), dv = parseFloat(cs.getPropertyValue('--dive')) || 0, hl = parseFloat(cs.getPropertyValue('--hold')) || 0, len = dv ? worksSec.offsetHeight - pin.offsetHeight : 0; S.dive = dv ? len * dv / (dv + hl) : 0; S.hold = len - S.dive; S.tall = VH > 2400;
+const phone = !desk && !RM && !!E && !!dv; if (phone && tun) { tun.hold = S.hold; tun.fit(); } else if (phone) tun = new Tunnel({ host: $('#pin'), hold: S.hold, sec: worksSec, pin, wall: card, track, arts, dots, pop: aper, onland: () => { S.shown = true; worksSec.classList.remove('pre'); }, onleave: leave }); else if (tun) { tun.finish(); tun.pin.style.transform = ''; tun.box.remove(); tun = null; }
 if (desk) { d = Math.min(1.5, DPR(), Math.sqrt(3.4e6 / (VW * pin.clientHeight))); wall.size(VW, pin.clientHeight, d); if (awake) compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b, { wait: later }); else { b.__card.W = 0; later(() => cio.observe(b)); } }); }
 }
 async function compose(v) { const H = pin.clientHeight; for (let i = 0; i < N; i++) { const im = await posterImgs(arts[i], true); if (v !== ver || !wall) return; if (i > 1) await new Promise(r => idle(r)); if (v !== ver) return; const c = mk('canvas'); c.width = Math.round(VW * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, VW, H, P_[i], im); wall.setTex(i, c); last = -9; } }
-function enter(now) { S.shown = true; wakeUp(); held = 0; worksSec.classList.remove('pre'); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { arts.forEach(w => w.classList.remove('on')); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); if (!desk) return; arts.forEach((w, k) => w.classList.toggle('on', k === cur)); const t = arts[cur] && $('.px', arts[cur]); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
+function enter(now) { S.shown = true; wakeUp(); held = 0; worksSec.classList.remove('pre'); if (tun) tun.finish(); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { arts.forEach(w => w.classList.remove('on')); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); if (!desk) return; arts.forEach((w, k) => w.classList.toggle('on', k === cur)); const t = arts[cur] && $('.px', arts[cur]); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
 function leave() { S.shown = false; worksSec.classList.add('pre'); }
 function drawAper(t) { const x = aper.getContext('2d'), w = aper.width, h = aper.height, R = Math.hypot(w, h) * .56 * t; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; for (const [k, lv] of [[14, 3], [9, 7], [5, 11], [0, 16]]) { x.fillStyle = bayPat(x, '#000', lv, 1); x.beginPath(); x.arc(w / 2, h / 2, Math.max(0, R + k), 0, 7); x.fill(); } }
 function update(dt) {
@@ -1347,7 +1465,7 @@ sub.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && des
 sub.addEventListener('focusout', e => { if (desk() && !sub.contains(e.relatedTarget)) setSub(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && sub.classList.contains('open')) { setSub(false); subBtn.focus(); e.stopImmediatePropagation(); } }, true);
 D.addEventListener('pointerdown', e => { if (desk() && !sub.contains(e.target)) setSub(false); });
 }
-const anchorY = el => el === worksSec ? topOf(el) + (VW > 900 && works && works.desk ? 1 : 0) : el.classList.contains('svc') ? topOf(el) + (VW > 900 && works && works.desk ? 0 : 0) : el.classList.contains('method') ? topOf(el) + 1 : topOf(el) - (VW > 900 ? 76 : 64) + 2;
+const anchorY = el => el === worksSec ? topOf(el) + (works ? works.dive + (works.desk ? 1 : 0) : 0) : el.classList.contains('svc') ? topOf(el) + (VW > 900 && works && works.desk ? 0 : 0) : el.classList.contains('method') ? topOf(el) + 1 : topOf(el) - (VW > 900 ? 76 : 64) + 2;
 D.addEventListener('click', e => {
 const a = e.target.closest('a[href*="#"]'); if (!a) return; const url = new URL(a.href, location.href); if (url.pathname !== location.pathname || !url.hash) return; const tg = url.hash === '#main' || url.hash === '#top' ? 0 : $(url.hash); if (tg === null) return;
 e.preventDefault(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(null, '', url.hash); if (tg) { tg.setAttribute('tabindex', '-1'); tg.focus({ preventScroll: true }); }
@@ -1394,6 +1512,6 @@ if (location.hash) addEventListener('load', () => setTimeout(goHash, 80));
 let rzT = 0, lastW = VW;
 addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => {
 VW = innerWidth; VH = innerHeight; P = pick(); SP = Math.round(36 / P); RT.style.setProperty('--px', P + 'px'); const wide = Math.abs(VW - lastW) > 2; lastW = VW; grid.fit(); if (lids) lids.fit();
-if (wide) { texts.forEach(t => t.layout()); woods.forEach(w => { if (w.el.id !== 'wm') w.layout(); }); } if (hero) hero.layout(); views.forEach(v => v.fit()); if (works && (wide || works.desk)) works.layout(); if (foot && wide) foot.layout(); if (contact) contact.refit(); if (method) method.relay(); if (wide) { edges(); cards.forEach(c => { if (!c.box.classList.contains('work-art')) cio.observe(c.box); }); } pages.layout();
+if (wide) { texts.forEach(t => t.layout()); woods.forEach(w => { if (w.el.id !== 'wm') w.layout(); }); } if (hero) hero.layout(); views.forEach(v => v.fit()); if (works && (wide || works.desk || works.tall !== (VH > 2400))) works.layout(); if (foot && wide) foot.layout(); if (contact) contact.refit(); if (method) method.relay(); if (wide) { edges(); cards.forEach(c => { if (!c.box.classList.contains('work-art')) cio.observe(c.box); }); } pages.layout();
 }, 140); });
 })();
