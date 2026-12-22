@@ -238,7 +238,7 @@ vec2 map(vec3 p){
 void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = 1.; me = 1.; gl = .9; em = 0.; }
 `,
 15: `
-#define CAMZ 4.6
+#define CAMZ 5.5
 // the three signs that open and close a tag, bent out of the same tube
 void setup(){ OR = rY(.6 * sin(uS * .4 + uSeed * 6.) + uM.x * .5) * rX(.16 * sin(GT * .45) + uM.y * .3) * rZ(.06 * sin(GT * .3)); }
 vec2 map(vec3 p){

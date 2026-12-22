@@ -586,7 +586,7 @@ float f = ext(flap(q.xy), q.z - puff - .1, .05, .04); vec2 r = f < b ? vec2(f, 1
 void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = 1.; me = 1.; gl = .9; em = 0.; }
 `,
 15: `
-#define CAMZ 4.6
+#define CAMZ 5.5
 void setup(){ OR = rY(.6 * sin(uS * .4 + uSeed * 6.) + uM.x * .5) * rX(.16 * sin(GT * .45) + uM.y * .3) * rZ(.06 * sin(GT * .3)); }
 vec2 map(vec3 p){
 vec3 q = OR * p; vec3 a = vec3(abs(q.x), q.yz); float d = min(sdCap(a, vec3(.74, .54, 0.), vec3(1.3, .0, 0.), .17), sdCap(a, vec3(.74, -.54, 0.), vec3(1.3, 0., 0.), .17));
