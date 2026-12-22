@@ -835,6 +835,8 @@ html:not(.js) .intro{height:auto}html:not(.js) .intro-pin{position:static;height
 html:not(.js) .wm,html:not(.js) .hero{position:static}html:not(.js) .hero{margin-top:5vh}
 html:not(.js) .works{margin-top:0}
 html:not(.js) .flyer .wood{font-size:clamp(40px,8vw,104px)}
+html:not(.js) .who-a .wood{font-size:clamp(34px,4.6vw,84px)}html:not(.js) .q-hero .wood{font-size:clamp(30px,8.2vw,150px)}
+@media (max-width:900px){html:not(.js) .who-a .wood{font-size:13vw}}
 html:not(.js) .logo{padding:6px 8px}
 html:not(.js) .shot{position:static;width:100%;height:auto;opacity:1}
 html:not(.js) .work-art,html:not(.js) .rel-art{aspect-ratio:auto}
