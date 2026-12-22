@@ -12,7 +12,8 @@
   "hero": {
     "wood": "Business|software",
     "sub": "and custom CRM, instead of Excel sheets",
-    "lead": "Enquiries, customers and appointments in one place, organised the way you work."
+    "lead": "Enquiries, customers and appointments in one place, organised the way you work.",
+    "wood_narrow": "Business|software"
   },
   "for": {
     "title": "It's for you if",

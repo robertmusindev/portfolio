@@ -90,7 +90,7 @@ const W = this.el.clientWidth, o = this.o; if (!W) return; this.W = W;
 const L = this.lines(); let hs = L.map(l => o.fixed ? o.fixed() : woodH(l, W, o.gap));
 const cap = o.maxLine ? o.maxLine() : 1e9; hs = hs.map(h => Math.min(h, cap));
 const lead = h => Math.max(8, h * o.lead); let tot = hs.reduce((a, h, i) => a + h + (i ? lead(h) : 0), 0);
-const max = o.maxH ? o.maxH() : this.el.dataset.maxh ? VH * +this.el.dataset.maxh : 1e9; if (tot > max) { const k = max / tot; hs = hs.map(h => h * k); tot = max; }
+const max = o.maxH ? o.maxH() : this.el.dataset.maxh ? VH * +this.el.dataset.maxh * (VW < 700 ? 1.25 : 1) : 1e9; if (tot > max) { const k = max / tot; hs = hs.map(h => h * k); tot = max; }
 const px = o.px, over = o.eye ? Math.ceil(hs[0] * (EYE - 1) / 2) + px * 2 : 0; this.over = over;
 let y = over; this.L = L.map((items, i) => { const h = Math.round(hs[i] / px) * px; if (i) y += Math.round(lead(h) / px) * px; const l = { items, h, y, b: items.map(() => 0), ori: items.indexOf('@o') }; y += h; return l; });
 const low = Math.max(over, ...this.L.map((l, i) => i === L.length - 1 && l.items.includes(',') ? Math.ceil(l.h * .2 / px) * px : 0)); this.H = y + low; const cw = Math.ceil(W / px) + 1, ch = Math.ceil(this.H / px) + 1;
@@ -145,7 +145,7 @@ this.layout(); el.classList.add('ok');
 }
 font(m, fs) { m.font = `${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; if ('fontStretch' in m) m.fontStretch = this.o.stretch || 'expanded'; }
 layout() {
-const cs = getComputedStyle(this.el), s = this.o.scale || (parseFloat(cs.fontSize) > 60 ? Math.max(3, P) : P);
+const cs = getComputedStyle(this.el), fz = parseFloat(cs.fontSize), s = this.o.scale || (fz > 60 ? Math.max(3, P) : fz < 27 ? Math.max(1, P - 1) : P);
 this.text = (VW < 700 && this.el.dataset.narrow) || this.text0; let fs = Math.max(6, Math.round(parseFloat(cs.fontSize) / s)); const m = this.x; this.font(m, fs);
 const room = Math.max(24, Math.floor((this.o.nowrap ? this.el.parentElement.clientWidth : this.el.clientWidth) / s) - 8), maxW = this.o.nowrap ? 1e9 : room;
 const widest = re => Math.max(...this.text.split(re).map(w => m.measureText(w).width));
@@ -691,13 +691,14 @@ if (i === screen_.b && !screen_.on) return; screen_.a = screen_.b; screen_.b = i
 $$('[data-retino]').forEach(b => b.setAttribute('aria-checked', String(+b.dataset.retino === i))); views.forEach(v => { v.dirty = true; });
 }
 function stepRetino(dt) { if (!screen_.on) return; screen_.r += dt * (420 + screen_.r * 2.6); if (screen_.r > Math.hypot(VW, VH) * 1.15) { screen_.a = screen_.b; screen_.on = false; } views.forEach(v => { v.dirty = true; }); }
+const HQ = /[?&]hq\b/.test(location.search);  // ?hq keeps full detail whatever the speed
 const views = [];
 const vio = new IntersectionObserver(es => { for (const e of es) { const v = e.target.__view; if (v) { v.vis = e.isIntersecting; v.dirty = true; } } }, { rootMargin: '80px 0px' });
 class View {
 constructor(box, prog, o = {}) {
 this.box = box; this.el = $('canvas', box) || box.appendChild(mk('canvas', 'pix')); this.ctx = this.el.getContext('2d'); this.prog = prog; this.o = o; this.seed = o.seed === undefined ? Math.random() : o.seed; this.k = o.k || 0; this.px = P;
 this.u = { S: 0, H: 0, G: 0, X: o.x || 1, zoom: o.zoom || 1, melt: o.melt || 0, shad: o.shad === undefined ? .5 : o.shad, rx: 0, ry: 0 };
-this.vis = false; this.dirty = true; this.w = this.h = this.mx = this.my = 0; this.hover = 0; this.spin = this.seed * 9; this.vx = this.vy = 0; this.drag = false; this.eye = null; this.gate = true;
+this.extra = RM || HQ ? 0 : 3; this.min = 0; this.next = 0; this.heavy = 0; this.rest = 0; this.acc = 0; this.vis = false; this.dirty = true; this.w = this.h = this.mx = this.my = 0; this.hover = 0; this.spin = this.seed * 9; this.vx = this.vy = 0; this.drag = false; this.eye = null; this.gate = true;
 box.__view = this; views.push(this); vio.observe(box); this.fit();
 box.addEventListener('pointerenter', () => { this.hover = 1; }); box.addEventListener('pointerleave', () => { this.hover = 0; });
 if (o.grab) this.grab(o.grab === true ? box : o.grab);
@@ -709,7 +710,7 @@ el.addEventListener('pointermove', e => { if (!this.drag) return; const dx = e.c
 for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { this.drag = false; });
 }
 fit() {
-const full = this.o.full, r = full ? null : this.box.getBoundingClientRect(), px = this.px = (this.o.px ? this.o.px() : P) + boost, w = Math.max(2, Math.ceil((full ? VW : r.width) / px)), h = Math.max(2, Math.ceil((full ? VH : r.height) / px));
+const full = this.o.full, r = full ? null : this.box.getBoundingClientRect(), px = this.px = (this.o.px ? this.o.px() : P) + this.extra, w = Math.max(2, Math.ceil((full ? VW : r.width) / px)), h = Math.max(2, Math.ceil((full ? VH : r.height) / px));
 if (w !== this.w || h !== this.h) { this.w = w; this.h = h; this.el.width = w; this.el.height = h; this.el.style.width = w * px + 'px'; this.el.style.height = h * px + 'px'; this.dirty = true; }
 }
 render(dt) {
@@ -732,6 +733,7 @@ this.blinkT = 2 + Math.random() * 3; this.blink = 0; this.wake = 0; this.pokes =
 doBlink(n = 1) { if (this.blink <= 0) { this.blink = 1; this.twice = n > 1; } }
 poke() { this.doBlink(); this.wake = .5; this.pokes = T - this.pokeT < 1.2 ? this.pokes + 1 : 1; this.pokeT = T; if (this.pokes >= 5) { this.pokes = 0; this.roll = 1; } }
 step(dt, sx = this.x, sy = this.y) {
+if (RM) { this.open = this.shut ? 0 : this.want === null ? this.o.base : this.want; this.gx = this.gy = 0; return; }  // reduced motion: open and still
 const quiet = T - Math.max(lifeT, this.born || 0), awake = quiet < 11 || this.want !== null;
 if (this.asleep && awake) { this.asleep = false; this.wake = .8; }
 let gx, gy;
@@ -818,7 +820,7 @@ return (await Promise.all(im.map(s => loadImg(s).catch(() => null)))).filter(Boo
 const cards = [];
 const cio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { cio.unobserve(e.target); e.target.__card.paint(); } }, { rootMargin: '500px 400px' });
 class Card {
-constructor(box, o = {}) { this.box = box; this.o = o; this.el = $('.poster', box); this.host = box.closest('[data-poster]'); box.__card = this; box.style.setProperty('--pa', posterOf(this.host).paper); cards.push(this); this.W = 0; cio.observe(box); }
+constructor(box, o = {}) { this.box = box; this.o = o; this.el = $('.poster', box); this.host = box.closest('[data-poster]'); box.__card = this; box.style.setProperty('--pa', posterOf(this.host).paper); cards.push(this); this.W = 0; if (o.wait) o.wait(() => cio.observe(box)); else cio.observe(box); }
 async paint() {
 const W = this.box.clientWidth, H = this.box.clientHeight; if (!W || (this.W === W && this.H === H)) return; this.W = W; this.H = H; const d = Math.min(2, DPR()), p = posterOf(this.host); const imgs = this.o.bare ? [] : await posterImgs(this.host, W * d > 900);
 if (this.W !== W) return; const c = this.el; c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, W, H, p, imgs, Object.assign({ top: W > H ? H * .07 : W * .06 }, this.o)); this.box.classList.add('dev');
@@ -891,6 +893,7 @@ size(W, H, d) {
 const gl = this.gl; this.W = W; this.H = H; this.d = d; this.cv.width = Math.round(W * d); this.cv.height = Math.round(H * d);
 for (const a of [this.tex, this.msk]) a.forEach((t, i) => { if (t) gl.deleteTexture(t); a[i] = null; }); if (this.frame) gl.deleteTexture(this.frame); this.frame = this.blankTex(this.cv.width, this.cv.height); this.gone = -1;
 }
+res(d) { const gl = this.gl; this.d = d; this.cv.width = Math.round(this.W * d); this.cv.height = Math.round(this.H * d); gl.deleteTexture(this.frame); this.frame = this.blankTex(this.cv.width, this.cv.height); this.gone = -1; }
 setTex(i, src) {
 const gl = this.gl, { W, H } = this; if (this.tex[i]) gl.deleteTexture(this.tex[i]); const t = this.tex[i] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D); this.par(gl.LINEAR_MIPMAP_LINEAR);
 if (!this.msk[i]) {
@@ -1021,7 +1024,7 @@ for (const b of $$('.btn', txt)) { b.addEventListener('pointerenter', () => { ct
 }
 function placeHit() { Object.assign(hit.style, { left: at.x - at.r + 'px', top: at.y - at.r + 'px', width: at.r * 2 + 'px', height: at.r * 2 + 'px' }); }
 function layout() { if (!wood) return; wood.layout(); placeHit(); }
-function start() { on = true; txt.classList.add('in'); eye.shut = false; eye.wake = .7; eye.born = T; lifeT = T; wood.on = true; if (RM) wood.g = 1; wood.sig = ''; }
+function start() { on = true; eye.shut = false; eye.wake = .7; eye.born = T; lifeT = T; wood.on = true; if (RM) wood.g = 1; wood.sig = ''; }
 function update(dt) {
 if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, range = Math.max(1, r.height - PH); pT = RM ? 0 : clamp(-r.top / range, 0, 1);
 if (pV < 0 || (pT >= 1 && r.bottom <= 0)) pV = pT; else { const lim = dt / 2.6, d = (pT - pV) * (1 - Math.exp(-dt * 4)); pV += clamp(d, -lim * 1.6, lim); if (Math.abs(pT - pV) < .0004) pV = pT; }
@@ -1044,7 +1047,7 @@ return api;
 const worksSec = $('section.works');
 const works = (() => {
 if (!worksSec) return null; const pin = $('#wpin'), track = $('#track'), arts = $$('.work', track), N = arts.length, dots = $$('.wdots button'), card = $('.wcard'), cv = $('#wall'), aper = $('#aper');
-let wall = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; } };
+let wall = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, slow = 0, drew = false, fresh = 0, awake = false, held = 0, waiting = [], cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; } };
 const P_ = arts.map(posterOf); dots.forEach((b, i) => { b.style.setProperty('--c', P_[i].paper); b.addEventListener('click', () => jump(i)); }); arts.forEach((a, i) => { $('.work-art', a).style.setProperty('--pa', P_[i].paper); });
 const sheet = s => { const i = Math.min(N, Math.floor(s)), f = s - i; return i >= N ? N : i + (f < .36 ? 0 : Math.pow((f - .36) / .64, 1.2)); };
 const yOf = i => topOf(worksSec) + (i + (i ? .16 : 0)) * U;
@@ -1055,24 +1058,27 @@ track.addEventListener('focusin', e => { const a = e.target.closest('.work'), i 
 track.addEventListener('scroll', () => { if (desk) return; const x = track.scrollLeft, m = track.scrollWidth - track.clientWidth; let b = 0, bd = 1e9; arts.forEach((a, i) => { const q = Math.abs(a.offsetLeft - arts[0].offsetLeft - x); if (q < bd) { bd = q; b = i; } }); if (x > m - 4) b = N - 1; mark(b); }, { passive: true });
 cv.addEventListener('click', () => { if (cur < N - 1) jump(cur + 1); else goTo(topOf(worksSec) + N * U + VH, { duration: 1.6 }); });
 cv.addEventListener('pointermove', e => { const D_ = DIRS[Math.min(N - 1, Math.max(0, cur)) % DIRS.length]; corner = Math.hypot(e.clientX - (D_[0] > 0 ? VW : 0), e.clientY - (D_[1] > 0 ? VH : 0)) < 340 ? 1 : 0; }); cv.addEventListener('pointerleave', () => { corner = 0; });
-layout();
+layout(); for (const ev of ['scroll', 'pointermove', 'touchstart', 'keydown']) addEventListener(ev, wakeUp, { once: true, passive: true }); setTimeout(wakeUp, 7000);
 }
+function wakeUp() { if (awake) return; awake = true; if (desk) compose(++ver); waiting.forEach(f => f()); waiting = []; }
+const later = f => { if (awake) f(); else waiting.push(f); };
 function mark(i) { if (i === cur) return; cur = i; dots.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', String(k === i)); }); if (desk) arts.forEach((a, k) => a.classList.toggle('on', k === i)); const t = arts[i] && $('.px', arts[i]); if (t && t.__pt && desk) { t.__pt.on = true; t.__pt.burst(.9); } }
 function layout() {
 const want = VW > 900 && !RM && !!E; if (want && !wall) { wall = new Wall(cv, N); if (!wall.gl) wall = null; }
-desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
-if (desk) { d = Math.min(1.5, DPR()); wall.size(VW, pin.clientHeight, d); compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b); else { b.__card.W = 0; cio.observe(b); } }); }
+desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); if (S.was !== desk) { S.was = desk; texts.forEach(t => { if (worksSec.contains(t.el)) t.layout(); }); } U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
+if (desk) { d = Math.min(1.5, DPR()); wall.size(VW, pin.clientHeight, d); if (awake) compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b, { wait: later }); else { b.__card.W = 0; later(() => cio.observe(b)); } }); }
 }
 async function compose(v) { const H = pin.clientHeight; for (let i = 0; i < N; i++) { const im = await posterImgs(arts[i], true); if (v !== ver || !wall) return; if (i > 1) await new Promise(r => idle(r)); if (v !== ver) return; const c = mk('canvas'); c.width = Math.round(VW * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, VW, H, P_[i], im); wall.setTex(i, c); last = -9; } }
-function enter(now) { S.shown = true; worksSec.classList.remove('pre'); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { const a = arts[cur]; a.classList.remove('on'); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); a.classList.add('on'); const t = $('.px', a); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
+function enter(now) { S.shown = true; wakeUp(); held = 0; worksSec.classList.remove('pre'); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { const a = arts[cur]; a.classList.remove('on'); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); a.classList.add('on'); const t = $('.px', a); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
 function leave() { S.shown = false; worksSec.classList.add('pre'); }
 function drawAper(t) { const x = aper.getContext('2d'), w = aper.width, h = aper.height, R = Math.hypot(w, h) * .56 * t; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; for (const [k, lv] of [[14, 3], [9, 7], [5, 11], [0, 16]]) { x.fillStyle = bayPat(x, '#000', lv, 1); x.beginPath(); x.arc(w / 2, h / 2, Math.max(0, R + k), 0, 7); x.fill(); } }
 function update(dt) {
 if (!desk) return; const r = worksSec.getBoundingClientRect(); vis = S.shown && r.top < VH && r.bottom > 0; if (!vis) return; const s = clamp(-r.top / U, 0, N), i = Math.floor(s);
 const q = sheet(s), f = q - Math.floor(q); pos = q; const k = Math.min(N - 1, f > .34 ? Math.floor(q) + 1 : Math.floor(q)); mark(k); card.classList.toggle('away', q > N - .62 || ap >= 0 && ap < .5);
-const hint = q < N && f === 0 && ap < 0 ? (corner ? .1 : .034 + .012 * Math.sin(T * 1.7)) : 0; lift = damp(lift, hint, 6, dt); const show = Math.min(N, q + (f === 0 && q < N ? lift : Math.max(0, lift * (1 - f * 8))));
-if (Math.abs(show - last) > .0008 && wall.ready(show)) { wall.draw(show); last = show; }
-if (ap >= 0) { ap = Math.min(1, ap + dt / 1.05); drawAper(1 - Math.pow(1 - ap, 2.4)); if (ap >= 1) { ap = -1; aper.style.display = 'none'; } }
+fresh = f === 0 ? fresh + dt : 0; const hint = q < N && f === 0 && ap < 0 ? (corner ? .1 : .036 + .02 * Math.sin(fresh * 2.4) * Math.max(0, 1 - fresh / 4)) : 0; lift = damp(lift, hint, 6, dt); const show = Math.min(N, q + (f === 0 && q < N ? lift : Math.max(0, lift * (1 - f * 8))));
+if (drew && !HQ && !D.hidden) { slow = rawDt > .045 && rawDt < .5 ? slow + 1 : Math.max(0, slow - 1); if (slow > 12 && wall.d > .5) { wall.res(Math.max(.5, wall.d * .6)); slow = 0; last = -9; } }
+if ((drew = Math.abs(show - last) > .0008 && wall.ready(show))) { wall.draw(show); last = show; }
+if (ap >= 0 && !wall.ready(show) && (held += dt) < 4) return; if (ap >= 0) { ap = Math.min(1, ap + dt / 1.05); drawAper(1 - Math.pow(1 - ap, 2.4)); if (ap >= 1) { ap = -1; aper.style.display = 'none'; } }
 if (lenis && FINE && Math.abs(vel) < .15 && f > .02 && q < N && r.bottom > VH * 1.02) { rest += dt; if (rest > .32) { rest = -1; const g = f > .3 ? i + 1 : i; lenis.scrollTo(g >= N ? topOf(worksSec) + N * U + 2 : g === i ? topOf(worksSec) + (i + .34) * U : yOf(g), { duration: g === i ? .7 : 1.1, easing: EIO }); } } else if (Math.abs(vel) > .15) rest = 0;
 }
 return S;
@@ -1093,7 +1099,7 @@ return { build, update };
 })();
 const method = (() => {
 const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), cv = $('#plates'), li = $$('#steps li'), steps = $('#steps'), intro = $('.sec-intro', sec), CMY = ['#0a0a0a', '#00a8ed', '#ed0d8c', '#ffe600', '#0a0a0a']; let pl = null, s = 0, last = '', want = false, now = -1; li.forEach((l, i) => l.style.setProperty('--c', CMY[i]));
-function load() { want = true; pl = new Plates(cv); if (!pl.gl) { pl = null; sec.classList.add('no-plates'); return; } loadImg(sec.dataset.img).then(i => { pl.image(i); last = ''; }).catch(() => {}); }
+function load() { want = true; pl = new Plates(cv); if (!pl.gl) { pl = null; sec.classList.add('no-plates'); const im = mk('img'); im.alt = ''; im.src = sec.dataset.img; pin.appendChild(im); return; } loadImg(sec.dataset.img).then(i => { pl.image(i); last = ''; }).catch(() => {}); }
 function update(dt) {
 const r = sec.getBoundingClientRect(); if (r.top > VH * 2.2 || r.bottom < 0) return; if (!want) load(); const t = RM ? 5 : clamp(-r.top / Math.max(1, r.height - pin.clientHeight), 0, 1) * 5.25; s = RM ? 5 : damp(s, t, 7, dt); const k = RM ? 4 : clamp(Math.floor(s), 0, li.length - 1); if (k !== now) { now = k; li.forEach((l, i) => { l.classList.toggle('now', i === k); l.classList.toggle('on', i <= k); }); }
 if (!pl || !pl.ar || r.top > VH) return; const W = VW, H = pin.clientHeight, wide = W > 900, w = wide ? Math.min(W * .54, (H * .74) * pl.ar) : W * .78, mx = FINE ? clamp(mouse.x / W * 2 - 1, -1, 1) : 0, my = FINE ? clamp(mouse.y / H * 2 - 1, -1, 1) : 0; load.mx = damp(load.mx || 0, mx, 4, dt); load.my = damp(load.my || 0, my, 4, dt);
@@ -1108,12 +1114,13 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); retur
 const contact = (() => {
 const box = $('#eye-big'); if (!box) return null; const form = $('#brief'), eye = new Eye({ base: .62 }); let view = null, field = null, typed = 0, warm = 0;
 function sentence() {  // the sentence as it reads on the page, with the words filled in
-let s = ''; for (const n of $('.brief-s', form).childNodes) { if (n.nodeType === 3) s += n.textContent; else if (n.matches('input')) s += n.value.trim() || '…'; else if (n.matches('select')) s += n.options[n.selectedIndex].text; else s += n.textContent; }
+let s = ''; for (const n of $('.brief-s', form).childNodes) { if (n.nodeType === 3) s += n.textContent; else if (n.matches('input')) s += n.value.trim() || '…'; else if (n.matches('select')) s += n.options[n.selectedIndex].text; else if (!n.matches('.ruler')) s += n.textContent; }
 return s.replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim();
 }
 function build() {
 view = new View(box, 'eye', { seed: .71 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; box.addEventListener('click', () => eye.poke()); if (!form) return;
-const mail = form.dataset.mail, meas = mk('canvas').getContext('2d'), fit = i => { const cs = getComputedStyle(i); meas.font = `${cs.fontWeight} ${cs.fontSize} Archivo, sans-serif`; if ('fontStretch' in meas) meas.fontStretch = 'semi-expanded'; const t = i.matches('select') ? i.options[i.selectedIndex].text : i.value || i.placeholder; i.style.width = Math.ceil(meas.measureText(t).width * 1.06) + (i.matches('select') ? 40 : 16) + 'px'; };
+const mail = form.dataset.mail, ruler = $('.brief-s', form).appendChild(mk('span', 'ruler')); ruler.setAttribute('aria-hidden', 'true');
+const fit = i => { const sel = i.matches('select'), empty = !sel && !i.value; ruler.style.fontWeight = empty ? 600 : 800; ruler.textContent = sel ? i.options[i.selectedIndex].text : i.value || i.placeholder; i.style.width = Math.ceil(ruler.offsetWidth) + (sel ? 34 : 10) + 'px'; };
 for (const i of $$('input,select', form)) { fit(i); i.addEventListener('input', () => { fit(i); typed = 1; }); i.addEventListener('focus', () => { field = i; lifeT = T; }); i.addEventListener('blur', () => { field = null; }); }
 build.fit = () => $$('input,select', form).forEach(fit);
 form.addEventListener('submit', e => { e.preventDefault(); const s = sentence(), sub = form.dataset.subject + ': ' + $('select', form).options[$('select', form).selectedIndex].text; eye.wake = 1; location.href = `mailto:${mail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(s + '\n\n')}`; });
@@ -1231,26 +1238,27 @@ const a = e.target.closest('a[href*="#"]'); if (!a) return; const url = new URL(
 e.preventDefault(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(null, '', url.hash); if (tg) { tg.setAttribute('tabindex', '-1'); tg.focus({ preventScroll: true }); }
 });
 function goHash() { if (location.hash.length < 2) return; let tg = null; try { tg = $(location.hash); } catch (e) { return; } if (tg) goTo(anchorY(tg), { immediate: true }); }
-let tPrev = performance.now(), frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0, boost = 0;
-const HQ = /[?&]hq\b/.test(location.search);  // ?hq keeps full detail whatever the speed
+let tPrev = performance.now(), rawDt = 0, frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0;
 const mods = [hero, works, svc, method, pages, contact, foot].filter(Boolean);
 function loop(now) {
-const raw = (now - tPrev) / 1000, dt = Math.min(.05, Math.max(0, raw)); tPrev = now; T += dt; if (lenis) lenis.raf(now); mouse.sp *= Math.exp(-dt * 6);
+const raw = rawDt = (now - tPrev) / 1000, dt = Math.min(.05, Math.max(0, raw)); tPrev = now; T += dt; if (lenis) lenis.raf(now); mouse.sp *= Math.exp(-dt * 6);
 if (ready) {
 const y = scrollY, dy = y - lastY; lastY = y; if (dy) dirY = dy; vel = vel * .82 + dy * .18; if (nav) nav.classList.toggle('solid', hero ? hero.p > .12 || y > VH * 1.2 : true);
 stepRetino(dt); for (const m of mods) m.update(dt); grid.step(dt); if (mouse.moved) { grid.draw(false); mouse.moved = false; } frameN++; let n = 0;
 for (const v of views) {
 if (!v.vis || v.gate === false || (RM && !v.dirty)) continue;
-if (!v.eye && !v.dirty && !v.drag && v.w * v.h < 60000 && v.hover < .5 && (frameN & 1)) { v.acc = (v.acc || 0) + dt; continue; }
-v.dirty = v.render(dt + (v.acc || 0)) === WAIT; v.acc = 0; n++;
+if (now < v.rest || (!v.eye && !v.dirty && !v.drag && v.w * v.h < 60000 && v.hover < .5 && (frameN & 1))) { v.acc += dt; continue; }
+const t0 = performance.now(); v.dirty = v.render(Math.min(.2, dt + v.acc)) === WAIT; v.acc = 0; n++; const c = performance.now() - t0;
+if (HQ) continue; if (c > 18) { v.rest = now + Math.min(800, c * 2.5); if (++v.heavy >= 2 && v.extra < 5) { v.heavy = 0; v.extra += c > 60 ? 2 : 1; v.min = v.extra; v.fit(); } } else { v.heavy = Math.max(0, v.heavy - .02); if (v.extra > v.min && now > v.next && !v.dirty) { if (c * (v.px / (v.px - 1)) ** 2 < 12) { v.extra--; v.fit(); } v.next = now + 90; } }
 }
 for (const w of woods) w.tick(dt); for (const t of texts) t.tick(dt); if (logo && (frameN & 1)) logo.draw(dt * 2);
-if (!HQ && n && raw < .4 && !D.hidden) { slowT = raw > .028 ? slowT + 1 : Math.max(0, slowT - 1.5); if (slowT > 70 && boost < 2) { boost++; slowT = -60; views.forEach(v => v.fit()); } }
+if (!HQ && n && raw < .4 && !D.hidden) { slowT = raw > .028 ? slowT + 1 : Math.max(0, slowT - 1.5); if (slowT > 70) { slowT = -60; views.forEach(v => { if (v.vis && v.min < 2) { v.min++; v.extra = Math.max(v.extra, v.min); v.fit(); } }); } }
 }
 cursor(dt); if (lids) lids.step(dt); requestAnimationFrame(loop);
 }
+const buildWood = () => $$('.wood:not(.foot-wm):not(.nf-word):not(#wm)').forEach(el => { if (!el.__wood) new Wood(el); });
 function build() {
-if (hero) hero.build(); $$('.wood:not(.foot-wm):not(.nf-word)').forEach(el => { if (!el.__wood) new Wood(el); });
+if (hero) hero.build(); buildWood();
 $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', nowrap: el.id === 'mail' || !!el.closest('.others'), free: !!el.closest('.others'), shrink: el.id === 'mail' }); });
 if (works) works.build(); if (svc) svc.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
 $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
@@ -1258,7 +1266,7 @@ for (const f of late) f(); late = null; ready = true;
 }
 let late = [];
 async function boot() {
-grid.fit(); requestAnimationFrame(loop); const keys = new Set(); if ($('#pin,#eye-big,.foot-eye')) keys.add('eye'); if (svc) $$('#svc-list li').slice(0, 2).forEach(l => keys.add('i' + l.dataset.obj)); $$('[data-obj].obj').forEach(e => keys.add((e.dataset.mat || 'd') + e.dataset.obj)); if (E) E.warm(keys);
+buildWood(); grid.fit(); requestAnimationFrame(loop); const keys = new Set(); if ($('#pin,#eye-big,.foot-eye')) keys.add('eye'); if (svc) $$('#svc-list li').slice(0, 2).forEach(l => keys.add('i' + l.dataset.obj)); $$('[data-obj].obj').forEach(e => keys.add((e.dataset.mat || 'd') + e.dataset.obj)); if (E) E.warm(keys);
 const fonts = D.fonts ? Promise.race([Promise.all([D.fonts.load('800 40px Archivo'), D.fonts.load('400 16px Archivo')]), sleep(2500)]) : Promise.resolve(); await fonts; if (E) E.tex(0, glyphAtlas());
 build(); RT.classList.add('ready'); goHash(); if (lids) lids.open();
 if (hero) { for (let i = 0; i < 60 && E && E.prog('eye') === WAIT; i++) await sleep(30); const seen = store.get('rm-intro'); await sleep(lids && lids.came ? 160 : seen ? 60 : 420); hero.start(); store.set('rm-intro', '1'); }

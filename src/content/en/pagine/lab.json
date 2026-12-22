@@ -9,7 +9,8 @@
   "hero": {
     "wood": "The lab",
     "sub": "turn a photo into a halftone print",
-    "lead": "It is the same ink this site is printed with. Pick a photo, the rest happens in your browser."
+    "lead": "It is the same ink this site is printed with. Pick a photo, the rest happens in your browser.",
+    "wood_narrow": "The lab"
   },
   "tool": {
     "open": "Choose a photo",

@@ -15,7 +15,8 @@
   "hero": {
     "wood": "Automazioni|e bot",
     "sub": "per i compiti che si ripetono",
-    "lead": "Copiare dati, calcolare importi, mandare sempre la stessa risposta: lo fa un programma al posto tuo."
+    "lead": "Copiare dati, calcolare importi, mandare sempre la stessa risposta: lo fa un programma al posto tuo.",
+    "wood_narrow": "Automa|zioni|e bot"
   },
   "for": {
     "title": "Segnali che è ora di automatizzare",

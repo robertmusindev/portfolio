@@ -68,6 +68,8 @@ class Wall {
     const gl = this.gl; this.W = W; this.H = H; this.d = d; this.cv.width = Math.round(W * d); this.cv.height = Math.round(H * d);
     for (const a of [this.tex, this.msk]) a.forEach((t, i) => { if (t) gl.deleteTexture(t); a[i] = null; }); if (this.frame) gl.deleteTexture(this.frame); this.frame = this.blankTex(this.cv.width, this.cv.height); this.gone = -1;
   }
+  // same posters on a smaller canvas, for machines that cannot keep up
+  res(d) { const gl = this.gl; this.d = d; this.cv.width = Math.round(this.W * d); this.cv.height = Math.round(this.H * d); gl.deleteTexture(this.frame); this.frame = this.blankTex(this.cv.width, this.cv.height); this.gone = -1; }
   setTex(i, src) {
     const gl = this.gl, { W, H } = this; if (this.tex[i]) gl.deleteTexture(this.tex[i]); const t = this.tex[i] = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); gl.generateMipmap(gl.TEXTURE_2D); this.par(gl.LINEAR_MIPMAP_LINEAR);
     if (!this.msk[i]) {

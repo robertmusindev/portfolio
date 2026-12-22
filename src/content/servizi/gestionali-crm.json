@@ -15,7 +15,8 @@
   "hero": {
     "wood": "Gestionali|e CRM",
     "sub": "su misura, al posto dei fogli Excel",
-    "lead": "Richieste, clienti e appuntamenti in un solo posto, organizzato come lavori tu."
+    "lead": "Richieste, clienti e appuntamenti in un solo posto, organizzato come lavori tu.",
+    "wood_narrow": "Gestio|nali|e CRM"
   },
   "for": {
     "title": "Fa per te se",

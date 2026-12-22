@@ -60,13 +60,14 @@ function setRetino(i, x, y) {
 function stepRetino(dt) { if (!screen_.on) return; screen_.r += dt * (420 + screen_.r * 2.6); if (screen_.r > Math.hypot(VW, VH) * 1.15) { screen_.a = screen_.b; screen_.on = false; } views.forEach(v => { v.dirty = true; }); }
 
 /* ---------------- views ---------------- */
+const HQ = /[?&]hq\b/.test(location.search);  // ?hq keeps full detail whatever the speed
 const views = [];
 const vio = new IntersectionObserver(es => { for (const e of es) { const v = e.target.__view; if (v) { v.vis = e.isIntersecting; v.dirty = true; } } }, { rootMargin: '80px 0px' });
 class View {
   constructor(box, prog, o = {}) {
     this.box = box; this.el = $('canvas', box) || box.appendChild(mk('canvas', 'pix')); this.ctx = this.el.getContext('2d'); this.prog = prog; this.o = o; this.seed = o.seed === undefined ? Math.random() : o.seed; this.k = o.k || 0; this.px = P;
     this.u = { S: 0, H: 0, G: 0, X: o.x || 1, zoom: o.zoom || 1, melt: o.melt || 0, shad: o.shad === undefined ? .5 : o.shad, rx: 0, ry: 0 };
-    this.vis = false; this.dirty = true; this.w = this.h = this.mx = this.my = 0; this.hover = 0; this.spin = this.seed * 9; this.vx = this.vy = 0; this.drag = false; this.eye = null; this.gate = true;
+    this.extra = RM || HQ ? 0 : 3; this.min = 0; this.next = 0; this.heavy = 0; this.rest = 0; this.acc = 0; this.vis = false; this.dirty = true; this.w = this.h = this.mx = this.my = 0; this.hover = 0; this.spin = this.seed * 9; this.vx = this.vy = 0; this.drag = false; this.eye = null; this.gate = true;
     box.__view = this; views.push(this); vio.observe(box); this.fit();
     box.addEventListener('pointerenter', () => { this.hover = 1; }); box.addEventListener('pointerleave', () => { this.hover = 0; });
     if (o.grab) this.grab(o.grab === true ? box : o.grab);
@@ -79,7 +80,7 @@ class View {
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => { this.drag = false; });
   }
   fit() {
-    const full = this.o.full, r = full ? null : this.box.getBoundingClientRect(), px = this.px = (this.o.px ? this.o.px() : P) + boost, w = Math.max(2, Math.ceil((full ? VW : r.width) / px)), h = Math.max(2, Math.ceil((full ? VH : r.height) / px));
+    const full = this.o.full, r = full ? null : this.box.getBoundingClientRect(), px = this.px = (this.o.px ? this.o.px() : P) + this.extra, w = Math.max(2, Math.ceil((full ? VW : r.width) / px)), h = Math.max(2, Math.ceil((full ? VH : r.height) / px));
     if (w !== this.w || h !== this.h) { this.w = w; this.h = h; this.el.width = w; this.el.height = h; this.el.style.width = w * px + 'px'; this.el.style.height = h * px + 'px'; this.dirty = true; }
   }
   render(dt) {
@@ -105,6 +106,7 @@ class Eye {
   poke() { this.doBlink(); this.wake = .5; this.pokes = T - this.pokeT < 1.2 ? this.pokes + 1 : 1; this.pokeT = T; if (this.pokes >= 5) { this.pokes = 0; this.roll = 1; } }
   // sx, sy: where the eye is on screen
   step(dt, sx = this.x, sy = this.y) {
+    if (RM) { this.open = this.shut ? 0 : this.want === null ? this.o.base : this.want; this.gx = this.gy = 0; return; }  // reduced motion: open and still
     const quiet = T - Math.max(lifeT, this.born || 0), awake = quiet < 11 || this.want !== null;
     if (this.asleep && awake) { this.asleep = false; this.wake = .8; }
     // gaze: the pointer, a place somebody asked for, or here and there

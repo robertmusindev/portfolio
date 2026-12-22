@@ -12,7 +12,8 @@
   "hero": {
     "wood": "Websites|and web apps",
     "sub": "custom-made, fast and easy to update",
-    "lead": "A website that works for you: it gets you found and collects enquiries and bookings."
+    "lead": "A website that works for you: it gets you found and collects enquiries and bookings.",
+    "wood_narrow": "Websites|and web|apps"
   },
   "for": {
     "title": "Who a custom website is for",

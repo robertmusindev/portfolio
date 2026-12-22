@@ -17,7 +17,7 @@ const hero = (() => {
   }
   function placeHit() { Object.assign(hit.style, { left: at.x - at.r + 'px', top: at.y - at.r + 'px', width: at.r * 2 + 'px', height: at.r * 2 + 'px' }); }
   function layout() { if (!wood) return; wood.layout(); placeHit(); }
-  function start() { on = true; txt.classList.add('in'); eye.shut = false; eye.wake = .7; eye.born = T; lifeT = T; wood.on = true; if (RM) wood.g = 1; wood.sig = ''; }
+  function start() { on = true; eye.shut = false; eye.wake = .7; eye.born = T; lifeT = T; wood.on = true; if (RM) wood.g = 1; wood.sig = ''; }
   function update(dt) {
     if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, range = Math.max(1, r.height - PH); pT = RM ? 0 : clamp(-r.top / range, 0, 1);
     // the dive follows the scroll with a short lag and a speed limit: a fast flick still plays the whole zoom
@@ -46,7 +46,7 @@ const hero = (() => {
 const worksSec = $('section.works');
 const works = (() => {
   if (!worksSec) return null; const pin = $('#wpin'), track = $('#track'), arts = $$('.work', track), N = arts.length, dots = $$('.wdots button'), card = $('.wcard'), cv = $('#wall'), aper = $('#aper');
-  let wall = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; } };
+  let wall = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, slow = 0, drew = false, fresh = 0, awake = false, held = 0, waiting = [], cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; } };
   const P_ = arts.map(posterOf); dots.forEach((b, i) => { b.style.setProperty('--c', P_[i].paper); b.addEventListener('click', () => jump(i)); }); arts.forEach((a, i) => { $('.work-art', a).style.setProperty('--pa', P_[i].paper); });
   // from scroll to sheets: each one stays whole for a while, then goes
   const sheet = s => { const i = Math.min(N, Math.floor(s)), f = s - i; return i >= N ? N : i + (f < .36 ? 0 : Math.pow((f - .36) / .64, 1.2)); };
@@ -58,17 +58,19 @@ const works = (() => {
     track.addEventListener('scroll', () => { if (desk) return; const x = track.scrollLeft, m = track.scrollWidth - track.clientWidth; let b = 0, bd = 1e9; arts.forEach((a, i) => { const q = Math.abs(a.offsetLeft - arts[0].offsetLeft - x); if (q < bd) { bd = q; b = i; } }); if (x > m - 4) b = N - 1; mark(b); }, { passive: true });
     cv.addEventListener('click', () => { if (cur < N - 1) jump(cur + 1); else goTo(topOf(worksSec) + N * U + VH, { duration: 1.6 }); });
     cv.addEventListener('pointermove', e => { const D_ = DIRS[Math.min(N - 1, Math.max(0, cur)) % DIRS.length]; corner = Math.hypot(e.clientX - (D_[0] > 0 ? VW : 0), e.clientY - (D_[1] > 0 ? VH : 0)) < 340 ? 1 : 0; }); cv.addEventListener('pointerleave', () => { corner = 0; });
-    layout();
+    layout(); for (const ev of ['scroll', 'pointermove', 'touchstart', 'keydown']) addEventListener(ev, wakeUp, { once: true, passive: true }); setTimeout(wakeUp, 7000);
   }
+  function wakeUp() { if (awake) return; awake = true; if (desk) compose(++ver); waiting.forEach(f => f()); waiting = []; }
+  const later = f => { if (awake) f(); else waiting.push(f); };
   function mark(i) { if (i === cur) return; cur = i; dots.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', String(k === i)); }); if (desk) arts.forEach((a, k) => a.classList.toggle('on', k === i)); const t = arts[i] && $('.px', arts[i]); if (t && t.__pt && desk) { t.__pt.on = true; t.__pt.burst(.9); } }
   function layout() {
     const want = VW > 900 && !RM && !!E; if (want && !wall) { wall = new Wall(cv, N); if (!wall.gl) wall = null; }
-    desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
-    if (desk) { d = Math.min(1.5, DPR()); wall.size(VW, pin.clientHeight, d); compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b); else { b.__card.W = 0; cio.observe(b); } }); }
+    desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); if (S.was !== desk) { S.was = desk; texts.forEach(t => { if (worksSec.contains(t.el)) t.layout(); }); } U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
+    if (desk) { d = Math.min(1.5, DPR()); wall.size(VW, pin.clientHeight, d); if (awake) compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b, { wait: later }); else { b.__card.W = 0; later(() => cio.observe(b)); } }); }
   }
   // sheets are drawn one at a time, when the page has nothing better to do
   async function compose(v) { const H = pin.clientHeight; for (let i = 0; i < N; i++) { const im = await posterImgs(arts[i], true); if (v !== ver || !wall) return; if (i > 1) await new Promise(r => idle(r)); if (v !== ver) return; const c = mk('canvas'); c.width = Math.round(VW * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, VW, H, P_[i], im); wall.setTex(i, c); last = -9; } }
-  function enter(now) { S.shown = true; worksSec.classList.remove('pre'); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { const a = arts[cur]; a.classList.remove('on'); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); a.classList.add('on'); const t = $('.px', a); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
+  function enter(now) { S.shown = true; wakeUp(); held = 0; worksSec.classList.remove('pre'); if (now || !desk || RM) { ap = -1; aper.style.display = 'none'; return; } ap = 0; aper.style.display = 'block'; const q = Math.max(4, P * 2); aper.width = Math.ceil(VW / q); aper.height = Math.ceil(pin.clientHeight / q); drawAper(0); if (cur >= 0) { const a = arts[cur]; a.classList.remove('on'); card.classList.add('away'); setTimeout(() => { card.classList.remove('away'); a.classList.add('on'); const t = $('.px', a); if (t && t.__pt) t.__pt.burst(1.1); }, 780); } }
   function leave() { S.shown = false; worksSec.classList.add('pre'); }
   // the pupil opens: a dithered hole that grows from the centre
   function drawAper(t) { const x = aper.getContext('2d'), w = aper.width, h = aper.height, R = Math.hypot(w, h) * .56 * t; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; for (const [k, lv] of [[14, 3], [9, 7], [5, 11], [0, 16]]) { x.fillStyle = bayPat(x, '#000', lv, 1); x.beginPath(); x.arc(w / 2, h / 2, Math.max(0, R + k), 0, 7); x.fill(); } }
@@ -76,9 +78,11 @@ const works = (() => {
     if (!desk) return; const r = worksSec.getBoundingClientRect(); vis = S.shown && r.top < VH && r.bottom > 0; if (!vis) return; const s = clamp(-r.top / U, 0, N), i = Math.floor(s);
     const q = sheet(s), f = q - Math.floor(q); pos = q; const k = Math.min(N - 1, f > .34 ? Math.floor(q) + 1 : Math.floor(q)); mark(k); card.classList.toggle('away', q > N - .62 || ap >= 0 && ap < .5);
     // the corner lifts a little: it says that the sheet can come off
-    const hint = q < N && f === 0 && ap < 0 ? (corner ? .1 : .034 + .012 * Math.sin(T * 1.7)) : 0; lift = damp(lift, hint, 6, dt); const show = Math.min(N, q + (f === 0 && q < N ? lift : Math.max(0, lift * (1 - f * 8))));
-    if (Math.abs(show - last) > .0008 && wall.ready(show)) { wall.draw(show); last = show; }
-    if (ap >= 0) { ap = Math.min(1, ap + dt / 1.05); drawAper(1 - Math.pow(1 - ap, 2.4)); if (ap >= 1) { ap = -1; aper.style.display = 'none'; } }
+    fresh = f === 0 ? fresh + dt : 0; const hint = q < N && f === 0 && ap < 0 ? (corner ? .1 : .036 + .02 * Math.sin(fresh * 2.4) * Math.max(0, 1 - fresh / 4)) : 0; lift = damp(lift, hint, 6, dt); const show = Math.min(N, q + (f === 0 && q < N ? lift : Math.max(0, lift * (1 - f * 8))));
+    // no graphics card, or a tired one: fewer pixels before fewer frames
+    if (drew && !HQ && !D.hidden) { slow = rawDt > .045 && rawDt < .5 ? slow + 1 : Math.max(0, slow - 1); if (slow > 12 && wall.d > .5) { wall.res(Math.max(.5, wall.d * .6)); slow = 0; last = -9; } }
+    if ((drew = Math.abs(show - last) > .0008 && wall.ready(show))) { wall.draw(show); last = show; }
+    if (ap >= 0 && !wall.ready(show) && (held += dt) < 4) return; if (ap >= 0) { ap = Math.min(1, ap + dt / 1.05); drawAper(1 - Math.pow(1 - ap, 2.4)); if (ap >= 1) { ap = -1; aper.style.display = 'none'; } }
     // left half torn, the sheet finishes by itself
     if (lenis && FINE && Math.abs(vel) < .15 && f > .02 && q < N && r.bottom > VH * 1.02) { rest += dt; if (rest > .32) { rest = -1; const g = f > .3 ? i + 1 : i; lenis.scrollTo(g >= N ? topOf(worksSec) + N * U + 2 : g === i ? topOf(worksSec) + (i + .34) * U : yOf(g), { duration: g === i ? .7 : 1.1, easing: EIO }); } } else if (Math.abs(vel) > .15) rest = 0;
   }
@@ -105,7 +109,7 @@ const svc = (() => {
 /* ---------------- method: a site printed one plate at a time ---------------- */
 const method = (() => {
   const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), cv = $('#plates'), li = $$('#steps li'), steps = $('#steps'), intro = $('.sec-intro', sec), CMY = ['#0a0a0a', '#00a8ed', '#ed0d8c', '#ffe600', '#0a0a0a']; let pl = null, s = 0, last = '', want = false, now = -1; li.forEach((l, i) => l.style.setProperty('--c', CMY[i]));
-  function load() { want = true; pl = new Plates(cv); if (!pl.gl) { pl = null; sec.classList.add('no-plates'); return; } loadImg(sec.dataset.img).then(i => { pl.image(i); last = ''; }).catch(() => {}); }
+  function load() { want = true; pl = new Plates(cv); if (!pl.gl) { pl = null; sec.classList.add('no-plates'); const im = mk('img'); im.alt = ''; im.src = sec.dataset.img; pin.appendChild(im); return; } loadImg(sec.dataset.img).then(i => { pl.image(i); last = ''; }).catch(() => {}); }
   function update(dt) {
     const r = sec.getBoundingClientRect(); if (r.top > VH * 2.2 || r.bottom < 0) return; if (!want) load(); const t = RM ? 5 : clamp(-r.top / Math.max(1, r.height - pin.clientHeight), 0, 1) * 5.25; s = RM ? 5 : damp(s, t, 7, dt); const k = RM ? 4 : clamp(Math.floor(s), 0, li.length - 1); if (k !== now) { now = k; li.forEach((l, i) => { l.classList.toggle('now', i === k); l.classList.toggle('on', i <= k); }); }
     if (!pl || !pl.ar || r.top > VH) return; const W = VW, H = pin.clientHeight, wide = W > 900, w = wide ? Math.min(W * .54, (H * .74) * pl.ar) : W * .78, mx = FINE ? clamp(mouse.x / W * 2 - 1, -1, 1) : 0, my = FINE ? clamp(mouse.y / H * 2 - 1, -1, 1) : 0; load.mx = damp(load.mx || 0, mx, 4, dt); load.my = damp(load.my || 0, my, 4, dt);

@@ -12,7 +12,8 @@
   "hero": {
     "wood": "Automation|and bots",
     "sub": "for the tasks that keep repeating",
-    "lead": "Copying data, working out amounts, sending the same reply again: a program does it for you."
+    "lead": "Copying data, working out amounts, sending the same reply again: a program does it for you.",
+    "wood_narrow": "Auto|mation|and bots"
   },
   "for": {
     "title": "Signs it's time to automate",

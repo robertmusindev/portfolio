@@ -1,27 +1,29 @@
 /* ---------------- loop ---------------- */
-let tPrev = performance.now(), frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0, boost = 0;
-const HQ = /[?&]hq\b/.test(location.search);  // ?hq keeps full detail whatever the speed
+let tPrev = performance.now(), rawDt = 0, frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0;
 const mods = [hero, works, svc, method, pages, contact, foot].filter(Boolean);
 function loop(now) {
-  const raw = (now - tPrev) / 1000, dt = Math.min(.05, Math.max(0, raw)); tPrev = now; T += dt; if (lenis) lenis.raf(now); mouse.sp *= Math.exp(-dt * 6);
+  const raw = rawDt = (now - tPrev) / 1000, dt = Math.min(.05, Math.max(0, raw)); tPrev = now; T += dt; if (lenis) lenis.raf(now); mouse.sp *= Math.exp(-dt * 6);
   if (ready) {
     const y = scrollY, dy = y - lastY; lastY = y; if (dy) dirY = dy; vel = vel * .82 + dy * .18; if (nav) nav.classList.toggle('solid', hero ? hero.p > .12 || y > VH * 1.2 : true);
     stepRetino(dt); for (const m of mods) m.update(dt); grid.step(dt); if (mouse.moved) { grid.draw(false); mouse.moved = false; } frameN++; let n = 0;
     for (const v of views) {
       if (!v.vis || v.gate === false || (RM && !v.dirty)) continue;
       // small objects run at half rate: cheaper, and the stepped motion suits the screen
-      if (!v.eye && !v.dirty && !v.drag && v.w * v.h < 60000 && v.hover < .5 && (frameN & 1)) { v.acc = (v.acc || 0) + dt; continue; }
-      v.dirty = v.render(dt + (v.acc || 0)) === WAIT; v.acc = 0; n++;
+      if (now < v.rest || (!v.eye && !v.dirty && !v.drag && v.w * v.h < 60000 && v.hover < .5 && (frameN & 1))) { v.acc += dt; continue; }
+      const t0 = performance.now(); v.dirty = v.render(Math.min(.2, dt + v.acc)) === WAIT; v.acc = 0; n++; const c = performance.now() - t0;
+      // it starts with big dots and gets finer while there is time to spare; a drawing that costs too much goes back and takes some rest
+      if (HQ) continue; if (c > 18) { v.rest = now + Math.min(800, c * 2.5); if (++v.heavy >= 2 && v.extra < 5) { v.heavy = 0; v.extra += c > 60 ? 2 : 1; v.min = v.extra; v.fit(); } } else { v.heavy = Math.max(0, v.heavy - .02); if (v.extra > v.min && now > v.next && !v.dirty) { if (c * (v.px / (v.px - 1)) ** 2 < 12) { v.extra--; v.fit(); } v.next = now + 90; } }
     }
     for (const w of woods) w.tick(dt); for (const t of texts) t.tick(dt); if (logo && (frameN & 1)) logo.draw(dt * 2);
     // a slow machine gets bigger dots instead of a slow page
-    if (!HQ && n && raw < .4 && !D.hidden) { slowT = raw > .028 ? slowT + 1 : Math.max(0, slowT - 1.5); if (slowT > 70 && boost < 2) { boost++; slowT = -60; views.forEach(v => v.fit()); } }
+    if (!HQ && n && raw < .4 && !D.hidden) { slowT = raw > .028 ? slowT + 1 : Math.max(0, slowT - 1.5); if (slowT > 70) { slowT = -60; views.forEach(v => { if (v.vis && v.min < 2) { v.min++; v.extra = Math.max(v.extra, v.min); v.fit(); } }); } }
   }
   cursor(dt); if (lids) lids.step(dt); requestAnimationFrame(loop);
 }
 /* ---------------- start ---------------- */
+const buildWood = () => $$('.wood:not(.foot-wm):not(.nf-word):not(#wm)').forEach(el => { if (!el.__wood) new Wood(el); });
 function build() {
-  if (hero) hero.build(); $$('.wood:not(.foot-wm):not(.nf-word)').forEach(el => { if (!el.__wood) new Wood(el); });
+  if (hero) hero.build(); buildWood();
   $$('.px').forEach(el => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', nowrap: el.id === 'mail' || !!el.closest('.others'), free: !!el.closest('.others'), shrink: el.id === 'mail' }); });
   if (works) works.build(); if (svc) svc.build(); if (contact) contact.build(); if (foot) foot.build(); pages.build(); edges();
   $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +(b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), melt: RM ? 0 : +(b.dataset.melt || 0), grab: true }); if (v.u.melt) forming(v); });
@@ -29,7 +31,7 @@ function build() {
 }
 let late = [];
 async function boot() {
-  grid.fit(); requestAnimationFrame(loop); const keys = new Set(); if ($('#pin,#eye-big,.foot-eye')) keys.add('eye'); if (svc) $$('#svc-list li').slice(0, 2).forEach(l => keys.add('i' + l.dataset.obj)); $$('[data-obj].obj').forEach(e => keys.add((e.dataset.mat || 'd') + e.dataset.obj)); if (E) E.warm(keys);
+  buildWood(); grid.fit(); requestAnimationFrame(loop); const keys = new Set(); if ($('#pin,#eye-big,.foot-eye')) keys.add('eye'); if (svc) $$('#svc-list li').slice(0, 2).forEach(l => keys.add('i' + l.dataset.obj)); $$('[data-obj].obj').forEach(e => keys.add((e.dataset.mat || 'd') + e.dataset.obj)); if (E) E.warm(keys);
   const fonts = D.fonts ? Promise.race([Promise.all([D.fonts.load('800 40px Archivo'), D.fonts.load('400 16px Archivo')]), sleep(2500)]) : Promise.resolve(); await fonts; if (E) E.tex(0, glyphAtlas());
   build(); RT.classList.add('ready'); goHash(); if (lids) lids.open();
   // the eye opens as soon as its shader is ready

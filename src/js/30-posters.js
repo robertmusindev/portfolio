@@ -62,7 +62,7 @@ async function posterImgs(el, big) {
 const cards = [];
 const cio = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { cio.unobserve(e.target); e.target.__card.paint(); } }, { rootMargin: '500px 400px' });
 class Card {
-  constructor(box, o = {}) { this.box = box; this.o = o; this.el = $('.poster', box); this.host = box.closest('[data-poster]'); box.__card = this; box.style.setProperty('--pa', posterOf(this.host).paper); cards.push(this); this.W = 0; cio.observe(box); }
+  constructor(box, o = {}) { this.box = box; this.o = o; this.el = $('.poster', box); this.host = box.closest('[data-poster]'); box.__card = this; box.style.setProperty('--pa', posterOf(this.host).paper); cards.push(this); this.W = 0; if (o.wait) o.wait(() => cio.observe(box)); else cio.observe(box); }
   async paint() {
     const W = this.box.clientWidth, H = this.box.clientHeight; if (!W || (this.W === W && this.H === H)) return; this.W = W; this.H = H; const d = Math.min(2, DPR()), p = posterOf(this.host); const imgs = this.o.bare ? [] : await posterImgs(this.host, W * d > 900);
     if (this.W !== W) return; const c = this.el; c.width = Math.round(W * d); c.height = Math.round(H * d); const x = c.getContext('2d'); x.scale(d, d); drawPoster(x, W, H, p, imgs, Object.assign({ top: W > H ? H * .07 : W * .06 }, this.o)); this.box.classList.add('dev');

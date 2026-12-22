@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const { $, $$, mk, clamp, lerp, damp, ss, mulberry, RM, FINE, Wood, View, woodH, halftone, mouse, pageT, E, DPR } = RMK, lang = document.documentElement.lang;
+const { $, $$, mk, clamp, lerp, damp, ss, mulberry, RM, FINE, Wood, View, woodH, halftone, mouse, pageT, E, DPR, eye2d } = RMK, lang = document.documentElement.lang;
 const once = (el, f, m = '0px 0px -25% 0px') => { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); f(); } }, { rootMargin: m }); io.observe(el); };
 function weigh(box) {
 const rows = $$('.dw', box), dec = box.dataset.dec, woods = rows.map(el => el.__wood), st = $('[role=status]', box);
@@ -30,7 +30,7 @@ form.addEventListener('submit', e => { e.preventDefault(); const it = { screen: 
 $$('[data-pay]', form).forEach(b => b.addEventListener('click', () => { cart = []; draw(); q('.r-empty').hidden = true; q('.r-ok').hidden = false; pop = 1; })); q('[data-again]').addEventListener('click', draw); price(); draw(); box.style.setProperty('--z', .9);
 pageT.push(dt => {
 if (!view.vis) return; const r = box.getBoundingClientRect(), gx = mouse.real ? clamp((mouse.x - r.left - r.width / 2) / 420, -1, 1) : Math.sin(RMK.T() * .7) * .5, gy = mouse.real ? clamp(-(mouse.y - r.top - r.height / 2) / 380, -1, 1) : 0; pop = Math.max(0, pop - dt * 2.4); bl -= dt; if (bl < 0) bl = 2.5 + Math.random() * 4; const shut = bl < .24 && !RM ? Math.sin(bl / .24 * Math.PI) : 0;
-view.mx = damp(view.mx, gx, 8, dt); view.my = damp(view.my, gy, 8, dt); Object.assign(view.eye, { x: r.width / 2, y: r.height / 2, r: Math.min(r.width, r.height) * .42, open: (op = damp(op, lerp(.72, .98, pop), 12, dt)) * (1 - shut), pup: damp(view.eye.pup, .42 + .3 * pop, 9, dt) }); if (RM) view.dirty = true;
+view.mx = damp(view.mx, gx, 8, dt); view.my = damp(view.my, gy, 8, dt); Object.assign(view.eye, { x: r.width / 2, y: r.height / 2, r: Math.min(r.width, r.height) * .42, open: (op = damp(op, lerp(.72, .98, pop), 12, dt)) * (1 - shut), pup: damp(view.eye.pup, .42 + .3 * pop, 9, dt) }); if (RM) view.dirty = true; if (!E) { const k = 1 / view.px, e = view.eye; view.ctx.clearRect(0, 0, view.w, view.h); eye2d(view.ctx, e.x * k, e.y * k, e.r * k, e.open, view.mx, view.my, '#fdfdfd', '#000'); }
 });
 }
 function compare(box) {

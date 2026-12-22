@@ -7,7 +7,7 @@
       <nav class="crumbs" aria-label="{{ ui.crumbs }}">
         <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li aria-current="page">{{ ui.collab }}</li></ol>
       </nav>
-      <h1 id="p-h">{{ wood('span', x.hero.wood, None, '', None, '.27') }}<span class="h-sub">{{ x.hero.sub }}</span></h1>
+      <h1 id="p-h">{{ wood('span', x.hero.wood, None, '', x.hero.wood_narrow, '.27') }}<span class="h-sub">{{ x.hero.sub }}</span></h1>
       <p>{{ x.hero.lead }}</p>
     </div>
     <div class="strips">{% for i in range(9) %}<button class="strip" type="button" data-copy="{{ site.email }}"{% if loop.first %} aria-label="{{ ui.copy_mail }}"{% else %} tabindex="-1" aria-hidden="true"{% endif %}><span>{{ site.email }}</span></button>{% endfor %}</div>

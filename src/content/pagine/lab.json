@@ -9,7 +9,8 @@
   "hero": {
     "wood": "Laboratorio",
     "sub": "trasforma una foto in una stampa a retino",
-    "lead": "È lo stesso inchiostro di questo sito. Scegli una foto, il resto succede nel tuo browser."
+    "lead": "È lo stesso inchiostro di questo sito. Scegli una foto, il resto succede nel tuo browser.",
+    "wood_narrow": "Labo|ratorio"
   },
   "tool": {
     "open": "Scegli una foto",

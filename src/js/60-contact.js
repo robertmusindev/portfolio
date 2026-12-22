@@ -3,12 +3,13 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); retur
 const contact = (() => {
   const box = $('#eye-big'); if (!box) return null; const form = $('#brief'), eye = new Eye({ base: .62 }); let view = null, field = null, typed = 0, warm = 0;
   function sentence() {  // the sentence as it reads on the page, with the words filled in
-    let s = ''; for (const n of $('.brief-s', form).childNodes) { if (n.nodeType === 3) s += n.textContent; else if (n.matches('input')) s += n.value.trim() || '…'; else if (n.matches('select')) s += n.options[n.selectedIndex].text; else s += n.textContent; }
+    let s = ''; for (const n of $('.brief-s', form).childNodes) { if (n.nodeType === 3) s += n.textContent; else if (n.matches('input')) s += n.value.trim() || '…'; else if (n.matches('select')) s += n.options[n.selectedIndex].text; else if (!n.matches('.ruler')) s += n.textContent; }
     return s.replace(/\s+/g, ' ').replace(/ ([.,])/g, '$1').trim();
   }
   function build() {
     view = new View(box, 'eye', { seed: .71 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; box.addEventListener('click', () => eye.poke()); if (!form) return;
-    const mail = form.dataset.mail, meas = mk('canvas').getContext('2d'), fit = i => { const cs = getComputedStyle(i); meas.font = `${cs.fontWeight} ${cs.fontSize} Archivo, sans-serif`; if ('fontStretch' in meas) meas.fontStretch = 'semi-expanded'; const t = i.matches('select') ? i.options[i.selectedIndex].text : i.value || i.placeholder; i.style.width = Math.ceil(meas.measureText(t).width * 1.06) + (i.matches('select') ? 40 : 16) + 'px'; };
+    const mail = form.dataset.mail, ruler = $('.brief-s', form).appendChild(mk('span', 'ruler')); ruler.setAttribute('aria-hidden', 'true');
+    const fit = i => { const sel = i.matches('select'), empty = !sel && !i.value; ruler.style.fontWeight = empty ? 600 : 800; ruler.textContent = sel ? i.options[i.selectedIndex].text : i.value || i.placeholder; i.style.width = Math.ceil(ruler.offsetWidth) + (sel ? 34 : 10) + 'px'; };
     for (const i of $$('input,select', form)) { fit(i); i.addEventListener('input', () => { fit(i); typed = 1; }); i.addEventListener('focus', () => { field = i; lifeT = T; }); i.addEventListener('blur', () => { field = null; }); }
     build.fit = () => $$('input,select', form).forEach(fit);
     form.addEventListener('submit', e => { e.preventDefault(); const s = sentence(), sub = form.dataset.subject + ': ' + $('select', form).options[$('select', form).selectedIndex].text; eye.wake = 1; location.href = `mailto:${mail}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(s + '\n\n')}`; });

@@ -15,7 +15,8 @@
   "hero": {
     "wood": "Siti web|e web app",
     "sub": "su misura, veloci e facili da aggiornare",
-    "lead": "Un sito che lavora per te: ti fa trovare e raccoglie richieste e prenotazioni."
+    "lead": "Un sito che lavora per te: ti fa trovare e raccoglie richieste e prenotazioni.",
+    "wood_narrow": "Siti web|e web|app"
   },
   "for": {
     "title": "A chi serve un sito su misura",

@@ -51,7 +51,7 @@ class Wood {
     const L = this.lines(); let hs = L.map(l => o.fixed ? o.fixed() : woodH(l, W, o.gap));
     const cap = o.maxLine ? o.maxLine() : 1e9; hs = hs.map(h => Math.min(h, cap));
     const lead = h => Math.max(8, h * o.lead); let tot = hs.reduce((a, h, i) => a + h + (i ? lead(h) : 0), 0);
-    const max = o.maxH ? o.maxH() : this.el.dataset.maxh ? VH * +this.el.dataset.maxh : 1e9; if (tot > max) { const k = max / tot; hs = hs.map(h => h * k); tot = max; }
+    const max = o.maxH ? o.maxH() : this.el.dataset.maxh ? VH * +this.el.dataset.maxh * (VW < 700 ? 1.25 : 1) : 1e9; if (tot > max) { const k = max / tot; hs = hs.map(h => h * k); tot = max; }
     const px = o.px, over = o.eye ? Math.ceil(hs[0] * (EYE - 1) / 2) + px * 2 : 0; this.over = over;
     let y = over; this.L = L.map((items, i) => { const h = Math.round(hs[i] / px) * px; if (i) y += Math.round(lead(h) / px) * px; const l = { items, h, y, b: items.map(() => 0), ori: items.indexOf('@o') }; y += h; return l; });
     const low = Math.max(over, ...this.L.map((l, i) => i === L.length - 1 && l.items.includes(',') ? Math.ceil(l.h * .2 / px) * px : 0)); this.H = y + low; const cw = Math.ceil(W / px) + 1, ch = Math.ceil(this.H / px) + 1;
@@ -110,7 +110,7 @@ class PixelText {
   }
   font(m, fs) { m.font = `${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; if ('fontStretch' in m) m.fontStretch = this.o.stretch || 'expanded'; }
   layout() {
-    const cs = getComputedStyle(this.el), s = this.o.scale || (parseFloat(cs.fontSize) > 60 ? Math.max(3, P) : P);
+    const cs = getComputedStyle(this.el), fz = parseFloat(cs.fontSize), s = this.o.scale || (fz > 60 ? Math.max(3, P) : fz < 27 ? Math.max(1, P - 1) : P);
     this.text = (VW < 700 && this.el.dataset.narrow) || this.text0; let fs = Math.max(6, Math.round(parseFloat(cs.fontSize) / s)); const m = this.x; this.font(m, fs);
     // the drawing never gets wider than its box: the box of the parent for one-line titles
     const room = Math.max(24, Math.floor((this.o.nowrap ? this.el.parentElement.clientWidth : this.el.clientWidth) / s) - 8), maxW = this.o.nowrap ? 1e9 : room;

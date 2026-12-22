@@ -12,7 +12,8 @@
   "hero": {
     "wood": "Web design",
     "sub": "custom, to try before any code",
-    "lead": "I make you a prototype to open and touch. Once you are happy with it, I build it."
+    "lead": "I make you a prototype to open and touch. Once you are happy with it, I build it.",
+    "wood_narrow": "Web|design"
   },
   "for": {
     "title": "When it pays to start with design",

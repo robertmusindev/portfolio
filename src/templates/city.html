@@ -5,7 +5,7 @@
   <nav class="crumbs" aria-label="{{ ui.crumbs }}">
     <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li aria-current="page">{{ c.city }}</li></ol>
   </nav>
-  <div class="c-word wood" data-wood="{{ c.city | upper }}" data-maxh=".46" aria-hidden="true"><span class="t">{{ c.city }}</span></div>
+  <div class="c-word wood" data-wood="{{ c.city | upper }}" data-maxh=".46" style="--ar:{{ c.city | wood_ar }};--mh:.46" aria-hidden="true"><span class="t">{{ c.city }}</span></div>
   <div class="c-obj obj" data-mat="d" data-obj="{{ c.obj }}" data-seed="{{ c.seed }}" aria-hidden="true"><canvas class="pix"></canvas></div>
   <div class="c-txt dots">
     <h1 id="p-h">{{ ph('span', c.hero.h1) }}<span class="sr">: </span><span class="h-sub">{{ c.hero.h1_sub }}</span></h1>

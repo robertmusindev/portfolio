@@ -163,9 +163,28 @@ def plain(text):
     return re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
 
 
+# le misure dei caratteri di legno: le stesse di src/js/10-type.js, per sapere quanto è alto un titolo prima che venga disegnato
+GLY = json.loads(re.search(r'GLY = (\{.*\});?', (SRC / 'js' / '02-glyphs.js').read_text(encoding='utf-8'), re.S).group(1))
+
+
+def wood_ar(text, eye=False):
+    """Larghezza diviso altezza di un titolo di legno giustificato."""
+    def w(c):
+        if c == ' ':
+            return .24
+        if c == '@' and eye:
+            return 1.14
+        p = GLY[c][2]
+        a, b = max(p[0::4]) - min(p[0::4]), max(p[1::4]) - min(p[1::4])
+        return (a + (b - a) * .42) / 686
+    hs = [1 / (.055 * (len(line) - 1) + sum(w(c) for c in line)) for line in text.upper().split('|')]
+    return round(1 / sum(h * (1.075 if i else 1) for i, h in enumerate(hs)), 3)
+
+
 env = Environment(loader=FileSystemLoader(SRC / 'templates'), autoescape=select_autoescape(['html']), trim_blocks=True, lstrip_blocks=True)
 env.filters['tojson_ld'] = lambda o: json.dumps(o, ensure_ascii=False, indent=1).replace('</', '<\\/')
 env.filters['plain'] = plain
+env.filters['wood_ar'] = wood_ar
 
 
 def poster(w):

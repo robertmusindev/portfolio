@@ -15,7 +15,8 @@
   "hero": {
     "wood": "Web design",
     "sub": "su misura, da provare prima del codice",
-    "lead": "Ti preparo un prototipo da aprire e toccare. Quando ti convince, lo sviluppo."
+    "lead": "Ti preparo un prototipo da aprire e toccare. Quando ti convince, lo sviluppo.",
+    "wood_narrow": "Web|design"
   },
   "for": {
     "title": "Quando conviene partire dal design",

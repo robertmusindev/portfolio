@@ -5,7 +5,7 @@
 
 {# titolo in caratteri di legno, a tutta larghezza: «|» va a capo #}
 {% macro wood(tag, text, id=None, cls="", narrow=None, maxh=None) -%}
-<{{ tag }} class="wood{{ ' ' ~ cls if cls }}"{% if id %} id="{{ id }}"{% endif %} data-wood="{{ text | upper }}"{% if narrow %} data-narrow="{{ narrow | upper }}"{% endif %}{% if maxh %} data-maxh="{{ maxh }}"{% endif %}><span class="t">{{ text | replace('|', ' ') }}</span></{{ tag }}>
+<{{ tag }} class="wood{{ ' ' ~ cls if cls }}"{% if id %} id="{{ id }}"{% endif %} data-wood="{{ text | upper }}"{% if narrow %} data-narrow="{{ narrow | upper }}"{% endif %}{% if maxh %} data-maxh="{{ maxh }}"{% endif %} style="--ar:{{ text | wood_ar }}{% if narrow %};--arn:{{ narrow | wood_ar }}{% endif %}{% if maxh %};--mh:{{ maxh }}{% endif %}"><span class="t">{{ text | replace('|', ' ') }}</span></{{ tag }}>
 {%- endmacro %}
 
 {% macro shot(im, img, cls='shot', sizes='(max-width: 900px) 82vw, 40vw', lazy=True, alt=True) -%}

@@ -15,7 +15,8 @@
   "hero": {
     "wood": "E-commerce",
     "sub": "su misura o su Shopify, per vendere online",
-    "lead": "Un negozio dove si compra in pochi passaggi e gli ordini si gestiscono senza fatica."
+    "lead": "Un negozio dove si compra in pochi passaggi e gli ordini si gestiscono senza fatica.",
+    "wood_narrow": "E-com|merce"
   },
   "for": {
     "title": "A chi serve un negozio online",

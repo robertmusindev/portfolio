@@ -12,7 +12,8 @@
   "hero": {
     "wood": "E-commerce",
     "sub": "custom or on Shopify, to sell online",
-    "lead": "A shop where buying takes a few steps and orders are easy to manage."
+    "lead": "A shop where buying takes a few steps and orders are easy to manage.",
+    "wood_narrow": "E-com|merce"
   },
   "for": {
     "title": "Who an online shop is for",

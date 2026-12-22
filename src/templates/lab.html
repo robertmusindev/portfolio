@@ -6,7 +6,7 @@
   <nav class="crumbs" aria-label="{{ ui.crumbs }}">
     <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li aria-current="page">{{ ui.lab }}</li></ol>
   </nav>
-  <h1 id="p-h">{{ wood('span', x.hero.wood, None, '', None, '.2') }}<span class="sr">: </span><span class="h-sub">{{ x.hero.sub }}</span></h1>
+  <h1 id="p-h">{{ wood('span', x.hero.wood, None, '', x.hero.wood_narrow, '.2') }}<span class="sr">: </span><span class="h-sub">{{ x.hero.sub }}</span></h1>
   <div class="lab-tool" id="lab" data-t="{{ t | tojson | forceescape }}">
     <div class="lab-view" id="lab-view"><canvas id="lab-cv" role="img" aria-label="{{ t.canvas }}"></canvas><p class="lab-msg" role="status"></p></div>
     <div class="lab-ctl">
