@@ -136,6 +136,11 @@ x.fill(); hard(x, this.c.width, this.c.height);
 const texts = [];
 const tio = new IntersectionObserver(es => { for (const e of es) { const t = e.target.__pt; if (!t) continue; t.vis = e.isIntersecting; if (t.vis && !t.o.manual) t.on = true; } }, { rootMargin: '0px 0px -6% 0px' });
 const toCanvas = id => { const c = D.createElement('canvas'); c.width = id.width; c.height = id.height; c.getContext('2d').putImageData(id, 0, 0); return c; };
+let thin = -1;
+const narrow = m => {
+if (thin < 0) { if ('fontStretch' in m) thin = 0; else { const w = f => { m.font = f; return m.measureText('Mobile').width; }; thin = w('expanded 800 40px Archivo') - w('800 40px Archivo') < 1 ? 1 : 0; } }
+return thin === 1;
+};
 class PixelText {
 constructor(el, o = {}) {
 this.el = el; this.o = o; this.text0 = (el.dataset.text || el.textContent).trim();
@@ -144,7 +149,11 @@ this.g = 0; this.on = !!(o.instant || RM); this.rev = this.on ? 1 : 0; this.vis 
 this.layout(); el.classList.add('ok');
 (el.closest('a,button') || el).addEventListener('pointerenter', () => this.burst(o.hoverG || .5));
 }
-font(m, fs) { const f = `${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`; m.font = f; m.font = 'expanded ' + f; if ('fontStretch' in m) m.fontStretch = 'expanded'; }  // twice: a browser that does not know the keyword keeps the first one
+font(m, fs) {
+const f = `${this.o.w || 800} ${fs}px Archivo, "Arial Black", sans-serif`, c = m.canvas, out = narrow(m) && !c.isConnected;
+if (narrow(m)) c.style.fontStretch = '125%'; if (out) RT.appendChild(c);
+m.font = f; m.font = 'expanded ' + f; if ('fontStretch' in m) m.fontStretch = 'expanded'; if (out) c.remove();  // twice: a browser that does not know the keyword keeps the first one
+}
 layout() {
 const cs = getComputedStyle(this.el), fz = parseFloat(cs.fontSize), s = this.o.scale || (fz > 60 ? Math.max(3, P) : fz < 27 ? Math.max(1, P - 1) : P);
 this.text = (VW < 700 && this.el.dataset.narrow) || this.text0; let fs = Math.max(6, Math.round(parseFloat(cs.fontSize) / s)); const m = this.x; this.font(m, fs);
