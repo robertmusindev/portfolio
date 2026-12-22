@@ -269,7 +269,7 @@ html.js .logo-t{display:none}
 }
 
 /* metodo: un sito stampato una lastra alla volta */
-.method{position:relative;z-index:3;height:calc(100vh + 5 * 62vh);--bg:#e8e8e5;background:var(--bg)}
+.method{position:relative;z-index:3;height:calc(100vh + 5 * 52vh);--bg:#e8e8e5;background:var(--bg)}
 .method-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .method-pin>canvas{position:absolute;inset:0;width:100%;height:100%}
 .method-txt{position:relative;z-index:1;display:flex;flex-direction:column;width:min(33vw,480px);height:100%;margin-left:var(--g);padding:calc(var(--nav) + 4vh) 0 5vh}
@@ -283,7 +283,7 @@ html.js .logo-t{display:none}
 .steps p{max-width:36ch;margin-top:0;max-height:0;overflow:hidden;font-size:17px;line-height:1.45;transition:max-height .4s steps(8)}
 .steps li.now p{max-height:6em;margin-top:6px}
 @media (max-width:900px){
-  .method{height:calc(100vh + 5 * 56vh)}
+  .method{height:calc(100vh + 5 * 48vh)}
   .method-txt{width:auto;margin:0 var(--g);padding:calc(var(--nav) + 2vh) 0 4vh}
   .method-txt .sec-intro{margin-top:10px}
   .method-txt h2 canvas,.method-txt .sec-intro{background:var(--bg);box-shadow:0 0 0 5px var(--bg)}
@@ -697,8 +697,8 @@ html.fine.moved .cur{display:block}
 .w-hero h1 .px{font-size:clamp(30px,2.9vw,44px)}
 .w-hero .h-sub{margin-top:8px;font-size:18px;font-weight:600;line-height:1.3;color:var(--mut)}
 .w-hero .work-sum{margin-top:12px}
-.w-meta{display:flex;flex-wrap:wrap;gap:24px clamp(30px,5vw,90px);padding-inline:var(--g)}
-.w-meta div{max-width:32ch}
+.w-meta{display:flex;flex-wrap:wrap;gap:24px clamp(28px,3.6vw,72px);padding-inline:var(--g)}
+.w-meta div{max-width:27ch}
 .w-meta dt{font-size:14px;font-weight:700;font-stretch:110%;color:var(--dim)}
 .w-meta dd{margin-top:5px;font-size:17px;line-height:1.45}
 .edge-f{margin:-120px 0 0;transform:scaleY(-1)}

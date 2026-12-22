@@ -17,6 +17,7 @@
 <dl class="w-meta">
   <div><dt>{{ ui.what }}</dt><dd>{{ w.kind }}</dd></div>
   {% if svc %}<div><dt>{{ ui.services }}</dt><dd>{% for s in svc %}<a class="ilink" href="{{ u_svc(s) }}">{{ s.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if sec %}<div><dt>{{ ui.sectors }}</dt><dd>{% for x_ in sec %}<a class="ilink" href="{{ u_sec(x_) }}">{{ x_.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
   {% if w.credits %}<div><dt>{{ w.credits.t }}</dt><dd>{{ md(w.credits.d) }}</dd></div>{% endif %}
   {% if w.stack %}<div><dt>{{ ui.tools }}</dt><dd>{{ w.stack | join(', ') }}</dd></div>{% endif %}
 </dl>

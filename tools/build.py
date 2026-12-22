@@ -383,7 +383,7 @@ def build_lang(L):
         if w.get('client_ld'):
             cw['about'] = w['client_ld']
         ld = graph(cw, webpage(path, w['seo']['title'], wid), crumbs(path, [(ui['home'], hp), (w['name'], path)]))
-        render('work.html', path, {'page': w['seo'] | {'kind': 'work'}, 'w': w, 'next': nxt, 'svc': svc, 'cta': w.get('cta'), 'ld': ld}, L, ('work', w['id']))
+        render('work.html', path, {'page': w['seo'] | {'kind': 'work'}, 'w': w, 'next': nxt, 'svc': svc, 'sec': [x for x in C['sectors'] if any(k['work'] == w['id'] for k in x['cases'])], 'cta': w.get('cta'), 'ld': ld}, L, ('work', w['id']))
         pages.append((path, mod(w), ('work', w['id'])))
 
 

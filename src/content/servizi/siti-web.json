@@ -21,10 +21,10 @@
   "for": {
     "title": "A chi serve un sito su misura",
     "items": [
-      "Attività che vogliono richieste, non solo visite.",
-      "Associazioni e scuole con corsi e iscrizioni.",
+      "[Imprese edili](per/imprese-edili/) e attività che vogliono richieste, non solo visite.",
+      "[Associazioni sportive](per/associazioni-sportive/) e scuole con iscrizioni.",
       "Aziende che hanno bisogno di una web app.",
-      "Creativi che vogliono aggiornare il sito da soli."
+      "[Artisti e creativi](per/artisti/) che aggiornano il sito da soli."
     ]
   },
   "includes": {

@@ -18,10 +18,10 @@
   "for": {
     "title": "Who a custom website is for",
     "items": [
-      "Businesses that want enquiries, not just visits.",
-      "Clubs and schools with courses and sign-ups.",
+      "[Builders](for/builders/) and businesses that want enquiries, not just visits.",
+      "[Sports clubs](for/sports-clubs/) and schools with sign-ups.",
       "Companies that need a web app.",
-      "Creatives who want to update their site themselves."
+      "[Artists and creatives](for/artists/) who update their own site."
     ]
   },
   "includes": {
