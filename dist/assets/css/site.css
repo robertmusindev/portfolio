@@ -278,7 +278,7 @@ html.js .logo-t{display:none}
 .about-p{max-width:52ch;margin-top:24px;color:var(--mut);font-size:18px}
 .about-p+.about-p{margin-top:14px}
 .about .tlink{margin-top:18px}
-@media (max-width:900px){.about{grid-template-columns:1fr;gap:10px}.about-art{width:min(92vw,460px);margin:0 auto}.about-say{font-size:clamp(27px,8.1vw,46px)}}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:10px}.about-art{width:min(92vw,460px);margin:0 auto}.about-say{font-size:min(7.9vw,46px)}}
 
 /* cerco complici: il volantino con le striscioline da strappare */
 .flyer-w{position:relative;padding:var(--sec) var(--g) 0;display:flex;justify-content:center}

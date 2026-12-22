@@ -35,14 +35,14 @@ class Plates {
   /* s: 0..5, one unit for each step; box: centre and width of the page; mx, my: a little parallax */
   draw(W, H, d, s, box, mx, my) {
     const { gl, cv } = this, u = this.s.u; if (!gl || !this.ar) return; if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
-    const ez = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, w = box.w, h = w / this.ar, flat = ez((s - 3.2) / 1.05), f = 1 - flat, pad = Math.max(30, w * .055);
+    const ez = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, w = box.w, h = w / this.ar, flat = ez((s - 3.2) / 1.05), f = 1 - flat, pad = Math.max(30, w * .055), sm = Math.min(1, w / 640);
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.91, .91, .898, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND);
     gl.uniform2f(u.uV, W, H); gl.uniform2f(u.uS, w, h); gl.uniform1f(u.uDot, (P + 1) * d); const place = (x, y, z, p) => { gl.uniform2f(u.uPos, box.x + x, box.y + y); gl.uniform1f(u.uZ, z); gl.uniform1f(u.uPad, p); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
     gl.uniform3f(u.uRot, .9 * f - my * .05 * (.4 + f), mx * .07 * (.4 + f), -.4 * f);
     gl.blendFunc(gl.ONE, gl.ZERO); gl.uniform1f(u.uMode, 3); gl.uniform1f(u.uA, .5); place(16, 22, 0, pad); gl.uniform1f(u.uMode, 0); gl.uniform1f(u.uA, 1 - ez((s - 4.25) / .45)); place(0, 0, 0, pad);
     gl.blendFunc(gl.DST_COLOR, gl.ZERO); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uCell, Math.max(4.2, w / 165));
     PLATES.forEach((p, i) => {
-      const t = ez((s - i - .05) / .8), a = clamp((s - i + .75) / .5, 0, 1); if (a <= 0) return; const z = (1 - t) * (260 + i * 90), off = 1 - ez((s - i - .55) / .7);
+      const t = ez((s - i - .05) / .8), a = clamp((s - i + .75) / .5, 0, 1); if (a <= 0) return; const z = (1 - t) * (260 + i * 90 * sm) * sm, off = 1 - ez((s - i - .55) / .7);
       gl.uniform1f(u.uK, i); gl.uniform1f(u.uAng, p.a); gl.uniform3f(u.uInk, ...p.ink); gl.uniform1f(u.uA, a); place(off * [6, -10, 9, -7][i], off * [-5, 7, 8, -9][i], z, 0);
     });
     const sharp = ez((s - 4.2) / .55); if (sharp > 0) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.uMode, 2); gl.uniform1f(u.uA, sharp); place(0, 0, 0, 0); }

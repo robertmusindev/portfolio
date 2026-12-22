@@ -391,7 +391,7 @@ ll = [f"# {site['name']}", '']
 for L in LANGS:
     C = ALL[L['code']]
     u, link_ = C['site']['ui'], lambda key: BASE + C['P'][key]
-    ll += [f"> {C['home']['hero']['role']}. {C['home']['hero']['lead']}", '', f"{C['home']['about']['say']} {' '.join(plain(t) for t in C['home']['about']['paragraphs'])}", '',
+    ll += [f"> {C['home']['hero']['role']}. {C['home']['hero']['lead']}", '', f"{' '.join(C['home']['about']['say'])} {' '.join(plain(t) for t in C['home']['about']['paragraphs'])}", '',
            f"## {u['services']}", ''] + [f"- [{s['name']}]({link_(('svc', s['id']))}): {s['short']}" for s in C['services']] + [
            '', f"## {u['works']}", ''] + [f"- [{w['name']}]({link_(('work', w['id']))}): {w['summary']}" for w in C['work_pages']] + [
            '', f"## {u['where']}", ''] + [f"- [{c['city']}]({link_(('city', c['id']))}): {c['hero']['h1']}, {c['hero']['h1_sub']}. {c['hero']['lead']}" for c in C['cities']] + [
