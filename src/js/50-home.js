@@ -1,5 +1,11 @@
 /* ---------------- opening: the name, the eye, the dive into the pupil ---------------- */
 const lenis = (!RM && window.Lenis) ? new window.Lenis({ lerp: .09, smoothWheel: true, wheelMultiplier: .95 }) : null;
+// keys and the scrollbar win over a glide that is still going
+if (lenis) {
+  const free = () => { if (lenis.isScrolling === 'smooth' && !lenis.isLocked) lenis.reset(); };
+  addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key) && !(e.target.closest && e.target.closest('input,textarea,select,button'))) free(); }, { passive: true });
+  for (const ev of ['pointerdown', 'mousedown']) addEventListener(ev, e => { if (e.target === RT) free(); }, { passive: true });
+}
 const goTo = (y, o = {}) => { if (lenis) lenis.scrollTo(y, Object.assign({ duration: 1.4 }, o)); else scrollTo({ top: y, behavior: RM || o.immediate ? 'auto' : 'smooth' }); };
 const topOf = el => el.getBoundingClientRect().top + scrollY;
 const EIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;

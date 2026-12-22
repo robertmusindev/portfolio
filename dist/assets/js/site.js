@@ -1092,6 +1092,11 @@ for (let n = 0; n < 3; n++) { x.fillStyle = PAL[2 + n]; const a = lit[n]; for (l
 return { fit, draw, pulse(cx, cy) { if (!RM) pz = { x: cx / P, y: cy / P, t: 0 }; }, step(dt) { if (!pz) return; pz.t += dt; if (pz.t > 1.2) pz = null; draw(true); } };
 })();
 const lenis = (!RM && window.Lenis) ? new window.Lenis({ lerp: .09, smoothWheel: true, wheelMultiplier: .95 }) : null;
+if (lenis) {
+const free = () => { if (lenis.isScrolling === 'smooth' && !lenis.isLocked) lenis.reset(); };
+addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key) && !(e.target.closest && e.target.closest('input,textarea,select,button'))) free(); }, { passive: true });
+for (const ev of ['pointerdown', 'mousedown']) addEventListener(ev, e => { if (e.target === RT) free(); }, { passive: true });
+}
 const goTo = (y, o = {}) => { if (lenis) lenis.scrollTo(y, Object.assign({ duration: 1.4 }, o)); else scrollTo({ top: y, behavior: RM || o.immediate ? 'auto' : 'smooth' }); };
 const topOf = el => el.getBoundingClientRect().top + scrollY;
 const EIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
