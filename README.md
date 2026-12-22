@@ -10,7 +10,7 @@ Il sito sta su **Cloudflare Pages**, collegato a questo repository: ogni push su
 
 Si lavora sul ramo `v3`: finché le modifiche non arrivano su `main` il sito non cambia. Ogni versione pubblicata resta nel pannello di Cloudflare e si può ripristinare da lì.
 
-`index.html` nella radice serve solo a GitHub Pages, che pubblica il ramo `main`: rimanda al sito.
+`index.html` nella radice serve solo a chi arriva dal vecchio indirizzo di GitHub Pages: rimanda a https://robertmusin.dev.
 
 ## Cambiare i testi
 
