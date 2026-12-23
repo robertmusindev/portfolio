@@ -6,7 +6,12 @@ if (lenis) {
   addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key) && !(e.target.closest && e.target.closest('input,textarea,select,button'))) free(); }, { passive: true });
   for (const ev of ['pointerdown', 'mousedown']) addEventListener(ev, e => { if (e.target === RT) free(); }, { passive: true });
 }
-const goTo = (y, o = {}) => { if (lenis) lenis.scrollTo(y, Object.assign({ duration: 1.4 }, o)); else scrollTo({ top: y, behavior: RM || o.immediate ? 'auto' : 'smooth' }); };
+// a jump asked by a link has its own destination: until it lands, or until the visitor takes over, nothing on the way may change it
+let going = false, pushT = -9;
+const goTo = (y, o = {}) => { if (lenis) { going = !o.immediate; lenis.scrollTo(y, Object.assign({ duration: 1.4, onComplete: () => { going = false; } }, o)); } else scrollTo({ top: y, behavior: RM || o.immediate ? 'auto' : 'smooth' }); };
+addEventListener('wheel', e => { going = false; if (e.deltaY > 0) pushT = T; }, { passive: true });
+addEventListener('touchstart', () => { going = false; }, { passive: true });
+addEventListener('keydown', e => { if (/^(ArrowDown|PageDown| )$/.test(e.key)) { going = false; pushT = T; } }, { passive: true });
 const topOf = el => el.getBoundingClientRect().top + scrollY;
 const EIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
@@ -28,8 +33,8 @@ const hero = (() => {
     if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, tun = works && works.tun, range = Math.max(1, worksSec ? works.top - r.top : r.height - PH); pT = RM ? 0 : clamp(-r.top / range, 0, 1);
     // the dive follows the scroll with a short lag and a speed limit: a fast flick still plays the whole zoom
     if (pV < 0 || (pT >= 1 && r.bottom <= 0)) pV = pT; else { const lim = dt / 2.6, d = (pT - pV) * (1 - Math.exp(-dt * 4)); pV += clamp(d, -lim * 1.6, lim); if (Math.abs(pT - pV) < .0004) pV = pT; }
-    // with a mouse, once the dive is under way the page carries you through the pupil and stops on the works
-    if (lenis && FINE && worksSec) { if (pT < .08) snap = true; if (snap && dirY > 0 && pT > .3 && pT < .97) { snap = false; lenis.scrollTo(scrollY + works.top, { duration: 1.9, lock: true, easing: EIO }); } }
+    // with the wheel or the keys, once the dive is under way the page carries you through the pupil and stops on the works
+    if (lenis && FINE && worksSec) { if (pT < .08) snap = true; if (snap && !going && T - pushT < 1.6 && dirY > 0 && pT > .3 && pT < .97) { snap = false; lenis.scrollTo(scrollY + works.top, { duration: 1.9, lock: true, easing: EIO }); } }
     if (r.bottom < -40) { view.gate = false; if (works && !works.shown) works.enter(true); return; }
     const p = pV, z = clamp((p - .03) / .79, 0, 1), diag = Math.hypot(VW, PH), Z = Math.max(4, 1.62 * diag / at.r), k = Math.exp(Math.log(Z) * Math.pow(z, 1.75)), mv = ss(.02, .5, z);
     const ex = lerp(at.x, VW / 2, mv), ey = lerp(at.y, PH / 2, mv), calm = 1 - ss(.08, .45, z);
