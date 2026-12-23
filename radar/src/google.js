@@ -99,14 +99,14 @@ export async function inspectSome(env, c, now, max = 8) {
   const rows = (await env.DB.prepare('SELECT url FROM pages WHERE gone_at IS NULL AND (checked_at IS NULL OR checked_at < ?) ORDER BY checked_at IS NOT NULL, checked_at, place LIMIT ?').bind(old, max).all()).results;
   if (!rows.length) return;
   const call = await google(env, c, now), at = now.toISOString();
-  const seen = await Promise.all(rows.map(async ({ url }) => {
-    const r = await call(`${SC}/v1/urlInspection/index:inspect`, { method: 'POST', body: { inspectionUrl: url, siteUrl: c.property, languageCode: 'it' } });
-    return { url, i: r.inspectionResult?.indexStatusResult || {} };
-  }));
-  await env.DB.batch(seen.map(({ url, i }) => env.DB.prepare(
-    `UPDATE pages SET verdict = ?2, coverage = ?3, fetch = ?4, canonical = ?5, crawled_at = ?6, checked_at = ?7,
-     on_google = CASE WHEN ?2 = 'PASS' THEN COALESCE(on_google, ?7) END WHERE url = ?1`
-  ).bind(url, i.verdict || null, i.coverageState || null, i.pageFetchState || null, i.googleCanonical || null, i.lastCrawlTime || null, at)));
+  const seen = await Promise.all(rows.map(({ url }) => call(`${SC}/v1/urlInspection/index:inspect`, { method: 'POST', body: { inspectionUrl: url, siteUrl: c.property, languageCode: 'it' } })
+    .then(r => ({ url, i: r.inspectionResult?.indexStatusResult || {} }), error => ({ url, error }))));
+  if (seen.every(s => s.error)) throw seen[0].error;                   // se non risponde su nessuna il problema è il collegamento, non la pagina
+  await env.DB.batch(seen.map(({ url, i, error }) => (error
+    ? env.DB.prepare('UPDATE pages SET checked_at = ? WHERE url = ?').bind(at, url)
+    : env.DB.prepare(`UPDATE pages SET verdict = ?2, coverage = ?3, fetch = ?4, canonical = ?5, crawled_at = ?6, checked_at = ?7,
+        on_google = CASE WHEN ?2 = 'PASS' THEN COALESCE(on_google, ?7) END WHERE url = ?1`)
+      .bind(url, i.verdict || null, i.coverageState || null, i.pageFetchState || null, i.googleCanonical || null, i.lastCrawlTime || null, at))));
   return `chiesto a Google lo stato di ${seen.length} pagine`;
 }
 

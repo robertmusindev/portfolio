@@ -51,8 +51,9 @@ export function compose(f, advice, c, { test } = {}) {
   return { subject, text, html };
 }
 
-/** Se per cinque volte non ce la fa, lo dice: meglio di un lunedì senza notizie. */
-export function trouble(e, c) {
-  const why = String(e?.message || e).slice(0, 300), text = `Questa settimana non sono riuscito a leggere i numeri di Google.\n\nIl motivo: ${why}\n\nRiprovo lunedì prossimo.\n\nRadar, ${c.self.replace('https://', '')}\n`;
-  return { subject: 'Radar: questa settimana qualcosa non va', text, html: `<!doctype html><html lang="it"><body style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;padding:20px">${text.trim().split('\n\n').map(p => `<p>${esc(p)}</p>`).join('')}</body></html>` };
-}
+/** Un'email semplice: per la prova della posta e per quando qualcosa non va. */
+export const note = (c, subject, ...lines) => ({
+  subject,
+  text: `${lines.join('\n\n')}\n\nRadar, ${c.self.replace('https://', '')}\n`,
+  html: `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light dark"></head><body style="font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;padding:20px">${lines.map(l => `<p>${esc(l)}</p>`).join('')}</body></html>`
+});

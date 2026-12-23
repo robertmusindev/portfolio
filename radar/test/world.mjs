@@ -41,6 +41,7 @@ export async function world() {
     if (u.pathname.includes('/sitemaps/')) { w.sitemaps.push(decodeURIComponent(u.pathname.split('/sitemaps/')[1])); return new Response(null, { status: 204 }); }
     if (request.method === 'PUT' && u.pathname.startsWith('/webmasters/v3/sites/')) { w.added.push(decodeURIComponent(u.pathname.split('/sites/')[1])); return new Response(null, { status: 204 }); }
     if (u.pathname === '/v1/urlInspection/index:inspect') {
+      if (w.stuck === o.inspectionUrl) return J({ error: { message: 'internal error' } }, 500);
       const url = o.inspectionUrl, yes = w.indexed.has(url), bad = w.broken.has(url);
       return J({ inspectionResult: { indexStatusResult: { verdict: yes ? 'PASS' : 'NEUTRAL', coverageState: yes ? 'Pagina inviata e indicizzata' : bad ? 'Errore server (5xx)' : 'Rilevata, ma attualmente non indicizzata', pageFetchState: bad ? 'SERVER_ERROR' : yes ? 'SUCCESSFUL' : 'PAGE_FETCH_STATE_UNSPECIFIED', googleCanonical: yes ? url : undefined, lastCrawlTime: yes ? '2027-01-10T10:00:00Z' : undefined } } });
     }
@@ -66,5 +67,6 @@ export async function world() {
   w.get = (p, o) => w.mf.dispatchFetch('https://radar.robertmusin.dev' + p, o);
   w.connectGoogle = async () => { w.txt = true; await w.get('/google/' + CODE, { method: 'POST', body: 'project=radar-robertmusin&number=123456789012' });
     for (let i = 0; i < 100 && !/ready/.test(await w.db.prepare("SELECT v FROM settings WHERE k = 'search_console'").first('v') || ''); i++) await new Promise(r => setTimeout(r, 50)); };
+  w.checkAll = async iso => { for (let i = 0; i < 6; i++) await w.tick(new Date(Date.parse(iso) + i * 36e5).toISOString()); };
   return w;
 }

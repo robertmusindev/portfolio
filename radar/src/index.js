@@ -1,7 +1,7 @@
 import { clock, config, forget, recall } from './base.js';
 import { advise } from './advice.js';
 import { connect, inspectSome } from './google.js';
-import { compose, trouble } from './mail.js';
+import { compose, note } from './mail.js';
 import { alreadySaid, chances, collect, isReady } from './report.js';
 import { watchSite } from './site.js';
 import { answer } from './web.js';
@@ -29,9 +29,16 @@ export async function round(env, now) {
 
 /** L'email del lunedì dalle 8 in poi. Se qualcosa va storto riprova ogni ora; alla quinta volta avvisa invece di stare zitto. */
 async function weekly(env, c, now, t) {
-  const test = await recall(env.DB, 'prova');                           // per provarla subito: settings.prova
+  const send = m => env.EMAIL.send({ from: { email: c.mailFrom, name: 'Radar' }, to: c.mailTo, subject: m.subject, text: m.text, html: m.html });
+  const test = await recall(env.DB, 'prova');                           // settings.prova: true scrive subito l'email vera, "posta" controlla solo che la posta parta
+  if (test === 'posta') {
+    await forget(env.DB, 'prova');
+    await send(note(c, 'Radar: la posta funziona', 'Se leggi questa email, il Radar può scriverti.', 'La prima con i numeri veri parte quando Google è collegato e ha risposto su tutte le pagine.'));
+    return 'email di prova mandata';
+  }
   if (!test && !(t.weekday === 1 && t.hour >= 8)) return;
   if (!(await isReady(env.DB))) return;
+  if (await env.DB.prepare('SELECT COUNT(*) n FROM pages WHERE gone_at IS NULL AND checked_at IS NULL').first('n')) return;   // prima chiede di tutte le pagine almeno una volta
   if (test) await forget(env.DB, 'prova');
   const week = test ? `prova ${now.toISOString().slice(0, 16)}` : t.monday, at = now.toISOString();
   await env.DB.prepare('INSERT OR IGNORE INTO reports (week, made_at) VALUES (?, ?)').bind(week, at).run();
@@ -39,7 +46,6 @@ async function weekly(env, c, now, t) {
   if (row.sent_at || row.tries >= 5) return;
   await env.DB.prepare('UPDATE reports SET tries = tries + 1 WHERE week = ?').bind(week).run();
 
-  const send = m => env.EMAIL.send({ from: { email: c.mailFrom, name: 'Radar' }, to: c.mailTo, subject: m.subject, text: m.text, html: m.html });
   try {
     let mail = row.body && { subject: row.subject, ...JSON.parse(row.body) };      // già scritta: si riprova solo a spedirla
     if (!mail) {
@@ -53,7 +59,7 @@ async function weekly(env, c, now, t) {
     await env.DB.prepare('UPDATE reports SET sent_at = ? WHERE week = ?').bind(at, week).run();
     return `email mandata: ${mail.subject}`;
   } catch (e) {
-    if (row.tries === 4) await send(trouble(e, c)).catch(() => {});
+    if (row.tries === 4) await send(note(c, 'Radar: questa settimana qualcosa non va', 'Questa settimana non sono riuscito a leggere i numeri di Google.', `Il motivo: ${String(e?.message || e).slice(0, 300)}`, 'Riprovo lunedì prossimo.')).catch(() => {});
     throw e;
   }
 }

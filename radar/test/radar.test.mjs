@@ -100,7 +100,8 @@ test('l’email parte il lunedì alle 8 di Roma, una volta sola, anche con l’o
   const w = await start();
   await w.connectGoogle();
   for (const u of ['', 'milano/', 'zurigo/']) w.indexed.add(SITE + u);
-  await w.tick('2027-01-24T12:07:00Z');                       // domenica
+  w.stuck = SITE + 'prezzi/';                                 // una pagina su cui Google dà errore non blocca le altre
+  await w.checkAll('2027-01-24T07:07:00Z');                   // domenica
   assert.equal(w.mails.length, 0);
   await w.tick('2027-01-25T06:07:00Z');                       // lunedì, a Roma sono le 7
   assert.equal(w.mails.length, 0);
@@ -139,6 +140,7 @@ test('se l’AI è muta o la posta non va, il Radar non si ferma', async () => {
   const w = await start();
   await w.connectGoogle();
   w.analytics = someSearches;
+  await w.checkAll('2027-01-24T07:07:00Z');
   w.mailFails = true;
   await w.tick('2027-01-25T07:07:00Z');
   assert.match((await w.log()).at(-1).note, /la posta non va/);
@@ -153,6 +155,7 @@ test('se l’AI è muta o la posta non va, il Radar non si ferma', async () => {
 test('se Google non risponde per tutta la mattina, avvisa una volta e poi tace', async () => {
   const w = await start();
   await w.connectGoogle();
+  await w.checkAll('2027-01-24T07:07:00Z');
   w.googleDown = true;
   for (let h = 7; h < 16; h++) await w.tick(`2027-01-25T${String(h).padStart(2, '0')}:07:00Z`);
   assert.equal(w.mails.length, 1);
@@ -168,19 +171,26 @@ test('ogni giro sta largo nei limiti del piano gratuito (50 richieste)', async (
   await w.connectGoogle();
   w.analytics = someSearches;
   let most = 0;
-  for (const t of ['2027-01-24T08:07:00Z', '2027-01-24T09:07:00Z', '2027-01-25T07:07:00Z', '2027-01-25T08:07:00Z']) most = Math.max(most, (await w.tick(t)).length);
+  await w.checkAll('2027-01-24T07:07:00Z');
+  for (const t of ['2027-01-24T19:07:00Z', '2027-01-25T07:07:00Z', '2027-01-25T08:07:00Z']) most = Math.max(most, (await w.tick(t)).length);
   assert.ok(most <= 20, `${most} richieste verso l’esterno`);
 });
 
-test('la prova a comando manda subito un’email segnata come prova', async () => {
-  const w = await start();
+test('le due prove a comando: la posta subito, l’email vera appena ha chiesto di tutte le pagine', async () => {
+  const w = await start(), ask = v => w.db.prepare("INSERT INTO settings (k, v) VALUES ('prova', ?)").bind(JSON.stringify(v)).run();
+  await ask('posta');
+  await w.tick('2027-01-26T15:07:00Z');
+  await w.tick('2027-01-26T16:07:00Z');
+  assert.deepEqual(w.mails.map(m => m.subject), ['Radar: la posta funziona']);
+  await ask(true);
   await w.connectGoogle();
-  await w.db.prepare("INSERT INTO settings (k, v) VALUES ('prova', 'true')").run();
-  await w.tick('2027-01-27T15:07:00Z');
-  await w.tick('2027-01-27T16:07:00Z');
+  await w.tick('2027-01-27T09:07:00Z');
   assert.equal(w.mails.length, 1);
-  assert.equal(w.mails[0].subject, 'Prova. Radar: Google non ha ancora preso le pagine');
-  assert.match(w.mails[0].text, /^GOOGLE NON HA ANCORA PRESO LE PAGINE\n○{14}\n/);
+  await w.checkAll('2027-01-27T10:07:00Z');
+  await w.tick('2027-01-27T17:07:00Z');
+  assert.equal(w.mails.length, 2);
+  assert.equal(w.mails[1].subject, 'Prova. Radar: Google non ha ancora preso le pagine');
+  assert.match(w.mails[1].text, /^GOOGLE NON HA ANCORA PRESO LE PAGINE\n○{14}\n/);
 });
 
 test('i conti', () => {
