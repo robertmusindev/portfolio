@@ -1,0 +1,15 @@
+{
+  "name": "radar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ogni lunedì legge come va un sito su Google e scrive una sola cosa da fare. Cloudflare Workers, D1, Workers AI.",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --minify --format=esm --target=es2022 --charset=utf8 --outfile=.build/radar.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1"
+  }
+}

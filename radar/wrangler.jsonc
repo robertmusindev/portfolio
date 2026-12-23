@@ -1,0 +1,26 @@
+{
+  // Per rimetterlo online dopo una modifica: npx wrangler deploy, da questa cartella.
+  // I segreti (SIGNING_JWK, SETUP_CODE, MAIL_TO, OWNER) stanno solo su Cloudflare e restano dove sono.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "radar",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "radar.robertmusin.dev", "custom_domain": true }],
+  "triggers": { "crons": ["7 * * * *"] },
+  "observability": { "enabled": true },
+  "ai": { "binding": "AI" },
+  "d1_databases": [{ "binding": "DB", "database_name": "radar", "database_id": "7251e7a7-836b-4ae7-9e42-38c688e4b9a6" }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["radar@radar.robertmusin.dev"] }],
+  "vars": {
+    "SITE": "https://robertmusin.dev/",
+    "SELF": "https://radar.robertmusin.dev",
+    "PROPERTY": "sc-domain:robertmusin.dev",
+    "TZ": "Europe/Rome",
+    "MARKETS": "{\"ita\":\"Italia\",\"che\":\"Svizzera\"}",
+    "INDEXNOW_KEY": "736c9e17b55adadbc8a6e22a196ca4f2",
+    "MAIL_FROM": "radar@radar.robertmusin.dev",
+    "PROJECT": "radar-robertmusin"
+  }
+}

@@ -13,7 +13,7 @@ import shutil
 import subprocess
 import sys
 from html import escape
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -439,7 +439,24 @@ shutil.rmtree(OUT / '404', ignore_errors=True)
 # sitemap con le versioni nelle altre lingue, robots, manifest, icone
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
 IMGS = {('work', w['id']): [im['src'] + '-1600.webp' for im in w['images']] for w in ALL['it']['work_pages']}
+# la data di una pagina cambia solo quando cambia quello che si legge: così Google e Bing possono fidarsi del sitemap,
+# e il Radar (radar/) avvisa i motori soltanto per le pagine toccate davvero
+DATES = ROOT / 'tools' / 'dates.json'
+dates, dated = load(DATES) if DATES.exists() else {}, {}
+
+
+def read_mark(path):
+    h = (OUT / path / 'index.html').read_text(encoding='utf-8')
+    main = re.sub(r'<(script|style|svg|template)\b.*?</\1>', ' ', re.search(r'<main\b.*?</main>', h, re.S).group(0), flags=re.S)
+    seen = re.findall(r'<title>(.*?)</title>', h, re.S) + re.findall(r'<meta name="description" content="([^"]*)"', h)
+    seen += re.findall(r'\b(?:href|src)="([^"?]*)', main) + [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', main))]
+    return hashlib.sha256('\n'.join(seen).encode()).hexdigest()[:16]
+
+
 for path, lm, key in pages:
+    mark, was = read_mark(path), dates.get('/' + path)
+    lm = lm if not was else was[1] if was[0] == mark else datetime.now().astimezone().isoformat(timespec='seconds')
+    dated['/' + path] = [mark, lm]
     sm.append(f'  <url>\n    <loc>{BASE}{path}</loc>\n    <lastmod>{lm}</lastmod>')
     for a in alternates(key):
         sm.append(f'    <xhtml:link rel="alternate" hreflang="{a["lang"]}" href="{a["url"]}"/>')
@@ -448,6 +465,8 @@ for path, lm, key in pages:
     sm.append('  </url>')
 sm.append('</urlset>')
 (OUT / 'sitemap.xml').write_text('\n'.join(sm) + '\n', encoding='utf-8')
+if not PREVIEW and FINAL == ROOT / 'dist':
+    DATES.write_text(json.dumps(dated, ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
 ll = [f"# {site['name']}", '']
 for L in LANGS:
     C = ALL[L['code']]
