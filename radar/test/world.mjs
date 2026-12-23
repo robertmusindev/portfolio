@@ -9,7 +9,7 @@ const J = (o, status = 200) => new Response(JSON.stringify(o), { status, headers
 
 export async function world() {
   const w = {
-    announced: [], indexNow: 202, otherDoors: 429, mails: [], mailFails: false, ai: [], calls: [], txt: false, added: [], sitemaps: [], owners: ['radar@radar-robertmusin.iam.gserviceaccount.com'],
+    announced: [], indexNow: 202, otherDoors: 429, mails: [], mailFails: false, ai: [], calls: [], txt: false, added: [], sitemaps: [], owners: ['radar-worker@radar-robertmusin.iam.gserviceaccount.com'],
     indexed: new Set(), broken: new Set(), analytics: () => [], sitemap: await readFile(new URL('sitemap.xml', DIST), 'utf8'), writer: null, judge: null
   };
   const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);

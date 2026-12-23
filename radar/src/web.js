@@ -2,6 +2,7 @@
 import { config, recall, remember } from './base.js';
 import { AUDIENCE, POOL, PROVIDER, SUBJECT, connect, publicKey } from './google.js';
 
+const ACCOUNT = 'radar-worker';      // Google vuole almeno sei lettere
 const head = type => ({ 'content-type': `${type}; charset=utf-8`, 'x-robots-tag': 'noindex', 'x-content-type-options': 'nosniff', 'cache-control': 'no-store' });
 const js = o => new Response(JSON.stringify(o), { headers: { ...head('application/json'), 'cache-control': 'public, max-age=300' } });
 
@@ -22,7 +23,7 @@ async function link(request, env, c, ctx) {
   if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(project) || !/^\d{6,20}$/.test(number)) return new Response('Dati non validi.\n', { status: 400, headers: head('text/plain') });
   const old = await recall(env.DB, 'google');
   if (old && old.number !== number && (await recall(env.DB, 'search_console'))?.ready) return new Response('Il Radar è già collegato.\n', { status: 409, headers: head('text/plain') });
-  await remember(env.DB, 'google', { project, number, account: `radar@${project}.iam.gserviceaccount.com`, at: new Date().toISOString() });
+  await remember(env.DB, 'google', { project, number, account: `${ACCOUNT}@${project}.iam.gserviceaccount.com`, at: new Date().toISOString() });
   ctx.waitUntil(connect(env, c, new Date()).catch(() => {}));      // se Google non è ancora pronto ci riprova il giro dell'ora dopo
   return new Response('Fatto. Puoi chiudere questa finestra, al resto pensa il Radar.\n', { headers: head('text/plain') });
 }
@@ -32,8 +33,10 @@ const script = (c, env) => `#!/usr/bin/env bash
 # Collega il Radar (${c.self}) a Google senza creare nessuna chiave da copiare.
 set -euo pipefail
 P=${env.PROJECT}
-A=radar@$P.iam.gserviceaccount.com
+A=${ACCOUNT}@$P.iam.gserviceaccount.com
 G="gcloud --quiet --verbosity=error"
+# un progetto appena nato ci mette un minuto a riconoscere il suo proprietario
+again() { for i in 1 2 3 4 5 6 7 8; do "$@" && return; echo "   Google non è ancora pronto, riprovo fra 15 secondi"; sleep 15; done; return 1; }
 
 echo "1 di 4. Preparo il progetto $P"
 $G projects describe $P >/dev/null 2>&1 || $G projects create $P --name=Radar
@@ -43,16 +46,13 @@ echo "2 di 4. Accendo i servizi di Google, ci vuole un minuto"
 $G services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com searchconsole.googleapis.com siteverification.googleapis.com --project=$P
 
 echo "3 di 4. Creo il Radar e gli do il permesso"
-$G iam service-accounts describe $A --project=$P >/dev/null 2>&1 || $G iam service-accounts create radar --display-name=Radar --project=$P
-$G iam workload-identity-pools describe ${POOL} --location=global --project=$P >/dev/null 2>&1 || $G iam workload-identity-pools create ${POOL} --location=global --display-name=Radar --project=$P
+$G iam service-accounts describe $A --project=$P >/dev/null 2>&1 || again $G iam service-accounts create ${ACCOUNT} --display-name=Radar --project=$P
+$G iam workload-identity-pools describe ${POOL} --location=global --project=$P >/dev/null 2>&1 || again $G iam workload-identity-pools create ${POOL} --location=global --display-name=Radar --project=$P
 $G iam workload-identity-pools providers describe ${PROVIDER} --location=global --workload-identity-pool=${POOL} --project=$P >/dev/null 2>&1 || \\
-  $G iam workload-identity-pools providers create-oidc ${PROVIDER} --location=global --workload-identity-pool=${POOL} --project=$P \\
+  again $G iam workload-identity-pools providers create-oidc ${PROVIDER} --location=global --workload-identity-pool=${POOL} --project=$P \\
     --issuer-uri=${c.self} --allowed-audiences=${AUDIENCE} --attribute-mapping=google.subject=assertion.sub --attribute-condition="assertion.sub=='${SUBJECT}'"
-for i in 1 2 3 4 5 6; do
-  $G iam service-accounts add-iam-policy-binding $A --project=$P --role=roles/iam.workloadIdentityUser \\
-    --member="principal://iam.googleapis.com/projects/$N/locations/global/workloadIdentityPools/${POOL}/subject/${SUBJECT}" >/dev/null && break
-  sleep 10
-done
+again $G iam service-accounts add-iam-policy-binding $A --project=$P --role=roles/iam.workloadIdentityUser \\
+  --member="principal://iam.googleapis.com/projects/$N/locations/global/workloadIdentityPools/${POOL}/subject/${SUBJECT}" >/dev/null
 
 echo "4 di 4. Avviso il Radar"
 curl -fsS -d "project=$P&number=$N" ${c.self}/google/${env.SETUP_CODE}

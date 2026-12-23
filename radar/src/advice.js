@@ -64,6 +64,7 @@ export async function advise(env, c, list) {
   const where = short(x.url), topic = `${x.type} ${x.url}`;
   if (x.type === 'broken') return { topic, title: `Google non riesce a leggere ${where}`, text: `La pagina ha un problema da sistemare subito. Google dice: «${x.note || 'errore di lettura'}».` };
   if (x.type === 'twin') return { topic, title: `Google confonde due pagine`, text: `Al posto di ${where} mostra ${short(x.other)}. Si somigliano troppo: una delle due va riscritta.` };
+  if (x.type === 'old') return { topic, title: 'Niente da cambiare', text: `Google ricorda ancora il vecchio indirizzo ${x.other.replace(/^https?:\/\/|\/$/g, '')}. Se rimanda già alla pagina giusta, basta aspettare che Google ripassi.` };
   if (x.type === 'unread') return { topic, title: `Dai una spinta a ${where}`, text: `È online da più di tre settimane e Google non l’ha ancora presa. Mettile un link dalla home o da una pagina che Google ha già letto.` };
 
   const page = await readPage(x.url).catch(() => null), q = x.queries[0];

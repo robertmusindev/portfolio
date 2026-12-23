@@ -66,6 +66,7 @@ test('la porta di Google si apre solo con il codice giusto, e la chiave privata 
   const script = await (await w.get('/google/' + CODE)).text();
   assert.match(script, /^#!\/usr\/bin\/env bash/);
   assert.match(script, /--issuer-uri=https:\/\/radar\.robertmusin\.dev /);
+  for (const id of [...script.matchAll(/(?:service-accounts|workload-identity-pools|create-oidc) (?:create )?([a-z-]+) --/g)].map(m => m[1])) assert.ok(id === 'radar' ? id.length >= 4 : id.length >= 6, id);
   assert.equal((await w.get('/google/' + CODE, { method: 'POST', body: 'project=../x&number=1' })).status, 400);
   const pub = await (await w.get('/jwks.json')).json();
   assert.deepEqual(Object.keys(pub.keys[0]).sort(), ['alg', 'crv', 'kid', 'kty', 'use', 'x', 'y']);
@@ -203,6 +204,7 @@ test('i conti', () => {
   const now = Date.parse('2027-01-25'), pages = [page('a'), page('b', { verdict: 'NEUTRAL', canonical: null, fetch: 'PAGE_FETCH_STATE_UNSPECIFIED' }), page('c', { verdict: 'FAIL', fetch: 'SERVER_ERROR', canonical: null })];
   assert.deepEqual(chances([], pages, now).map(x => x.type), ['broken', 'unread']);
   assert.deepEqual(chances([], pages, now, ['broken c', 'unread b']), []);
+  assert.deepEqual(chances([], [page('https://a.it/', { verdict: 'NEUTRAL', canonical: 'https://www.a.it/' }), page('https://a.it/b/', { verdict: 'NEUTRAL', canonical: 'https://a.it/c/' })], now).map(x => x.type), ['twin', 'old']);
   const p = { title: 'Web designer a Zurigo, in italiano | Robert Musin', description: 'Prezzi in franchi, TWINT e nLPD.', h1: '', parts: [], questions: [] }, d = 'Siti web, negozi online e gestionali per aziende di Zurigo, in italiano o in inglese. Parli sempre con me.';
   assert.equal(fits({ titolo: 'Web designer a Zurigo per aziende | Robert Musin', descrizione: d }, p, 'web designer zurigo'), true);
   assert.equal(fits({ titolo: 'Il miglior web designer a Zurigo | Robert Musin', descrizione: d }, p, 'web designer zurigo'), false);

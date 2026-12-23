@@ -20,6 +20,8 @@ export function movers(cur, prev, markets, few = 4) {
   return [...top(['up', 'new'], 3), ...top(['down'], 2)].map(({ weight, ...m }) => m);
 }
 
+const bare = u => u.replace(/^https?:\/\/(www\.)?/, '');
+
 // Quanti clic ci si aspetta più o meno in ogni posizione. Serve solo a mettere in fila le occasioni: nell'email non compare.
 const CTR = [0, .28, .15, .1, .07, .05, .04, .03, .025, .022, .02];
 const expected = p => (p <= 10.5 ? CTR[Math.max(1, Math.round(p))] : p <= 20 ? .01 : .004);
@@ -27,6 +29,7 @@ const expected = p => (p <= 10.5 ? CTR[Math.max(1, Math.round(p))] : p <= 20 ? .
 /**
  * Le cose che si possono fare, dalla più utile. Righe con keys [parola, pagina] degli ultimi 28 giorni.
  * broken: Google non riesce a leggere la pagina    twin: Google ne ha scelta un'altra al suo posto
+ * old: Google ricorda ancora il vecchio indirizzo della stessa pagina, con o senza www
  * title: la vedono ma non cliccano                  push: è appena sotto la prima pagina
  * unread: dopo tre settimane Google non l'ha ancora presa
  */
@@ -34,7 +37,7 @@ export function chances(rows, pages, now, done = []) {
   const list = [], add = (type, url, gain, more) => { if (!done.includes(`${type} ${url}`)) list.push({ type, url, gain, ...more }); };
   for (const p of pages) {
     if (p.fetch && !['SUCCESSFUL', 'PAGE_FETCH_STATE_UNSPECIFIED'].includes(p.fetch)) add('broken', p.url, 1e6, { note: p.coverage });
-    else if (p.canonical && p.canonical !== p.url && p.verdict !== 'PASS') add('twin', p.url, 1e5, { other: p.canonical });
+    else if (p.canonical && p.canonical !== p.url && p.verdict !== 'PASS') bare(p.canonical) === bare(p.url) ? add('old', p.url, .3, { other: p.canonical }) : add('twin', p.url, 1e5, { other: p.canonical });
     else if (p.verdict && p.verdict !== 'PASS' && now - Date.parse(p.first_seen) > 21 * 864e5) add('unread', p.url, .2, { note: p.coverage });
   }
   const alive = new Set(pages.map(p => p.url)), per = new Map();
