@@ -9,7 +9,7 @@ x.beginPath(); for (let a = 0; a <= w; a += 9) x.lineTo(X + a, Y + j(cut)); for 
 for (let a = w; a >= 0; a -= 9) x.lineTo(X + a, Y + h + j(cut)); for (let b = h - 6; b > 0; b -= 6) x.lineTo(X + j(end), Y + b); x.closePath();
 }
 function corner(row, W, H) {
-const wide = W > 900, s = row.side = wide && row.i % 2 ? -1 : 1, r = mulberry(40 + row.i), a = s < 0 ? 31 : wide ? clamp(W * .08, 70, 120) : 42, b = Math.min(H * .42, wide ? 78 : 62), N = wide ? 8 : 6, p = [];
+const wide = W > 900, s = row.side = wide && row.i % 2 ? -1 : 1, r = mulberry(40 + row.i), a = s < 0 ? 31 : wide ? clamp(W * .08, 70, 120) : Math.min(42, W * .118), b = Math.min(H * .42, wide ? 78 : 62), N = wide ? 8 : 6, p = [];
 for (let k = 0; k <= N; k++) { const t = k / N, q = k && k < N ? (r() - .5) * (s < 0 ? 5 : 10) : 0, X = a * (1 - t) + q; p.push([s > 0 ? W - X : X, b * t + q * .8]); }
 return p;
 }

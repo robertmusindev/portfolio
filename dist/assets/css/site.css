@@ -805,7 +805,7 @@ html.fine.moved .cur{display:block}
 .pz-f.paper{background:var(--pa)}
 .pz.ok .pz-f.paper{background:none}
 .pz-cv{position:absolute;z-index:-1}
-.pz-f h2{grid-area:h;font-size:clamp(27px,2.6vw,48px)}
+.pz-f h2{grid-area:h;font-size:clamp(34px,2.6vw,48px)}
 .pz-f h2>canvas{mix-blend-mode:multiply}
 .pz-t{grid-area:t}
 .pz-t ul{margin-top:clamp(10px,1vw,16px)}
@@ -854,12 +854,14 @@ html.js .pz-i{animation:pz-in .7s calc(var(--i)*.09s + .25s) steps(12) backwards
   .pz-sw .opts span{min-width:0;min-height:52px}
   .pz-f{grid-template:"h" auto "n" auto "t" auto/minmax(0,1fr);padding:20px 20px 14px}
   .pz-n{margin-top:14px}
+  .pz-f h2{font-size:34px}
   .pz-da{margin-bottom:8px}
   .pz-t ul{margin-top:18px}
   .pz-end{flex-direction:column;align-items:stretch}
   .pay.cmyk,.pz-two{grid-template-columns:minmax(0,1fr)}
   .pay.cmyk li{min-height:calc(var(--q,3)*38px)}.pay.cmyk li:first-child{--q:4}
 }
+@media (max-width:699px){.pz-f h2{font-size:26.5px}}  /* sotto i 27 px i pixel si fanno più piccoli: il nome resta netto anche sulla carta colorata */
 html:not(.js) .pz-sw{display:none}html:not(.js) .pz-i{gap:10px}html:not(.js) .pz-n .wood{font-size:min(6.4vw,92px)}
 @media (max-width:900px){html:not(.js) .pz-n .wood{font-size:12vw}}
 

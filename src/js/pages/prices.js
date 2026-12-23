@@ -11,7 +11,7 @@ function strip(x, X, Y, w, h, seed, end, cut) {
 }
 // the corner a strip hung from when it came off: a scrap of it stays on the wall, over the sheet underneath
 function corner(row, W, H) {
-  const wide = W > 900, s = row.side = wide && row.i % 2 ? -1 : 1, r = mulberry(40 + row.i), a = s < 0 ? 31 : wide ? clamp(W * .08, 70, 120) : 42, b = Math.min(H * .42, wide ? 78 : 62), N = wide ? 8 : 6, p = [];
+  const wide = W > 900, s = row.side = wide && row.i % 2 ? -1 : 1, r = mulberry(40 + row.i), a = s < 0 ? 31 : wide ? clamp(W * .08, 70, 120) : Math.min(42, W * .118), b = Math.min(H * .42, wide ? 78 : 62), N = wide ? 8 : 6, p = [];
   for (let k = 0; k <= N; k++) { const t = k / N, q = k && k < N ? (r() - .5) * (s < 0 ? 5 : 10) : 0, X = a * (1 - t) + q; p.push([s > 0 ? W - X : X, b * t + q * .8]); }
   return p;
 }
