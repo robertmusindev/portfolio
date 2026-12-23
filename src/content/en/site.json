@@ -10,6 +10,10 @@
       "label": "Services"
     },
     {
+      "page": "prices",
+      "label": "Pricing"
+    },
+    {
       "id": "about",
       "label": "About"
     },
@@ -80,6 +84,7 @@
     "try_lab": "Try the lab",
     "lab": "Lab",
     "collab": "Collaborate",
+    "prices": "Pricing",
     "privacy": "Privacy",
     "copy_mail": "tear off and copy the address",
     "demo": "Try it here",

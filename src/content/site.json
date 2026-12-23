@@ -16,6 +16,10 @@
       "label": "Servizi"
     },
     {
+      "page": "prices",
+      "label": "Prezzi"
+    },
+    {
       "id": "about",
       "label": "Chi sono"
     },
@@ -103,6 +107,7 @@
     "try_lab": "Prova il laboratorio",
     "lab": "Laboratorio",
     "collab": "Collaborazioni",
+    "prices": "Prezzi",
     "privacy": "Privacy",
     "copy_mail": "strappa e copia l'indirizzo",
     "demo": "Prova qui",

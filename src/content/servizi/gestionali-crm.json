@@ -105,7 +105,7 @@
   "faq": [
     {
       "q": "Quanto costa un gestionale su misura?",
-      "a": "Dipende da dati, fasi e persone che lo usano. Si può partire dal pezzo che serve subito e aggiungere il resto dopo. Prima guardo come lavori oggi, a [Milano](milano/), a [Zurigo](zurigo/) o in videochiamata."
+      "a": "Si parte da {gestionale.it}, con il pezzo che serve subito; il resto si aggiunge dopo. Prima guardo come lavori oggi, a [Milano](milano/), a [Zurigo](zurigo/) o in videochiamata. Vedi [Prezzi](prezzi/)."
     },
     {
       "q": "Meglio un gestionale su misura o un software già pronto?",

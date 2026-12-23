@@ -51,6 +51,29 @@ def merge(a, b):
     return b
 
 
+# il listino: i numeri stanno solo in pagine/prices.json; negli altri testi si scrive {vetrina.it} o {negozio.ch}
+PRICES = load(SRC / 'content' / 'pagine' / 'prices.json')
+TOKEN = re.compile(r'\{(' + '|'.join(PRICES['list']) + r')\.(it|ch)\}')
+
+
+def money(key, country, lang, sp='\u00a0'):
+    """1.200 € e CHF 1'800 in italiano, €1,200 e CHF 1,800 in inglese."""
+    n = f"{PRICES['list'][key][country]:,}"
+    if country == 'ch':
+        return 'CHF' + sp + (n if lang == 'en' else n.replace(',', "'"))
+    return '€' + n if lang == 'en' else n.replace(',', '.') + sp + '€'
+
+
+def fill(o, lang, sp='\u00a0'):
+    if isinstance(o, str):
+        return TOKEN.sub(lambda m: money(m.group(1), m.group(2), lang, sp), o)
+    if isinstance(o, list):
+        return [fill(v, lang, sp) for v in o]
+    if isinstance(o, dict):
+        return {k: v if k == '_src' else fill(v, lang, ' ' if k == 'seo' else sp) for k, v in o.items()}
+    return o
+
+
 def content(L):
     def ld(rel):
         d = load(SRC / 'content' / rel)
@@ -61,7 +84,9 @@ def content(L):
         if key:
             d['id'] = key  # chiave comune alle lingue: lo slug italiano
         d['_src'] = [SRC / 'content' / rel] + ([tr] if L['code'] != 'it' and tr.exists() else [])
-        return d
+        if any(TOKEN.search(f.read_text(encoding='utf-8')) for f in d['_src']):
+            d['_src'].append(SRC / 'content' / 'pagine' / 'prices.json')
+        return fill(d, L['code'])
     C = {'site': ld('site.json'), 'home': ld('home.json')}
     for k, folder in (('services', 'servizi'), ('cities', 'citta'), ('works', 'lavori'), ('sectors', 'settori')):
         C[k] = sorted((ld(f'{folder}/{f.name}') for f in (SRC / 'content' / folder).glob('*.json')), key=lambda d: d['order'])
@@ -256,7 +281,7 @@ def render(tpl, path, ctx, L, key=None):
     html = env.get_template(tpl).render(
         site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], sectors=C['sectors'], works=C['works'], work_pages=C['work_pages'], extra=C['extra'], L=L,
         alts=alternates(key) if key else [], langs=others, locales=[O['locale'] for O in LANGS if O['code'] != L['code']],
-        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]), u_sec=lambda x: to(C['P'][('sec', x['id'])]), u_page=lambda k: to(C['P'][('page', k)]), poster=poster,
+        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]), u_sec=lambda x: to(C['P'][('sec', x['id'])]), u_page=lambda k, frag='': to(C['P'][('page', k)], frag), u_svc_id=lambda i: to(C['P'][('svc', i)]), poster=poster, money=lambda k, c, wood=False: money(k, c, L['code'], ' ' if wood else '\u00a0'),
         asset=asset, img=img, imgw=imgw, md=md, root=root, path=path, base=BASE, today=TODAY, preview=PREVIEW, **ctx)
     out = OUT / path / 'index.html' if path else OUT / 'index.html'
     if tpl == '404.html':
@@ -356,6 +381,18 @@ def build_lang(L):
     render('collab.html', path, {'page': x['seo'] | {'kind': 'collab'}, 'x': x, 'related': related, 'cta': x['cta'], 'ld': ld}, L, ('page', 'collab'))
     pages.append((path, mod(x), ('page', 'collab')))
 
+    # prezzi: due listini nella stessa pagina, uno per Paese
+    x = C['extra']['prices']
+    path = P[('page', 'prices')]
+    offers = [{'@type': 'Offer', 'url': BASE + path + '#' + x['switch']['id'][c], 'priceCurrency': cur, 'eligibleRegion': {'@type': 'Country', 'name': land}, 'seller': PERSON,
+               'priceSpecification': {'@type': 'PriceSpecification', 'priceCurrency': cur, 'minPrice': PRICES['list'][it['key']][c]},
+               'itemOffered': {'@type': 'Service', 'name': it['name'], 'description': '. '.join(it[c]['has'] + ([it[c]['plus']] if it[c].get('plus') else [])) + '.', 'provider': PERSON}}
+              for c, cur, land in (('it', 'EUR', 'IT'), ('ch', 'CHF', 'CH')) for it in x['items']]
+    cat = {'@type': 'OfferCatalog', '@id': BASE + path + '#catalogo', 'name': x['seo']['title'].split(' | ')[0], 'url': BASE + path, 'itemListElement': offers}
+    ld = graph(cat, webpage(path, x['seo']['title'], BASE + path + '#catalogo'), crumbs(path, [(ui['home'], hp), (ui['prices'], path)]), faq_ld(x['faq']))
+    render('prices.html', path, {'page': x['seo'] | {'kind': 'prices'}, 'x': x, 'cta': x['cta'], 'ld': ld}, L, ('page', 'prices'))
+    pages.append((path, mod(x), ('page', 'prices')))
+
     # laboratorio: uno strumento vero, con i suoi dati per i motori di ricerca
     x = C['extra']['lab']
     path = P[('page', 'lab')]
@@ -420,7 +457,7 @@ for L in LANGS:
            '', f"## {u['works']}", ''] + [f"- [{w['name']}]({link_(('work', w['id']))}): {w['summary']}" for w in C['work_pages']] + [
            '', f"## {u['sectors']}", ''] + [f"- [{x['name']}]({link_(('sec', x['id']))}): {x['short']}" for x in C['sectors']] + [
            '', f"## {u['where']}", ''] + [f"- [{c['city']}]({link_(('city', c['id']))}): {c['hero']['h1']}, {c['hero']['h1_sub']}. {c['hero']['lead']}" for c in C['cities']] + [
-           '', f"## {u['contacts']}", '', f"- Email: {site['email']}", f"- GitHub: {site['github']}"] + [f"- [{u[k]}]({link_(('page', k))}): {C['extra'][k]['seo']['description']}" for k in ('collab', 'lab')] + ['']
+           '', f"## {u['contacts']}", '', f"- Email: {site['email']}", f"- GitHub: {site['github']}"] + [f"- [{u[k]}]({link_(('page', k))}): {C['extra'][k]['seo']['description']}" for k in ('prices', 'collab', 'lab')] + ['']
 (OUT / 'llms.txt').write_text('\n'.join(ll), encoding='utf-8')
 (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')
 (OUT / 'site.webmanifest').write_text(json.dumps({

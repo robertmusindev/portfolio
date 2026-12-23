@@ -98,7 +98,7 @@
   "faq": [
     {
       "q": "How much does custom business software cost?",
-      "a": "It depends on the data, the stages and the people who use it. You can start with the part you need now and add the rest later. First I look at how you work today, in [Milan](milan/), in [Zurich](zurich/) or on a video call."
+      "a": "It starts from {gestionale.it} in Italy and {gestionale.ch} in Switzerland, with the part you need now; the rest comes later. First I look at how you work today, in [Milan](milan/), in [Zurich](zurich/) or on a video call. See [Pricing](pricing/)."
     },
     {
       "q": "Custom system or off-the-shelf software: which is better?",

@@ -15,10 +15,10 @@
     { "t": "Chi tratta i dati", "d": "Robert Musin, web designer e developer. Per qualsiasi domanda scrivi a info@robertmusin.dev." },
     { "t": "Se mi scrivi", "d": "Uso il tuo nome, il tuo indirizzo e quello che racconti solo per risponderti e, se lavoriamo insieme, per seguire il progetto. Non li passo a nessuno per pubblicità. Li tengo finché servono a questo o finché lo chiede la legge, poi li cancello." },
     { "t": "Quando apri una pagina", "d": "Cloudflare, il servizio che ospita il sito, registra dati tecnici come l'indirizzo IP per farlo funzionare e proteggerlo: è un interesse legittimo. Cloudflare ha sede negli Stati Uniti e spiega come tratta questi dati nella sua informativa." },
-    { "t": "Cosa resta sul tuo dispositivo", "d": "Il browser ricorda il retino che hai scelto e se hai già visto l'apertura. Sono preferenze tecniche: non escono dal tuo dispositivo e spariscono quando chiudi la scheda." },
+    { "t": "Cosa resta sul tuo dispositivo", "d": "Il browser ricorda il retino che hai scelto e se hai già visto l'apertura. Sono preferenze tecniche: non escono dal tuo dispositivo e spariscono quando chiudi la scheda. Nella pagina Prezzi il sito guarda il fuso orario e la lingua del dispositivo per mostrarti subito euro o franchi: anche questo resta da te." },
     { "t": "Foto e webcam nel laboratorio", "d": "Le immagini restano nel tuo browser. Non vengono caricate da nessuna parte." },
     { "t": "I tuoi diritti", "d": "Puoi chiedermi di vedere, correggere o cancellare i tuoi dati, o di smettere di usarli: basta un'email. Se la risposta non ti convince puoi rivolgerti al Garante per la protezione dei dati personali in Italia o all'IFPDT in Svizzera." }
   ],
   "host": "Informativa di Cloudflare",
-  "updated": "Ultimo aggiornamento: 22 dicembre 2026."
+  "updated": "Ultimo aggiornamento: 23 dicembre 2026."
 }

@@ -9,6 +9,7 @@
       <h2>{{ ui.services }}</h2>
       <ul>
         {% for s in services %}<li><a href="{{ u_svc(s) }}">{{ s.name }}</a></li>{% endfor %}
+        <li><a href="{{ u_page('prices') }}"{% if page.kind == 'prices' %} aria-current="page"{% endif %}>{{ ui.prices }}</a></li>
       </ul>
     </nav>
     <nav class="foot-col" aria-label="{{ ui.works }}">

@@ -2,6 +2,7 @@
   "slug": "milano",
   "order": 1,
   "city": "Milano",
+  "country": "it",
   "seed": ".43",
   "seo": {
     "title": "Web designer freelance a Milano | Robert Musin",
@@ -62,7 +63,7 @@
   "faq": [
     {
       "q": "Quanto costa un sito web a Milano?",
-      "a": "Dipende da cosa deve fare, non dalla città: un sito vetrina costa meno di un e-commerce o di un gestionale. Dopo il primo incontro ti mando un preventivo scritto, con quello che comprende."
+      "a": "Un sito vetrina parte da {vetrina.it}, uno con prenotazioni o calcolatori da {completo.it}, un negozio Shopify da {negozio.it}. Il prezzo preciso è nel preventivo scritto. Cosa comprendono lo trovi in [Prezzi](prezzi/#italia)."
     },
     {
       "q": "Ci possiamo vedere a Milano?",

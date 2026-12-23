@@ -26,8 +26,9 @@
 <section class="p-sec" aria-labelledby="svc-h">
   {{ ph('h2', c.services_title, 'svc-h', 'h-l') }}
   <ul class="rows">
-    {% for sv in services %}<li><a href="{{ u_svc(sv) }}">{{ ph('h3', sv.name) }}<span class="s">{{ sv.short }}</span></a></li>{% endfor %}
+    {% for sv in services %}{% set k = {'siti-web': 'vetrina', 'ecommerce': 'negozio', 'gestionali-crm': 'gestionale'}.get(sv.id) %}<li><a href="{{ u_svc(sv) }}">{{ ph('h3', sv.name) }}<span class="s">{{ sv.short }}{% if k %} <b>{{ extra.prices['from'] | capitalize }} {{ money(k, c.country) }}</b>{% endif %}</span></a></li>{% endfor %}
   </ul>
+  <a class="tlink rows-more" href="{{ u_page('prices', '#' ~ extra.prices.switch.id[c.country]) }}">{{ extra.prices.see }}</a>
 </section>
 
 <section class="p-sec p-split" aria-labelledby="notes-h">

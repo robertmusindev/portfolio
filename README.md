@@ -1,6 +1,6 @@
 # Robert Musin, portfolio
 
-Sito statico in italiano e in inglese: home, sei servizi, tre pagine per mestiere (associazioni sportive, imprese edili, artisti), i lavori, Milano e Zurigo, le collaborazioni, un laboratorio di retino, la privacy e la 404. Tutto quello che si muove è disegnato dal browser: l'occhio, i manifesti, gli oggetti 3D. Nessun servizio esterno, nessun cookie.
+Sito statico in italiano e in inglese: home, sei servizi, tre pagine per mestiere (associazioni sportive, imprese edili, artisti), i lavori, Milano e Zurigo, i prezzi, le collaborazioni, un laboratorio di retino, la privacy e la 404. Tutto quello che si muove è disegnato dal browser: l'occhio, i manifesti, gli oggetti 3D. Nessun servizio esterno, nessun cookie.
 
 La cartella **`dist/`** è il sito finito, pronto da pubblicare così com'è. Tutto il resto serve a generarla.
 
@@ -24,6 +24,7 @@ Tutti i testi stanno in `src/content/`, in file JSON:
 | `lavori/*.json` | Una pagina per lavoro: testi, immagini, strumenti, link, e il manifesto (`poster`). Con `"page": false` il lavoro compare solo in home |
 | `settori/*.json` | Le pagine «Per chi»: testi, colori della carta (`theme`), oggetto 3D (`obj`), prova interattiva (`demo_id`) e i lavori già fatti da mostrare (`cases`). Compaiono anche in home, nel menu e nel piede |
 | `citta/*.json` | Milano e Zurigo |
+| `pagine/prices.json` | La pagina Prezzi. I numeri stanno solo qui, nella voce `list`, in euro e in franchi: negli altri testi si scrive `{vetrina.it}` o `{negozio.ch}` e la build mette la cifra |
 | `pagine/*.json` | Collaborazioni, Laboratorio e Privacy |
 | `en/...` | La versione inglese: stessi nomi di file, ma con **solo i testi** (e lo `slug` inglese). Quello che manca resta uguale all'italiano |
 
@@ -49,7 +50,7 @@ Per vederlo in locale: `cd dist && python3 -m http.server 8000`, poi apri http:/
 ## Come è fatto
 
 - `src/templates/`: le pagine in Jinja. Le prove dei servizi stanno in `demo/`.
-- `src/js/`: il motore, in moduli numerati che la build unisce in `site.js`. `pages/` contiene gli script di una pagina sola (`demo.js`, `lab.js`).
+- `src/js/`: il motore, in moduli numerati che la build unisce in `site.js`. `pages/` contiene gli script di una pagina sola (`demo.js`, `lab.js`, `prices.js`).
   - `10-type.js` titoli in caratteri di legno e in pixel; `20-shaders.js`, `21-objects.js`, `22-engine.js` l'occhio e gli oggetti 3D (raymarching, un solo contesto WebGL, cinque retini)
   - `30-posters.js` i manifesti; `45-tunnel.js` sul telefono, il tunnel di manifesti dentro la pupilla; `31-wall.js` il muro che si strappa; `32-plates.js` la quadricromia del metodo
   - `40-lids.js` le palpebre fra una pagina e l'altra; `50-home.js` le scene della home; `60-contact.js` la frase dei contatti; `70-ui.js` menu, cursore, retini; `90-main.js` il ciclo principale

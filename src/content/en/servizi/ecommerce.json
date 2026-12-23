@@ -102,7 +102,7 @@
     },
     {
       "q": "How much does an online shop cost?",
-      "a": "It depends on products, variants, payments and connections. The written quote also covers the ongoing costs: fees and, with Shopify, the subscription."
+      "a": "A Shopify shop starts from {negozio.it} in Italy and {negozio.ch} in Switzerland; a custom one depends on variants and connections. The quote also covers the ongoing costs: fees and, with Shopify, the subscription. See [Pricing](pricing/)."
     },
     {
       "q": "Can I sell in both Italy and Switzerland?",

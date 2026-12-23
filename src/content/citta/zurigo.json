@@ -2,6 +2,7 @@
   "slug": "zurigo",
   "order": 2,
   "city": "Zurigo",
+  "country": "ch",
   "city_alt": "Zürich",
   "seed": ".62",
   "seo": {
@@ -63,7 +64,7 @@
   "faq": [
     {
       "q": "Quanto costa un sito per un'azienda di Zurigo?",
-      "a": "Dipende da pagine, lingue e funzioni. Dopo il primo incontro ti mando un preventivo scritto, con quello che comprende."
+      "a": "Un sito vetrina parte da {vetrina.ch}, con due lingue e un incontro a Zurigo; un negozio Shopify da {negozio.ch}, un gestionale da {gestionale.ch}. Ti bastano una lingua e la videochiamata? Vale il prezzo italiano, in franchi. Vedi [Prezzi](prezzi/#svizzera)."
     },
     {
       "q": "Ci possiamo vedere a Zurigo?",

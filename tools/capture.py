@@ -29,6 +29,7 @@ HIDE = '''.nav,.cur,.crumbs,.hero-side,.hero-cta,.retini,.work-links,.wdots,.ski
 .c-hero{padding-top:36px!important}.c-txt{width:480px!important}.c-txt .lead{font-size:20px}
 .k-hero{padding-top:34px!important}.k-hero .flyer{width:860px!important}
 .pg-lab .lab{padding-top:40px!important}.pg-lab .lab-ctl{display:none}.pg-lab .lab-tool{display:block;margin-top:26px}.pg-lab #lab-cv{width:1080px!important;height:818px!important}
+.pg-prices .pz{padding-top:34px!important}.pg-prices .pz-bar{display:none!important}.pg-prices .pz h1 .h-sub{font-size:33px;margin-top:18px}.pg-prices .pz-l{margin-top:24px}.pg-prices .pz-t .tlink{display:none}.pg-prices .pz-f{padding-block:20px 8px!important}
 .edge{display:none!important}'''
 
 

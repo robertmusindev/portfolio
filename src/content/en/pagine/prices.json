@@ -1,0 +1,123 @@
+{
+  "slug": "pricing",
+  "seo": {
+    "title": "How much does a website cost? My prices | Robert Musin",
+    "description": "Small website from {vetrina.it} in Italy or {vetrina.ch} in Switzerland, online shops and business software. What each price includes and how you pay.",
+    "og_title": "How much does|a website cost?",
+    "og_sub": "My starting prices, for Italy and for Switzerland."
+  },
+  "hero": {
+    "wood": "What it costs",
+    "wood_narrow": "What it|costs",
+    "join": ": ",
+    "sub": "a website, an online shop or business software",
+    "lead": "These are starting prices. The exact one is in your quote, in writing, before we begin."
+  },
+  "switch": {
+    "label": "Prices for",
+    "it": "Italy",
+    "ch": "Switzerland",
+    "id": { "it": "italy", "ch": "switzerland" },
+    "said": { "it": "Prices for Italy, in euros.", "ch": "Prices for Switzerland, in francs." }
+  },
+  "from": "from",
+  "more": "All the details",
+  "see": "What the prices include",
+  "items": [
+    {
+      "name": "Small website",
+      "it": {
+        "has": ["Up to 5 pages, designed from scratch", "Text and photos you change yourself", "Contact form and Google basics"]
+      },
+      "ch": {
+        "has": ["Up to 5 pages, designed from scratch", "Text and photos you change yourself", "Contact form and Google basics"],
+        "plus": "Two languages and a meeting in Zurich"
+      }
+    },
+    {
+      "name": "Full website",
+      "it": {
+        "has": ["The small website, with more pages", "Custom bookings or calculators", "Automatic emails for every request"]
+      },
+      "ch": {
+        "has": ["The small website, with more pages", "Custom bookings or calculators", "Automatic emails for every request"],
+        "plus": "Two languages and a meeting in Zurich"
+      }
+    },
+    {
+      "name": "Shopify shop",
+      "it": {
+        "has": ["Catalogue, cart, cards and Apple Pay", "Shipping set up, with test orders", "Products and prices you can change"]
+      },
+      "ch": {
+        "has": ["Catalogue, cart, cards and TWINT", "Shipping set up, with test orders", "Products and prices you can change"],
+        "plus": "Two languages and a meeting in Zurich"
+      }
+    },
+    {
+      "name": "Business software",
+      "it": {
+        "has": ["Start with clients, orders or bookings", "Your Excel data, moved in", "In the browser, for people you choose"]
+      },
+      "ch": {
+        "has": ["Start with clients, orders or bookings", "Your Excel data, moved in", "In the browser, for people you choose"],
+        "plus": "A meeting in Zurich"
+      }
+    }
+  ],
+  "note": {
+    "it": "We meet in Milan or on a video call, as you prefer. I don't add VAT to these prices.",
+    "ch": "It costs more because it includes more. Are one language and video calls enough? Then the Italian price applies, in francs at the day's rate."
+  },
+  "ask": "Ask me for a quote",
+  "pay": {
+    "title": "How you pay",
+    "items": [
+      { "d": "When you sign the quote." },
+      { "d": "When you have tried and approved the prototype." },
+      { "d": "Before the site goes live." }
+    ]
+  },
+  "incl": {
+    "title": "Always included",
+    "items": [
+      { "t": "Two rounds of changes", "d": "You tell me what's not right and I fix it, twice." },
+      { "t": "Going live", "d": "I connect the domain and run the final checks." },
+      { "t": "How to use it", "d": "I show you how to change text and photos." }
+    ]
+  },
+  "excl": {
+    "title": "Not included",
+    "items": [
+      { "t": "Domain and subscriptions", "d": "Shopify, for example. You pay them, in your own name: they stay yours." },
+      { "t": "Copy, photos and translations", "d": "You bring them, or I add them to the quote." },
+      { "t": "Support and later changes", "d": "Write to me when you need it: you'll know the cost first." }
+    ]
+  },
+  "faq": [
+    {
+      "q": "Why does it say “from”?",
+      "a": "Because pages, features and languages make a difference. The exact price is in the quote, and it only changes if you change your mind about what to build."
+    },
+    {
+      "q": "Why is the price higher in Switzerland?",
+      "a": "Because it includes more: a meeting in Zurich and, for websites and shops, two languages. If one language and video calls are enough, the Italian price applies, in francs at the day's rate."
+    },
+    {
+      "q": "Do I have to add VAT?",
+      "a": "No, I don't add it: the price in the quote is the one you'll find on the invoice."
+    },
+    {
+      "q": "What does it cost to keep the site online?",
+      "a": "The domain, renewed every year. Hosting a small website on Cloudflare is usually free. A Shopify shop has its own monthly subscription instead."
+    },
+    {
+      "q": "What about SEO, automation or a redesign?",
+      "a": "They vary too much from case to case to write a price here. See what I do for [SEO](services/seo/), [automation](services/automation/) and [redesigns](services/web-design/), then tell me what you need: I'll send you a quote."
+    }
+  ],
+  "cta": {
+    "title": "Want|a quote?",
+    "text": "Complete the sentence. We talk it through, then I put the exact price in writing."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "slug": "prezzi",
+  "list": {
+    "vetrina": { "it": 1200, "ch": 1800 },
+    "completo": { "it": 2200, "ch": 3000 },
+    "negozio": { "it": 2000, "ch": 2800 },
+    "gestionale": { "it": 3000, "ch": 3400 }
+  },
+  "seo": {
+    "title": "Quanto costa un sito web: i miei prezzi | Robert Musin",
+    "description": "Sito vetrina da {vetrina.it}, sito completo da {completo.it}, negozio Shopify da {negozio.it}, gestionale da {gestionale.it}. Cosa comprendono e come si paga.",
+    "og_title": "Quanto costa|un sito web",
+    "og_sub": "I miei prezzi di partenza, per l'Italia e per la Svizzera."
+  },
+  "hero": {
+    "wood": "Quanto costa",
+    "wood_narrow": "Quanto|costa",
+    "join": " ",
+    "sub": "un sito web, un negozio online o un gestionale",
+    "lead": "Questi sono i prezzi di partenza. Quello preciso lo trovi nel preventivo, scritto prima di cominciare."
+  },
+  "switch": {
+    "label": "Prezzi per",
+    "it": "Italia",
+    "ch": "Svizzera",
+    "id": { "it": "italia", "ch": "svizzera" },
+    "said": { "it": "Prezzi per l'Italia, in euro.", "ch": "Prezzi per la Svizzera, in franchi." }
+  },
+  "from": "da",
+  "more": "Tutti i dettagli",
+  "see": "Cosa comprendono i prezzi",
+  "items": [
+    {
+      "key": "vetrina",
+      "svc": "siti-web",
+      "name": "Sito vetrina",
+      "it": {
+        "has": ["Fino a 5 pagine, disegnate da zero", "Testi e foto che cambi tu da un pannello", "Modulo contatti e basi per Google"]
+      },
+      "ch": {
+        "has": ["Fino a 5 pagine, disegnate da zero", "Testi e foto che cambi tu da un pannello", "Modulo contatti e basi per Google"],
+        "plus": "Due lingue e un incontro a Zurigo"
+      }
+    },
+    {
+      "key": "completo",
+      "svc": "siti-web",
+      "name": "Sito completo",
+      "it": {
+        "has": ["Il sito vetrina, con più pagine", "Prenotazioni o calcolatori su misura", "Email automatiche a ogni richiesta"]
+      },
+      "ch": {
+        "has": ["Il sito vetrina, con più pagine", "Prenotazioni o calcolatori su misura", "Email automatiche a ogni richiesta"],
+        "plus": "Due lingue e un incontro a Zurigo"
+      }
+    },
+    {
+      "key": "negozio",
+      "svc": "ecommerce",
+      "name": "Negozio Shopify",
+      "it": {
+        "has": ["Catalogo, carrello, carte e Apple Pay", "Spedizioni impostate e ordini di prova", "Prodotti, prezzi e foto che cambi tu"]
+      },
+      "ch": {
+        "has": ["Catalogo, carrello, carte e TWINT", "Spedizioni impostate e ordini di prova", "Prodotti, prezzi e foto che cambi tu"],
+        "plus": "Due lingue e un incontro a Zurigo"
+      }
+    },
+    {
+      "key": "gestionale",
+      "svc": "gestionali-crm",
+      "name": "Gestionale",
+      "it": {
+        "has": ["Si parte da clienti, ordini o agenda", "I dati che hai in Excel, portati dentro", "Si apre dal browser, entra chi vuoi tu"]
+      },
+      "ch": {
+        "has": ["Si parte da clienti, ordini o agenda", "I dati che hai in Excel, portati dentro", "Si apre dal browser, entra chi vuoi tu"],
+        "plus": "Un incontro a Zurigo"
+      }
+    }
+  ],
+  "note": {
+    "it": "Ci vediamo a Milano o in videochiamata, come preferisci. Ai prezzi non aggiungo l'IVA.",
+    "ch": "Costa di più perché comprende di più. Ti bastano una lingua e la videochiamata? Vale il prezzo italiano, in franchi al cambio del giorno."
+  },
+  "ask": "Chiedimi un preventivo",
+  "pay": {
+    "title": "Come si paga",
+    "items": [
+      { "t": "40%", "d": "Alla firma del preventivo." },
+      { "t": "30%", "d": "Quando hai provato e approvato il prototipo." },
+      { "t": "30%", "d": "Prima di andare online." }
+    ]
+  },
+  "incl": {
+    "title": "Sempre compreso",
+    "items": [
+      { "t": "Due giri di modifiche", "d": "Mi dici cosa non va e lo sistemo, due volte." },
+      { "t": "La messa online", "d": "Collego il dominio e faccio gli ultimi controlli." },
+      { "t": "Come si usa", "d": "Ti mostro come cambiare testi e foto." }
+    ]
+  },
+  "excl": {
+    "title": "A parte",
+    "items": [
+      { "t": "Dominio e abbonamenti", "d": "Per esempio Shopify. Li paghi tu, a nome tuo: restano tuoi." },
+      { "t": "Testi, foto e traduzioni", "d": "Li porti tu, oppure li aggiungo al preventivo." },
+      { "t": "Assistenza e modifiche dopo", "d": "Mi scrivi quando serve, e il costo lo sai prima." }
+    ]
+  },
+  "faq": [
+    {
+      "q": "Perché c'è scritto «da»?",
+      "a": "Perché contano le pagine, le funzioni e le lingue. Il prezzo preciso è nel preventivo, e cambia solo se cambi idea su cosa fare."
+    },
+    {
+      "q": "Perché in Svizzera il prezzo è più alto?",
+      "a": "Perché comprende di più: un incontro a Zurigo e, per siti e negozi, due lingue. Se ti bastano una lingua e la videochiamata, vale il prezzo italiano, in franchi al cambio del giorno."
+    },
+    {
+      "q": "Bisogna aggiungere l'IVA?",
+      "a": "No, non la aggiungo: il prezzo del preventivo è quello che trovi in fattura."
+    },
+    {
+      "q": "Quanto costa tenere il sito online?",
+      "a": "Il dominio, che si rinnova ogni anno. Lo spazio su Cloudflare, per un sito vetrina, di solito è gratuito. Un negozio Shopify ha invece il suo abbonamento mensile."
+    },
+    {
+      "q": "E per SEO, automazioni o restyling?",
+      "a": "Cambiano troppo da un caso all'altro per scriverli qui. Guarda cosa faccio per la [SEO](servizi/seo/), le [automazioni](servizi/automazioni/) e il [restyling](servizi/web-design/), poi raccontami cosa ti serve: ti mando un preventivo."
+    }
+  ],
+  "cta": {
+    "title": "Vuoi il|preventivo?",
+    "text": "Completa la frase. Ne parliamo, poi ti scrivo il prezzo preciso."
+  }
+}

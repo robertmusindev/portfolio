@@ -67,7 +67,7 @@
     "items": [
       {
         "q": "Quanto costa un sito web?",
-        "a": "Dipende da pagine, funzioni e da chi prepara testi e foto. Un sito vetrina costa meno di un e-commerce o di un gestionale. Dopo una prima chiacchierata ti mando un preventivo scritto."
+        "a": "Un sito vetrina parte da {vetrina.it}, un negozio Shopify da {negozio.it}, un gestionale da {gestionale.it}. Cosa comprendono, e quanto costano in Svizzera, lo trovi in [Prezzi](prezzi/)."
       },
       {
         "q": "Quanto tempo ci vuole?",

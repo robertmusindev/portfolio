@@ -36,6 +36,7 @@ Disegno le pagine, scrivo il codice e rispondo alle email. Sono sempre io. Lavor
 
 - Email: info@robertmusin.dev
 - GitHub: https://github.com/robertmusindev
+- [Prezzi](https://robertmusin.dev/prezzi/): Sito vetrina da 1.200 €, sito completo da 2.200 €, negozio Shopify da 2.000 €, gestionale da 3.000 €. Cosa comprendono e come si paga.
 - [Collaborazioni](https://robertmusin.dev/collaborazioni/): Hai il design, il cliente o le foto e ti manca chi scrive il codice? Sviluppo siti, e-commerce e gestionali insieme a designer, agenzie e fotografi.
 - [Laboratorio](https://robertmusin.dev/laboratorio/): Trasforma una foto in una stampa a retino, in dithering o in caratteri ASCII e scaricala in PNG o SVG. Gratis, nel browser: la foto resta sul tuo dispositivo.
 
@@ -75,5 +76,6 @@ I design the pages, write the code and answer the emails. It's always me. I work
 
 - Email: info@robertmusin.dev
 - GitHub: https://github.com/robertmusindev
+- [Pricing](https://robertmusin.dev/en/pricing/): Small website from €1,200 in Italy or CHF 1,800 in Switzerland, online shops and business software. What each price includes and how you pay.
 - [Collaborate](https://robertmusin.dev/en/collaborate/): You have the design, the client or the photos, and nobody to write the code? I build websites, shops and business software with designers and agencies.
 - [Lab](https://robertmusin.dev/en/lab/): Turn a photo into a halftone print, dithering or ASCII characters and download it as PNG or SVG. Free, in your browser: the photo stays on your device.

@@ -109,7 +109,7 @@
     },
     {
       "q": "Quanto costa rifare un sito?",
-      "a": "Dipende da quante pagine tieni e da quante rifai. Guardo il sito di oggi e ti mando un preventivo scritto."
+      "a": "Dipende da quante pagine tieni e da quante rifai. Rifarlo da capo costa come un sito nuovo: da {vetrina.it}, vedi [Prezzi](prezzi/)."
     },
     {
       "q": "Che differenza c'è tra web design e sviluppo?",

@@ -106,7 +106,7 @@
     },
     {
       "q": "Quanto costa un negozio online?",
-      "a": "Dipende da prodotti, varianti, pagamenti e collegamenti. Il preventivo scritto comprende anche i costi che restano: commissioni e, con Shopify, l'abbonamento."
+      "a": "Un negozio Shopify parte da {negozio.it}, uno su misura dipende da varianti e collegamenti. Nel preventivo trovi anche i costi che restano: commissioni e, con Shopify, l'abbonamento. Vedi [Prezzi](prezzi/)."
     },
     {
       "q": "Posso vendere sia in Italia sia in Svizzera?",

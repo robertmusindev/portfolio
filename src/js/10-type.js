@@ -51,7 +51,7 @@ class Wood {
   lines() { const s = ((VW < 700 || (this.o.tall && VW < 1100 && VH > VW * 1.1)) && this.el.dataset.narrow) || this.el.dataset.wood; return s.split('|').map(l => { const a = []; for (let i = 0; i < l.length; i++) { if (l[i] === '@' && this.o.eye) a.push('@o'); else a.push(l[i]); } return a; }); }
   layout() {
     const W = this.el.clientWidth, o = this.o; if (!W) return; this.W = W;
-    const L = this.lines(); let hs = L.map(l => o.fixed ? o.fixed() : woodH(l, W, o.gap));
+    const L = this.lines(), hw = this.el.classList.contains('wood-f') && parseFloat(getComputedStyle(this.el).getPropertyValue('--hw')); let hs = L.map(l => o.fixed ? o.fixed() : hw ? W * hw : woodH(l, W, o.gap));  // wood-f: every line as tall as --hw times the width, whatever it says
     const cap = o.maxLine ? o.maxLine() : 1e9; hs = hs.map(h => Math.min(h, cap));
     const lead = h => Math.max(8, h * o.lead); let tot = hs.reduce((a, h, i) => a + h + (i ? lead(h) : 0), 0);
     const max = o.maxH ? o.maxH() : this.el.dataset.maxh ? VH * +this.el.dataset.maxh * (VW < 700 ? 1.25 : 1) : 1e9; if (tot > max) { const k = max / tot; hs = hs.map(h => h * k); tot = max; }
@@ -63,7 +63,7 @@ class Wood {
     this.col = getComputedStyle(this.el).color; this.sig = ''; this.draw();
   }
   tick(dt) {
-    if (!this.vis && !this.o.always) return;
+    if ((!this.vis && !this.o.always) || this.off) return;
     if (this.on && this.g < 1) this.g = Math.min(1, this.g + dt / (this.o.dur || 1.15));
     if (RM) return;
     const r = this.el.getBoundingClientRect(), near = mouse.real && FINE && mouse.y > r.top - 90 && mouse.y < r.bottom + 90;
