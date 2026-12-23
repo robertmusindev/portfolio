@@ -54,13 +54,17 @@ function glsl(gl, vs, fs, names) {
 // where each roll starts: always a corner the card does not cover
 const DIRS = [[.86, -.51], [.8, .6], [.5, -.87], [.86, .5], [.7, -.71], [.9, -.44]];
 class Wall {
-  constructor(cv, n) {
-    this.cv = cv; this.n = n; let gl = null; try { gl = cv.getContext('webgl2', { alpha: true, antialias: false, depth: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); } catch (e) { gl = null; } this.gl = gl; if (!gl) return;
-    this.main = glsl(gl, WALL_VS, WALL_FS, ['uW', 'uD', 'uL', 'uC', 'uRad', 'uKind', 'uMode', 'uSeed', 'uPx', 'uTex', 'uMask']); this.mask = glsl(gl, WALL_VS, MASK_FS, ['uW', 'uKind', 'uSeed', 'uM']); if (!this.main || !this.mask) { this.gl = null; return; }
+  constructor(cv, n, back) { this.n = n; this.back = back; this.gl = null; this.open(cv); }
+  open(cv) {
+    let gl = null; try { gl = cv.getContext('webgl2', { alpha: true, antialias: false, depth: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); } catch (e) { gl = null; } if (!gl) return false; const was = this.gl; this.gl = gl; if (!this.setup()) { this.gl = was; return false; } this.cv = cv;
+    keep(cv, () => { if (this.cv === cv) this.lost = true; }, () => { if (this.cv === cv && this.setup()) this.back(); }, () => { if (this.cv !== cv) return true; const c = cv.cloneNode(false); if (!this.open(c)) return false; cv.replaceWith(c); this.back(); return true; }); return true;
+  }
+  setup() {
+    const gl = this.gl, n = this.n; this.main = glsl(gl, WALL_VS, WALL_FS, ['uW', 'uD', 'uL', 'uC', 'uRad', 'uKind', 'uMode', 'uSeed', 'uPx', 'uTex', 'uMask']); this.mask = glsl(gl, WALL_VS, MASK_FS, ['uW', 'uKind', 'uSeed', 'uM']); if (!this.main || !this.mask) return false;
     const NX = 84, NY = 54, v = [], ix = []; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) v.push(i / NX, j / NY); for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const q = j * (NX + 1) + i; ix.push(q, q + 1, q + NX + 1, q + 1, q + NX + 2, q + NX + 1); }
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); this.count = ix.length;
-    this.tex = Array(n).fill(null); this.msk = Array(n).fill(null); this.fbo = gl.createFramebuffer(); this.gone = -1; this.lost = false; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; });
+    this.tex = Array(n).fill(null); this.msk = Array(n).fill(null); this.fbo = gl.createFramebuffer(); this.gone = -1; this.lost = false; this.frame = this.blit = null; return true;
   }
   blankTex(w, h) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); this.par(gl.LINEAR); return t; }
   par(min) { const gl = this.gl; gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
@@ -82,7 +86,7 @@ class Wall {
     const gl = this.gl, u = this.main.u, D_ = DIRS[k % DIRS.length]; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.msk[k] || null);
     gl.uniform2f(u.uW, this.W, this.H); gl.uniform2f(u.uD, D_[0], D_[1]); gl.uniform2f(u.uL, .42, .5); gl.uniform1f(u.uC, C); gl.uniform1f(u.uRad, R); gl.uniform1f(u.uKind, kind); gl.uniform1f(u.uMode, mode); gl.uniform1f(u.uSeed, k * 17.3 + 2); gl.uniform1f(u.uPx, (P + 1) * this.d); gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0); gl.clear(gl.DEPTH_BUFFER_BIT);
   }
-  ready(pos) { const i = Math.min(this.n - 1, Math.floor(pos)); return !!this.tex[i] && (i + 1 >= this.n || !!this.tex[i + 1]); }
+  ready(pos) { const i = Math.min(this.n - 1, Math.floor(pos)); return !this.lost && !!this.tex[i] && (i + 1 >= this.n || !!this.tex[i + 1]); }
   /* pos: 0 = first sheet whole, .5 = half torn, 1 = second sheet ... n = bare wall */
   draw(pos) {
     const gl = this.gl; if (!gl || this.lost) return; const { n } = this, i = Math.min(n - 1, Math.floor(pos)), f = clamp(pos - i, 0, 1), { W, H } = this;

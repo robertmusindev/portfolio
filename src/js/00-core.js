@@ -22,6 +22,7 @@ let VW = innerWidth, VH = innerHeight, T = 0;
 const pick = () => VW < 1700 ? 2 : VW < 2600 ? 3 : 4;
 let P = pick(), SP = Math.round(36 / P);
 const DPR = () => Math.min(2, window.devicePixelRatio || 1);
+clearTimeout(window.rmWait); RT.classList.add('js');  // on a very slow line the page has already gone back to plain text: from here on it is drawn again
 if (FINE) RT.classList.add('fine');
 RT.style.setProperty('--px', P + 'px');
 

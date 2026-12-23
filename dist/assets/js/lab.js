@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const { HQ, $, $$, mk, clamp, damp, RM, FINE, mouse, E, DPR, pageT, views } = RMK;
+const { HQ, keep, $, $$, mk, clamp, damp, RM, FINE, mouse, E, DPR, pageT } = RMK;
 const FS = `#version 300 es
 precision highp float; uniform sampler2D uI, uG; uniform vec2 uR; uniform float uT, uC, uK, uL, uA, uN, uW; uniform vec3 uInk, uPap; out vec4 o;
 float h21(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * .1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
@@ -18,8 +18,8 @@ else d = 1. - step(.5, texture(uI, p / uR).r);
 o = vec4(mix(uPap, uInk, d), 1.);
 }`;
 const lab = () => {
-const root = $('#lab'), t = JSON.parse(root.dataset.t), cv = $('#lab-cv'), box = $('#lab-view'), msg = $('.lab-msg'), val = n => $(`[name=${n}]:checked`, root).value, num = id => +$('#lab-' + id).value, src = mk('canvas'), sx = src.getContext('2d', { willReadFrequently: true });
-let gl = null, mode = 'sample', ar = 1.32, dirty = true, stream = null, video = null, name = t.file, live = false, W = 0, H = 0;
+const root = $('#lab'), t = JSON.parse(root.dataset.t), box = $('#lab-view'), msg = $('.lab-msg'), val = n => $(`[name=${n}]:checked`, root).value, num = id => +$('#lab-' + id).value, src = mk('canvas'), sx = src.getContext('2d', { willReadFrequently: true });
+let cv = $('#lab-cv'), gl = null, mode = 'sample', ar = 1.32, dirty = true, stream = null, video = null, name = t.file, live = false, W = 0, H = 0;
 const say = s => { msg.textContent = s; };
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const glyphs = (() => { const c = mk('canvas'), n = 12, S = 64; c.width = n * S; c.height = 100; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, c.width, 100); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; [...' .:-=+x%#8@'].forEach((ch, i) => { x.font = '900 84px Archivo, "Arial Black", sans-serif'; const w = x.measureText(ch).width; x.save(); x.translate((i + .5) * S, 52); x.scale(Math.min(1, 62 / Math.max(1, w)), 1); x.fillText(ch, 0, 0); x.restore(); }); x.fillRect(11 * S, 0, S, 100); return c; })();
@@ -33,7 +33,8 @@ g.canvas.width = w; g.canvas.height = h; g.viewport(0, 0, w, h); g.activeTexture
 g.uniform2f(u.uR, w, h); g.uniform1f(u.uT, type); g.uniform1f(u.uC, cell); g.uniform1f(u.uK, num('con')); g.uniform1f(u.uL, num('lig')); g.uniform1f(u.uA, num('ang')); g.uniform1f(u.uN, $('#lab-inv').checked ? 1 : 0); g.uniform1f(u.uW, from.width / w); g.uniform3fv(u.uInk, hex(val('ink'))); g.uniform3fv(u.uPap, hex(val('paper'))); g.drawArrays(g.TRIANGLES, 0, 3);
 } };
 }
-gl = make(cv); if (!gl) { say(t.badfile); return; }
+gl = make(cv); if (!gl) { say(t.nogl); box.classList.add('empty'); $('.lab-ctl', root).inert = true; return; }
+const hold = c => keep(c, () => {}, () => { if (cv === c && (gl = make(c))) dirty = true; }, () => { if (cv !== c) return true; const n = c.cloneNode(false), g = make(n); if (!g) return false; c.replaceWith(n); cv = n; gl = g; hold(n); dirty = true; return true; }); hold(cv);
 const tone = (d, i) => { let l = ((d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 255 - .5) * num('con') + .5 + num('lig'); l = clamp(l, 0, 1); return $('#lab-inv').checked ? 1 - l : l; };
 const small = mk('canvas'), mx = small.getContext('2d', { willReadFrequently: true });
 function diffuse(w, h) {
@@ -53,11 +54,11 @@ if (E.draw(probe, [gx, gy], [0, 0]) !== true) return false; const g = sx.createL
 function size() { const mw = box.clientWidth, mh = Math.max(260, Math.min(innerHeight * .78, 860)); let w = mw, h = mw / ar; if (h > mh) { h = mh; w = h * ar; } cv.style.width = Math.round(w) + 'px'; cv.style.height = Math.round(h) + 'px'; W = Math.round(w * DPR()); H = Math.round(h * DPR()); dirty = true; }
 function use(img, w, h, mirror) { const k = Math.min(1, 2400 / Math.max(w, h)); src.width = Math.round(w * k); src.height = Math.round(h * k); sx.save(); sx.fillStyle = '#fff'; sx.fillRect(0, 0, src.width, src.height); if (mirror) { sx.translate(src.width, 0); sx.scale(-1, 1); } sx.imageSmoothingQuality = 'high'; sx.drawImage(img, 0, 0, src.width, src.height); sx.restore(); const a = src.width / src.height; if (Math.abs(a - ar) > .002) { ar = a; size(); } dirty = true; }
 function open(file) { if (!file) return; stop(); const url = URL.createObjectURL(file), im = new Image(); im.onload = () => { mode = 'photo'; name = file.name.replace(/\.[^.]+$/, '') + '-' + t.file; use(im, im.naturalWidth || 1200, im.naturalHeight || 900); URL.revokeObjectURL(url); say(''); $$('[name=sample]', root).forEach(r => { r.checked = false; }); }; im.onerror = () => { URL.revokeObjectURL(url); say(t.badfile); }; im.src = url; }
-const camB = $('#lab-cam'), snap = $('#lab-snap');
-function stop() { if (stream) stream.getTracks().forEach(k => k.stop()); stream = null; live = false; camB.textContent = t.cam; camB.setAttribute('aria-pressed', 'false'); snap.hidden = true; }
+const camB = $('#lab-cam'), snap = $('#lab-snap'); let ask = 0;
+function stop() { ask++; if (stream) stream.getTracks().forEach(k => k.stop()); stream = null; live = false; camB.textContent = t.cam; camB.setAttribute('aria-pressed', 'false'); snap.hidden = true; }
 camB.addEventListener('click', async () => {
-if (stream) { stop(); mode = 'photo'; return; }
-try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 } }, audio: false }); video = video || mk('video'); video.playsInline = true; video.muted = true; video.srcObject = stream; await video.play(); mode = 'cam'; live = true; name = t.file; camB.textContent = t.stop; camB.setAttribute('aria-pressed', 'true'); snap.hidden = false; say(''); $$('[name=sample]', root).forEach(r => { r.checked = false; }); } catch (e) { stop(); say(t.nocam); }
+if (stream) { stop(); mode = 'photo'; return; } const me = ++ask;
+try { const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 } }, audio: false }); if (me !== ask) { s.getTracks().forEach(k => k.stop()); return; } stream = s; video = video || mk('video'); video.playsInline = true; video.muted = true; video.srcObject = stream; await video.play(); if (me !== ask) return; mode = 'cam'; live = true; name = t.file; camB.textContent = t.stop; camB.setAttribute('aria-pressed', 'true'); snap.hidden = false; say(''); $$('[name=sample]', root).forEach(r => { r.checked = false; }); } catch (e) { if (me === ask) { stop(); say(t.nocam); } }
 });
 snap.addEventListener('click', () => { use(video, video.videoWidth, video.videoHeight, true); stop(); mode = 'photo'; });
 $('#lab-file').addEventListener('change', e => { open(e.target.files[0]); e.target.value = ''; });
@@ -73,7 +74,7 @@ const w = 1200, h = Math.round(1200 / ar), cell = num('size') * DPR() * 1200 / W
 for (let j = -n; j < n; j++) for (let i = -n; i < n; i++) { const X = (i + .5) * cell, Y = (j + .5) * cell, x = X * ca + Y * sa, y = -X * sa + Y * ca; if (x < -cell || y < -cell || x > w + cell || y > h + cell) continue; const q = (clamp(Math.floor(y / h * gh), 0, gh - 1) * gw + clamp(Math.floor(x / w * gw), 0, gw - 1)) * 4, v = 1 - tone(d, q); if (v < .012) continue; const r = Math.min(cell * .74, Math.sqrt(v / Math.PI) * cell * (v > .6 ? 1.1 : 1.03)); p += `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0`; }
 down(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><path fill="${val('paper')}" d="M0 0h${w}v${h}H0z"/><path fill="${val('ink')}" d="${p}"/></svg>`], { type: 'image/svg+xml' }), 'svg');
 });
-let vis = true; new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(box); let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 160); }); size(); sync(); let first = true, fr = 0, late = 0, bad = 0, still = false, lastT = 0;
+let vis = true; new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; }).observe(box); let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(size, 160); }); size(); sync(); let first = true, fr = 0, late = 0, bad = 0, still = false, lastT = 0;
 pageT.push(dt => { if (!vis || !W) return; fr++; if (mode === 'sample') { if (dirty) lastT = RMK.T(); if (!first && !dirty && (RM || still || (!FINE && RMK.T() - lastT > 2.2))) return; if (fr & (FINE ? 1 : 3) && !first && !dirty) return; const now = performance.now(); if (now < rest) return; if (!sample(Math.min(.2, dt * 2 + late))) return; late = 0; first = false; dirty = false; print(gl, W, H, DPR()); const c = HQ ? 6 : performance.now() - now; if (c > 19 && !first && ++bad > 4) still = true;  // a machine without a graphics card keeps the picture still
 if (c > 9) { rest = now + c * 4; late = c * 4 / 1000; q = Math.max(.25, q * .8); } else if (c < 4.5 && q < 1) q = Math.min(1, q + .1); return; } else if (mode === 'cam') { if (!live || video.readyState < 2 || fr & 1) return; use(video, video.videoWidth, video.videoHeight, true); } else if (!dirty) return; dirty = false; print(gl, W, H, DPR()); });
 };

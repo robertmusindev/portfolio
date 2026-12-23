@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const { $, $$, mk, clamp, lerp, damp, ss, mulberry, RM, FINE, Wood, View, woodH, halftone, mouse, pageT, E, DPR, eye2d } = RMK, lang = document.documentElement.lang;
+const { $, $$, mk, clamp, lerp, damp, ss, mulberry, RM, FINE, View, woodH, halftone, mouse, pageT, E, DPR, eye2d, copyText } = RMK, lang = document.documentElement.lang;
 const once = (el, f, m = '0px 0px -25% 0px') => { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); f(); } }, { rootMargin: m }); io.observe(el); };
 function weigh(box) {
 const rows = $$('.dw', box), dec = box.dataset.dec, woods = rows.map(el => el.__wood), st = $('[role=status]', box);
@@ -9,9 +9,10 @@ const nav = performance.getEntriesByType('navigation')[0], res = performance.get
 const kb = ((nav ? nav.encodedBodySize : 0) + res.reduce((a, r) => a + r.encodedBodySize, 0)) / 1024, fcp = performance.getEntriesByName('first-contentful-paint')[0], t = (fcp ? fcp.startTime : nav ? nav.domContentLoadedEventEnd : 0) / 1000, ck = document.cookie ? document.cookie.split(';').length : 0;
 return { kb: Math.round(kb), t, ck };
 };
+woods.forEach(w => { const z = [...w.el.dataset.wood]; w.o.fixed = () => woodH(z, w.el.clientWidth, w.o.gap); w.layout(); });
 once(box, () => {
 const v = read(), n = Math.max(3, String(v.kb).length), end = [String(v.kb).padStart(n, '0') + ' KB', v.t.toFixed(2).replace('.', dec) + ' S', v.ck + ' ' + box.dataset.cookie.toUpperCase()]; st.textContent = `${v.kb} KB, ${v.t.toFixed(2).replace('.', dec)} s, ${v.ck} ${box.dataset.cookie}`;
-woods.forEach((w, i) => { w.o.fixed = () => Math.min(woodH([...end[i]], w.el.clientWidth, w.o.gap), innerHeight * .175); }); const set = (i, s) => { if (rows[i].dataset.wood !== s) { rows[i].dataset.wood = s; woods[i].layout(); } };
+const set = (i, s) => { if (rows[i].dataset.wood !== s) { rows[i].dataset.wood = s; woods[i].layout(); } };
 if (RM) { end.forEach((s, i) => set(i, s)); return; } let t = 0; set(2, end[2]);
 pageT.push(dt => { if (t >= 1) return; t = Math.min(1, t + dt / 1.7); const e = 1 - Math.pow(1 - t, 4); set(0, String(Math.round(v.kb * e)).padStart(n, '0') + ' KB'); set(1, (v.t * e).toFixed(2).replace('.', dec) + ' S'); });
 });
@@ -102,8 +103,8 @@ const text = () => t.msg.replace('{work}', t.works[val('work')].p).replace('{m}'
 const layout = snap => {
 const N = +rng.value, cols = Math.ceil(Math.sqrt(N * 1.2)); while (tiles.length > N) tiles.pop(); for (let i = 0; i < N; i++) { const gx = i % cols, gy = (i / cols) | 0; if (!tiles[i]) tiles[i] = { x: gx, y: gy, z: snap ? 0 : -3.4 - Math.random() * 2.6, v: 0, t: snap ? 0 : (i % 24) * .018 }; tiles[i].gx = gx; tiles[i].gy = gy; } moving = true;
 };
-const upd = () => { out.textContent = rng.value; msg.textContent = text(); kind = val('work'); layout(RM); }; f.addEventListener('input', upd); layout(true); new IntersectionObserver(e => { visible = e[0].isIntersecting; moving = true; }, { rootMargin: '60px' }).observe(c);
-f.addEventListener('submit', async e => { e.preventDefault(); const l = t.copy; let ok = true; try { await navigator.clipboard.writeText(text()); } catch (e) { ok = false; } cp.textContent = ok ? t.copied : l; setTimeout(() => { cp.textContent = l; }, 2200); });
+const upd = () => { out.textContent = rng.value; msg.textContent = text(); kind = val('work'); layout(RM); }; f.addEventListener('input', upd); layout(true); new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; moving = true; }, { rootMargin: '60px' }).observe(c);
+f.addEventListener('submit', async e => { e.preventDefault(); const l = t.copy, ok = await copyText(text()); cp.textContent = ok ? t.copied : cp.dataset.fail; setTimeout(() => { cp.textContent = l; }, 2200); });
 const poly = (p, col) => { x.fillStyle = col; x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fill(); };
 const hatch = (a, b, cc, d, n, col, w) => { x.strokeStyle = col; x.lineWidth = w; x.beginPath(); for (let i = 1; i < n; i++) { const k = i / n; x.moveTo(lerp(a[0], b[0], k), lerp(a[1], b[1], k)); x.lineTo(lerp(d[0], cc[0], k), lerp(d[1], cc[1], k)); } x.stroke(); };
 pageT.push(dt => {

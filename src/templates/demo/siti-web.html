@@ -1,6 +1,6 @@
 {% set d = s.demo %}
 <div class="d-weigh" id="d-weigh" data-dec="{{ d.dec }}" data-files="{{ d.files }}" data-cookie="{{ d.cookie }}">
-  {% for w in ['000 KB', '0' ~ d.dec ~ '00 S', '0 ' ~ d.cookie | upper] %}<div class="wood dw" data-wood="{{ w }}" aria-hidden="true"></div>
+  {% for w in ['000 KB', '0' ~ d.dec ~ '00 S', '0 ' ~ d.cookie | upper] %}<div class="wood dw" data-wood="{{ w }}" data-maxl=".175" style="--ar:{{ w | wood_ar }};--mh:.175" aria-hidden="true"></div>
   {% endfor %}
   <p class="sr" role="status"></p>
 </div>

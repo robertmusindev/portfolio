@@ -35,7 +35,7 @@
     "paper": "Carta",
     "invert": "Negativo",
     "save": "Scarica in PNG",
-    "badfile": "Questo file non è un'immagine che il browser sa aprire. Prova con JPG, PNG o WebP.",
+    "badfile": "Questo file non è un'immagine che il browser sa aprire. Prova con JPG, PNG o WebP.", "nogl": "Qui serve la scheda grafica e il browser non la mette a disposizione. Prova con un altro browser o un altro dispositivo.",
     "nocam": "La webcam non è disponibile: controlla i permessi del browser, oppure scegli una foto.",
     "canvas": "La tua immagine a retino",
     "private": "La foto non viene caricata da nessuna parte.",

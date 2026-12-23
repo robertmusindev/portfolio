@@ -1,18 +1,31 @@
 /* ---------------- WebGL engine: one context, many small pixel views ---------------- */
+// a graphics card can take a drawing surface back: a driver that restarts, a phone put to sleep. When it returns, or after a while on a new canvas, everything is made again
+let again = 0;
+function keep(cv, gone, back, fresh) {
+  let t = 0; const retry = () => { if (D.hidden) t = setTimeout(retry, 1200); else if (again++ < 12 && !fresh()) t = setTimeout(retry, 1000 * again); };
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); gone(); clearTimeout(t); t = setTimeout(retry, 3000); });
+  cv.addEventListener('webglcontextrestored', () => { clearTimeout(t); back(); });
+}
 const WAIT = 'wait';
 // ten characters of a 5x7 face, from light to dark, for the ASCII screen
 const ASCII = [[0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0, 4], [0, 0, 4, 0, 0, 4, 0], [0, 0, 0, 14, 0, 0, 0], [0, 0, 14, 0, 14, 0, 0], [0, 4, 4, 31, 4, 4, 0], [0, 21, 14, 31, 14, 21, 0], [10, 10, 31, 10, 31, 10, 10], [24, 25, 2, 4, 8, 19, 3], [14, 17, 23, 21, 23, 16, 14]];
 const SCREENS = 5;
 const screen_ = { a: clamp(+(store.get('rm-retino') || 0), 0, SCREENS - 1) | 0, b: 0, r: 0, x: 0, y: 0, on: false }; screen_.b = screen_.a;
 const E = (() => {
-  const cv = D.createElement('canvas'); cv.width = cv.height = 64; let gl = null;
-  try { gl = cv.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); } catch (e) { gl = null; }
-  if (!gl) return null;
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const NAMES = ['uR', 'uM', 'uOff', 'uWc', 'uRot', 'uT', 'uS', 'uH', 'uG', 'uK', 'uSeed', 'uX', 'uZoom', 'uMelt', 'uShad', 'uScr', 'uGly', 'uAsc', 'uEye', 'uOpen', 'uPup'], progs = {};
+  let cv = null, gl = null, PSC = null, lost = false, progs = {}, letters = null, back = null;
+  const NAMES = ['uR', 'uM', 'uOff', 'uWc', 'uRot', 'uT', 'uS', 'uH', 'uG', 'uK', 'uSeed', 'uX', 'uZoom', 'uMelt', 'uShad', 'uScr', 'uGly', 'uAsc', 'uEye', 'uOpen', 'uPup'];
   // where the browser can, shaders compile in the background: a view whose program is not ready yet waits a frame instead of freezing the page
-  const PSC = gl.getExtension('KHR_parallel_shader_compile');
-  let lost = false; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
+  function setup() {
+    lost = false; progs = {}; PSC = gl.getExtension('KHR_parallel_shader_compile');
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    tex(0, letters || { data: new Uint8Array(1), w: 1, h: 1 });
+    const a = new Uint8Array(60 * 8); ASCII.forEach((g, i) => g.forEach((r, y) => { for (let x = 0; x < 5; x++) if (r >> (4 - x) & 1) a[y * 60 + i * 6 + x] = 255; })); tex(1, { data: a, w: 60, h: 8 }, gl.NEAREST); if (back) back();
+  }
+  function open() {
+    const c = D.createElement('canvas'); c.width = c.height = 64; let g = null;
+    try { g = c.getContext('webgl', { alpha: true, antialias: false, depth: false, stencil: false, premultipliedAlpha: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); } catch (e) { g = null; }
+    if (!g) return false; cv = c; gl = g; keep(c, () => { if (cv === c) lost = true; }, () => { if (cv === c) setup(); }, () => cv !== c || open()); setup(); return true;
+  }
   function begin(key) {
     const v = gl.createShader(gl.VERTEX_SHADER), f = gl.createShader(gl.FRAGMENT_SHADER), pr = gl.createProgram();
     gl.shaderSource(v, 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'); gl.compileShader(v); gl.shaderSource(f, FS(key)); gl.compileShader(f);
@@ -23,21 +36,19 @@ const E = (() => {
     const u = {}; for (const n of NAMES) u[n] = gl.getUniformLocation(p.pr, n); gl.useProgram(p.pr); gl.uniform1i(u.uGly, 0); gl.uniform1i(u.uAsc, 1); return { pr: p.pr, u };
   }
   function prog(key) {
-    let p = progs[key]; if (p === undefined) p = progs[key] = begin(key);
+    if (lost) return WAIT; let p = progs[key]; if (p === undefined) p = progs[key] = begin(key);
     if (p && p.wait) { if (PSC && !gl.getProgramParameter(p.pr, PSC.COMPLETION_STATUS_KHR)) return WAIT; p = progs[key] = finish(p); }
     return p;
   }
-  function warm(keys) { if (PSC) for (const k of keys) if (progs[k] === undefined) progs[k] = begin(k); }
+  function warm(keys) { if (PSC && !lost) for (const k of keys) if (progs[k] === undefined) progs[k] = begin(k); }
   function tex(unit, src, filter) {
     gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     if (src.data) gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, src.w, src.h, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, src.data); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
     for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, filter || gl.LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
   }
-  tex(0, { data: new Uint8Array(1), w: 1, h: 1 });
-  { const a = new Uint8Array(60 * 8); ASCII.forEach((g, i) => g.forEach((r, y) => { for (let x = 0; x < 5; x++) if (r >> (4 - x) & 1) a[y * 60 + i * 6 + x] = 255; })); tex(1, { data: a, w: 60, h: 8 }, gl.NEAREST); }
   // v: a view; draws it on the shared canvas, then copies it where it belongs
   function draw(v, M, off) {
-    const p = prog(v.prog); if (!p) return false; if (p === WAIT) return WAIT;
+    if (lost || gl.isContextLost()) return WAIT; const p = prog(v.prog); if (!p) return false; if (p === WAIT) return WAIT;  // without the card the last picture stays
     if (cv.width < v.w || cv.height < v.h) { cv.width = Math.max(cv.width, v.w); cv.height = Math.max(cv.height, v.h); }
     gl.useProgram(p.pr); gl.viewport(0, 0, v.w, v.h); const u = p.u, o = v.u, k = 1 / v.px;
     gl.uniform2f(u.uR, v.w, v.h); gl.uniform2f(u.uM, M[0], M[1]); gl.uniform2f(u.uOff, off[0], off[1]); gl.uniform2f(u.uRot, o.rx, o.ry);
@@ -48,7 +59,8 @@ const E = (() => {
     v.ctx.clearRect(0, 0, v.w, v.h); v.ctx.drawImage(cv, 0, cv.height - v.h, v.w, v.h, 0, 0, v.w, v.h);
     return true;
   }
-  return { gl, prog, tex, draw, warm, get lost() { return lost; } };
+  // the letters some objects carry on their faces: drawn once the font is here, kept for the day the card comes back
+  return open() ? { prog, draw, warm, letters(c) { letters = c; if (!lost) tex(0, c); }, set onback(f) { back = f; } } : null;
 })();
 if (!E) RT.classList.add('nogl');
 
@@ -64,6 +76,7 @@ function stepRetino(dt) { if (!screen_.on) return; screen_.r += dt * (420 + scre
 /* ---------------- views ---------------- */
 const HQ = /[?&]hq\b/.test(location.search);  // ?hq keeps full detail whatever the speed
 const views = [];
+if (E) E.onback = () => views.forEach(v => { v.dirty = true; });
 const vio = new IntersectionObserver(es => { for (const e of es) { const v = e.target.__view; if (v) { v.vis = e.isIntersecting; v.dirty = true; } } }, { rootMargin: '80px 0px' });
 class View {
   constructor(box, prog, o = {}) {

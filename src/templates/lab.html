@@ -20,8 +20,8 @@
       <fieldset><legend>{{ t.screen }}</legend><div class="opts">{% for n in t.screens %}<label><input type="radio" name="screen" value="{{ loop.index0 }}"{% if loop.index == 2 %} checked{% endif %}><span>{{ n }}</span></label>{% endfor %}</div></fieldset>
       <div class="lab-rng">
         <label>{{ t.size }}<input type="range" id="lab-size" min="4" max="28" step="1" value="11"></label>
-        <label>{{ t.contrast }}<input type="range" id="lab-con" min=".4" max="2.6" step=".05" value="1.2"></label>
-        <label>{{ t.light }}<input type="range" id="lab-lig" min="-.45" max=".45" step=".01" value="0"></label>
+        <label>{{ t.contrast }}<input type="range" id="lab-con" min="0.4" max="2.6" step="0.05" value="1.2"></label>
+        <label>{{ t.light }}<input type="range" id="lab-lig" min="-0.45" max="0.45" step="0.01" value="0"></label>
         <label>{{ t.angle }}<input type="range" id="lab-ang" min="0" max="90" step="1" value="45"></label>
       </div>
       <div class="lab-col">

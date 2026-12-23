@@ -35,7 +35,7 @@
     "paper": "Paper",
     "invert": "Negative",
     "save": "Download PNG",
-    "badfile": "This file is not an image your browser can open. Try a JPG, PNG or WebP.",
+    "badfile": "This file is not an image your browser can open. Try a JPG, PNG or WebP.", "nogl": "This tool needs the graphics card, and your browser is not making it available. Try another browser or device.",
     "nocam": "The webcam is not available: check the browser permissions, or choose a photo.",
     "canvas": "Your halftone image",
     "private": "The photo is not uploaded anywhere.",

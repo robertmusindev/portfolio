@@ -39,7 +39,8 @@
 <link rel="manifest" href="{{ root }}site.webmanifest">
 <link rel="preload" href="{{ asset('assets/fonts/archivo.woff2') }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ asset('assets/css/site.css') }}">
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')document.documentElement.classList.add('came')}catch(e){}</script>
+{# se il codice non arriva (rete lenta, blocchi, un errore) la pagina torna testo semplice: si legge tutto lo stesso #}
+<script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 {% for block in ld %}
 <script type="application/ld+json">{{ block | tojson_ld | safe }}</script>
 {% endfor %}
@@ -84,7 +85,7 @@
 {% include '_footer.html' %}
 <div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="{{ asset('assets/js/lenis.min.js') }}" defer></script>
-<script src="{{ asset('assets/js/site.js') }}" defer></script>
+<script src="{{ asset('assets/js/site.js') }}" defer onerror="rmPlain()"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

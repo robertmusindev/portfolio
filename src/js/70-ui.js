@@ -37,24 +37,24 @@ D.addEventListener('pointerover', e => { hovEl = e.target.closest('a,button,summ
 
 /* ---------------- menu, services panel, anchors ---------------- */
 const menuBtn = $('#menu-btn');
-function setMenu(open) { if (!menuBtn) return; nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); if (lenis) { if (open) lenis.stop(); else lenis.start(); } RT.style.overflow = open ? 'hidden' : ''; }
+function setMenu(open) { if (!menuBtn) return; nav.classList.toggle('open', open); for (const e of $$('.skip,main,.foot')) e.inert = open; menuBtn.setAttribute('aria-expanded', String(open)); if (lenis) { if (open) lenis.stop(); else lenis.start(); } RT.style.overflow = open ? 'hidden' : ''; }
 if (menuBtn) {
   menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true')); addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
   $$('#nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 }
 const sub = $('#nav-sub'), subBtn = $('#nav-sub-btn');
 if (sub && subBtn) {
-  let tClose = 0, pinned = false; const setSub = open => { sub.classList.toggle('open', open); subBtn.setAttribute('aria-expanded', String(open)); if (!open) pinned = false; }, desk = () => FINE && innerWidth > 900;
+  let tClose = 0, pinned = false; const setSub = open => { sub.classList.toggle('open', open); subBtn.setAttribute('aria-expanded', String(open)); if (!open) pinned = false; }, wide = () => innerWidth > 900, desk = () => FINE && wide();
   // a click on a panel opened by hover keeps it open; a second click closes it
   subBtn.addEventListener('click', () => { const open = subBtn.getAttribute('aria-expanded') === 'true'; if (open && desk() && !pinned) { pinned = true; return; } setSub(!open); pinned = !open; });
   sub.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && desk()) { clearTimeout(tClose); setSub(true); } }); sub.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && desk() && !pinned) tClose = setTimeout(() => setSub(false), 220); });
-  sub.addEventListener('focusout', e => { if (desk() && !sub.contains(e.relatedTarget)) setSub(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && sub.classList.contains('open')) { setSub(false); subBtn.focus(); e.stopImmediatePropagation(); } }, true);
-  D.addEventListener('pointerdown', e => { if (desk() && !sub.contains(e.target)) setSub(false); });
+  sub.addEventListener('focusout', e => { if (wide() && !sub.contains(e.relatedTarget)) setSub(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && sub.classList.contains('open')) { setSub(false); subBtn.focus(); e.stopImmediatePropagation(); } }, true);
+  D.addEventListener('pointerdown', e => { if (wide() && !sub.contains(e.target)) setSub(false); });
 }
 // where a section really starts: the works begin when the dive ends
 const anchorY = el => el === worksSec ? topOf(el) + (works ? works.dive + (works.desk ? 1 : 0) : 0) : el.classList.contains('svc') ? topOf(el) + (VW > 900 && works && works.desk ? 0 : 0) : el.classList.contains('method') ? topOf(el) + 1 : topOf(el) - (VW > 900 ? 76 : 64) + 2;
 D.addEventListener('click', e => {
-  const a = e.target.closest('a[href*="#"]'); if (!a) return; const url = new URL(a.href, location.href); if (url.pathname !== location.pathname || !url.hash) return; const tg = url.hash === '#main' || url.hash === '#top' ? 0 : $(url.hash); if (tg === null) return;
-  e.preventDefault(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(null, '', url.hash); if (tg) { tg.setAttribute('tabindex', '-1'); tg.focus({ preventScroll: true }); }
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const a = e.target.closest('a[href*="#"]'); if (!a || a.target) return; const url = new URL(a.href, location.href); if (url.pathname !== location.pathname || !url.hash) return; const tg = url.hash === '#main' || url.hash === '#top' ? 0 : $(url.hash); if (tg === null) return;
+  e.preventDefault(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(null, '', url.hash); const at = tg || $('#main'); at.setAttribute('tabindex', '-1'); at.focus({ preventScroll: true });
 });
 function goHash() { if (location.hash.length < 2) return; let tg = null; try { tg = $(location.hash); } catch (e) { return; } if (tg) goTo(anchorY(tg), { immediate: true }); }

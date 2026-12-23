@@ -27,11 +27,16 @@ void main(){
 }`;
 const PLATES = [{ ink: [.07, .07, .07], a: .7854 }, { ink: [0, .66, .93], a: .2618 }, { ink: [.93, .05, .55], a: 1.309 }, { ink: [1, .93, .05], a: 0 }];
 class Plates {
-  constructor(cv) {
-    this.cv = cv; let gl = null; try { gl = cv.getContext('webgl2', { alpha: false, antialias: true }); } catch (e) { gl = null; } this.gl = gl; if (!gl) return; const s = this.s = glsl(gl, PLATE_VS, PLATE_FS, ['uV', 'uS', 'uPos', 'uRot', 'uZ', 'uPad', 'uTex', 'uK', 'uCell', 'uA', 'uAng', 'uMode', 'uInk', 'uDot']); if (!s) { this.gl = null; return; }
-    gl.useProgram(s.p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  constructor(cv, back) { this.back = back; this.gl = null; this.open(cv); }
+  open(cv) {
+    let gl = null; try { gl = cv.getContext('webgl2', { alpha: false, antialias: true }); } catch (e) { gl = null; } if (!gl) return false; const was = this.gl; this.gl = gl; if (!this.setup()) { this.gl = was; return false; } this.cv = cv;
+    keep(cv, () => {}, () => { if (this.cv === cv && this.setup()) this.back(); }, () => { if (this.cv !== cv) return true; const c = cv.cloneNode(false); if (!this.open(c)) return false; cv.replaceWith(c); this.back(); return true; }); return true;
   }
-  image(img) { const gl = this.gl; gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); this.ar = imW(img) / imH(img); }
+  setup() {
+    const gl = this.gl, s = this.s = glsl(gl, PLATE_VS, PLATE_FS, ['uV', 'uS', 'uPos', 'uRot', 'uZ', 'uPad', 'uTex', 'uK', 'uCell', 'uA', 'uAng', 'uMode', 'uInk', 'uDot']); if (!s) return false;
+    gl.useProgram(s.p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); if (this.img) this.image(this.img); return true;
+  }
+  image(img) { const gl = this.gl; this.img = img; gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); this.ar = imW(img) / imH(img); }
   /* s: 0..5, one unit for each step; box: centre and width of the page; mx, my: a little parallax */
   draw(W, H, d, s, box, mx, my) {
     const { gl, cv } = this, u = this.s.u; if (!gl || !this.ar) return; if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }

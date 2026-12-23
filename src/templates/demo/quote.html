@@ -9,6 +9,6 @@
   <div class="qt-m">
     <h3>{{ d.gets }}</h3>
     <p class="qt-b paper" aria-live="polite">{{ d.msg.replace('{work}', d.works[0].p).replace('{m}', '8').replace('{when}', d.whens[0].p) }}</p>
-    <button class="btn btn-line" type="submit" data-copy-msg>{{ d['copy'] }}</button>
+    <button class="btn btn-line" type="submit" data-copy-msg data-fail="{{ ui.copy_fail }}">{{ d['copy'] }}</button>
   </div>
 </form>

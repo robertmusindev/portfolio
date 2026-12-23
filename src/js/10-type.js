@@ -1,9 +1,9 @@
 /* ---------------- wood type: capitals that can take any width ---------------- */
 const CAP = 688, WG = {};
 for (const c in GLY) {
-  const [f, e, p] = GLY[c]; let x0a = 1e9, x1a = -1e9, x0b = 1e9, x1b = -1e9;
-  for (let i = 0; i < p.length; i += 4) { x0a = Math.min(x0a, p[i]); x1a = Math.max(x1a, p[i]); x0b = Math.min(x0b, p[i + 1]); x1b = Math.max(x1b, p[i + 1]); }
-  WG[c] = { f, e, p, x0a, x0b, wa: x1a - x0a, wb: x1b - x0b };
+  const [f, e, p] = GLY[c]; let x0a = 1e9, x1a = -1e9, x0b = 1e9, x1b = -1e9, top = 0;
+  for (let i = 0; i < p.length; i += 4) { x0a = Math.min(x0a, p[i]); x1a = Math.max(x1a, p[i]); x0b = Math.min(x0b, p[i + 1]); x1b = Math.max(x1b, p[i + 1]); top = Math.max(top, p[i + 2], p[i + 3]); }
+  WG[c] = { f, e, p, x0a, x0b, wa: x1a - x0a, wb: x1b - x0b, up: Math.max(0, top / CAP - 1.05) && top / CAP - 1 };
 }
 // adds to the path the glyph c, its ink box at x, w wide, h tall above the baseline; t is the place between the narrow and the wide master
 function woodPath(ctx, c, x, base, w, h, t) {
@@ -52,12 +52,13 @@ class Wood {
   layout() {
     const W = this.el.clientWidth, o = this.o; if (!W) return; this.W = W;
     const L = this.lines(), hw = this.el.classList.contains('wood-f') && parseFloat(getComputedStyle(this.el).getPropertyValue('--hw')); let hs = L.map(l => o.fixed ? o.fixed() : hw ? W * hw : woodH(l, W, o.gap));  // wood-f: every line as tall as --hw times the width, whatever it says
-    const cap = o.maxLine ? o.maxLine() : 1e9; hs = hs.map(h => Math.min(h, cap));
+    if (this.vw !== VW) { this.vw = VW; this.vh = VH; } const cap = this.el.dataset.maxl ? this.vh * +this.el.dataset.maxl : 1e9; hs = hs.map(h => Math.min(h, cap));  // no line taller than this part of the window, whose height on a phone changes with the address bar
     const lead = h => Math.max(8, h * o.lead); let tot = hs.reduce((a, h, i) => a + h + (i ? lead(h) : 0), 0);
     const max = o.maxH ? o.maxH() : this.el.dataset.maxh ? VH * +this.el.dataset.maxh * (VW < 700 ? 1.25 : 1) : 1e9; if (tot > max) { const k = max / tot; hs = hs.map(h => h * k); tot = max; }
-    const px = o.px, over = o.eye ? Math.ceil(hs[0] * (EYE - 1) / 2) + px * 2 : 0; this.over = over;
+    // the canvas reaches above the first line for the eye, and for the accents of its capitals
+    const px = o.px, ring = o.eye ? Math.ceil(hs[0] * (EYE - 1) / 2) + px * 2 : 0, over = Math.max(ring, Math.ceil(hs[0] * Math.max(...L[0].map(c => WG[c] ? WG[c].up : 0)) / px) * px); this.over = over;
     let y = over; this.L = L.map((items, i) => { const h = Math.round(hs[i] / px) * px; if (i) y += Math.round(lead(h) / px) * px; const l = { items, h, y, b: items.map(() => 0), ori: items.indexOf('@o') }; y += h; return l; });
-    const low = Math.max(over, ...this.L.map((l, i) => i === L.length - 1 && l.items.includes(',') ? Math.ceil(l.h * .2 / px) * px : 0)); this.H = y + low; const cw = Math.ceil(W / px) + 1, ch = Math.ceil(this.H / px) + 1;
+    const low = Math.max(ring, ...this.L.map((l, i) => i === L.length - 1 && l.items.includes(',') ? Math.ceil(l.h * .2 / px) * px : 0)); this.H = y + low; const cw = Math.ceil(W / px) + 1, ch = Math.ceil(this.H / px) + 1;
     if (this.c.width !== cw || this.c.height !== ch) { this.c.width = cw; this.c.height = ch; }
     Object.assign(this.c.style, { width: cw * px + 'px', height: ch * px + 'px', marginTop: -over + 'px', marginBottom: -low + 'px' });
     this.col = getComputedStyle(this.el).color; this.sig = ''; this.draw();
@@ -158,7 +159,7 @@ class PixelText {
   }
   burst(a = .6) { if (RM || this.rev < 1) return; this.g = Math.max(this.g, a); }
   tick(dt) {
-    let d = false; if (this.on && this.rev < 1) { this.rev = Math.min(1, this.rev + dt / .55); d = true; }
+    if (this.on && !this.seen) { this.seen = true; this.el.classList.add('in'); } let d = false; if (this.on && this.rev < 1) { this.rev = Math.min(1, this.rev + dt / .55); d = true; }
     if (this.g > 0) { this.g = Math.max(0, this.g - dt * (this.o.decay || 1.6)); d = true; } if (d) this.draw();
   }
 }
