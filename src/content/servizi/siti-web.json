@@ -26,6 +26,13 @@
       "[Associazioni sportive](per/associazioni-sportive/) e scuole con iscrizioni.",
       "Aziende che hanno bisogno di una web app.",
       "[Artisti e creativi](per/artisti/) che aggiornano il sito da soli."
+    ],
+    "sheets": [
+      { "obj": 11, "ink": "giallo" },
+      { "obj": 18, "ink": "arancio" },
+      { "obj": 17, "ink": "rosa" },
+      { "obj": 15, "ink": "verde" },
+      { "obj": 19, "ink": "viola" }
     ]
   },
   "includes": {
@@ -52,8 +59,8 @@
         "d": "Dominio, lucchetto della sicurezza e messa online: ci penso io."
       },
       {
-        "t": "Pronto per Google",
-        "d": "Titolo, descrizione e sitemap per ogni pagina. Per andare oltre c'è la [SEO](servizi/seo/)."
+        "t": "SEO compresa",
+        "d": "Titoli, descrizioni, sitemap e dati strutturati: la [SEO](servizi/seo/) è già nel prezzo."
       }
     ]
   },

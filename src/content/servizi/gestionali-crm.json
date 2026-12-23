@@ -25,6 +25,12 @@
       "I programmi pronti non fanno quello che serve.",
       "Più persone lavorano sugli stessi dati.",
       "Vuoi le richieste del sito già in ordine."
+    ],
+    "sheets": [
+      { "obj": 6, "ink": "giallo" },
+      { "obj": 7, "ink": "arancio" },
+      { "obj": 3, "ink": "viola" },
+      { "obj": 14, "ink": "verde" }
     ]
   },
   "includes": {

@@ -411,6 +411,9 @@ html.js .logo-t{display:none}
 .to-top:hover{color:var(--w)}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;row-gap:28px}.foot-brand{grid-column:1/-1}.foot-col a{padding:6px 0}}
 
+/* elenchi e piede senza trattini: a dividere basta lo spazio. --rule resta ai campi da compilare, all'email e ai cursori */
+.svc-list li,.qa,.inc>div,.pts>div,.rows li,.r-list li,.r-tot,.flow-l li,.foot{--rule:none}
+
 /* cursore */
 .cur{position:fixed;left:0;top:0;z-index:300;pointer-events:none;mix-blend-mode:difference;display:none}
 html.fine.moved .cur{display:block}
@@ -442,9 +445,19 @@ html.fine.moved .cur{display:block}
 .pts{display:grid;gap:26px}
 .pts>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px var(--g);padding-top:16px;background:var(--rule) repeat-x 0 0/4px 2px}
 .pts dd{margin-top:0}
-/* le frasi grandi: una per riga */
-.big-l{margin-top:22px}
-.big-l li{padding:clamp(14px,1.5vw,24px) 0;font-size:clamp(26px,3.7vw,60px);font-weight:800;font-stretch:118%;line-height:1.08;letter-spacing:-.01em;background:var(--rule) repeat-x 0 0/4px 2px;text-wrap:balance}
+/* a chi serve: ogni frase su un foglio colorato, con il suo oggetto */
+.for-c .who-t{--fg:#fdfdfd}
+.for-c .who-n{text-wrap:balance}
+.for-c .who-a:hover .who-n{text-decoration:none}
+@media (min-width:901px){
+  .for-l{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(40px,4vw,68px) clamp(34px,3.4vw,60px);margin-top:7vh}
+  .for-c,.for-c:nth-child(2){top:0;grid-column:span 5}
+  .for-c:nth-child(1),.for-c:nth-child(4){grid-column:span 7}
+  .for-c:nth-child(3):nth-last-child(3),.for-c:nth-child(4):nth-last-child(2),.for-c:nth-child(5){grid-column:span 4}
+  .for-c .who-a{aspect-ratio:auto;height:clamp(330px,29vw,520px)}
+  .for-c .who-o{top:-1%;bottom:21%}
+  .for-c .who-t{right:auto;max-width:min(86%,560px)}
+}
 /* i passi, con le tacche di colore che stanno sul bordo dei fogli di stampa */
 .cmyk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 0;margin-top:7vh}
 .cmyk-4{grid-template-columns:repeat(4,minmax(0,1fr))}.cmyk-3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -806,7 +819,7 @@ html.fine.moved .cur{display:block}
 .pz.ok .pz-f.paper{background:none}
 .pz-cv{position:absolute;z-index:-1}
 .pz-f h2{grid-area:h;font-size:clamp(34px,2.6vw,48px)}
-.pz-f h2>canvas{mix-blend-mode:multiply}
+.pz-f .px>canvas{mix-blend-mode:multiply}
 .pz-t{grid-area:t}
 .pz-t ul{margin-top:clamp(10px,1vw,16px)}
 .pz-t li{position:relative;padding-left:20px;font-size:17px;font-weight:550;line-height:1.5}
@@ -831,12 +844,20 @@ html.js .pz-i{animation:pz-in .7s calc(var(--i)*.09s + .25s) steps(12) backwards
 .pz-i:has(.off){z-index:calc(9 - var(--i))}
 @keyframes pz-off{0%{transform:none;animation-timing-function:cubic-bezier(.3,0,.5,1)}16%{transform:rotate(calc(var(--s)*-1.3deg)) translate3d(0,3px,0);animation-timing-function:cubic-bezier(.5,0,.9,.5)}100%{transform:translate3d(calc(var(--s)*-60px),125vh,0) rotate(calc(var(--s)*-19deg))}}
 @media (min-width:1240px){
-  .pz-f{grid-template:"h t n" 1fr "l t n" auto/minmax(0,2.9fr) minmax(0,3.5fr) minmax(0,6fr);gap:0 clamp(26px,3vw,60px);padding-block:clamp(20px,1.7vw,32px) clamp(14px,1.2vw,22px)}
+  .pz-f{grid-template:"h t n" 1fr "l t n" auto/minmax(0,2.9fr) minmax(0,4.5fr) minmax(0,5fr);gap:0 clamp(26px,3vw,60px);padding-block:clamp(20px,1.7vw,32px) clamp(14px,1.2vw,22px)}
   .pz-t{display:contents}
   .pz-t ul{grid-area:t;align-self:center;margin:0 0 6px}
-  .pz-t li{font-size:clamp(15px,1.18vw,20px)}
+  .pz-t li{font-size:clamp(14px,1.04vw,18px)}
   .pz-t .tlink{grid-area:l;justify-self:start;margin:0}
 }
+/* un solo carattere forte in tutta la pagina: quello dei titoli. Il testo normale resta ai paragrafi */
+.pg-prices .h-sub,.pg-prices .pz-da,.pg-prices .pz-t li,.pg-prices .tlink,.pg-prices .pz-sw .opts span,.pg-prices .pay h3,.pg-prices .pts dt,.pg-prices .qa summary{font-weight:800;font-stretch:125%}
+.pg-prices .pz-sw .opts span{padding-inline:10px}
+.pg-prices .pz-t .tlink{font-size:15px}
+.pz.ok .pz-t ul{display:grid;gap:9px}
+.pz.ok .pz-t li::before{top:.3em}
+.pz.ok .pz-t .plus::before{top:.14em}
+@media (max-width:1239px){.pg-prices .pz-t li{font-size:15px}}
 /* come si paga: tre fasce larghe quanto la quota */
 .pay.cmyk{grid-template-columns:4fr 3fr 3fr}
 .pay h3{font-size:clamp(46px,5.6vw,96px);font-weight:900;font-stretch:120%;line-height:1}

@@ -1,7 +1,9 @@
 /* ---------------- prices: two lists glued one on the other; choose the other country and the strips come off the wall ---------------- */
-const { $, $$, clamp, mulberry, RM, DPR, halftone, start } = window.RMK, sec = $('#pz'), radios = $$('input[name="paese"]', sec), said = $('#pz-said');
+const { $, $$, mk, clamp, mulberry, RM, DPR, halftone, PixelText, start } = window.RMK, sec = $('#pz'), radios = $$('input[name="paese"]', sec), said = $('#pz-said');
 const rows = $$('.pz-i', sec).map((el, i) => ({ el, i, side: 1, f: Object.fromEntries($$('.pz-f', el).map(f => [f.dataset.c, f])) }));
 let now = sec.dataset.paese;
+// the small lines are in pixels too, like the titles
+const small = $$('.h-sub, .pz-da, .pz-t li', sec).map(el => { const s = mk('span', 'px'), t = mk('span', 't'); s.dataset.text = t.textContent = el.textContent.trim(); s.appendChild(t); el.replaceChildren(s); return s; });
 
 // the outline of a strip: cut along its length, torn by hand at the two ends
 function strip(x, X, Y, w, h, seed, end, cut) {
@@ -38,7 +40,7 @@ function go(c, hash) {
     // the sheet on top keeps everything but its corner, swings from there and falls
     const W = a.clientWidth, H = a.clientHeight, p = corner(row, W, H), s = row.side, pts = s > 0 ? [[-20, -20], [p[0][0], -20], ...p, [W + 20, p[p.length - 1][1]], [W + 20, H + 20], [-20, H + 20]] : [[W + 20, -20], [p[0][0], -20], ...p, [-20, p[p.length - 1][1]], [-20, H + 20], [W + 20, H + 20]];
     a.style.clipPath = `polygon(${pts.map(([u, v]) => u.toFixed(1) + 'px ' + v.toFixed(1) + 'px').join(',')})`; a.style.setProperty('--s', s); a.classList.remove('off'); void a.offsetWidth; a.classList.add('off');
-    if (w) { w.g = 0; w.on = false; w.sig = ''; w.draw(); setTimeout(() => { w.on = true; }, 120 + row.i * 80); } const t = $('.px', b).__pt; if (t) t.burst(1);
+    if (w) { w.g = 0; w.on = false; w.sig = ''; w.draw(); setTimeout(() => { w.on = true; }, 120 + row.i * 80); } $$('.px', b).forEach(q => { if (q.__pt) q.__pt.burst(1); });
     row.t = setTimeout(() => { a.classList.remove('off'); a.style.clipPath = ''; idle(a, false); }, 1250 + row.i * 80);
   });
 }
@@ -46,4 +48,4 @@ radios.forEach(r => r.addEventListener('change', () => { if (r.checked) go(r.val
 addEventListener('hashchange', () => { const r = radios.find(q => '#' + q.parentElement.id === location.hash); if (r) go(r.value); });
 const sync = () => radios.forEach(r => { r.checked = r.value === now; });  // some browsers put back the choice of the last visit
 addEventListener('pageshow', sync);
-start(() => { sync(); paintAll(); sec.classList.add('ok'); for (const r of rows) for (const c in r.f) idle(r.f[c], c === now); let t = 0; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(paintAll, 160); }).observe($('.pz-l', sec)); });
+start(() => { sync(); sec.classList.add('ok'); for (const s of small) if (!s.__pt) new PixelText(s, { instant: !!s.closest('h1') }); paintAll(); for (const r of rows) for (const c in r.f) idle(r.f[c], c === now); let t = 0; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(paintAll, 160); }).observe($('.pz-l', sec)); });

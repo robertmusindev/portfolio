@@ -20,7 +20,7 @@ Tutti i testi stanno in `src/content/`, in file JSON:
 | --- | --- |
 | `site.json` | Nome, email, GitHub, menu, frase dei contatti (`brief`), P.IVA, testi dell'interfaccia (`ui`) |
 | `home.json` | Tutti i testi della home, titolo e descrizione per Google |
-| `servizi/*.json` | Una pagina per servizio: titolo, testi, la prova interattiva (`demo`), domande frequenti, lavori collegati |
+| `servizi/*.json` | Una pagina per servizio: titolo, testi, a chi serve (`for`: per ogni frase, in `sheets`, l'oggetto 3D e il colore del foglio), la prova interattiva (`demo`), domande frequenti, lavori collegati |
 | `lavori/*.json` | Una pagina per lavoro: testi, immagini, strumenti, link, e il manifesto (`poster`). Con `"page": false` il lavoro compare solo in home |
 | `settori/*.json` | Le pagine «Per chi»: testi, colori della carta (`theme`), oggetto 3D (`obj`), prova interattiva (`demo_id`) e i lavori già fatti da mostrare (`cases`). Compaiono anche in home, nel menu e nel piede |
 | `citta/*.json` | Milano e Zurigo |

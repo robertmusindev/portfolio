@@ -25,6 +25,12 @@
       "Vuoi un sito che si riconosca subito.",
       "I tuoi clienti sono poco pratici di internet.",
       "Vuoi provare il sito prima dello sviluppo."
+    ],
+    "sheets": [
+      { "obj": 7, "ink": "giallo" },
+      { "obj": 19, "ink": "viola" },
+      { "obj": 3, "ink": "rosa" },
+      { "obj": 2, "ink": "verde" }
     ]
   },
   "includes": {

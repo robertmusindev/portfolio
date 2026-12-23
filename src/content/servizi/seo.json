@@ -25,6 +25,12 @@
       "I tuoi clienti ti cercano su Google.",
       "Lavori in una zona precisa.",
       "Vuoi cambiare da solo titoli e descrizioni."
+    ],
+    "sheets": [
+      { "obj": 2, "ink": "giallo" },
+      { "obj": 4, "ink": "rosa" },
+      { "obj": 12, "ink": "arancio" },
+      { "obj": 3, "ink": "viola" }
     ]
   },
   "includes": {

@@ -25,6 +25,12 @@
       "Rispondi sempre alle stesse domande.",
       "Calcoli a mano importi e scadenze.",
       "Vuoi un avviso quando succede qualcosa."
+    ],
+    "sheets": [
+      { "obj": 2, "ink": "giallo" },
+      { "obj": 14, "ink": "rosa" },
+      { "obj": 6, "ink": "verde" },
+      { "obj": 17, "ink": "arancio" }
     ]
   },
   "includes": {

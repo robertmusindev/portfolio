@@ -25,6 +25,12 @@
       "Marchi e creativi senza un marketplace di mezzo.",
       "Chi vende buoni regalo, corsi o iscrizioni.",
       "Chi vende in Italia e in Svizzera."
+    ],
+    "sheets": [
+      { "obj": 11, "ink": "giallo" },
+      { "obj": 19, "ink": "viola" },
+      { "obj": 14, "ink": "rosa" },
+      { "obj": 13, "ink": "verde" }
     ]
   },
   "includes": {

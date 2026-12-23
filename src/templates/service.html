@@ -28,8 +28,20 @@
 
 <div class="paper s-body">
 <section class="p-sec s-for" aria-labelledby="for-h">
-  <h2 class="lab-h" id="for-h">{{ s['for'].title }}</h2>
-  <ul class="big-l">{% for it in s['for']['items'] %}<li>{{ md(it) }}</li>{% endfor %}</ul>
+  {{ ph('h2', s['for'].title, 'for-h', 'h-m') }}
+  {# ogni frase su un foglio colorato con il suo oggetto: carta e puntini #}
+  {% set inks = {'giallo': ('#ffc42e', '#f08a00'), 'arancio': ('#ef6a3a', '#b93d12'), 'rosa': ('#ff4fc0', '#c4107f'), 'viola': ('#b894ff', '#7d4bf0'), 'verde': ('#a4ee5a', '#4cae1b')} %}
+  <ul class="who-l for-l" aria-labelledby="for-h">
+    {% for it in s['for']['items'] %}{% set f = s['for'].sheets[loop.index0] %}{% set i = loop.index0 % 5 %}
+    <li class="who-c for-c print" data-seed="{{ loop.index * 13 }}" data-ang="{{ [-0.9, 0.7, 0.8, -0.7, 1][i] }}"><canvas class="fr" aria-hidden="true"></canvas>
+      <div class="who-a" style="--pa:{{ inks[f.ink][0] }}" data-ink2="{{ inks[f.ink][1] }}" data-cloud="{{ ['1.05,1', '-.05,.95', '1.05,-.05', '-.05,.05', '1.08,.9'][i] }}">
+        <canvas class="w-dots" aria-hidden="true"></canvas>
+        <div class="who-o obj" data-mat="i" data-obj="{{ f.obj }}" data-seed="{{ '%.2f' % (0.16 + loop.index0 / 10) }}" data-shad=".42" data-zoom="1.12"{% if f.obj in (12, 13) %} data-x="2.4"{% endif %} data-grab="0" aria-hidden="true"><canvas class="pix"></canvas></div>
+        <div class="who-t"><span class="who-n">{{ md(it) }}</span></div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
 </section>
 
 <section class="p-sec" aria-labelledby="inc-h">

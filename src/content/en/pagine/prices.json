@@ -27,20 +27,20 @@
     {
       "name": "Small website",
       "it": {
-        "has": ["Up to 5 pages, designed from scratch", "Text and photos you change yourself", "Contact form and Google basics"]
+        "has": ["Up to 5 pages, designed from scratch", "Text and photos you change yourself", "SEO included, plus a contact form"]
       },
       "ch": {
-        "has": ["Up to 5 pages, designed from scratch", "Text and photos you change yourself", "Contact form and Google basics"],
+        "has": ["Up to 5 pages, designed from scratch", "Text and photos you change yourself", "SEO included, plus a contact form"],
         "plus": "Two languages and a meeting in Zurich"
       }
     },
     {
       "name": "Full website",
       "it": {
-        "has": ["The small website, with more pages", "Custom bookings or calculators", "Automatic emails for every request"]
+        "has": ["Small website and SEO, with more pages", "Custom bookings or calculators", "Automatic emails for every request"]
       },
       "ch": {
-        "has": ["The small website, with more pages", "Custom bookings or calculators", "Automatic emails for every request"],
+        "has": ["Small website and SEO, with more pages", "Custom bookings or calculators", "Automatic emails for every request"],
         "plus": "Two languages and a meeting in Zurich"
       }
     },
@@ -112,8 +112,8 @@
       "a": "The domain, renewed every year. Hosting a small website on Cloudflare is usually free. A Shopify shop has its own monthly subscription instead."
     },
     {
-      "q": "What about SEO, automation or a redesign?",
-      "a": "They vary too much from case to case to write a price here. See what I do for [SEO](services/seo/), [automation](services/automation/) and [redesigns](services/web-design/), then tell me what you need: I'll send you a quote."
+      "q": "What about automation, a redesign or SEO only?",
+      "a": "[SEO](services/seo/) is already included in the websites I build. On its own, for a site you already have, the price varies from case to case, as it does for [automation](services/automation/) and [redesigns](services/web-design/). Tell me what you need: I'll send you a quote."
     }
   ],
   "cta": {

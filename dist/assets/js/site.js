@@ -1421,7 +1421,8 @@ layout() { if (wood) { wood.layout(); place(); view.fit(); } },
 update(dt) { if (!view) return; const r = box.getBoundingClientRect(); place(); eye.step(dt, r.left + r.width / 2, r.top + r.height / 2); Object.assign(view.eye, { x: r.width / 2, y: r.height / 2, r: at.r, open: eye.open, pup: eye.pup }); view.mx = eye.gx; view.my = eye.gy; if (!E) { const x = view.ctx, q = 1 / view.px; x.clearRect(0, 0, view.w, view.h); eye2d(x, view.eye.x * q, view.eye.y * q, at.r * q, eye.open, eye.gx, eye.gy, '#fdfdfd', '#000'); } }
 };
 })();
-const pages = { build() { prints.forEach(p => p.fit()); idle(() => bands.forEach(b => b.fit())); if (lost) lost.build(); }, update(dt) { for (const f of pageT) f(dt); if (lost) lost.update(dt); }, layout() { prints.forEach(p => p.fit()); bands.forEach(b => b.fit()); if (lost) lost.layout(); } };
+const rowsX = $$('.for-l'), reach = () => rowsX.forEach(u => { if (u.scrollWidth > u.clientWidth + 2) u.tabIndex = 0; else u.removeAttribute('tabindex'); });
+const pages = { build() { reach(); prints.forEach(p => p.fit()); idle(() => bands.forEach(b => b.fit())); if (lost) lost.build(); }, update(dt) { for (const f of pageT) f(dt); if (lost) lost.update(dt); }, layout() { reach(); prints.forEach(p => p.fit()); bands.forEach(b => b.fit()); if (lost) lost.layout(); } };
 const nav = $('#nav');
 const logo = (() => {
 const el = $('#logo'); if (!el) return null; const c = $('canvas', el) || el.appendChild(mk('canvas')), x = c.getContext('2d'), eye = new Eye({ base: .75 }); c.setAttribute('aria-hidden', 'true'); let W = 0, H = 0, d = 1, sig = '', hov = 0;

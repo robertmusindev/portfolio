@@ -35,10 +35,10 @@
       "svc": "siti-web",
       "name": "Sito vetrina",
       "it": {
-        "has": ["Fino a 5 pagine, disegnate da zero", "Testi e foto che cambi tu da un pannello", "Modulo contatti e basi per Google"]
+        "has": ["Fino a 5 pagine, disegnate da zero", "Testi e foto che cambi tu da un pannello", "SEO compresa e modulo contatti"]
       },
       "ch": {
-        "has": ["Fino a 5 pagine, disegnate da zero", "Testi e foto che cambi tu da un pannello", "Modulo contatti e basi per Google"],
+        "has": ["Fino a 5 pagine, disegnate da zero", "Testi e foto che cambi tu da un pannello", "SEO compresa e modulo contatti"],
         "plus": "Due lingue e un incontro a Zurigo"
       }
     },
@@ -47,10 +47,10 @@
       "svc": "siti-web",
       "name": "Sito completo",
       "it": {
-        "has": ["Il sito vetrina, con più pagine", "Prenotazioni o calcolatori su misura", "Email automatiche a ogni richiesta"]
+        "has": ["Sito vetrina e SEO, con più pagine", "Prenotazioni o calcolatori su misura", "Email automatiche a ogni richiesta"]
       },
       "ch": {
-        "has": ["Il sito vetrina, con più pagine", "Prenotazioni o calcolatori su misura", "Email automatiche a ogni richiesta"],
+        "has": ["Sito vetrina e SEO, con più pagine", "Prenotazioni o calcolatori su misura", "Email automatiche a ogni richiesta"],
         "plus": "Due lingue e un incontro a Zurigo"
       }
     },
@@ -126,8 +126,8 @@
       "a": "Il dominio, che si rinnova ogni anno. Lo spazio su Cloudflare, per un sito vetrina, di solito è gratuito. Un negozio Shopify ha invece il suo abbonamento mensile."
     },
     {
-      "q": "E per SEO, automazioni o restyling?",
-      "a": "Cambiano troppo da un caso all'altro per scriverli qui. Guarda cosa faccio per la [SEO](servizi/seo/), le [automazioni](servizi/automazioni/) e il [restyling](servizi/web-design/), poi raccontami cosa ti serve: ti mando un preventivo."
+      "q": "E per automazioni, restyling o solo SEO?",
+      "a": "La [SEO](servizi/seo/) è già compresa nei siti che faccio. Da sola, su un sito che hai già, il prezzo cambia da caso a caso, come per le [automazioni](servizi/automazioni/) e il [restyling](servizi/web-design/). Raccontami cosa ti serve: ti mando un preventivo."
     }
   ],
   "cta": {
