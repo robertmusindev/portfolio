@@ -59,7 +59,7 @@ export function chances(rows, pages, now, done = []) {
 /** Raccoglie i fatti della settimana. */
 export async function collect(env, c, now) {
   const pages = (await env.DB.prepare('SELECT * FROM pages WHERE gone_at IS NULL ORDER BY place').all()).results;
-  const last = await env.DB.prepare('SELECT facts FROM reports WHERE sent_at IS NOT NULL ORDER BY week DESC LIMIT 1').first('facts');
+  const last = await env.DB.prepare('SELECT facts FROM reports WHERE sent_at IS NOT NULL AND week NOT LIKE \'prova%\' ORDER BY week DESC LIMIT 1').first('facts');
   const on = pages.filter(p => p.verdict === 'PASS'), before = last ? JSON.parse(last).pages.on : null;
   const facts = {
     pages: {

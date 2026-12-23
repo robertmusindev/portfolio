@@ -195,6 +195,24 @@ test('le due prove a comando: la posta subito, l’email vera appena ha chiesto 
   assert.match(w.mails[1].text, /^GOOGLE NON HA ANCORA PRESO LE PAGINE\n○{14}\n/);
 });
 
+test('il confronto con la settimana prima non guarda le email di prova', async () => {
+  const w = await start(), pages = [...w.sitemap.matchAll(/<loc>(https:\/\/robertmusin\.dev\/[^<]*)<\/loc>/g)].map(m => m[1]), take = n => pages.slice(0, n).forEach(u => w.indexed.add(u));
+  await w.connectGoogle();
+  take(10);
+  await w.checkAll('2027-01-21T07:07:00Z');
+  await w.db.prepare("INSERT INTO settings (k, v) VALUES ('prova', 'true')").run();
+  await w.tick('2027-01-21T19:07:00Z');
+  take(20);
+  await w.checkAll('2027-01-24T07:07:00Z');
+  await w.tick('2027-01-25T07:07:00Z');
+  take(25);
+  await w.checkAll('2027-01-31T07:07:00Z');
+  await w.tick('2027-02-01T07:07:00Z');
+  assert.deepEqual(w.mails.map(m => /(\d+) pagine su 42/.exec(m.subject)?.[1]), ['10', '20', '25']);
+  assert.ok(!/della settimana scorsa/.test(w.mails[1].text));     // la prima email vera non ha una settimana prima
+  assert.match(w.mails[2].text, /5 in più della settimana scorsa/);
+});
+
 test('i conti', () => {
   assert.equal(range('2027-01-17', '2027-01-23'), 'dal 17 al 23 gennaio');
   assert.equal(range('2027-02-26', '2027-03-08'), 'dal 26 febbraio all’8 marzo');
