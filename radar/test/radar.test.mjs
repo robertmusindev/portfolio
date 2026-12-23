@@ -43,10 +43,11 @@ test('se il motore rifiuta, l’avviso riparte al giro dopo; un sitemap a metà 
   const w = await start();
   w.indexNow = 429;
   await w.tick('2026-12-23T10:07:00Z');
-  assert.match((await w.log())[0].note, /IndexNow 429/);
-  w.indexNow = 200;
+  assert.match((await w.log())[0].note, /IndexNow: api\.indexnow\.org 429, www\.bing\.com 429/);
+  w.otherDoors = 200;
   await w.tick('2026-12-23T11:07:00Z');
   assert.equal(w.announced[0].urlList.length, 42);
+  assert.equal(w.announced[0].door, 'www.bing.com');
   const whole = w.sitemap;
   w.sitemap = whole.slice(0, 2500) + '</urlset>';
   await w.tick('2026-12-23T12:07:00Z');

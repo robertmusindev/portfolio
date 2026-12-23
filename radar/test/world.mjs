@@ -9,7 +9,7 @@ const J = (o, status = 200) => new Response(JSON.stringify(o), { status, headers
 
 export async function world() {
   const w = {
-    announced: [], indexNow: 202, mails: [], mailFails: false, ai: [], calls: [], txt: false, added: [], sitemaps: [], owners: ['radar@radar-robertmusin.iam.gserviceaccount.com'],
+    announced: [], indexNow: 202, otherDoors: 429, mails: [], mailFails: false, ai: [], calls: [], txt: false, added: [], sitemaps: [], owners: ['radar@radar-robertmusin.iam.gserviceaccount.com'],
     indexed: new Set(), broken: new Set(), analytics: () => [], sitemap: await readFile(new URL('sitemap.xml', DIST), 'utf8'), writer: null, judge: null
   };
   const pair = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
@@ -20,7 +20,7 @@ export async function world() {
     w.calls.push(`${request.method} ${u.host}${u.pathname}`);
     if (u.href === SITE + 'sitemap.xml') return new Response(w.sitemap);
     if (u.href.startsWith(SITE)) return new Response(await readFile(new URL('.' + u.pathname + 'index.html', DIST)));
-    if (u.host === 'api.indexnow.org') { if (w.indexNow < 300) w.announced.push(o); return new Response('', { status: w.indexNow }); }
+    if (u.pathname === '/indexnow') { const st = u.host === 'api.indexnow.org' ? w.indexNow : w.otherDoors; if (st < 300) w.announced.push({ ...o, door: u.host }); return new Response('', { status: st }); }
     if (u.host === 'posta.finta') { if (w.mailFails) return new Response('la posta non va', { status: 500 }); w.mails.push(o); return J({}); }
     if (u.host === 'ai.finta') { w.ai.push(o); const f = /8 proposte|UNA domanda/.test(o.messages[0].content) ? w.writer : w.judge; return f ? J(f(o)) : new Response('occupata', { status: 500 }); }
     if (u.href === 'https://sts.googleapis.com/v1/token') {

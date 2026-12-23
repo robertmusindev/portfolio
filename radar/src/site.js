@@ -30,19 +30,24 @@ export async function watchSite(env, c, now) {
 
   const todo = (await env.DB.prepare('SELECT url FROM pages WHERE announced IS NOT COALESCE(gone_at, lastmod) ORDER BY place').all()).results.map(p => p.url);
   if (!todo.length) return;
-  await announce(c, todo);
+  const by = await announce(c, todo);
   await env.DB.prepare('UPDATE pages SET announced = COALESCE(gone_at, lastmod) WHERE url IN (SELECT value FROM json_each(?))').bind(JSON.stringify(todo)).run();
-  return `avvisati i motori di ${todo.length} ${todo.length === 1 ? 'pagina' : 'pagine'}`;
+  return `avvisati i motori di ${todo.length} ${todo.length === 1 ? 'pagina' : 'pagine'} (${by})`;
 }
 
-/** IndexNow: un avviso solo, lo ricevono Bing e gli altri motori che partecipano. Google non partecipa. */
+/**
+ * IndexNow: basta che uno accetti, poi gli indirizzi passano a tutti gli altri. Google non partecipa.
+ * Si bussa a più porte perché da Cloudflare escono tanti programmi con lo stesso indirizzo, e la prima spesso risponde "troppe richieste".
+ */
+const DOORS = ['api.indexnow.org', 'www.bing.com', 'search.seznam.cz', 'indexnow.yep.com'];
 async function announce(c, urls) {
-  const r = await fetch('https://api.indexnow.org/indexnow', {
-    method: 'POST',
-    headers: { 'content-type': 'application/json; charset=utf-8' },
-    body: JSON.stringify({ host: c.host, key: c.indexNowKey, keyLocation: `${c.site}${c.indexNowKey}.txt`, urlList: urls })
-  });
-  if (r.status !== 200 && r.status !== 202) throw new Error(`IndexNow ${r.status}: ${(await r.text()).slice(0, 200)}`);
+  const body = JSON.stringify({ host: c.host, key: c.indexNowKey, keyLocation: `${c.site}${c.indexNowKey}.txt`, urlList: urls }), no = [];
+  for (const door of DOORS) {
+    const r = await fetch(`https://${door}/indexnow`, { method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8' }, body }).catch(e => ({ status: e.message }));
+    if (r.status === 200 || r.status === 202) return door;
+    no.push(`${door} ${r.status}`);
+  }
+  throw new Error(`IndexNow: ${no.join(', ')}`);
 }
 
 /** Titolo, descrizione e domande di una pagina, letti dal sito vero. */
