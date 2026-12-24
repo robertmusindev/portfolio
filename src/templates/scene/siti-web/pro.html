@@ -1,0 +1,20 @@
+{# il sito si costruisce nella finestra mentre si scorrono i passi #}
+{% from '_macros.html' import bike with context %}
+{% set d = s.scene %}
+<section class="p-sec" aria-labelledby="pro-h">
+  {{ ph('h2', s.process.title, 'pro-h', 'h-l') }}
+  <div class="bd" data-build>
+    <div class="bd-v" aria-hidden="true"><div class="bd-w">
+      <div class="bd-b"><i></i><i></i><i></i><span><i class="ic-lock"></i><b>{{ d.site }}</b></span></div>
+      <div class="bd-p">
+        <p class="bd-g">{{ d.goal }}</p>
+        <div class="bd-n"><b>{{ d.short }}</b>{% for n in d.nav %}<span>{{ n }}</span>{% endfor %}</div>
+        <div class="bd-h"><b>{{ d.head }}</b></div><i class="bd-c">{{ d.btn }}</i>
+        <div class="bd-i">{{ bike() }}</div>
+        <div class="bd-r">{% for c in d.cards %}<span><b>{{ c }}</b></span>{% endfor %}</div>
+        <i class="bd-x"></i>
+      </div>
+    </div></div>
+    <ol>{% for st in s.process.steps %}<li><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}</ol>
+  </div>
+</section>

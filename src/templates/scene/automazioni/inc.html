@@ -1,0 +1,40 @@
+{# automazioni: qualcosa parte da solo in ogni disegno #}
+{% set d = s.scene %}{% set it = s.includes['items'] %}
+<ul class="scs scs-auto">
+  <li class="sc" data-sc="quote">
+    <h3>{{ it[0].t }}</h3><p>{{ md(it[0].d) }}</p>
+    <div class="sc-a pv" aria-hidden="true">
+      <div class="pv-c"><p><b>{{ d.what }}</b><span>{{ d.who }}</span></p><i><em>{{ d.btn }}</em><em>{{ d.sent }}</em></i></div>
+      <svg class="pv-w" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M78 0V38Q78 50 66 50H34Q22 50 22 62V100" pathLength="1"/></svg>
+      <div class="pv-m"><b>{{ d.mail }}</b>{% for l in d.lines %}<p style="--n:{{ loop.index0 }}"><i></i>{{ l }}</p>{% endfor %}</div>
+      <svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg>
+    </div>
+  </li>
+  <li class="sc" data-sc="alerts">
+    <h3>{{ it[1].t }}</h3><p>{{ md(it[1].d) }}</p>
+    <div class="sc-a al" aria-hidden="true">
+      {% for a in d.alerts %}<p style="--n:{{ loop.index0 }}"><i></i>{{ a }}</p>{% endfor %}
+      <div class="al-w"><b>{{ d.week }}</b><div>{% for x in d.days %}<span style="--n:{{ loop.index0 }};--h:{{ [46, 72, 58, 90, 78, 100, 30][loop.index0] }}%"><i></i>{{ x }}</span>{% endfor %}</div></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="bot">
+    <h3>{{ it[2].t }}</h3><p>{{ md(it[2].d) }}</p>
+    <div class="sc-a bt" aria-hidden="true">{% for c in d.chat %}<p class="bt-q" style="--n:{{ loop.index0 }}">{{ c[0] }}</p><p class="bt-a{{ ' bt-h' if loop.last }}" style="--n:{{ loop.index0 }}"><i></i><span>{{ c[1] }}</span></p>{% endfor %}</div>
+  </li>
+  <li class="sc" data-sc="flap">
+    <h3>{{ it[3].t }}</h3><p>{{ md(it[3].d) }}</p>
+    <div class="sc-a fl" aria-hidden="true"><b>{{ d.board }}</b>{% for r in d.seats %}<p data-a="{{ r[1] }}" data-b="{{ r[2] }}">{% for k in range(d.seats | map('first') | map('length') | max) %}<i>{{ r[0][k] if k < r[0] | length else '' }}</i>{% endfor %}<em></em>{% for k in r[2] %}<i class="fl-n">{{ k }}</i>{% endfor %}</p>{% endfor %}</div>
+  </li>
+  <li class="sc" data-sc="report">
+    <h3>{{ it[4].t }}</h3><p>{{ md(it[4].d) }}</p>
+    <div class="sc-a rp" aria-hidden="true">
+      <div class="rp-d"><span>{{ d.day }}</span><b>{{ d.hour }}</b></div>
+      <div class="rp-l"><b>{{ d.subj }}</b><svg viewBox="0 0 300 74" preserveAspectRatio="none"><path d="M0 62 46 50 92 56 138 36 184 41 230 20 300 6" pathLength="1"/></svg><i style="--w:88%"></i><i style="--w:56%"></i><p><span>{{ d.adv }}</span><mark>{{ d.advice }}</mark></p></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="hub">
+    <h3>{{ it[5].t }}</h3><p>{{ md(it[5].d) }}</p>
+    <div class="sc-a hb" aria-hidden="true"><svg></svg><b>{{ d.hub }}</b>{% for t in d.tools %}<span class="hb-{{ loop.index }}">{{ t }}</span>{% endfor %}</div>
+  </li>
+</ul>
+<p class="sc-note">{{ d.note }}</p>

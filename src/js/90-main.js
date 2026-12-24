@@ -26,7 +26,7 @@ function loop(now) {
 const buildWood = () => $$('.wood:not(.foot-wm):not(.nf-word):not(#wm)').forEach(el => { if (!el.__wood) new Wood(el); });
 function build() {
   if (hero) attempt(hero.build); attempt(buildWood);
-  $$('.px').forEach(el => attempt(() => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free; }, get free() { return VW > 900 && !!el.closest('.others'); } }); }));
+  $$('.px').forEach(el => attempt(() => { if (!el.__pt) new PixelText(el, { instant: (!!el.closest('h1') && !hero) || !!el.closest('.steps'), tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free || (VW <= 900 && el.classList.contains('one')); }, get free() { return VW > 900 && !!el.closest('.others'); } }); }));
   for (const m of [works, svc, about, contact, foot, pages]) if (m) attempt(m.build); attempt(edges);
   $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +((VW < 900 && b.dataset.zoomM) || b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: b.dataset.grab !== '0' }); if (v.u.melt) forming(v); });
   for (const f of late) attempt(f); late = null; ready = true;

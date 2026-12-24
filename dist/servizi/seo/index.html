@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -205,7 +206,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#ffd23a;--in:#0a0a0a" data-ink2="#f09a00" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="Sei qui">
     <ol><li><a href="../../">Home</a></li><li><a href="../../#servizi">Servizi</a></li><li aria-current="page">SEO</li></ol>
   </nav>
@@ -217,7 +219,7 @@
       <a class="btn btn-line" href="#demo">Prova qui</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="4" data-k="0" data-seed=".47" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="4" data-k="0" data-seed=".47" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -279,23 +281,73 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="Cosa curo nell&#39;ottimizzazione SEO"><span class="t">Cosa curo nell&#39;ottimizzazione SEO</span></h2>
-  <dl class="inc">
-<div><dt>Indirizzi chiari</dt><dd>Come /corsi o /contatti, invece di sigle e numeri.</dd></div><div><dt>Titoli e descrizioni</dt><dd>Scritti pagina per pagina, con le parole dei tuoi clienti.</dd></div><div><dt>Sitemap e dati strutturati</dt><dd>Chi sei e cosa offri, in un formato per Google, come su <a class="ilink" href="../../lavori/klen-projects/">KLEN Projects</a>.</dd></div><div><dt>Pagine leggere</dt><dd>Codice essenziale e immagini WebP e AVIF: un sito lento perde visite.</dd></div><div><dt>Testi utili ai clienti</dt><dd>Rispondono alle loro domande, invece di ripetere parole chiave.</dd></div><div><dt>Anteprime per i social</dt><dd>Su WhatsApp e sui social la pagina compare con immagine e titolo.</dd></div>  </dl>
-</section>
-
-<section class="p-sec" aria-labelledby="pro-h">
-  <h2 class="px h-l" id="pro-h" data-text="Come lavoro sulla SEO"><span class="t">Come lavoro sulla SEO</span></h2>
-  <ol class="cmyk cmyk-5">
-<li><h3>Ricerca</h3><p>Scopro come ti cercano i clienti.</p></li><li><h3>Struttura</h3><p>Una pagina per ogni argomento.</p></li><li><h3>Contenuti</h3><p>Testi nati dalle domande vere dei clienti.</p></li><li><h3>Tecnica</h3><p>Sitemap, dati strutturati, velocità e anteprime.</p></li><li><h3>Verifica</h3><p>Controllo in Search Console che Google legga tutto.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="SEO locale e in più lingue"><span class="t">SEO locale e in più lingue</span></h2>
-  <dl class="pts"><div><dt>Una pagina per lingua</dt><dd>Italiano a <a class="ilink" href="../../milano/">Milano</a>, tedesco e inglese a <a class="ilink" href="../../zurigo/">Zurigo</a>, collegate tra loro per Google.</dd></div><div><dt>Dove lavori</dt><dd>Zone servite e contatti nei dati che Google legge sull&#x27;attività.</dd></div><div><dt>Anche lontano dalle città</dt><dd>Titoli e testi per le ricerche di zona, come per <a class="ilink" href="../../lavori/saci-costruzioni/">Saci Costruzioni</a> in Valsassina.</dd></div></dl>
-</section>
 </div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
+
+<section class="w-band sc-band" style="--pa:#ffd23a;--in:#0a0a0a" data-ink2="#f09a00" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="Cosa curo nell&#39;ottimizzazione SEO"><span class="t">Cosa curo nell&#39;ottimizzazione SEO</span></h2>
+<ul class="scs scs-seo">
+  <li class="sc" data-sc="url">
+    <h3>Indirizzi chiari</h3><p>Come /corsi o /contatti, invece di sigle e numeri.</p>
+    <div class="sc-a ua" aria-hidden="true">
+      <div class="ua-b"><i class="ic-lock"></i><span class="ua-d">bottegaargilla.it/</span><span class="ua-w"><span class="ua-j"><i style="--n:0;--x:-96px;--y:0px;--r:-24deg">?</i><i style="--n:1;--x:34px;--y:1px;--r:71deg">p</i><i style="--n:2;--x:-58px;--y:-25px;--r:12deg">=</i><i style="--n:3;--x:12px;--y:0px;--r:-97deg">4</i><i style="--n:4;--x:-74px;--y:2px;--r:38deg">8</i><i style="--n:5;--x:41px;--y:-23px;--r:-14deg">1</i><i style="--n:6;--x:-8px;--y:1px;--r:158deg">7</i></span><b class="ua-n"><i style="--n:0">c</i><i style="--n:1">o</i><i style="--n:2">r</i><i style="--n:3">s</i><i style="--n:4">i</i></b></span></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="title">
+    <h3>Titoli e descrizioni</h3><p>Scritti pagina per pagina, con le parole dei tuoi clienti.</p>
+    <div class="sc-a gq" aria-hidden="true">
+      <div class="gq-q"><i class="ic-lens"></i><span>corsi di ceramica milano</span></div>
+      <div class="gq-r"><p class="g-site"><i></i><span><b>Bottega Argilla</b><small>bottegaargilla.it › corsi</small></span></p><p class="gq-o"><span>Home</span></p><p class="gq-t"><mark style="--n:0">Corsi di ceramica</mark> a <mark style="--n:1">Milano</mark></p><p class="gq-d">Piccoli gruppi, anche per chi inizia. Date, prezzi e prenotazione online.</p></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="data">
+    <h3>Sitemap e dati strutturati</h3><p>Chi sei e cosa offri, in un formato per Google, come su <a class="ilink" href="../../lavori/klen-projects/">KLEN Projects</a>.</p>
+    <div class="sc-a sd" aria-hidden="true">
+      <pre class="sd-c">{ <i>"@type"</i>: <i>"Store"</i>,
+  <b style="--c:#22b8ff">"name": "Bottega Argilla"</b>,
+  <b style="--c:#ff4fb4">"address": "Milano"</b>,
+  <b style="--c:#6fdc4a">"openingHours": "Tu-Sa 10-19"</b>
+}</pre>
+      <svg class="sd-l"><path/><path/><path/></svg>
+      <div class="sd-p"><span style="--c:#00a8ed;--n:0"><i></i><em>Bottega Argilla</em></span><span style="--c:#ed0d8c;--n:1"><i></i><em>Milano</em></span><span style="--c:#36a02a;--n:2"><i></i><em>Aperto da martedì a sabato, 10-19</em></span></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="kb">
+    <h3>Pagine leggere</h3><p>Codice essenziale e immagini WebP e AVIF: un sito lento perde visite.</p>
+    <div class="sc-a kb" role="img" aria-label="La stessa immagine in tre formati: JPEG 283 KB, WebP 127 KB, AVIF 92 KB">
+<div style="--k:1.0"><img src="../../assets/img/stampa/klen-1024.webp" width="1024" height="864" alt="" loading="lazy" decoding="async"><b data-n="283">283 KB</b><span>JPEG</span></div><div style="--k:0.67"><img src="../../assets/img/stampa/klen-1024.webp" width="1024" height="864" alt="" loading="lazy" decoding="async"><b data-n="127">127 KB</b><span>WebP</span></div><div style="--k:0.57"><img src="../../assets/img/stampa/klen-1024.webp" width="1024" height="864" alt="" loading="lazy" decoding="async"><b data-n="92">92 KB</b><span>AVIF</span></div>    </div>
+  </li>
+  <li class="sc" data-sc="answer">
+    <h3>Testi utili ai clienti</h3><p>Rispondono alle loro domande, invece di ripetere parole chiave.</p>
+    <div class="sc-a gq gq-a" aria-hidden="true">
+      <div class="gq-q"><i class="ic-lens"></i><span>serve portare il grembiule?</span></div>
+      <div class="gq-r tx"><i style="--w:46%" class="tx-h"></i><i style="--w:96%"></i><i style="--w:88%"></i><p><mark>No, il grembiule te lo diamo noi.</mark></p><i style="--w:93%"></i><i style="--w:61%"></i></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="chat">
+    <h3>Anteprime per i social</h3><p>Su WhatsApp e sui social la pagina compare con immagine e titolo.</p>
+    <div class="sc-a ch" aria-hidden="true">
+      <p class="ch-a">Dove li fanno quei corsi di ceramica?</p>
+      <div class="ch-b"><canvas class="vase"></canvas><p><b>Corsi di ceramica a Milano</b><span>bottegaargilla.it/corsi</span></p></div>
+    </div>
+  </li>
+</ul>
+<p class="sc-note">Bottega Argilla è inventata. I pesi delle immagini sono misurati, a parità di nitidezza.</p>  </div>
+</section>
+<div class="edge" data-c="#ffd23a" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#ffd23a;--pa2:#f09a00">
+<section class="p-sec" aria-labelledby="pro-h">
+  <div class="sb">
+    <div class="sb-q"><i class="ic-lens" aria-hidden="true"></i><h2 class="px h-m" id="pro-h" data-text="Come lavoro sulla SEO"><span class="t">Come lavoro sulla SEO</span></h2></div>
+    <ol class="sb-l"><li><i class="ic-lens" aria-hidden="true"></i><h3>Ricerca</h3><p>Scopro come ti cercano i clienti.</p></li><li><i class="ic-lens" aria-hidden="true"></i><h3>Struttura</h3><p>Una pagina per ogni argomento.</p></li><li><i class="ic-lens" aria-hidden="true"></i><h3>Contenuti</h3><p>Testi nati dalle domande vere dei clienti.</p></li><li><i class="ic-lens" aria-hidden="true"></i><h3>Tecnica</h3><p>Sitemap, dati strutturati, velocità e anteprime.</p></li><li><i class="ic-lens" aria-hidden="true"></i><h3>Verifica</h3><p>Controllo in Search Console che Google legga tutto.</p></li></ol>
+  </div>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="SEO locale e in più lingue"><span class="t">SEO locale e in più lingue</span></h2>
+  <div class="lg" data-sc="lang" aria-hidden="true"><div style="--n:0"><b>IT</b><p><span>Corsi di ceramica a Milano</span><small>bottegaargilla.it/corsi</small></p></div><div style="--n:1"><b>DE</b><p><span>Töpferkurse in Zürich</span><small>bottegaargilla.ch/kurse</small></p></div><div style="--n:2"><b>EN</b><p><span>Pottery classes in Zurich</span><small>bottegaargilla.ch/en/classes</small></p></div></div>
+  <p class="sc-p">Una pagina per lingua, collegate tra loro per Google: italiano a <a class="ilink" href="../../milano/">Milano</a>, tedesco e inglese a <a class="ilink" href="../../zurigo/">Zurigo</a>. Funziona anche lontano dalle città, come per <a class="ilink" href="../../lavori/saci-costruzioni/">Saci Costruzioni</a> in Valsassina.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="lavori-collegati" aria-labelledby="rel-h">
@@ -420,7 +472,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

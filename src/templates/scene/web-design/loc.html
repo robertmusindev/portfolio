@@ -1,0 +1,6 @@
+{# lo stesso pulsante cresce con la lingua, e le misure sono vere #}
+<section class="p-sec" aria-labelledby="loc-h">
+  {{ ph('h2', s.local.title, 'loc-h', 'h-l') }}
+  <div class="gr" data-sc="grow" aria-hidden="true">{% for l in s.local.langs %}<div style="--n:{{ loop.index0 }}"><b>{{ l[0] }}</b><p><em>{{ l[1] }}</em><span></span></p></div>{% endfor %}</div>
+  <p class="sc-p">{{ md(s.local.text) }}</p>
+</section>

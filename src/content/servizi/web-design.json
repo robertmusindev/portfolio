@@ -6,6 +6,10 @@
   "short": "Un sito nuovo o da rifare, con un prototipo da provare prima.",
   "obj": 3,
   "k": 0,
+  "theme": {
+    "paper": "#ff62c6",
+    "ink2": "#ee2fa5"
+  },
   "seo": {
     "title": "Web design e restyling del sito | Robert Musin",
     "description": "Il tuo sito sembra vecchio? Ti preparo un prototipo da aprire e provare, prima del codice. Interfacce chiare e identità visiva, per un sito nuovo o da rifare.",
@@ -27,10 +31,22 @@
       "Vuoi provare il sito prima dello sviluppo."
     ],
     "sheets": [
-      { "obj": 7, "ink": "giallo" },
-      { "obj": 19, "ink": "viola" },
-      { "obj": 3, "ink": "rosa" },
-      { "obj": 2, "ink": "verde" }
+      {
+        "obj": 7,
+        "ink": "giallo"
+      },
+      {
+        "obj": 19,
+        "ink": "viola"
+      },
+      {
+        "obj": 3,
+        "ink": "rosa"
+      },
+      {
+        "obj": 2,
+        "ink": "verde"
+      }
     ]
   },
   "includes": {
@@ -64,19 +80,20 @@
   },
   "local": {
     "title": "Un design che regge più lingue",
-    "items": [
-      {
-        "t": "Testi veri",
-        "d": "Disegno con le parole di ogni lingua: in tedesco un pulsante è più lungo."
-      },
-      {
-        "t": "Prime idee insieme",
-        "d": "Di persona a [Milano](milano/) o a [Zurigo](zurigo/), oppure in videochiamata."
-      },
-      {
-        "t": "Prototipo con calma",
-        "d": "Lo provi da solo e mi mandi le note."
-      }
+    "text": "Disegno con le parole vere di ogni lingua: in tedesco un pulsante è più lungo. Le prime idee le guardiamo insieme, a [Milano](milano/), a [Zurigo](zurigo/) o in videochiamata; poi provi il prototipo con calma e mi mandi le note.",
+    "langs": [
+      [
+        "EN",
+        "Book"
+      ],
+      [
+        "IT",
+        "Prenota"
+      ],
+      [
+        "DE",
+        "Termin vereinbaren"
+      ]
     ]
   },
   "process": {
@@ -156,5 +173,54 @@
     ],
     "hours": "Aperti dal martedì al sabato, dalle 6 alle 13.",
     "note": "Il forno è inventato, la differenza no."
+  },
+  "scene": {
+    "name": "Forno Levante",
+    "s1": "Il pane di oggi",
+    "s2": "Prenotato",
+    "b1": "Prenota",
+    "items": [
+      "Segale",
+      "Farro",
+      "Semola"
+    ],
+    "flat": [
+      "Forno Levante",
+      "Pane a lievito naturale",
+      "Aperto da martedì a sabato",
+      "Tre farine, forno a legna",
+      "Prenota il pane"
+    ],
+    "big": "Il pane di domani",
+    "sub": "Lievito naturale, forno a legna.",
+    "cta": "Prenotalo",
+    "ids": [
+      "Levante",
+      "Levante",
+      "Levante"
+    ],
+    "thumb": "Il pollice arriva qui",
+    "tabs": [
+      "Pane",
+      "Dolci",
+      "Orari"
+    ],
+    "moves": [
+      [
+        "/pag2.html",
+        "/pane"
+      ],
+      [
+        "/index.php?id=7",
+        "/dolci"
+      ],
+      [
+        "/contatti-old",
+        "/orari"
+      ]
+    ],
+    "btn": "Prenota",
+    "pad": "24 px",
+    "note": "Forno Levante è inventato, lo stesso della prova qui sopra."
   }
 }

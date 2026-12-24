@@ -1,0 +1,38 @@
+{# web design: tutto succede su un foglio di lavoro, con maniglie, misure e fili #}
+{% set d = s.scene %}{% set it = s.includes['items'] %}
+<ul class="scs scs-des">
+  <li class="sc" data-sc="proto">
+    <h3>{{ it[0].t }}</h3><p>{{ md(it[0].d) }}</p>
+    <div class="sc-a pt" aria-hidden="true">
+      <div class="ph"><b>{{ d.s1 }}</b>{% for x in d['items'] %}<p><i></i>{{ x }}</p>{% endfor %}<em>{{ d.b1 }}</em></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 84C46 84 54 16 100 16"/></svg><i class="pt-a"></i><i class="pt-b"></i>
+      <div class="ph ph-2"><span></span><b>{{ d.s2 }}</b></div>
+      <i class="pt-t"></i>
+    </div>
+  </li>
+  <li class="sc" data-sc="hier">
+    <h3>{{ it[1].t }}</h3><p>{{ md(it[1].d) }}</p>
+    <div class="sc-a hi" aria-hidden="true"><div class="hi-a">{% for x in d.flat %}<p>{{ x }}</p>{% endfor %}</div><div class="hi-b"><small>{{ d.name }}</small><b>{{ d.big }}</b><p>{{ d.sub }}</p><em>{{ d.cta }}</em></div></div>
+  </li>
+  <li class="sc" data-sc="brand">
+    <h3>{{ it[2].t }}</h3><p>{{ md(it[2].d) }}</p>
+    <div class="sc-a br" aria-hidden="true" data-i="0"><div class="br-m"><i></i><b>{{ d.ids[0] }}</b></div><div class="br-p"><i></i><i></i><i></i><i></i></div><div class="br-t"><b>Aa</b><i></i></div></div>
+  </li>
+  <li class="sc" data-sc="thumb">
+    <h3>{{ it[3].t }}</h3><p>{{ md(it[3].d) }}</p>
+    <div class="sc-a th" aria-hidden="true"><div class="ph th-p"><canvas></canvas><b>{{ d.thumb }}</b><div class="th-m">{% for t in d.tabs %}<span>{{ t }}</span>{% endfor %}</div></div><svg class="th-h" viewBox="0 0 120 150"><path d="M118 150V96C118 74 108 62 92 52L44 12C34 4 18 14 26 28L52 62C40 76 40 104 52 124L64 150Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="6" stroke-linejoin="round"/><path d="M30 17C34 14 41 15 45 20" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/></svg></div>
+  </li>
+  <li class="sc" data-sc="moves">
+    <h3>{{ it[4].t }}</h3><p>{{ md(it[4].d) }}</p>
+    <div class="sc-a mv" aria-hidden="true">{% for m in d.moves %}<p style="--n:{{ loop.index0 }}"><s>{{ m[0] }}</s><i></i><b>{{ m[1] }}</b></p>{% endfor %}</div>
+  </li>
+  <li class="sc" data-sc="handle">
+    <h3>{{ it[5].t }}</h3><p>{{ md(it[5].d) }}</p>
+    <div class="sc-a hd" aria-hidden="true"><div class="hd-a"><div class="hd-b"><em>{{ d.btn }}</em><i></i><i></i><i></i><i></i></div></div><pre class="hd-c">.btn {
+  background: <i>#ff62c6</i>;
+  padding: <b>18px <u>40px</u></b>;
+  font-weight: <i>800</i>;
+}</pre></div>
+  </li>
+</ul>
+<p class="sc-note">{{ d.note }}</p>

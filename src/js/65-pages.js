@@ -10,7 +10,7 @@ const prints = $$('.print').map(el => {
   }; return o;
 });
 const bands = $$('.w-band,.q-hero,.who-a').map(el => {
-  const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || (o.w === W && Math.abs(o.h - H) < 4)) return; o.w = W; o.h = H; const d = Math.min(1.5, DPR()), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); const n = Math.max(1, Math.round(H / Math.max(500, W * .62))); const low = el.classList.contains('q-band');
+  const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || (o.w === W && Math.abs(o.h - H) < 4)) return; o.w = W; o.h = H; const d = Math.min(1.5, DPR()), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); const n = Math.max(1, Math.round(H / Math.max(500, W * .62))); const low = el.matches('.q-band,.sc-band');
     const one = el.dataset.cloud && !el.classList.contains('w-band') && el.dataset.cloud.split(',').map(Number); if (one) { const k = Math.min(1, W / H), q = Math.min(1, H / W), fall = !el.classList.contains('q-hero') ? 1.3 : W > 900 ? 1.75 : 2.5; halftone(x, W, H, el.dataset.ink2, (u, v) => 1.02 - fall * Math.hypot((u - one[0]) * k, (v - one[1]) * q), Math.max(8, W / 100)); return; }
     halftone(x, W, H, el.dataset.ink2, (u, v) => { let a = 0; for (let i = 0; i <= n; i++) a = Math.max(a, 1.04 - 1.9 * Math.hypot((u - (i & 1 ? -.04 : 1.04)) * .9, (v - i / n) * H / W * .9)); return low ? a * clamp((1 - v) * H / 260 - .12, 0, 1) : a; }, Math.max(9, W / 100)); }; return o;
 });

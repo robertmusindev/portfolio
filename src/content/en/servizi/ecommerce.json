@@ -55,19 +55,20 @@
   },
   "local": {
     "title": "Selling in Italy and Switzerland",
-    "items": [
-      {
-        "t": "Euros and francs",
-        "d": "Different prices, shipping and delivery times for each country."
-      },
-      {
-        "t": "TWINT",
-        "d": "For Swiss customers, with prices in francs, via Stripe or Shopify. Here is [how I work in Zurich](zurich/)."
-      },
-      {
-        "t": "Accessibility",
-        "d": "Required by the European Accessibility Act since 28 June 2025. Microenterprises are exempt."
-      }
+    "text": "Different prices, shipping and delivery times for each country. TWINT runs through Stripe or Shopify: here is [how I work in Zurich](zurich/). Since 28 June 2025 the European Accessibility Act requires accessible online shops; microenterprises are exempt.",
+    "tags": [
+      [
+        "Switzerland",
+        "CHF 54.00",
+        "TWINT and card",
+        "Price already in francs"
+      ],
+      [
+        "Italy",
+        "€49.00",
+        "Card, Apple Pay, Google Pay",
+        "Shipped from Italy"
+      ]
     ]
   },
   "process": {
@@ -147,5 +148,55 @@
     "okd": "In a real shop, the email to the customer and the alert to you would go out now.",
     "again": "Start again",
     "cost": "shipping included"
+  },
+  "scene": {
+    "product": "“Eye” print",
+    "sizes": [
+      "30×40",
+      "50×70",
+      "70×100"
+    ],
+    "price": "€49.00",
+    "pay": [
+      "Card",
+      "Apple Pay",
+      "Google Pay",
+      "TWINT"
+    ],
+    "rows": [
+      [
+        "“Eye” print, 50×70",
+        "€49.00"
+      ],
+      [
+        "Shipping",
+        "included"
+      ]
+    ],
+    "total": "Total",
+    "paid": "Paid",
+    "alert": "New order",
+    "stops": [
+      "Ordered",
+      "Shipped",
+      "Delivered"
+    ],
+    "f1": "Price",
+    "f2": "On sale",
+    "new": "€39.00",
+    "old": "€49",
+    "tag": "€39",
+    "docs": [
+      "Order",
+      "Your system",
+      "Invoice"
+    ],
+    "client": "Anna Riva",
+    "q": "eye print 50x70",
+    "shop": "Test shop",
+    "url": "testshop.ch › prints",
+    "title": "“Eye” print, 50×70 cm",
+    "stock": "In stock",
+    "note": "The shop is the same as in the test above: product, names and prices are made up."
   }
 }

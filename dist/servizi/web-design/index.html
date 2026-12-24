@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -205,7 +206,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#ff62c6;--in:#0a0a0a" data-ink2="#ee2fa5" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="Sei qui">
     <ol><li><a href="../../">Home</a></li><li><a href="../../#servizi">Servizi</a></li><li aria-current="page">Web design</li></ol>
   </nav>
@@ -217,7 +219,7 @@
       <a class="btn btn-line" href="#demo">Prova qui</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="3" data-k="0" data-seed=".37" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="3" data-k="0" data-seed=".37" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -283,23 +285,60 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="Web design su misura: cosa progetto"><span class="t">Web design su misura: cosa progetto</span></h2>
-  <dl class="inc">
-<div><dt>Un prototipo da provare</dt><dd>Schermate collegate, da aprire su telefono e computer.</dd></div><div><dt>Gerarchia e leggibilità</dt><dd>Ogni pagina porta a un&#x27;azione chiara.</dd></div><div><dt>Identità visiva</dt><dd>Colori, caratteri e immagini coerenti in ogni pagina.</dd></div><div><dt>Pensato per il telefono</dt><dd>Menu, pulsanti e moduli comodi da usare con un dito.</dd></div><div><dt>Restyling senza perdere Google</dt><dd>Tengo gli indirizzi che già conosce, oppure li rimando a quelli nuovi.</dd></div><div><dt>Design e codice insieme</dt><dd>Li seguo entrambi io, come nei <a class="ilink" href="../../servizi/siti-web/">siti web e web app</a>.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#ff62c6;--in:#0a0a0a" data-ink2="#ee2fa5" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="Web design su misura: cosa progetto"><span class="t">Web design su misura: cosa progetto</span></h2>
+<ul class="scs scs-des">
+  <li class="sc" data-sc="proto">
+    <h3>Un prototipo da provare</h3><p>Schermate collegate, da aprire su telefono e computer.</p>
+    <div class="sc-a pt" aria-hidden="true">
+      <div class="ph"><b>Il pane di oggi</b><p><i></i>Segale</p><p><i></i>Farro</p><p><i></i>Semola</p><em>Prenota</em></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 84C46 84 54 16 100 16"/></svg><i class="pt-a"></i><i class="pt-b"></i>
+      <div class="ph ph-2"><span></span><b>Prenotato</b></div>
+      <i class="pt-t"></i>
+    </div>
+  </li>
+  <li class="sc" data-sc="hier">
+    <h3>Gerarchia e leggibilità</h3><p>Ogni pagina porta a un&#x27;azione chiara.</p>
+    <div class="sc-a hi" aria-hidden="true"><div class="hi-a"><p>Forno Levante</p><p>Pane a lievito naturale</p><p>Aperto da martedì a sabato</p><p>Tre farine, forno a legna</p><p>Prenota il pane</p></div><div class="hi-b"><small>Forno Levante</small><b>Il pane di domani</b><p>Lievito naturale, forno a legna.</p><em>Prenotalo</em></div></div>
+  </li>
+  <li class="sc" data-sc="brand">
+    <h3>Identità visiva</h3><p>Colori, caratteri e immagini coerenti in ogni pagina.</p>
+    <div class="sc-a br" aria-hidden="true" data-i="0"><div class="br-m"><i></i><b>Levante</b></div><div class="br-p"><i></i><i></i><i></i><i></i></div><div class="br-t"><b>Aa</b><i></i></div></div>
+  </li>
+  <li class="sc" data-sc="thumb">
+    <h3>Pensato per il telefono</h3><p>Menu, pulsanti e moduli comodi da usare con un dito.</p>
+    <div class="sc-a th" aria-hidden="true"><div class="ph th-p"><canvas></canvas><b>Il pollice arriva qui</b><div class="th-m"><span>Pane</span><span>Dolci</span><span>Orari</span></div></div><svg class="th-h" viewBox="0 0 120 150"><path d="M118 150V96C118 74 108 62 92 52L44 12C34 4 18 14 26 28L52 62C40 76 40 104 52 124L64 150Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="6" stroke-linejoin="round"/><path d="M30 17C34 14 41 15 45 20" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/></svg></div>
+  </li>
+  <li class="sc" data-sc="moves">
+    <h3>Restyling senza perdere Google</h3><p>Tengo gli indirizzi che già conosce, oppure li rimando a quelli nuovi.</p>
+    <div class="sc-a mv" aria-hidden="true"><p style="--n:0"><s>/pag2.html</s><i></i><b>/pane</b></p><p style="--n:1"><s>/index.php?id=7</s><i></i><b>/dolci</b></p><p style="--n:2"><s>/contatti-old</s><i></i><b>/orari</b></p></div>
+  </li>
+  <li class="sc" data-sc="handle">
+    <h3>Design e codice insieme</h3><p>Li seguo entrambi io, come nei <a class="ilink" href="../../servizi/siti-web/">siti web e web app</a>.</p>
+    <div class="sc-a hd" aria-hidden="true"><div class="hd-a"><div class="hd-b"><em>Prenota</em><i></i><i></i><i></i><i></i></div></div><pre class="hd-c">.btn {
+  background: <i>#ff62c6</i>;
+  padding: <b>18px <u>40px</u></b>;
+  font-weight: <i>800</i>;
+}</pre></div>
+  </li>
+</ul>
+<p class="sc-note">Forno Levante è inventato, lo stesso della prova qui sopra.</p>  </div>
+</section>
+<div class="edge" data-c="#ff62c6" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#ff62c6;--pa2:#ee2fa5">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="Come lavoriamo sul design"><span class="t">Come lavoriamo sul design</span></h2>
-  <ol class="cmyk cmyk-5">
-<li><h3>Riferimenti</h3><p>Siti che ti piacciono e chi sono i clienti.</p></li><li><h3>Struttura</h3><p>Cosa deve trovare subito chi arriva.</p></li><li><h3>Stile</h3><p>Colori, caratteri e immagini su una pagina.</p></li><li><h3>Prototipo</h3><p>Lo provi e mi dici cosa cambiare.</p></li><li><h3>Sviluppo</h3><p>Il prototipo diventa un sito vero.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="Un design che regge più lingue"><span class="t">Un design che regge più lingue</span></h2>
-  <dl class="pts"><div><dt>Testi veri</dt><dd>Disegno con le parole di ogni lingua: in tedesco un pulsante è più lungo.</dd></div><div><dt>Prime idee insieme</dt><dd>Di persona a <a class="ilink" href="../../milano/">Milano</a> o a <a class="ilink" href="../../zurigo/">Zurigo</a>, oppure in videochiamata.</dd></div><div><dt>Prototipo con calma</dt><dd>Lo provi da solo e mi mandi le note.</dd></div></dl>
-</section>
-</div>
+  <ol class="ly" data-layers><li><i aria-hidden="true"><canvas></canvas></i><h3>Riferimenti</h3><p>Siti che ti piacciono e chi sono i clienti.</p></li><li><i aria-hidden="true"><canvas></canvas></i><h3>Struttura</h3><p>Cosa deve trovare subito chi arriva.</p></li><li><i aria-hidden="true"><canvas></canvas></i><h3>Stile</h3><p>Colori, caratteri e immagini su una pagina.</p></li><li><i aria-hidden="true"><canvas></canvas></i><h3>Prototipo</h3><p>Lo provi e mi dici cosa cambiare.</p></li><li><i aria-hidden="true"><canvas></canvas></i><h3>Sviluppo</h3><p>Il prototipo diventa un sito vero.</p></li></ol>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="Un design che regge più lingue"><span class="t">Un design che regge più lingue</span></h2>
+  <div class="gr" data-sc="grow" aria-hidden="true"><div style="--n:0"><b>EN</b><p><em>Book</em><span></span></p></div><div style="--n:1"><b>IT</b><p><em>Prenota</em><span></span></p></div><div style="--n:2"><b>DE</b><p><em>Termin vereinbaren</em><span></span></p></div></div>
+  <p class="sc-p">Disegno con le parole vere di ogni lingua: in tedesco un pulsante è più lungo. Le prime idee le guardiamo insieme, a <a class="ilink" href="../../milano/">Milano</a>, a <a class="ilink" href="../../zurigo/">Zurigo</a> o in videochiamata; poi provi il prototipo con calma e mi mandi le note.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="lavori-collegati" aria-labelledby="rel-h">
@@ -418,7 +457,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

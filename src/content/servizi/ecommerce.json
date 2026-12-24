@@ -6,6 +6,10 @@
   "short": "Negozi online su misura o su Shopify, con pagamenti e ordini.",
   "obj": 11,
   "k": 0,
+  "theme": {
+    "paper": "#ff7d3f",
+    "ink2": "#ee5a1c"
+  },
   "seo": {
     "title": "E-commerce Shopify o su misura | Robert Musin",
     "description": "Negozi online su Shopify o su misura per vendere in Italia e in Svizzera: catalogo, carte e TWINT, prezzi in euro e in franchi, ordini in un posto solo.",
@@ -27,10 +31,22 @@
       "Chi vende in Italia e in Svizzera."
     ],
     "sheets": [
-      { "obj": 11, "ink": "giallo" },
-      { "obj": 19, "ink": "viola" },
-      { "obj": 14, "ink": "rosa" },
-      { "obj": 13, "ink": "verde" }
+      {
+        "obj": 11,
+        "ink": "giallo"
+      },
+      {
+        "obj": 19,
+        "ink": "viola"
+      },
+      {
+        "obj": 14,
+        "ink": "rosa"
+      },
+      {
+        "obj": 13,
+        "ink": "verde"
+      }
     ]
   },
   "includes": {
@@ -64,19 +80,20 @@
   },
   "local": {
     "title": "Vendere in Italia e in Svizzera",
-    "items": [
-      {
-        "t": "Euro e franchi",
-        "d": "Prezzi, spedizioni e tempi diversi per i due Paesi."
-      },
-      {
-        "t": "TWINT",
-        "d": "Per i clienti svizzeri, con prezzi in franchi, tramite Stripe o Shopify. Ecco [come lavoro a Zurigo](zurigo/)."
-      },
-      {
-        "t": "Accessibilità",
-        "d": "Dal 28 giugno 2025 la chiede l'European Accessibility Act. Le microimprese sono escluse."
-      }
+    "text": "Prezzi, spedizioni e tempi diversi per i due Paesi. TWINT passa da Stripe o da Shopify: ecco [come lavoro a Zurigo](zurigo/). Dal 28 giugno 2025 l'European Accessibility Act chiede negozi online accessibili; le microimprese sono escluse.",
+    "tags": [
+      [
+        "Italia",
+        "49,00 €",
+        "Carta, Apple Pay, Google Pay",
+        "Spedizione dall'Italia"
+      ],
+      [
+        "Svizzera",
+        "CHF 54.00",
+        "TWINT e carta",
+        "Prezzo già in franchi"
+      ]
     ]
   },
   "process": {
@@ -157,5 +174,55 @@
     "okd": "In un negozio vero, adesso partono l'email al cliente e l'avviso a te.",
     "again": "Ricomincia",
     "cost": "spedizione inclusa"
+  },
+  "scene": {
+    "product": "Stampa «Occhio»",
+    "sizes": [
+      "30×40",
+      "50×70",
+      "70×100"
+    ],
+    "price": "49,00 €",
+    "pay": [
+      "Carta",
+      "Apple Pay",
+      "Google Pay",
+      "TWINT"
+    ],
+    "rows": [
+      [
+        "Stampa «Occhio», 50×70",
+        "49,00 €"
+      ],
+      [
+        "Spedizione",
+        "inclusa"
+      ]
+    ],
+    "total": "Totale",
+    "paid": "Pagato",
+    "alert": "Nuovo ordine",
+    "stops": [
+      "Ordinato",
+      "Spedito",
+      "Consegnato"
+    ],
+    "f1": "Prezzo",
+    "f2": "In sconto",
+    "new": "39,00 €",
+    "old": "49 €",
+    "tag": "39 €",
+    "docs": [
+      "Ordine",
+      "Gestionale",
+      "Fattura"
+    ],
+    "client": "Anna Riva",
+    "q": "stampa occhio 50x70",
+    "shop": "Negozio di prova",
+    "url": "negoziodiprova.it › stampe",
+    "title": "Stampa «Occhio», 50×70 cm",
+    "stock": "Disponibile",
+    "note": "Il negozio è lo stesso della prova qui sopra: prodotto, nomi e prezzi sono inventati."
   }
 }

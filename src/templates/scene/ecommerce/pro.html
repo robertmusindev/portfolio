@@ -1,0 +1,8 @@
+{# il negozio in arrivo: i passi come le tappe di un pacco #}
+{% from '_macros.html' import parcel with context %}
+<section class="p-sec" aria-labelledby="pro-h">
+  {{ ph('h2', s.process.title, 'pro-h', 'h-l') }}
+  <div class="way" data-way><i class="way-l" aria-hidden="true"><i></i></i><div class="way-p" aria-hidden="true">{{ parcel() }}</div>
+    <ol>{% for st in s.process.steps %}<li><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}</ol>
+  </div>
+</section>

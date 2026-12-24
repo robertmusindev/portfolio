@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -205,7 +206,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#b79bff;--in:#0a0a0a" data-ink2="#9069ff" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="Sei qui">
     <ol><li><a href="../../">Home</a></li><li><a href="../../#servizi">Servizi</a></li><li aria-current="page">Automazioni e bot</li></ol>
   </nav>
@@ -217,7 +219,7 @@
       <a class="btn btn-line" href="#demo">Prova qui</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="5" data-k="0" data-seed=".67" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="5" data-k="0" data-seed=".67" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -273,23 +275,61 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="Cosa si può automatizzare"><span class="t">Cosa si può automatizzare</span></h2>
-  <dl class="inc">
-<div><dt>Preventivo con un clic</dt><dd>Arriva un&#x27;iscrizione, la segreteria di <a class="ilink" href="../../lavori/segreteria-asd-puma/">ASD Puma</a> preme un pulsante e parte l&#x27;email con importo, coordinate bancarie e cosa portare.</dd></div><div><dt>Notifiche e report</dt><dd>Un avviso per ogni richiesta, un riepilogo a fine settimana.</dd></div><div><dt>Chatbot per le risposte</dt><dd>Risponde alle domande ripetitive e ti passa le altre.</dd></div><div><dt>Dati in tempo reale</dt><dd>Posti e disponibilità che si aggiornano da soli.</dd></div><div><dt>Report con il consiglio dell&#39;AI</dt><dd>Ogni lunedì il mio sito mi scrive come va su Google e cosa migliorare.</dd></div><div><dt>Strumenti che si parlano</dt><dd>Sito, <a class="ilink" href="../../servizi/gestionali-crm/">gestionale su misura</a> e altri programmi collegati con Make, n8n o codice scritto apposta.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#b79bff;--in:#0a0a0a" data-ink2="#9069ff" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="Cosa si può automatizzare"><span class="t">Cosa si può automatizzare</span></h2>
+<ul class="scs scs-auto">
+  <li class="sc" data-sc="quote">
+    <h3>Preventivo con un clic</h3><p>Arriva un&#x27;iscrizione, la segreteria di <a class="ilink" href="../../lavori/segreteria-asd-puma/">ASD Puma</a> preme un pulsante e parte l&#x27;email con importo, coordinate bancarie e cosa portare.</p>
+    <div class="sc-a pv" aria-hidden="true">
+      <div class="pv-c"><p><b>Nuova iscrizione</b><span>Sara, 8 anni</span></p><i><em>Invia preventivo</em><em>Inviato</em></i></div>
+      <svg class="pv-w" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M78 0V38Q78 50 66 50H34Q22 50 22 62V100" pathLength="1"/></svg>
+      <div class="pv-m"><b>Il tuo preventivo</b><p style="--n:0"><i></i>Importo da pagare</p><p style="--n:1"><i></i>Coordinate bancarie</p><p style="--n:2"><i></i>Cosa portare</p></div>
+      <svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg>
+    </div>
+  </li>
+  <li class="sc" data-sc="alerts">
+    <h3>Notifiche e report</h3><p>Un avviso per ogni richiesta, un riepilogo a fine settimana.</p>
+    <div class="sc-a al" aria-hidden="true">
+<p style="--n:0"><i></i>Nuova richiesta: Sara</p><p style="--n:1"><i></i>Prova prenotata: Matteo</p><p style="--n:2"><i></i>Modulo firmato: Irene</p>      <div class="al-w"><b>La settimana</b><div><span style="--n:0;--h:46%"><i></i>L</span><span style="--n:1;--h:72%"><i></i>M</span><span style="--n:2;--h:58%"><i></i>M</span><span style="--n:3;--h:90%"><i></i>G</span><span style="--n:4;--h:78%"><i></i>V</span><span style="--n:5;--h:100%"><i></i>S</span><span style="--n:6;--h:30%"><i></i>D</span></div></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="bot">
+    <h3>Chatbot per le risposte</h3><p>Risponde alle domande ripetitive e ti passa le altre.</p>
+    <div class="sc-a bt" aria-hidden="true"><p class="bt-q" style="--n:0">Siete aperti sabato?</p><p class="bt-a" style="--n:0"><i></i><span>Sì, dalle 10 alle 13.</span></p><p class="bt-q" style="--n:1">Vorrei cambiare sede.</p><p class="bt-a bt-h" style="--n:1"><i></i><span>Ti passo Paola.</span></p></div>
+  </li>
+  <li class="sc" data-sc="flap">
+    <h3>Dati in tempo reale</h3><p>Posti e disponibilità che si aggiornano da soli.</p>
+    <div class="sc-a fl" aria-hidden="true"><b>Posti liberi</b><p data-a="07" data-b="04"><i>P</i><i>A</i><i>T</i><i>T</i><i>I</i><i>N</i><i>I</i><i></i><i></i><i></i><em></em><i class="fl-n">0</i><i class="fl-n">4</i></p><p data-a="05" data-b="02"><i>D</i><i>A</i><i>N</i><i>Z</i><i>A</i><i></i><i></i><i></i><i></i><i></i><em></em><i class="fl-n">0</i><i class="fl-n">2</i></p><p data-a="09" data-b="06"><i>G</i><i>I</i><i>N</i><i>N</i><i>A</i><i>S</i><i>T</i><i>I</i><i>C</i><i>A</i><em></em><i class="fl-n">0</i><i class="fl-n">6</i></p></div>
+  </li>
+  <li class="sc" data-sc="report">
+    <h3>Report con il consiglio dell&#39;AI</h3><p>Ogni lunedì il mio sito mi scrive come va su Google e cosa migliorare.</p>
+    <div class="sc-a rp" aria-hidden="true">
+      <div class="rp-d"><span>Lunedì</span><b>8:00</b></div>
+      <div class="rp-l"><b>Il tuo sito, questa settimana</b><svg viewBox="0 0 300 74" preserveAspectRatio="none"><path d="M0 62 46 50 92 56 138 36 184 41 230 20 300 6" pathLength="1"/></svg><i style="--w:88%"></i><i style="--w:56%"></i><p><span>Da fare</span><mark>Riscrivi il titolo della pagina Zurigo.</mark></p></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="hub">
+    <h3>Strumenti che si parlano</h3><p>Sito, <a class="ilink" href="../../servizi/gestionali-crm/">gestionale su misura</a> e altri programmi collegati con Make, n8n o codice scritto apposta.</p>
+    <div class="sc-a hb" aria-hidden="true"><svg></svg><b>Make, n8n o codice</b><span class="hb-1">Sito</span><span class="hb-2">Gestionale</span><span class="hb-3">Email</span><span class="hb-4">Foglio</span><span class="hb-5">Calendario</span></div>
+  </li>
+</ul>
+<p class="sc-note">Nomi, posti e consigli sono esempi.</p>  </div>
+</section>
+<div class="edge" data-c="#b79bff" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#b79bff;--pa2:#9069ff">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="Come automatizzo un compito"><span class="t">Come automatizzo un compito</span></h2>
-  <ol class="cmyk cmyk-4">
-<li><h3>Mappa</h3><p>Come fai oggi il compito, eccezioni comprese.</p></li><li><h3>Regole</h3><p>Cosa è sempre uguale e cosa decidi tu.</p></li><li><h3>Costruzione</h3><p>La provo con casi veri prima di attivarla.</p></li><li><h3>Controllo</h3><p>Ogni passaggio lascia una traccia.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="Ogni cliente nella sua lingua"><span class="t">Ogni cliente nella sua lingua</span></h2>
-  <dl class="pts"><div><dt>Email nella sua lingua</dt><dd>Italiano, inglese o tedesco, con testi approvati da te.</dd></div><div><dt>Notifiche e bot</dt><dd>Anche promemoria e risposte seguono la lingua del cliente.</dd></div><div><dt>Due mercati separati</dt><dd>Listini, valute e indirizzi diversi per <a class="ilink" href="../../milano/">Milano</a> e <a class="ilink" href="../../zurigo/">Zurigo</a>.</dd></div></dl>
-</section>
-</div>
+  <div class="nd" data-nodes><svg aria-hidden="true"><path/><path/></svg><ol><li><i aria-hidden="true"></i><h3>Mappa</h3><p>Come fai oggi il compito, eccezioni comprese.</p></li><li><i aria-hidden="true"></i><h3>Regole</h3><p>Cosa è sempre uguale e cosa decidi tu.</p></li><li><i aria-hidden="true"></i><h3>Costruzione</h3><p>La provo con casi veri prima di attivarla.</p></li><li><i aria-hidden="true"></i><h3>Controllo</h3><p>Ogni passaggio lascia una traccia.</p></li></ol></div>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="Ogni cliente nella sua lingua"><span class="t">Ogni cliente nella sua lingua</span></h2>
+  <div class="bl" data-sc="lang" aria-hidden="true"><div style="--n:0"><b>IT</b><p>Ciao Sara, la lezione è domani alle 18.</p></div><div style="--n:1"><b>DE</b><p>Hallo Sara, der Kurs ist morgen um 18 Uhr.</p></div><div style="--n:2"><b>EN</b><p>Hi Sara, your class is tomorrow at 6 pm.</p></div></div>
+  <p class="sc-p">Email, promemoria e risposte seguono la lingua del cliente, con testi approvati da te. Listini, valute e indirizzi restano separati per <a class="ilink" href="../../milano/">Milano</a> e <a class="ilink" href="../../zurigo/">Zurigo</a>.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="lavori-collegati" aria-labelledby="rel-h">
@@ -408,7 +448,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

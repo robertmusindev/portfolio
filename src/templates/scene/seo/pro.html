@@ -1,0 +1,7 @@
+{# i passi come suggerimenti sotto una ricerca #}
+<section class="p-sec" aria-labelledby="pro-h">
+  <div class="sb">
+    <div class="sb-q"><i class="ic-lens" aria-hidden="true"></i>{{ ph('h2', s.process.title, 'pro-h', 'h-m') }}</div>
+    <ol class="sb-l">{% for st in s.process.steps %}<li><i class="ic-lens" aria-hidden="true"></i><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}</ol>
+  </div>
+</section>

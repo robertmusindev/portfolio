@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -221,7 +222,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#46b8ff;--in:#0a0a0a" data-ink2="#1c92f4" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="Sei qui">
     <ol><li><a href="../../">Home</a></li><li><a href="../../#servizi">Servizi</a></li><li aria-current="page">Siti web e web app</li></ol>
   </nav>
@@ -233,7 +235,7 @@
       <a class="btn btn-line" href="#demo">Prova qui</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="2" data-k="0" data-seed=".17" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="2" data-k="0" data-seed=".17" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -293,23 +295,75 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="Cosa comprende la realizzazione del sito"><span class="t">Cosa comprende la realizzazione del sito</span></h2>
-  <dl class="inc">
-<div><dt>Codice scritto per te</dt><dd>Solo le pagine e le funzioni che servono: il sito resta leggero.</dd></div><div><dt>Contenuti che cambi tu</dt><dd>Testi, foto e prezzi da un pannello, senza toccare il codice.</dd></div><div><dt>Moduli, prenotazioni, calcolatori</dt><dd>Come il calcolatore e le prove gratuite del <a class="ilink" href="../../lavori/asd-puma/">sito di ASD Puma</a>.</dd></div><div><dt>Email che partono dal server</dt><dd>Il tuo indirizzo non compare nella pagina, quindi niente spam.</dd></div><div><dt>Online su Cloudflare</dt><dd>Dominio, lucchetto della sicurezza e messa online: ci penso io.</dd></div><div><dt>SEO compresa</dt><dd>Titoli, descrizioni, sitemap e dati strutturati: la <a class="ilink" href="../../servizi/seo/">SEO</a> è già nel prezzo.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#46b8ff;--in:#0a0a0a" data-ink2="#1c92f4" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="Cosa comprende la realizzazione del sito"><span class="t">Cosa comprende la realizzazione del sito</span></h2>
+<ul class="scs scs-web">
+  <li class="sc" data-sc="xray">
+    <h3>Codice scritto per te</h3><p>Solo le pagine e le funzioni che servono: il sito resta leggero.</p>
+    <div class="sc-a xr" aria-hidden="true"><div class="mp "><div class="mp-n"><b>Naviglio</b><span>Riparazioni</span><span>Prezzi</span><span>Dove siamo</span></div><div class="mp-h"><b>Bici a posto in giornata</b><i>Prenota</i></div><svg class="bike" viewBox="0 0 220 134" aria-hidden="true" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g class="bk-w"><circle cx="46" cy="88" r="38"/><path d="M46 88V54M46 88 75 105M46 88 17 105" stroke-width="3"/></g><g class="bk-w bk-2"><circle cx="174" cy="88" r="38"/><path d="M174 88V54M174 88 203 105M174 88 145 105" stroke-width="3"/></g><path d="M46 88 78 38H148L104 88ZM104 88 74 26M174 88 142 16H164M62 26H86"/><circle cx="104" cy="88" r="9" fill="#0a0a0a"/></svg></div><pre class="xr-c"><i>&lt;header&gt;</i>
+  <b>Naviglio</b>
+  <i>&lt;nav&gt;</i>Riparazioni Prezzi Dove siamo<i>&lt;/nav&gt;</i>
+<i>&lt;/header&gt;</i>
+<i>&lt;h1&gt;</i>
+  <b>Bici a posto in giornata</b>
+<i>&lt;/h1&gt;</i>
+<i>&lt;a class=</i><u>"btn"</u><i>&gt;</i><b>Prenota</b><i>&lt;/a&gt;</i>
+<i>&lt;img src=</i><u>"bici.svg"</u><i>&gt;</i></pre><i class="xr-b"></i></div>
+  </li>
+  <li class="sc" data-sc="cms">
+    <h3>Contenuti che cambi tu</h3><p>Testi, foto e prezzi da un pannello, senza toccare il codice.</p>
+    <div class="sc-a cm" aria-hidden="true"><div class="cm-p"><span>Avviso in alto</span><b data-t="Riapriamo lunedì alle 9">Riapriamo lunedì alle 9</b></div><div class="cm-s"><p data-t="Riapriamo lunedì alle 9">Riapriamo lunedì alle 9</p><div class="mp "><div class="mp-n"><b>Naviglio</b><span>Riparazioni</span><span>Prezzi</span><span>Dove siamo</span></div><div class="mp-h"><b>Bici a posto in giornata</b><i>Prenota</i></div><svg class="bike" viewBox="0 0 220 134" aria-hidden="true" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g class="bk-w"><circle cx="46" cy="88" r="38"/><path d="M46 88V54M46 88 75 105M46 88 17 105" stroke-width="3"/></g><g class="bk-w bk-2"><circle cx="174" cy="88" r="38"/><path d="M174 88V54M174 88 203 105M174 88 145 105" stroke-width="3"/></g><path d="M46 88 78 38H148L104 88ZM104 88 74 26M174 88 142 16H164M62 26H86"/><circle cx="104" cy="88" r="9" fill="#0a0a0a"/></svg></div></div></div>
+  </li>
+  <li class="sc" data-sc="book">
+    <h3>Moduli, prenotazioni, calcolatori</h3><p>Come il calcolatore e le prove gratuite del <a class="ilink" href="../../lavori/asd-puma/">sito di ASD Puma</a>.</p>
+    <div class="sc-a cl" aria-hidden="true"><b>Gennaio</b><div class="cl-g"><span>L</span><span>M</span><span>M</span><span>G</span><span>V</span><span>S</span><span>D</span><i class="cl-e"></i><i class="cl-e"></i><i class="cl-e"></i><i class="cl-e"></i><i>1</i><i>2</i><i class="cl-o">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="cl-o">10</i><i>11</i><i>12</i><i>13</i><i class="cl-x">14</i><i>15</i><i>16</i><i class="cl-o">17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i class="cl-o">24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i class="cl-o">31</i></div><div class="cl-s"><i>9:00</i><i class="cl-x">10:30</i><i>15:00</i></div><p>Prenotato: giovedì 14, 10:30</p></div>
+  </li>
+  <li class="sc" data-sc="spam">
+    <h3>Email che partono dal server</h3><p>Il tuo indirizzo non compare nella pagina, quindi niente spam.</p>
+    <div class="sc-a sp" aria-hidden="true"><div class="sp-f"><b>Scrivici</b><i style="--w:100%"></i><i style="--w:100%;--h:62px"></i><em>Invia</em></div><div class="sp-t"><p style="--n:0"><i>&gt;</i>cerco indirizzi email</p><p style="--n:1"><i>&gt;</i>leggo la pagina</p><p style="--n:2"><i>&gt;</i>trovati: 0</p></div></div>
+  </li>
+  <li class="sc" data-sc="live">
+    <h3>Online su Cloudflare</h3><p>Dominio, lucchetto della sicurezza e messa online: ci penso io.</p>
+    <div class="sc-a lv" aria-hidden="true"><svg viewBox="0 0 160 184"><path class="lv-s" d="M42 92V54a38 38 0 0 1 76 0V92" fill="none" stroke="#0a0a0a" stroke-width="20"/><path d="M12 84H148V180H12Z" fill="#0a0a0a"/><path d="M80 114a13 13 0 0 1 7 24v18H73V138a13 13 0 0 1 7-24Z" fill="var(--pa)"/></svg><div class="lv-u"><i class="ic-lock"></i><span>ciclofficinanaviglio.it</span></div></div>
+  </li>
+  <li class="sc" data-sc="title">
+    <h3>SEO compresa</h3><p>Titoli, descrizioni, sitemap e dati strutturati: la <a class="ilink" href="../../servizi/seo/">SEO</a> è già nel prezzo.</p>
+    <div class="sc-a gq" aria-hidden="true">
+      <div class="gq-q"><i class="ic-lens"></i><span>riparazione bici milano navigli</span></div>
+      <div class="gq-r"><p class="g-site"><i></i><span><b>Ciclofficina Naviglio</b><small>ciclofficinanaviglio.it</small></span></p><p class="gq-t"><mark style="--n:0">Riparazione bici</mark> a <mark style="--n:1">Milano</mark>, zona <mark style="--n:2">Navigli</mark></p><p class="gq-d">Freni, cambio e gomme. Porti la bici al mattino, la riprendi la sera.</p></div>
+    </div>
+  </li>
+</ul>
+<p class="sc-note">Ciclofficina Naviglio è inventata.</p>  </div>
+</section>
+<div class="edge" data-c="#46b8ff" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#46b8ff;--pa2:#1c92f4">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="Come nasce il tuo sito"><span class="t">Come nasce il tuo sito</span></h2>
-  <ol class="cmyk cmyk-5">
-<li><h3>Obiettivi</h3><p>Mi racconti l&#39;attività e cosa deve ottenere.</p></li><li><h3>Struttura</h3><p>Pagine e funzioni, scritte nel preventivo.</p></li><li><h3>Design</h3><p>Vedi le schermate prima del codice.</p></li><li><h3>Sviluppo</h3><p>Ti mando un&#39;anteprima da provare.</p></li><li><h3>Online</h3><p>Pubblico e ti mostro come aggiornarlo.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="Più lingue, regole diverse"><span class="t">Più lingue, regole diverse</span></h2>
-  <dl class="pts"><div><dt>Una versione per lingua</dt><dd>Italiano, inglese o tedesco, ognuna con il suo indirizzo per Google.</dd></div><div><dt>GDPR e nLPD</dt><dd>Italia e Svizzera: l&#x27;informativa la scrive il tuo consulente, io la pubblico.</dd></div><div><dt>Di persona o in videochiamata</dt><dd>A <a class="ilink" href="../../milano/">Milano</a>, a <a class="ilink" href="../../zurigo/">Zurigo</a> oppure online. Le anteprime arrivano via link.</dd></div></dl>
-</section>
-</div>
+  <div class="bd" data-build>
+    <div class="bd-v" aria-hidden="true"><div class="bd-w">
+      <div class="bd-b"><i></i><i></i><i></i><span><i class="ic-lock"></i><b>ciclofficinanaviglio.it</b></span></div>
+      <div class="bd-p">
+        <p class="bd-g">Più prenotazioni, meno telefonate</p>
+        <div class="bd-n"><b>Naviglio</b><span>Riparazioni</span><span>Prezzi</span><span>Dove siamo</span></div>
+        <div class="bd-h"><b>Bici a posto in giornata</b></div><i class="bd-c">Prenota</i>
+        <div class="bd-i"><svg class="bike" viewBox="0 0 220 134" aria-hidden="true" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g class="bk-w"><circle cx="46" cy="88" r="38"/><path d="M46 88V54M46 88 75 105M46 88 17 105" stroke-width="3"/></g><g class="bk-w bk-2"><circle cx="174" cy="88" r="38"/><path d="M174 88V54M174 88 203 105M174 88 145 105" stroke-width="3"/></g><path d="M46 88 78 38H148L104 88ZM104 88 74 26M174 88 142 16H164M62 26H86"/><circle cx="104" cy="88" r="9" fill="#0a0a0a"/></svg></div>
+        <div class="bd-r"><span><b>Freni</b></span><span><b>Cambio</b></span><span><b>Gomme</b></span></div>
+        <i class="bd-x"></i>
+      </div>
+    </div></div>
+    <ol><li><h3>Obiettivi</h3><p>Mi racconti l&#39;attività e cosa deve ottenere.</p></li><li><h3>Struttura</h3><p>Pagine e funzioni, scritte nel preventivo.</p></li><li><h3>Design</h3><p>Vedi le schermate prima del codice.</p></li><li><h3>Sviluppo</h3><p>Ti mando un&#39;anteprima da provare.</p></li><li><h3>Online</h3><p>Pubblico e ti mostro come aggiornarlo.</p></li></ol>
+  </div>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="Più lingue, regole diverse"><span class="t">Più lingue, regole diverse</span></h2>
+  <div class="wi" data-sc="lang" aria-hidden="true"><div style="--n:0"><p><i></i><i></i><i></i><span>ciclofficinanaviglio.it</span></p><b>Bici a posto in giornata</b></div><div style="--n:1"><p><i></i><i></i><i></i><span>ciclofficinanaviglio.ch/de</span></p><b>Velos am selben Tag repariert</b></div><div style="--n:2"><p><i></i><i></i><i></i><span>ciclofficinanaviglio.ch/en</span></p><b>Bikes fixed the same day</b></div></div>
+  <p class="sc-p">Ogni versione ha il suo indirizzo per Google. GDPR in Italia, nLPD in Svizzera: l&#x27;informativa la scrive il tuo consulente, io la pubblico. Ci vediamo a <a class="ilink" href="../../milano/">Milano</a>, a <a class="ilink" href="../../zurigo/">Zurigo</a> o in videochiamata.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="lavori-collegati" aria-labelledby="rel-h">
@@ -442,7 +496,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

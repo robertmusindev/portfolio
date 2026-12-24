@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -221,7 +222,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#46b8ff;--in:#0a0a0a" data-ink2="#1c92f4" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="You are here">
     <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#services">Services</a></li><li aria-current="page">Websites and web apps</li></ol>
   </nav>
@@ -233,7 +235,7 @@
       <a class="btn btn-line" href="#demo">Try it here</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="2" data-k="0" data-seed=".17" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="2" data-k="0" data-seed=".17" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -293,23 +295,75 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="What your new website includes"><span class="t">What your new website includes</span></h2>
-  <dl class="inc">
-<div><dt>Code written for you</dt><dd>Only the pages and features you need, so the site stays light.</dd></div><div><dt>Content you can change</dt><dd>Text, photos and prices from a dashboard, without touching code.</dd></div><div><dt>Forms, bookings, calculators</dt><dd>Like the calculator and free trials on <a class="ilink" href="../../../en/work/asd-puma/">ASD Puma&#x27;s website</a>.</dd></div><div><dt>Emails sent from the server</dt><dd>Your address never appears in the page, so no spam.</dd></div><div><dt>Live on Cloudflare</dt><dd>Domain, the security padlock and going live: I handle it.</dd></div><div><dt>SEO included</dt><dd>Titles, descriptions, sitemap and structured data: <a class="ilink" href="../../../en/services/seo/">SEO</a> is already in the price.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#46b8ff;--in:#0a0a0a" data-ink2="#1c92f4" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="What your new website includes"><span class="t">What your new website includes</span></h2>
+<ul class="scs scs-web">
+  <li class="sc" data-sc="xray">
+    <h3>Code written for you</h3><p>Only the pages and features you need, so the site stays light.</p>
+    <div class="sc-a xr" aria-hidden="true"><div class="mp "><div class="mp-n"><b>Limmat</b><span>Repairs</span><span>Prices</span><span>Find us</span></div><div class="mp-h"><b>Bikes fixed the same day</b><i>Book</i></div><svg class="bike" viewBox="0 0 220 134" aria-hidden="true" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g class="bk-w"><circle cx="46" cy="88" r="38"/><path d="M46 88V54M46 88 75 105M46 88 17 105" stroke-width="3"/></g><g class="bk-w bk-2"><circle cx="174" cy="88" r="38"/><path d="M174 88V54M174 88 203 105M174 88 145 105" stroke-width="3"/></g><path d="M46 88 78 38H148L104 88ZM104 88 74 26M174 88 142 16H164M62 26H86"/><circle cx="104" cy="88" r="9" fill="#0a0a0a"/></svg></div><pre class="xr-c"><i>&lt;header&gt;</i>
+  <b>Limmat</b>
+  <i>&lt;nav&gt;</i>Repairs Prices Find us<i>&lt;/nav&gt;</i>
+<i>&lt;/header&gt;</i>
+<i>&lt;h1&gt;</i>
+  <b>Bikes fixed the same day</b>
+<i>&lt;/h1&gt;</i>
+<i>&lt;a class=</i><u>"btn"</u><i>&gt;</i><b>Book</b><i>&lt;/a&gt;</i>
+<i>&lt;img src=</i><u>"bici.svg"</u><i>&gt;</i></pre><i class="xr-b"></i></div>
+  </li>
+  <li class="sc" data-sc="cms">
+    <h3>Content you can change</h3><p>Text, photos and prices from a dashboard, without touching code.</p>
+    <div class="sc-a cm" aria-hidden="true"><div class="cm-p"><span>Notice at the top</span><b data-t="We reopen on Monday at 9">We reopen on Monday at 9</b></div><div class="cm-s"><p data-t="We reopen on Monday at 9">We reopen on Monday at 9</p><div class="mp "><div class="mp-n"><b>Limmat</b><span>Repairs</span><span>Prices</span><span>Find us</span></div><div class="mp-h"><b>Bikes fixed the same day</b><i>Book</i></div><svg class="bike" viewBox="0 0 220 134" aria-hidden="true" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g class="bk-w"><circle cx="46" cy="88" r="38"/><path d="M46 88V54M46 88 75 105M46 88 17 105" stroke-width="3"/></g><g class="bk-w bk-2"><circle cx="174" cy="88" r="38"/><path d="M174 88V54M174 88 203 105M174 88 145 105" stroke-width="3"/></g><path d="M46 88 78 38H148L104 88ZM104 88 74 26M174 88 142 16H164M62 26H86"/><circle cx="104" cy="88" r="9" fill="#0a0a0a"/></svg></div></div></div>
+  </li>
+  <li class="sc" data-sc="book">
+    <h3>Forms, bookings, calculators</h3><p>Like the calculator and free trials on <a class="ilink" href="../../../en/work/asd-puma/">ASD Puma&#x27;s website</a>.</p>
+    <div class="sc-a cl" aria-hidden="true"><b>January</b><div class="cl-g"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><i class="cl-e"></i><i class="cl-e"></i><i class="cl-e"></i><i class="cl-e"></i><i>1</i><i>2</i><i class="cl-o">3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i class="cl-o">10</i><i>11</i><i>12</i><i>13</i><i class="cl-x">14</i><i>15</i><i>16</i><i class="cl-o">17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i class="cl-o">24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i class="cl-o">31</i></div><div class="cl-s"><i>9:00</i><i class="cl-x">10:30</i><i>15:00</i></div><p>Booked: Thursday 14, 10:30</p></div>
+  </li>
+  <li class="sc" data-sc="spam">
+    <h3>Emails sent from the server</h3><p>Your address never appears in the page, so no spam.</p>
+    <div class="sc-a sp" aria-hidden="true"><div class="sp-f"><b>Write to us</b><i style="--w:100%"></i><i style="--w:100%;--h:62px"></i><em>Send</em></div><div class="sp-t"><p style="--n:0"><i>&gt;</i>looking for email addresses</p><p style="--n:1"><i>&gt;</i>reading the page</p><p style="--n:2"><i>&gt;</i>found: 0</p></div></div>
+  </li>
+  <li class="sc" data-sc="live">
+    <h3>Live on Cloudflare</h3><p>Domain, the security padlock and going live: I handle it.</p>
+    <div class="sc-a lv" aria-hidden="true"><svg viewBox="0 0 160 184"><path class="lv-s" d="M42 92V54a38 38 0 0 1 76 0V92" fill="none" stroke="#0a0a0a" stroke-width="20"/><path d="M12 84H148V180H12Z" fill="#0a0a0a"/><path d="M80 114a13 13 0 0 1 7 24v18H73V138a13 13 0 0 1 7-24Z" fill="var(--pa)"/></svg><div class="lv-u"><i class="ic-lock"></i><span>limmatbikes.ch</span></div></div>
+  </li>
+  <li class="sc" data-sc="title">
+    <h3>SEO included</h3><p>Titles, descriptions, sitemap and structured data: <a class="ilink" href="../../../en/services/seo/">SEO</a> is already in the price.</p>
+    <div class="sc-a gq" aria-hidden="true">
+      <div class="gq-q"><i class="ic-lens"></i><span>bike repair zurich</span></div>
+      <div class="gq-r"><p class="g-site"><i></i><span><b>Limmat Bike Workshop</b><small>limmatbikes.ch</small></span></p><p class="gq-t"><mark style="--n:0">Bike repair</mark> in <mark style="--n:1">Zurich</mark>, by the Limmat</p><p class="gq-d">Brakes, gears and tyres. Drop it off in the morning, pick it up in the evening.</p></div>
+    </div>
+  </li>
+</ul>
+<p class="sc-note">Limmat Bike Workshop is made up.</p>  </div>
+</section>
+<div class="edge" data-c="#46b8ff" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#46b8ff;--pa2:#1c92f4">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="How your site takes shape"><span class="t">How your site takes shape</span></h2>
-  <ol class="cmyk cmyk-5">
-<li><h3>Goals</h3><p>You tell me about the business and what it needs.</p></li><li><h3>Structure</h3><p>Pages and features, written into the quote.</p></li><li><h3>Design</h3><p>You see the screens before any code.</p></li><li><h3>Build</h3><p>I send you a preview to try.</p></li><li><h3>Launch</h3><p>I put it live and show you how to update it.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="Several languages, different rules"><span class="t">Several languages, different rules</span></h2>
-  <dl class="pts"><div><dt>One version per language</dt><dd>Italian, English or German, each with its own address for Google.</dd></div><div><dt>GDPR and nFADP</dt><dd>Italy and Switzerland: your adviser writes the privacy notice, I publish it.</dd></div><div><dt>In person or on video</dt><dd>In <a class="ilink" href="../../../en/milan/">Milan</a>, in <a class="ilink" href="../../../en/zurich/">Zurich</a> or online. Previews arrive as a link.</dd></div></dl>
-</section>
-</div>
+  <div class="bd" data-build>
+    <div class="bd-v" aria-hidden="true"><div class="bd-w">
+      <div class="bd-b"><i></i><i></i><i></i><span><i class="ic-lock"></i><b>limmatbikes.ch</b></span></div>
+      <div class="bd-p">
+        <p class="bd-g">More bookings, fewer phone calls</p>
+        <div class="bd-n"><b>Limmat</b><span>Repairs</span><span>Prices</span><span>Find us</span></div>
+        <div class="bd-h"><b>Bikes fixed the same day</b></div><i class="bd-c">Book</i>
+        <div class="bd-i"><svg class="bike" viewBox="0 0 220 134" aria-hidden="true" fill="none" stroke="#0a0a0a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><g class="bk-w"><circle cx="46" cy="88" r="38"/><path d="M46 88V54M46 88 75 105M46 88 17 105" stroke-width="3"/></g><g class="bk-w bk-2"><circle cx="174" cy="88" r="38"/><path d="M174 88V54M174 88 203 105M174 88 145 105" stroke-width="3"/></g><path d="M46 88 78 38H148L104 88ZM104 88 74 26M174 88 142 16H164M62 26H86"/><circle cx="104" cy="88" r="9" fill="#0a0a0a"/></svg></div>
+        <div class="bd-r"><span><b>Brakes</b></span><span><b>Gears</b></span><span><b>Tyres</b></span></div>
+        <i class="bd-x"></i>
+      </div>
+    </div></div>
+    <ol><li><h3>Goals</h3><p>You tell me about the business and what it needs.</p></li><li><h3>Structure</h3><p>Pages and features, written into the quote.</p></li><li><h3>Design</h3><p>You see the screens before any code.</p></li><li><h3>Build</h3><p>I send you a preview to try.</p></li><li><h3>Launch</h3><p>I put it live and show you how to update it.</p></li></ol>
+  </div>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="Several languages, different rules"><span class="t">Several languages, different rules</span></h2>
+  <div class="wi" data-sc="lang" aria-hidden="true"><div style="--n:0"><p><i></i><i></i><i></i><span>limmatbikes.ch/en</span></p><b>Bikes fixed the same day</b></div><div style="--n:1"><p><i></i><i></i><i></i><span>limmatbikes.ch</span></p><b>Velos am selben Tag repariert</b></div><div style="--n:2"><p><i></i><i></i><i></i><span>limmatbikes.ch/it</span></p><b>Bici a posto in giornata</b></div></div>
+  <p class="sc-p">Each version has its own address for Google. GDPR in Italy, nFADP in Switzerland: your adviser writes the privacy notice, I publish it. We meet in <a class="ilink" href="../../../en/milan/">Milan</a>, in <a class="ilink" href="../../../en/zurich/">Zurich</a> or on a video call.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="related-work" aria-labelledby="rel-h">
@@ -442,7 +496,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

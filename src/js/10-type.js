@@ -139,7 +139,7 @@ class PixelText {
     let W = 0; for (const l of lines) W = Math.max(W, Math.ceil(m.measureText(l).width)); W += pad * 2 + 2; const H = (lines.length - 1) * lh + asc + dsc + pad * 2;
     const b = D.createElement('canvas'); b.width = W; b.height = H; const bx = b.getContext('2d'); this.font(bx, fs); bx.fillStyle = '#fff'; bx.textBaseline = 'alphabetic';
     lines.forEach((l, i) => bx.fillText(l, pad, pad + asc + i * lh));
-    const d = bx.getImageData(0, 0, W, H).data, dark = !!this.el.closest('.paper') !== !!this.o.invert, tones = dark ? [3, 2, 0] : [2, 3, 4], ghost = dark ? [3, 3, 3] : [1, 1, 2];
+    const d = bx.getImageData(0, 0, W, H).data, own = this.el.closest('.paper,.ink'), dark = (!!own && own.classList.contains('paper')) !== !!this.o.invert, tones = dark ? [3, 2, 0] : [2, 3, 4], ghost = dark ? [3, 3, 3] : [1, 1, 2];
     const fine = fs < 17; const mkImg = map => { const o = new ImageData(W, H), od = o.data; for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255, l = fine ? (a > .7 ? 2 : a > .42 ? 1 : a > .18 ? 0 : -1) : a > .47 ? 2 : -1; if (l >= 0) { const c = PALV[map[l]]; od[i] = c[0]; od[i + 1] = c[1]; od[i + 2] = c[2]; od[i + 3] = 255; } } return o; };
     this.b = toCanvas(mkImg(tones)); this.gh = toCanvas(mkImg(ghost)); this.W = W; this.H = H; this.c.width = W; this.c.height = H;
     Object.assign(this.c.style, { width: W * s + 'px', height: H * s + 'px', marginLeft: -pad * s + 'px', marginTop: -pad * s + 'px', marginBottom: -pad * s + 'px', marginRight: this.o.tight ? -(pad + 2) * s + 'px' : '' });

@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -205,7 +206,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#b79bff;--in:#0a0a0a" data-ink2="#9069ff" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="You are here">
     <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#services">Services</a></li><li aria-current="page">Automation and bots</li></ol>
   </nav>
@@ -217,7 +219,7 @@
       <a class="btn btn-line" href="#demo">Try it here</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="5" data-k="0" data-seed=".67" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="5" data-k="0" data-seed=".67" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -273,23 +275,61 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="What can be automated"><span class="t">What can be automated</span></h2>
-  <dl class="inc">
-<div><dt>A quote in one click</dt><dd>A sign-up comes in, the <a class="ilink" href="../../../en/work/asd-puma-admin/">ASD Puma</a> office presses a button, and the email goes out with the amount, bank details and what to bring.</dd></div><div><dt>Notifications and reports</dt><dd>An alert for every enquiry, a summary at the end of the week.</dd></div><div><dt>Chatbots for replies</dt><dd>They answer repetitive questions and pass the rest to you.</dd></div><div><dt>Live data</dt><dd>Places and availability that update by themselves.</dd></div><div><dt>Reports with AI advice</dt><dd>Every Monday my own website writes to me: how it&#x27;s doing on Google and what to improve.</dd></div><div><dt>Tools that talk to each other</dt><dd>Website, <a class="ilink" href="../../../en/services/business-software/">custom business software</a> and other programs connected with Make, n8n or purpose-written code.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#b79bff;--in:#0a0a0a" data-ink2="#9069ff" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="What can be automated"><span class="t">What can be automated</span></h2>
+<ul class="scs scs-auto">
+  <li class="sc" data-sc="quote">
+    <h3>A quote in one click</h3><p>A sign-up comes in, the <a class="ilink" href="../../../en/work/asd-puma-admin/">ASD Puma</a> office presses a button, and the email goes out with the amount, bank details and what to bring.</p>
+    <div class="sc-a pv" aria-hidden="true">
+      <div class="pv-c"><p><b>New sign-up</b><span>Sara, age 8</span></p><i><em>Send quote</em><em>Sent</em></i></div>
+      <svg class="pv-w" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M78 0V38Q78 50 66 50H34Q22 50 22 62V100" pathLength="1"/></svg>
+      <div class="pv-m"><b>Your quote</b><p style="--n:0"><i></i>Amount to pay</p><p style="--n:1"><i></i>Bank details</p><p style="--n:2"><i></i>What to bring</p></div>
+      <svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg>
+    </div>
+  </li>
+  <li class="sc" data-sc="alerts">
+    <h3>Notifications and reports</h3><p>An alert for every enquiry, a summary at the end of the week.</p>
+    <div class="sc-a al" aria-hidden="true">
+<p style="--n:0"><i></i>New enquiry: Sara</p><p style="--n:1"><i></i>Trial booked: Matteo</p><p style="--n:2"><i></i>Form signed: Irene</p>      <div class="al-w"><b>The week</b><div><span style="--n:0;--h:46%"><i></i>M</span><span style="--n:1;--h:72%"><i></i>T</span><span style="--n:2;--h:58%"><i></i>W</span><span style="--n:3;--h:90%"><i></i>T</span><span style="--n:4;--h:78%"><i></i>F</span><span style="--n:5;--h:100%"><i></i>S</span><span style="--n:6;--h:30%"><i></i>S</span></div></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="bot">
+    <h3>Chatbots for replies</h3><p>They answer repetitive questions and pass the rest to you.</p>
+    <div class="sc-a bt" aria-hidden="true"><p class="bt-q" style="--n:0">Are you open on Saturday?</p><p class="bt-a" style="--n:0"><i></i><span>Yes, from 10 to 1.</span></p><p class="bt-q" style="--n:1">I’d like to switch venue.</p><p class="bt-a bt-h" style="--n:1"><i></i><span>I’ll pass you to Paola.</span></p></div>
+  </li>
+  <li class="sc" data-sc="flap">
+    <h3>Live data</h3><p>Places and availability that update by themselves.</p>
+    <div class="sc-a fl" aria-hidden="true"><b>Places left</b><p data-a="07" data-b="04"><i>S</i><i>K</i><i>A</i><i>T</i><i>I</i><i>N</i><i>G</i><em></em><i class="fl-n">0</i><i class="fl-n">4</i></p><p data-a="05" data-b="02"><i>D</i><i>A</i><i>N</i><i>C</i><i>E</i><i></i><i></i><em></em><i class="fl-n">0</i><i class="fl-n">2</i></p><p data-a="09" data-b="06"><i>G</i><i>Y</i><i>M</i><i></i><i></i><i></i><i></i><em></em><i class="fl-n">0</i><i class="fl-n">6</i></p></div>
+  </li>
+  <li class="sc" data-sc="report">
+    <h3>Reports with AI advice</h3><p>Every Monday my own website writes to me: how it&#x27;s doing on Google and what to improve.</p>
+    <div class="sc-a rp" aria-hidden="true">
+      <div class="rp-d"><span>Monday</span><b>8:00</b></div>
+      <div class="rp-l"><b>Your website this week</b><svg viewBox="0 0 300 74" preserveAspectRatio="none"><path d="M0 62 46 50 92 56 138 36 184 41 230 20 300 6" pathLength="1"/></svg><i style="--w:88%"></i><i style="--w:56%"></i><p><span>To do</span><mark>Rewrite the title of the Zurich page.</mark></p></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="hub">
+    <h3>Tools that talk to each other</h3><p>Website, <a class="ilink" href="../../../en/services/business-software/">custom business software</a> and other programs connected with Make, n8n or purpose-written code.</p>
+    <div class="sc-a hb" aria-hidden="true"><svg></svg><b>Make, n8n or code</b><span class="hb-1">Website</span><span class="hb-2">Your system</span><span class="hb-3">Email</span><span class="hb-4">Sheet</span><span class="hb-5">Calendar</span></div>
+  </li>
+</ul>
+<p class="sc-note">Names, places and advice are examples.</p>  </div>
+</section>
+<div class="edge" data-c="#b79bff" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#b79bff;--pa2:#9069ff">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="How I automate a task"><span class="t">How I automate a task</span></h2>
-  <ol class="cmyk cmyk-4">
-<li><h3>Map</h3><p>How you do the task today, exceptions included.</p></li><li><h3>Rules</h3><p>What&#39;s always the same and what you decide.</p></li><li><h3>Build</h3><p>I test it on real cases before switching it on.</p></li><li><h3>Check</h3><p>Every step leaves a trace.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="Every customer in their own language"><span class="t">Every customer in their own language</span></h2>
-  <dl class="pts"><div><dt>Emails in their language</dt><dd>Italian, English or German, with copy you approve.</dd></div><div><dt>Notifications and bots</dt><dd>Reminders and replies follow the customer&#x27;s language too.</dd></div><div><dt>Two separate markets</dt><dd>Different price lists, currencies and addresses for <a class="ilink" href="../../../en/milan/">Milan</a> and <a class="ilink" href="../../../en/zurich/">Zurich</a>.</dd></div></dl>
-</section>
-</div>
+  <div class="nd" data-nodes><svg aria-hidden="true"><path/><path/></svg><ol><li><i aria-hidden="true"></i><h3>Map</h3><p>How you do the task today, exceptions included.</p></li><li><i aria-hidden="true"></i><h3>Rules</h3><p>What&#39;s always the same and what you decide.</p></li><li><i aria-hidden="true"></i><h3>Build</h3><p>I test it on real cases before switching it on.</p></li><li><i aria-hidden="true"></i><h3>Check</h3><p>Every step leaves a trace.</p></li></ol></div>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="Every customer in their own language"><span class="t">Every customer in their own language</span></h2>
+  <div class="bl" data-sc="lang" aria-hidden="true"><div style="--n:0"><b>EN</b><p>Hi Sara, your class is tomorrow at 6 pm.</p></div><div style="--n:1"><b>DE</b><p>Hallo Sara, der Kurs ist morgen um 18 Uhr.</p></div><div style="--n:2"><b>IT</b><p>Ciao Sara, la lezione è domani alle 18.</p></div></div>
+  <p class="sc-p">Emails, reminders and replies follow the customer&#x27;s language, with copy you approve. Price lists, currencies and addresses stay separate for <a class="ilink" href="../../../en/milan/">Milan</a> and <a class="ilink" href="../../../en/zurich/">Zurich</a>.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="related-work" aria-labelledby="rel-h">
@@ -408,7 +448,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

@@ -1,0 +1,5 @@
+{# i passi come livelli di un disegno: l'occhio di ognuno si apre quando tocca a lui #}
+<section class="p-sec" aria-labelledby="pro-h">
+  {{ ph('h2', s.process.title, 'pro-h', 'h-l') }}
+  <ol class="ly" data-layers>{% for st in s.process.steps %}<li><i aria-hidden="true"><canvas></canvas></i><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}</ol>
+</section>

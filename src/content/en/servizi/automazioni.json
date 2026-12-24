@@ -55,19 +55,20 @@
   },
   "local": {
     "title": "Every customer in their own language",
-    "items": [
-      {
-        "t": "Emails in their language",
-        "d": "Italian, English or German, with copy you approve."
-      },
-      {
-        "t": "Notifications and bots",
-        "d": "Reminders and replies follow the customer's language too."
-      },
-      {
-        "t": "Two separate markets",
-        "d": "Different price lists, currencies and addresses for [Milan](milan/) and [Zurich](zurich/)."
-      }
+    "text": "Emails, reminders and replies follow the customer's language, with copy you approve. Price lists, currencies and addresses stay separate for [Milan](milan/) and [Zurich](zurich/).",
+    "langs": [
+      [
+        "EN",
+        "Hi Sara, your class is tomorrow at 6 pm."
+      ],
+      [
+        "DE",
+        "Hallo Sara, der Kurs ist morgen um 18 Uhr."
+      ],
+      [
+        "IT",
+        "Ciao Sara, la lezione è domani alle 18."
+      ]
     ]
   },
   "process": {
@@ -153,5 +154,74 @@
     ],
     "end": "And you, meanwhile? Nothing.",
     "note": "Made-up data, real timing of this page."
+  },
+  "scene": {
+    "who": "Sara, age 8",
+    "what": "New sign-up",
+    "btn": "Send quote",
+    "sent": "Sent",
+    "mail": "Your quote",
+    "lines": [
+      "Amount to pay",
+      "Bank details",
+      "What to bring"
+    ],
+    "alerts": [
+      "New enquiry: Sara",
+      "Trial booked: Matteo",
+      "Form signed: Irene"
+    ],
+    "week": "The week",
+    "days": [
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+      "S"
+    ],
+    "chat": [
+      [
+        "Are you open on Saturday?",
+        "Yes, from 10 to 1."
+      ],
+      [
+        "I’d like to switch venue.",
+        "I’ll pass you to Paola."
+      ]
+    ],
+    "board": "Places left",
+    "seats": [
+      [
+        "SKATING",
+        "07",
+        "04"
+      ],
+      [
+        "DANCE",
+        "05",
+        "02"
+      ],
+      [
+        "GYM",
+        "09",
+        "06"
+      ]
+    ],
+    "day": "Monday",
+    "hour": "8:00",
+    "subj": "Your website this week",
+    "advice": "Rewrite the title of the Zurich page.",
+    "adv": "To do",
+    "hub": "Make, n8n or code",
+    "tools": [
+      "Website",
+      "Your system",
+      "Email",
+      "Sheet",
+      "Calendar"
+    ],
+    "note": "Names, places and advice are examples."
   }
 }

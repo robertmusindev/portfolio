@@ -15,15 +15,14 @@
     "title": "Work"
   },
   "services": {
-    "title": "What|I do",
-    "intro": "Six services. One at a time or all together."
+    "title": "What|I do"
   },
   "who": {
   "title": "Already done for"
  },
  "method": {
     "title": "How I work",
-    "intro": "A site is made like a print: one plate at a time.",
+    "intro": "A site is made like a print: one colour at a time.",
     "steps": [
       {
         "title": "Listen",

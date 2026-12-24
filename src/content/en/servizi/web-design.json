@@ -55,19 +55,20 @@
   },
   "local": {
     "title": "A design that works in several languages",
-    "items": [
-      {
-        "t": "Real copy",
-        "d": "I design with the words of each language: in German a button is longer."
-      },
-      {
-        "t": "First ideas together",
-        "d": "In person in [Milan](milan/) or [Zurich](zurich/), or on a video call."
-      },
-      {
-        "t": "Your own pace",
-        "d": "You try the prototype on your own and send me notes."
-      }
+    "text": "I design with the real words of each language: in German a button is longer. We look at the first ideas together, in [Milan](milan/), in [Zurich](zurich/) or on a video call; then you try the prototype at your own pace and send me notes.",
+    "langs": [
+      [
+        "EN",
+        "Book"
+      ],
+      [
+        "IT",
+        "Prenota"
+      ],
+      [
+        "DE",
+        "Termin vereinbaren"
+      ]
     ]
   },
   "process": {
@@ -143,5 +144,54 @@
     ],
     "hours": "Open Tuesday to Saturday, 6 am to 1 pm.",
     "note": "The bakery is made up, the difference is not."
+  },
+  "scene": {
+    "name": "Forno Levante",
+    "s1": "Today’s bread",
+    "s2": "Booked",
+    "b1": "Book",
+    "items": [
+      "Rye",
+      "Spelt",
+      "Durum"
+    ],
+    "flat": [
+      "Forno Levante",
+      "Sourdough bread",
+      "Open Tuesday to Saturday",
+      "Three flours, wood-fired oven",
+      "Book your bread"
+    ],
+    "big": "Tomorrow’s bread",
+    "sub": "Sourdough, wood-fired oven.",
+    "cta": "Book it",
+    "ids": [
+      "Levante",
+      "Levante",
+      "Levante"
+    ],
+    "thumb": "The thumb reaches here",
+    "tabs": [
+      "Bread",
+      "Cakes",
+      "Hours"
+    ],
+    "moves": [
+      [
+        "/page2.html",
+        "/bread"
+      ],
+      [
+        "/index.php?id=7",
+        "/cakes"
+      ],
+      [
+        "/contact-old",
+        "/hours"
+      ]
+    ],
+    "btn": "Book",
+    "pad": "24 px",
+    "note": "Forno Levante is made up, the same as in the test above."
   }
 }

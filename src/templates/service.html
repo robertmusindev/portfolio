@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% from '_macros.html' import ph, wood, rel_card, faq_list, edge with context %}
 {% block main %}
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:{{ s.theme.paper }};--in:#0a0a0a" data-ink2="{{ s.theme.ink2 }}" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="{{ ui.crumbs }}">
     <ol><li><a href="{{ link('') }}">{{ ui.home }}</a></li><li><a href="{{ link('', '#' ~ ui.id.services) }}">{{ ui.services }}</a></li><li aria-current="page">{{ s.name }}</li></ol>
   </nav>
@@ -13,7 +14,7 @@
       <a class="btn btn-line" href="#demo">{{ ui.demo }}</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="{{ s.obj }}" data-k="{{ s.k }}" data-seed=".{{ s.order }}7" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="{{ s.obj }}" data-k="{{ s.k }}" data-seed=".{{ s.order }}7" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 {{ edge('#000000', 'edge-f') }}
 
@@ -44,26 +45,21 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  {{ ph('h2', s.includes.title, 'inc-h', 'h-l') }}
-  <dl class="inc">
-    {% for it in s.includes['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}
-  </dl>
-</section>
+</div>
+{{ edge() }}
 
-<section class="p-sec" aria-labelledby="pro-h">
-  {{ ph('h2', s.process.title, 'pro-h', 'h-l') }}
-  <ol class="cmyk cmyk-{{ s.process.steps | length }}">
-    {% for st in s.process.steps %}<li><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}
-  </ol>
+{# cosa comprende: la fascia nel colore del servizio, ogni punto è un disegno che può stare solo qui #}
+<section class="w-band sc-band" style="--pa:{{ s.theme.paper }};--in:#0a0a0a" data-ink2="{{ s.theme.ink2 }}" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    {{ ph('h2', s.includes.title, 'inc-h', 'h-l') }}
+    {% include 'scene/' ~ s.id ~ '/inc.html' %}
+  </div>
 </section>
+{{ edge(s.theme.paper) }}
 
-{% if s.local %}
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  {{ ph('h2', s.local.title, 'loc-h', 'h-m') }}
-  <dl class="pts">{% for it in s.local['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
-</section>
-{% endif %}
+<div class="paper s-body" style="--pa:{{ s.theme.paper }};--pa2:{{ s.theme.ink2 }}">
+{% include 'scene/' ~ s.id ~ '/pro.html' %}
+{% include 'scene/' ~ s.id ~ '/loc.html' %}
 </div>
 {{ edge() }}
 
@@ -84,5 +80,7 @@
   <ul>{% for o in others %}<li><a href="{{ u_svc(o) }}">{{ ph('span', o.name) }}</a></li>{% endfor %}</ul>
 </nav>
 {% endblock %}
-{% block scripts %}<script src="{{ asset('assets/js/demo.js') }}" defer></script>
+{% block css %}<link rel="stylesheet" href="{{ asset('assets/css/scene.css') }}">
+{% endblock %}
+{% block scripts %}<script src="{{ asset('assets/js/demo.js') }}" defer></script><script src="{{ asset('assets/js/scene.js') }}" defer></script>
 {% endblock %}

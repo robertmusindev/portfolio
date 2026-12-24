@@ -1,0 +1,6 @@
+{# due cartellini per due Paesi #}
+<section class="p-sec" aria-labelledby="loc-h">
+  {{ ph('h2', s.local.title, 'loc-h', 'h-l') }}
+  <div class="tags" data-sc="tags">{% for t in s.local.tags %}<div class="tag" style="--n:{{ loop.index0 }}"><i aria-hidden="true"></i><span>{{ t[0] }}</span><b>{{ t[1] }}</b><p>{{ t[2] }}</p><p>{{ t[3] }}</p></div>{% endfor %}</div>
+  <p class="sc-p">{{ md(s.local.text) }}</p>
+</section>

@@ -1,0 +1,51 @@
+{# e-commerce: lo stesso prodotto della prova, seguito dallo scaffale alla fattura #}
+{% from '_macros.html' import parcel, dots_defs %}
+{% set d = s.scene %}{% set it = s.includes['items'] %}
+{{ dots_defs() }}
+<ul class="scs scs-shop">
+  <li class="sc" data-sc="product">
+    <h3>{{ it[0].t }}</h3><p>{{ md(it[0].d) }}</p>
+    <div class="sc-a pr" aria-hidden="true">
+      <div class="pr-v"><div class="pr-f"><canvas></canvas></div></div>
+      <div class="pr-b"><div class="pr-s">{% for c in ['#fdfdfd', '#ff62c6', '#46b8ff', '#8fe45c', '#ffd23a'] %}<i style="--a:{{ c }}"></i>{% endfor %}</div><div class="pr-z">{% for z in d.sizes %}<i>{{ z }}</i>{% endfor %}</div></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="pay">
+    <h3>{{ it[1].t }}</h3><p>{{ md(it[1].d) }}</p>
+    <div class="sc-a py" aria-hidden="true">
+      <div class="py-m">{% for m in d.pay %}<i style="--n:{{ loop.index0 }}">{{ m }}</i>{% endfor %}</div>
+      <div class="py-w"><div class="py-r">{% for r in d.rows %}<p><span>{{ r[0] }}</span><span>{{ r[1] }}</span></p>{% endfor %}<p class="py-t"><span>{{ d.total }}</span><b>{{ d.price }}</b></p><b class="stamp">{{ d.paid }}</b></div></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="track">
+    <h3>{{ it[2].t }}</h3><p>{{ md(it[2].d) }}</p>
+    <div class="sc-a tk" aria-hidden="true">
+      <div class="tk-n"><svg viewBox="0 0 44 44"><path d="M0 0h44v44H0z" fill="#ff7d3f"/><path d="M10.500 17h23L36 36H8z" fill="#0a0a0a"/><path d="M16 21v-6a6 6 0 0 1 12 0v6" fill="none" stroke="#0a0a0a" stroke-width="3.200"/></svg><p><b>{{ d.alert }}</b><span>{{ d.rows[0][0] }}, {{ d.price }}</span></p></div>
+      <div class="tk-r"><div class="tk-p">{{ parcel() }}</div><i class="tk-l"></i>{% for t in d.stops %}<span style="--n:{{ loop.index0 }}"><i></i>{{ t }}</span>{% endfor %}</div>
+    </div>
+  </li>
+  <li class="sc" data-sc="edit">
+    <h3>{{ it[3].t }}</h3><p>{{ md(it[3].d) }}</p>
+    <div class="sc-a ed" aria-hidden="true">
+      <div class="ed-p"><p><span>{{ d.f1 }}</span><b data-a="{{ d.price }}" data-b="{{ d.new }}">{{ d.new }}</b></p><p><span>{{ d.f2 }}</span><i class="tg"></i></p></div>
+      <div class="ed-t"><i></i><s>{{ d.old }}</s><b>{{ d.tag }}</b></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="docs">
+    <h3>{{ it[4].t }}</h3><p>{{ md(it[4].d) }}</p>
+    <div class="sc-a dc" aria-hidden="true">
+      <div class="dc-d"><b>{{ d.docs[0] }}</b><i style="--w:84%"></i><i style="--w:58%"></i></div>
+      <div class="dc-d dc-m"><b>{{ d.docs[1] }}</b><p>{{ d.client }}<em>{{ d.price }}</em></p><i style="--w:100%"></i><i style="--w:100%"></i></div>
+      <div class="dc-d"><b>{{ d.docs[2] }}</b><i style="--w:92%"></i><i style="--w:70%"></i><em>{{ d.price }}</em></div>
+      <svg><path/><path/></svg>
+    </div>
+  </li>
+  <li class="sc" data-sc="gprod">
+    <h3>{{ it[5].t }}</h3><p>{{ md(it[5].d) }}</p>
+    <div class="sc-a gq gq-p" aria-hidden="true">
+      <div class="gq-q"><i class="ic-lens"></i><span>{{ d.q }}</span></div>
+      <div class="gq-r"><canvas></canvas><div><p class="g-site"><i></i><span><b>{{ d.shop }}</b><small>{{ d.url }}</small></span></p><p class="gq-t">{{ d.title }}</p><p class="gq-d"><mark>{{ d.price }}</mark> <mark style="--n:1">{{ d.stock }}</mark></p></div></div>
+    </div>
+  </li>
+</ul>
+<p class="sc-note">{{ d.note }}</p>

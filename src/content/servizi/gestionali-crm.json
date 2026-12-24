@@ -6,6 +6,10 @@
   "short": "Clienti, ordini e appuntamenti in un solo gestionale web.",
   "obj": 6,
   "k": 0,
+  "theme": {
+    "paper": "#8fe45c",
+    "ink2": "#4fb93a"
+  },
   "seo": {
     "title": "Gestionali e CRM su misura al posto di Excel | Robert Musin",
     "description": "Clienti, ordini e appuntamenti in un gestionale web fatto sul tuo modo di lavorare, al posto dei fogli Excel. Si apre dal browser, senza installare niente.",
@@ -27,10 +31,22 @@
       "Vuoi le richieste del sito già in ordine."
     ],
     "sheets": [
-      { "obj": 6, "ink": "giallo" },
-      { "obj": 7, "ink": "arancio" },
-      { "obj": 3, "ink": "viola" },
-      { "obj": 14, "ink": "verde" }
+      {
+        "obj": 6,
+        "ink": "giallo"
+      },
+      {
+        "obj": 7,
+        "ink": "arancio"
+      },
+      {
+        "obj": 3,
+        "ink": "viola"
+      },
+      {
+        "obj": 14,
+        "ink": "verde"
+      }
     ]
   },
   "includes": {
@@ -64,19 +80,27 @@
   },
   "local": {
     "title": "Due valute, due leggi sulla privacy",
-    "items": [
-      {
-        "t": "Euro e franchi",
-        "d": "Importi, date e numeri secondo le abitudini di ogni Paese."
-      },
-      {
-        "t": "Italiano o inglese",
-        "d": "L'interfaccia nella lingua di chi la usa."
-      },
-      {
-        "t": "GDPR e nLPD",
-        "d": "Dove stanno i dati e chi può entrare lo decidiamo insieme."
-      }
+    "text": "Importi, date e numeri secondo le abitudini di ogni Paese, con l'interfaccia in italiano o in inglese. Dove stanno i dati e chi può entrare lo decidiamo insieme.",
+    "rows": [
+      [
+        "Importo",
+        "1.250,00 €",
+        "CHF 1'250.00"
+      ],
+      [
+        "Data",
+        "24/12/2026",
+        "24.12.2026"
+      ],
+      [
+        "Privacy",
+        "GDPR",
+        "nLPD"
+      ]
+    ],
+    "heads": [
+      "Italia",
+      "Svizzera"
     ]
   },
   "process": {
@@ -180,5 +204,78 @@
       "Irene, preventivo tetto"
     ],
     "names": "Nomi inventati. In un gestionale vero ci sono i tuoi clienti, e li vedi solo tu."
+  },
+  "scene": {
+    "mess": [
+      "Anna, richiamare!",
+      "clienti_ok_v3.xls",
+      "Re: Re: preventivo",
+      "Domani alle 10?"
+    ],
+    "box": [
+      "Clienti",
+      "Richieste",
+      "Ordini",
+      "Appuntamenti"
+    ],
+    "stages": [
+      "da richiamare",
+      "confermato",
+      "pagato"
+    ],
+    "plus": "la tua fase",
+    "form": [
+      [
+        "Nome",
+        "Giulia Conti"
+      ],
+      [
+        "Corso",
+        "Pattinaggio"
+      ]
+    ],
+    "send": "Invia",
+    "table": "Richieste",
+    "new": "nuova",
+    "rows": [
+      "Anna Riva",
+      "Marco Bassi"
+    ],
+    "twin": [
+      [
+        "Giulia Conti",
+        "Dal sito, lunedì"
+      ],
+      [
+        "Giulia C.",
+        "Al telefono, giovedì"
+      ]
+    ],
+    "tel": "333 ••• 45 67",
+    "one": "Una scheda sola",
+    "sort": [
+      "Anna Riva",
+      "Bar Aurora",
+      "Marco Bassi",
+      "Studio Lami",
+      "Teo Neri"
+    ],
+    "arch": "Archivio",
+    "closed": [
+      "Bottega Neri",
+      "Irene Sala"
+    ],
+    "ok": "Paola, segreteria",
+    "ok2": "entra",
+    "no": "Sconosciuto",
+    "no2": "resta fuori",
+    "note": "Nomi e dati sono inventati.",
+    "fx": [
+      "=OSSERVO(come_lavori_oggi)",
+      "=DISEGNO(dati; fasi)",
+      "=COSTRUISCO(ciò_che_serve_subito)",
+      "=TRASFERISCO(dati_che_hai)",
+      "=ACCOMPAGNO(te)"
+    ]
   }
 }

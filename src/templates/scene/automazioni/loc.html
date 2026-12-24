@@ -1,0 +1,6 @@
+{# lo stesso promemoria in tre lingue #}
+<section class="p-sec" aria-labelledby="loc-h">
+  {{ ph('h2', s.local.title, 'loc-h', 'h-l') }}
+  <div class="bl" data-sc="lang" aria-hidden="true">{% for l in s.local.langs %}<div style="--n:{{ loop.index0 }}"><b>{{ l[0] }}</b><p>{{ l[1] }}</p></div>{% endfor %}</div>
+  <p class="sc-p">{{ md(s.local.text) }}</p>
+</section>

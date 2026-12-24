@@ -1,0 +1,9 @@
+{# i passi dentro un foglio di calcolo: la cella scelta scende con la pagina #}
+<section class="p-sec" aria-labelledby="pro-h">
+  {{ ph('h2', s.process.title, 'pro-h', 'h-l') }}
+  <div class="xl" data-xl='{{ s.scene.fx | tojson | forceescape }}'>
+    <div class="xl-f" aria-hidden="true"><b>A1</b><i>fx</i><span>{{ s.scene.fx[0] }}</span></div>
+    <div class="xl-h" aria-hidden="true"><i></i><i>A</i><i>B</i></div>
+    <ol>{% for st in s.process.steps %}<li><i aria-hidden="true">{{ loop.index }}</i><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}</ol>
+  </div>
+</section>

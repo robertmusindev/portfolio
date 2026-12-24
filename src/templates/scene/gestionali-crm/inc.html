@@ -1,0 +1,38 @@
+{# gestionali: dal disordine alla scheda #}
+{% set d = s.scene %}{% set it = s.includes['items'] %}
+<ul class="scs scs-crm">
+  <li class="sc" data-sc="box">
+    <h3>{{ it[0].t }}</h3><p>{{ md(it[0].d) }}</p>
+    <div class="sc-a bx" aria-hidden="true">
+      <div class="bx-p bx-1"><span>{{ d.mess[0] }}</span></div><div class="bx-p bx-2"><span>{{ d.mess[1] }}</span></div><div class="bx-p bx-3"><span>{{ d.mess[2] }}</span></div><div class="bx-p bx-4"><span>{{ d.mess[3] }}</span></div>
+      <div class="bx-f">{% for b in d.box %}<span style="--n:{{ loop.index0 }}"><i></i>{{ b }}</span>{% endfor %}</div>
+    </div>
+  </li>
+  <li class="sc" data-sc="stage">
+    <h3>{{ it[1].t }}</h3><p>{{ md(it[1].d) }}</p>
+    <div class="sc-a fo" aria-hidden="true">{% for t in d.stages %}<div style="--n:{{ loop.index0 }}"><b>{{ t }}</b></div>{% endfor %}<div style="--n:3" class="fo-x"><b>{{ d.plus }}</b></div></div>
+  </li>
+  <li class="sc" data-sc="form">
+    <h3>{{ it[2].t }}</h3><p>{{ md(it[2].d) }}</p>
+    <div class="sc-a fm" aria-hidden="true">
+      <div class="fm-f">{% for f in d.form %}<p><span>{{ f[0] }}</span><b>{{ f[1] }}</b></p>{% endfor %}<i>{{ d.send }}</i></div>
+      <div class="fm-t"><b>{{ d.table }}</b><p class="fm-n"><span>{{ d.form[0][1] }}</span><em>{{ d.new }}</em></p>{% for r in d.rows %}<p><span>{{ r }}</span></p>{% endfor %}</div>
+    </div>
+  </li>
+  <li class="sc" data-sc="twin">
+    <h3>{{ it[3].t }}</h3><p>{{ md(it[3].d) }}</p>
+    <div class="sc-a tw" aria-hidden="true">
+      {% for t in d.twin %}<div class="tw-c tw-{{ loop.index }}"><b>{{ t[0] }}</b><span><mark>{{ d.tel }}</mark></span></div>{% endfor %}
+      <div class="tw-o"><b>{{ d.twin[0][0] }}</b><span><mark>{{ d.tel }}</mark></span>{% for t in d.twin %}<p style="--n:{{ loop.index0 }}"><i></i>{{ t[1] }}</p>{% endfor %}</div>
+    </div>
+  </li>
+  <li class="sc" data-sc="sort">
+    <h3>{{ it[4].t }}</h3><p>{{ md(it[4].d) }}</p>
+    <div class="sc-a db" aria-hidden="true">{% for r in d.sort %}<p style="--n:{{ loop.index0 }};--o:{{ [3, -1, 2, -3, -1][loop.index0] }}"><b>{{ r[0] }}</b><span>{{ r }}</span><i></i></p>{% endfor %}<div class="db-a"><b>{{ d.arch }}</b>{% for r in d.closed %}<span style="--n:{{ loop.index0 }}">{{ r }}</span>{% endfor %}</div></div>
+  </li>
+  <li class="sc" data-sc="scan">
+    <h3>{{ it[5].t }}</h3><p>{{ md(it[5].d) }}</p>
+    <div class="sc-a sn" aria-hidden="true"><div class="sn-e"><canvas></canvas><i></i></div><p class="sn-y"><b>{{ d.ok }}</b><span>{{ d.ok2 }}</span></p><p class="sn-n"><b>{{ d.no }}</b><span>{{ d.no2 }}</span></p></div>
+  </li>
+</ul>
+<p class="sc-note">{{ d.note }}</p>

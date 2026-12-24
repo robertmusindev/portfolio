@@ -6,6 +6,10 @@
   "short": "Email, notifiche e report che partono da soli.",
   "obj": 5,
   "k": 0,
+  "theme": {
+    "paper": "#b79bff",
+    "ink2": "#9069ff"
+  },
   "seo": {
     "title": "Automazioni e AI per piccole imprese | Robert Musin",
     "description": "Email, notifiche e risposte ai clienti che partono da sole, anche in più lingue. Automazioni e chatbot su misura, con l'intelligenza artificiale se serve.",
@@ -27,10 +31,22 @@
       "Vuoi un avviso quando succede qualcosa."
     ],
     "sheets": [
-      { "obj": 2, "ink": "giallo" },
-      { "obj": 14, "ink": "rosa" },
-      { "obj": 6, "ink": "verde" },
-      { "obj": 17, "ink": "arancio" }
+      {
+        "obj": 2,
+        "ink": "giallo"
+      },
+      {
+        "obj": 14,
+        "ink": "rosa"
+      },
+      {
+        "obj": 6,
+        "ink": "verde"
+      },
+      {
+        "obj": 17,
+        "ink": "arancio"
+      }
     ]
   },
   "includes": {
@@ -64,19 +80,20 @@
   },
   "local": {
     "title": "Ogni cliente nella sua lingua",
-    "items": [
-      {
-        "t": "Email nella sua lingua",
-        "d": "Italiano, inglese o tedesco, con testi approvati da te."
-      },
-      {
-        "t": "Notifiche e bot",
-        "d": "Anche promemoria e risposte seguono la lingua del cliente."
-      },
-      {
-        "t": "Due mercati separati",
-        "d": "Listini, valute e indirizzi diversi per [Milano](milano/) e [Zurigo](zurigo/)."
-      }
+    "text": "Email, promemoria e risposte seguono la lingua del cliente, con testi approvati da te. Listini, valute e indirizzi restano separati per [Milano](milano/) e [Zurigo](zurigo/).",
+    "langs": [
+      [
+        "IT",
+        "Ciao Sara, la lezione è domani alle 18."
+      ],
+      [
+        "DE",
+        "Hallo Sara, der Kurs ist morgen um 18 Uhr."
+      ],
+      [
+        "EN",
+        "Hi Sara, your class is tomorrow at 6 pm."
+      ]
     ]
   },
   "process": {
@@ -166,5 +183,74 @@
     ],
     "end": "E tu, intanto? Niente.",
     "note": "Dati inventati, tempi veri di questa pagina."
+  },
+  "scene": {
+    "who": "Sara, 8 anni",
+    "what": "Nuova iscrizione",
+    "btn": "Invia preventivo",
+    "sent": "Inviato",
+    "mail": "Il tuo preventivo",
+    "lines": [
+      "Importo da pagare",
+      "Coordinate bancarie",
+      "Cosa portare"
+    ],
+    "alerts": [
+      "Nuova richiesta: Sara",
+      "Prova prenotata: Matteo",
+      "Modulo firmato: Irene"
+    ],
+    "week": "La settimana",
+    "days": [
+      "L",
+      "M",
+      "M",
+      "G",
+      "V",
+      "S",
+      "D"
+    ],
+    "chat": [
+      [
+        "Siete aperti sabato?",
+        "Sì, dalle 10 alle 13."
+      ],
+      [
+        "Vorrei cambiare sede.",
+        "Ti passo Paola."
+      ]
+    ],
+    "board": "Posti liberi",
+    "seats": [
+      [
+        "PATTINI",
+        "07",
+        "04"
+      ],
+      [
+        "DANZA",
+        "05",
+        "02"
+      ],
+      [
+        "GINNASTICA",
+        "09",
+        "06"
+      ]
+    ],
+    "day": "Lunedì",
+    "hour": "8:00",
+    "subj": "Il tuo sito, questa settimana",
+    "advice": "Riscrivi il titolo della pagina Zurigo.",
+    "adv": "Da fare",
+    "hub": "Make, n8n o codice",
+    "tools": [
+      "Sito",
+      "Gestionale",
+      "Email",
+      "Foglio",
+      "Calendario"
+    ],
+    "note": "Nomi, posti e consigli sono esempi."
   }
 }

@@ -55,19 +55,27 @@
   },
   "local": {
     "title": "Two currencies, two privacy laws",
-    "items": [
-      {
-        "t": "Euros and francs",
-        "d": "Amounts, dates and numbers in each country's format."
-      },
-      {
-        "t": "Italian or English",
-        "d": "The interface in the language of whoever uses it."
-      },
-      {
-        "t": "GDPR and nFADP",
-        "d": "We decide together where the data lives and who can get in."
-      }
+    "text": "Amounts, dates and numbers in each country's format, with the interface in Italian or English. We decide together where the data lives and who can get in.",
+    "rows": [
+      [
+        "Amount",
+        "CHF 1'250.00",
+        "€1,250.00"
+      ],
+      [
+        "Date",
+        "24.12.2026",
+        "24/12/2026"
+      ],
+      [
+        "Privacy",
+        "nFADP",
+        "GDPR"
+      ]
+    ],
+    "heads": [
+      "Switzerland",
+      "Italy"
     ]
   },
   "process": {
@@ -167,5 +175,78 @@
       "Irene, roof quote"
     ],
     "names": "Made-up names. A real one holds your customers, and only you can see them."
+  },
+  "scene": {
+    "mess": [
+      "Anna, call back!",
+      "customers_ok_v3.xls",
+      "Re: Re: quote",
+      "Tomorrow at 10?"
+    ],
+    "box": [
+      "Customers",
+      "Enquiries",
+      "Orders",
+      "Appointments"
+    ],
+    "stages": [
+      "to call back",
+      "confirmed",
+      "paid"
+    ],
+    "plus": "your own stage",
+    "form": [
+      [
+        "Name",
+        "Giulia Conti"
+      ],
+      [
+        "Class",
+        "Skating"
+      ]
+    ],
+    "send": "Send",
+    "table": "Enquiries",
+    "new": "new",
+    "rows": [
+      "Anna Riva",
+      "Marco Bassi"
+    ],
+    "twin": [
+      [
+        "Giulia Conti",
+        "From the site, Monday"
+      ],
+      [
+        "Giulia C.",
+        "By phone, Thursday"
+      ]
+    ],
+    "tel": "333 ••• 45 67",
+    "one": "One single record",
+    "sort": [
+      "Anna Riva",
+      "Bar Aurora",
+      "Marco Bassi",
+      "Studio Lami",
+      "Teo Neri"
+    ],
+    "arch": "Archive",
+    "closed": [
+      "Bottega Neri",
+      "Irene Sala"
+    ],
+    "ok": "Paola, front desk",
+    "ok2": "gets in",
+    "no": "Unknown",
+    "no2": "stays out",
+    "note": "Names and data are made up.",
+    "fx": [
+      "=OBSERVE(how_you_work_today)",
+      "=DESIGN(data, stages)",
+      "=BUILD(what_you_need_now)",
+      "=MOVE(data_you_have)",
+      "=SUPPORT(you)"
+    ]
   }
 }

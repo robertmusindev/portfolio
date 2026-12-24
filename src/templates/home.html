@@ -56,7 +56,6 @@
   {{ edge('#000000') }}
   <div class="svc-top">
     {{ wood('h2', home.services.title, 'svc-h') }}
-    <p>{{ home.services.intro }}</p>
   </div>
   <div class="svc-body">
     <div class="svc-wrap">
@@ -87,17 +86,22 @@
   </ul>
 </section>
 
-<section class="method paper" id="{{ ui.id.method }}" aria-labelledby="met-h" data-img="{{ img(home.method.img ~ '-1600.webp') }}">
+<section class="method paper" id="{{ ui.id.method }}" aria-labelledby="met-h" data-img="{{ img(home.method.img) }}">
   <div class="method-pin">
-    <canvas id="plates" aria-hidden="true"></canvas>
+    <canvas id="press" aria-hidden="true"></canvas>
+    <img class="press-img" src="{{ img(home.method.img ~ '-1024.webp') }}" width="1024" height="864" alt="" loading="lazy" decoding="async">
     <div class="method-txt">
-      {{ ph('h2', home.method.title, 'met-h', 'h-l') }}
+      {{ ph('h2', home.method.title, 'met-h', 'h-l one') }}
       <p class="sec-intro">{{ home.method.intro }}</p>
+    </div>
+    {# le parole girano su un rullo, come l'inchiostro #}
+    <div class="drum ink" id="drum">
       <ol class="steps" id="steps">
         {% for st in home.method.steps %}
-        <li><h3>{{ st.title }}</h3><p>{{ st.text }}</p></li>
+        <li>{{ ph('h3', st.title) }}<p>{{ st.text }}</p></li>
         {% endfor %}
       </ol>
+      <div class="inks" aria-hidden="true">{% for st in home.method.steps %}<i></i>{% endfor %}</div>
     </div>
   </div>
 </section>

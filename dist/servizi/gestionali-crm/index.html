@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -213,7 +214,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Chiudi</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#8fe45c;--in:#0a0a0a" data-ink2="#4fb93a" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="Sei qui">
     <ol><li><a href="../../">Home</a></li><li><a href="../../#servizi">Servizi</a></li><li aria-current="page">Gestionali e CRM</li></ol>
   </nav>
@@ -225,7 +227,7 @@
       <a class="btn btn-line" href="#demo">Prova qui</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="6" data-k="0" data-seed=".57" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="6" data-k="0" data-seed=".57" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -290,23 +292,63 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="Cosa costruisco"><span class="t">Cosa costruisco</span></h2>
-  <dl class="inc">
-<div><dt>Tutto in un posto</dt><dd>Clienti, richieste, ordini e appuntamenti, invece di email e fogli sparsi.</dd></div><div><dt>Dati e fasi su misura</dt><dd>Le tue fasi, come «da richiamare», «confermato» o «pagato».</dd></div><div><dt>Collegato al sito</dt><dd>I moduli arrivano già nel gestionale, come nella <a class="ilink" href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a>.</dd></div><div><dt>Clienti riconosciuti</dt><dd>Chi scrive due volte finisce nella stessa scheda.</dd></div><div><dt>Un database ordinato</dt><dd>I dati su Cloudflare D1, con un archivio per le pratiche chiuse.</dd></div><div><dt>Accesso protetto</dt><dd>Entra solo chi è autorizzato, con Cloudflare Access.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#8fe45c;--in:#0a0a0a" data-ink2="#4fb93a" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="Cosa costruisco"><span class="t">Cosa costruisco</span></h2>
+<ul class="scs scs-crm">
+  <li class="sc" data-sc="box">
+    <h3>Tutto in un posto</h3><p>Clienti, richieste, ordini e appuntamenti, invece di email e fogli sparsi.</p>
+    <div class="sc-a bx" aria-hidden="true">
+      <div class="bx-p bx-1"><span>Anna, richiamare!</span></div><div class="bx-p bx-2"><span>clienti_ok_v3.xls</span></div><div class="bx-p bx-3"><span>Re: Re: preventivo</span></div><div class="bx-p bx-4"><span>Domani alle 10?</span></div>
+      <div class="bx-f"><span style="--n:0"><i></i>Clienti</span><span style="--n:1"><i></i>Richieste</span><span style="--n:2"><i></i>Ordini</span><span style="--n:3"><i></i>Appuntamenti</span></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="stage">
+    <h3>Dati e fasi su misura</h3><p>Le tue fasi, come «da richiamare», «confermato» o «pagato».</p>
+    <div class="sc-a fo" aria-hidden="true"><div style="--n:0"><b>da richiamare</b></div><div style="--n:1"><b>confermato</b></div><div style="--n:2"><b>pagato</b></div><div style="--n:3" class="fo-x"><b>la tua fase</b></div></div>
+  </li>
+  <li class="sc" data-sc="form">
+    <h3>Collegato al sito</h3><p>I moduli arrivano già nel gestionale, come nella <a class="ilink" href="../../lavori/segreteria-asd-puma/">Segreteria ASD Puma</a>.</p>
+    <div class="sc-a fm" aria-hidden="true">
+      <div class="fm-f"><p><span>Nome</span><b>Giulia Conti</b></p><p><span>Corso</span><b>Pattinaggio</b></p><i>Invia</i></div>
+      <div class="fm-t"><b>Richieste</b><p class="fm-n"><span>Giulia Conti</span><em>nuova</em></p><p><span>Anna Riva</span></p><p><span>Marco Bassi</span></p></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="twin">
+    <h3>Clienti riconosciuti</h3><p>Chi scrive due volte finisce nella stessa scheda.</p>
+    <div class="sc-a tw" aria-hidden="true">
+<div class="tw-c tw-1"><b>Giulia Conti</b><span><mark>333 ••• 45 67</mark></span></div><div class="tw-c tw-2"><b>Giulia C.</b><span><mark>333 ••• 45 67</mark></span></div>      <div class="tw-o"><b>Giulia Conti</b><span><mark>333 ••• 45 67</mark></span><p style="--n:0"><i></i>Dal sito, lunedì</p><p style="--n:1"><i></i>Al telefono, giovedì</p></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="sort">
+    <h3>Un database ordinato</h3><p>I dati su Cloudflare D1, con un archivio per le pratiche chiuse.</p>
+    <div class="sc-a db" aria-hidden="true"><p style="--n:0;--o:3"><b>A</b><span>Anna Riva</span><i></i></p><p style="--n:1;--o:-1"><b>B</b><span>Bar Aurora</span><i></i></p><p style="--n:2;--o:2"><b>M</b><span>Marco Bassi</span><i></i></p><p style="--n:3;--o:-3"><b>S</b><span>Studio Lami</span><i></i></p><p style="--n:4;--o:-1"><b>T</b><span>Teo Neri</span><i></i></p><div class="db-a"><b>Archivio</b><span style="--n:0">Bottega Neri</span><span style="--n:1">Irene Sala</span></div></div>
+  </li>
+  <li class="sc" data-sc="scan">
+    <h3>Accesso protetto</h3><p>Entra solo chi è autorizzato, con Cloudflare Access.</p>
+    <div class="sc-a sn" aria-hidden="true"><div class="sn-e"><canvas></canvas><i></i></div><p class="sn-y"><b>Paola, segreteria</b><span>entra</span></p><p class="sn-n"><b>Sconosciuto</b><span>resta fuori</span></p></div>
+  </li>
+</ul>
+<p class="sc-note">Nomi e dati sono inventati.</p>  </div>
+</section>
+<div class="edge" data-c="#8fe45c" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#8fe45c;--pa2:#4fb93a">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="Dal foglio Excel al gestionale"><span class="t">Dal foglio Excel al gestionale</span></h2>
-  <ol class="cmyk cmyk-5">
-<li><h3>Osservo</h3><p>Mi mostri come lavori oggi.</p></li><li><h3>Disegno</h3><p>Dati, fasi e chi vede cosa.</p></li><li><h3>Costruisco</h3><p>Un pezzo alla volta, partendo da ciò che serve subito.</p></li><li><h3>Trasferisco</h3><p>Porto dentro i dati che hai già.</p></li><li><h3>Accompagno</h3><p>Lo correggiamo sul lavoro vero.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="Due valute, due leggi sulla privacy"><span class="t">Due valute, due leggi sulla privacy</span></h2>
-  <dl class="pts"><div><dt>Euro e franchi</dt><dd>Importi, date e numeri secondo le abitudini di ogni Paese.</dd></div><div><dt>Italiano o inglese</dt><dd>L&#x27;interfaccia nella lingua di chi la usa.</dd></div><div><dt>GDPR e nLPD</dt><dd>Dove stanno i dati e chi può entrare lo decidiamo insieme.</dd></div></dl>
-</section>
-</div>
+  <div class="xl" data-xl='[&#34;=OSSERVO(come_lavori_oggi)&#34;, &#34;=DISEGNO(dati; fasi)&#34;, &#34;=COSTRUISCO(ci\u00f2_che_serve_subito)&#34;, &#34;=TRASFERISCO(dati_che_hai)&#34;, &#34;=ACCOMPAGNO(te)&#34;]'>
+    <div class="xl-f" aria-hidden="true"><b>A1</b><i>fx</i><span>=OSSERVO(come_lavori_oggi)</span></div>
+    <div class="xl-h" aria-hidden="true"><i></i><i>A</i><i>B</i></div>
+    <ol><li><i aria-hidden="true">1</i><h3>Osservo</h3><p>Mi mostri come lavori oggi.</p></li><li><i aria-hidden="true">2</i><h3>Disegno</h3><p>Dati, fasi e chi vede cosa.</p></li><li><i aria-hidden="true">3</i><h3>Costruisco</h3><p>Un pezzo alla volta, partendo da ciò che serve subito.</p></li><li><i aria-hidden="true">4</i><h3>Trasferisco</h3><p>Porto dentro i dati che hai già.</p></li><li><i aria-hidden="true">5</i><h3>Accompagno</h3><p>Lo correggiamo sul lavoro vero.</p></li></ol>
+  </div>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="Due valute, due leggi sulla privacy"><span class="t">Due valute, due leggi sulla privacy</span></h2>
+  <div class="tt" data-sc="two"><dl style="--n:0"><div class="tt-h">Italia</div><div style="--m:0"><dt>Importo</dt><dd>1.250,00 €</dd></div><div style="--m:1"><dt>Data</dt><dd>24/12/2026</dd></div><div style="--m:2"><dt>Privacy</dt><dd>GDPR</dd></div></dl><dl style="--n:1"><div class="tt-h">Svizzera</div><div style="--m:0"><dt>Importo</dt><dd>CHF 1&#39;250.00</dd></div><div style="--m:1"><dt>Data</dt><dd>24.12.2026</dd></div><div style="--m:2"><dt>Privacy</dt><dd>nLPD</dd></div></dl></div>
+  <p class="sc-p">Importi, date e numeri secondo le abitudini di ogni Paese, con l&#x27;interfaccia in italiano o in inglese. Dove stanno i dati e chi può entrare lo decidiamo insieme.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="lavori-collegati" aria-labelledby="rel-h">
@@ -429,7 +471,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

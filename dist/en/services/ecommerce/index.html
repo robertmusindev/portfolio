@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -205,7 +206,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#ff7d3f;--in:#0a0a0a" data-ink2="#ee5a1c" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="You are here">
     <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#services">Services</a></li><li aria-current="page">E-commerce</li></ol>
   </nav>
@@ -217,7 +219,7 @@
       <a class="btn btn-line" href="#demo">Try it here</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="11" data-k="0" data-seed=".27" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="11" data-k="0" data-seed=".27" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -283,23 +285,74 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="What the online shop includes"><span class="t">What the online shop includes</span></h2>
-  <dl class="inc">
-<div><dt>Catalogue and product pages</dt><dd>Photos, variants and sizes, fast on phones too.</dd></div><div><dt>Cart and checkout</dt><dd>Card, Apple Pay and Google Pay; TWINT for Swiss customers.</dd></div><div><dt>Orders and shipping</dt><dd>A notification for every order, and tracking for the customer.</dd></div><div><dt>Products you can change</dt><dd>Prices, photos and discounts from a simple dashboard.</dd></div><div><dt>Connected to the rest</dt><dd>Orders in your <a class="ilink" href="../../../en/services/business-software/">business software</a>, invoices prepared by an <a class="ilink" href="../../../en/services/automation/">automation</a>.</dd></div><div><dt>Ready for Google</dt><dd>Price and availability in the data Google reads. To go further, there&#x27;s <a class="ilink" href="../../../en/services/seo/">SEO</a>.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#ff7d3f;--in:#0a0a0a" data-ink2="#ee5a1c" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="What the online shop includes"><span class="t">What the online shop includes</span></h2>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="dots-p" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="2.5" cy="2.5" r="1.35" fill="#0a0a0a"/></pattern></defs></svg>
+<ul class="scs scs-shop">
+  <li class="sc" data-sc="product">
+    <h3>Catalogue and product pages</h3><p>Photos, variants and sizes, fast on phones too.</p>
+    <div class="sc-a pr" aria-hidden="true">
+      <div class="pr-v"><div class="pr-f"><canvas></canvas></div></div>
+      <div class="pr-b"><div class="pr-s"><i style="--a:#fdfdfd"></i><i style="--a:#ff62c6"></i><i style="--a:#46b8ff"></i><i style="--a:#8fe45c"></i><i style="--a:#ffd23a"></i></div><div class="pr-z"><i>30×40</i><i>50×70</i><i>70×100</i></div></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="pay">
+    <h3>Cart and checkout</h3><p>Card, Apple Pay and Google Pay; TWINT for Swiss customers.</p>
+    <div class="sc-a py" aria-hidden="true">
+      <div class="py-m"><i style="--n:0">Card</i><i style="--n:1">Apple Pay</i><i style="--n:2">Google Pay</i><i style="--n:3">TWINT</i></div>
+      <div class="py-w"><div class="py-r"><p><span>“Eye” print, 50×70</span><span>€49.00</span></p><p><span>Shipping</span><span>included</span></p><p class="py-t"><span>Total</span><b>€49.00</b></p><b class="stamp">Paid</b></div></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="track">
+    <h3>Orders and shipping</h3><p>A notification for every order, and tracking for the customer.</p>
+    <div class="sc-a tk" aria-hidden="true">
+      <div class="tk-n"><svg viewBox="0 0 44 44"><path d="M0 0h44v44H0z" fill="#ff7d3f"/><path d="M10.500 17h23L36 36H8z" fill="#0a0a0a"/><path d="M16 21v-6a6 6 0 0 1 12 0v6" fill="none" stroke="#0a0a0a" stroke-width="3.200"/></svg><p><b>New order</b><span>“Eye” print, 50×70, €49.00</span></p></div>
+      <div class="tk-r"><div class="tk-p"><svg class="parcel" viewBox="0 0 96 100" aria-hidden="true"><path d="M48 3 93 25 48 47 3 25Z" fill="#fdfdfd"/><path d="M3 25 48 47V97L3 75Z" fill="#0a0a0a"/><path d="M93 25 48 47V97L93 75Z" fill="#fdfdfd"/><path d="M93 25 48 47V97L93 75Z" fill="url(#dots-p)"/><path d="M31 11.300 76 33.300V49L63 55.400V39.700L18 17.700Z" fill="var(--tape,#ff7d3f)"/><path d="M48 3 93 25V75L48 97 3 75V25ZM3 25 48 47 93 25M48 47V97" fill="none" stroke="#0a0a0a" stroke-width="3.500" stroke-linejoin="round"/></svg></div><i class="tk-l"></i><span style="--n:0"><i></i>Ordered</span><span style="--n:1"><i></i>Shipped</span><span style="--n:2"><i></i>Delivered</span></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="edit">
+    <h3>Products you can change</h3><p>Prices, photos and discounts from a simple dashboard.</p>
+    <div class="sc-a ed" aria-hidden="true">
+      <div class="ed-p"><p><span>Price</span><b data-a="€49.00" data-b="€39.00">€39.00</b></p><p><span>On sale</span><i class="tg"></i></p></div>
+      <div class="ed-t"><i></i><s>€49</s><b>€39</b></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="docs">
+    <h3>Connected to the rest</h3><p>Orders in your <a class="ilink" href="../../../en/services/business-software/">business software</a>, invoices prepared by an <a class="ilink" href="../../../en/services/automation/">automation</a>.</p>
+    <div class="sc-a dc" aria-hidden="true">
+      <div class="dc-d"><b>Order</b><i style="--w:84%"></i><i style="--w:58%"></i></div>
+      <div class="dc-d dc-m"><b>Your system</b><p>Anna Riva<em>€49.00</em></p><i style="--w:100%"></i><i style="--w:100%"></i></div>
+      <div class="dc-d"><b>Invoice</b><i style="--w:92%"></i><i style="--w:70%"></i><em>€49.00</em></div>
+      <svg><path/><path/></svg>
+    </div>
+  </li>
+  <li class="sc" data-sc="gprod">
+    <h3>Ready for Google</h3><p>Price and availability in the data Google reads. To go further, there&#x27;s <a class="ilink" href="../../../en/services/seo/">SEO</a>.</p>
+    <div class="sc-a gq gq-p" aria-hidden="true">
+      <div class="gq-q"><i class="ic-lens"></i><span>eye print 50x70</span></div>
+      <div class="gq-r"><canvas></canvas><div><p class="g-site"><i></i><span><b>Test shop</b><small>testshop.ch › prints</small></span></p><p class="gq-t">“Eye” print, 50×70 cm</p><p class="gq-d"><mark>€49.00</mark> <mark style="--n:1">In stock</mark></p></div></div>
+    </div>
+  </li>
+</ul>
+<p class="sc-note">The shop is the same as in the test above: product, names and prices are made up.</p>  </div>
+</section>
+<div class="edge" data-c="#ff7d3f" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#ff7d3f;--pa2:#ee5a1c">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="How your shop takes shape"><span class="t">How your shop takes shape</span></h2>
-  <ol class="cmyk cmyk-5">
-<li><h3>Catalogue</h3><p>What you sell, to whom and where you ship.</p></li><li><h3>Platform</h3><p>Custom or Shopify, with the costs spelled out.</p></li><li><h3>Design</h3><p>Home, product page and cart before any code.</p></li><li><h3>Testing</h3><p>Test orders until everything adds up.</p></li><li><h3>Launch</h3><p>I put it live and show you how to run it.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="Selling in Italy and Switzerland"><span class="t">Selling in Italy and Switzerland</span></h2>
-  <dl class="pts"><div><dt>Euros and francs</dt><dd>Different prices, shipping and delivery times for each country.</dd></div><div><dt>TWINT</dt><dd>For Swiss customers, with prices in francs, via Stripe or Shopify. Here is <a class="ilink" href="../../../en/zurich/">how I work in Zurich</a>.</dd></div><div><dt>Accessibility</dt><dd>Required by the European Accessibility Act since 28 June 2025. Microenterprises are exempt.</dd></div></dl>
-</section>
-</div>
+  <div class="way" data-way><i class="way-l" aria-hidden="true"><i></i></i><div class="way-p" aria-hidden="true"><svg class="parcel" viewBox="0 0 96 100" aria-hidden="true"><path d="M48 3 93 25 48 47 3 25Z" fill="#fdfdfd"/><path d="M3 25 48 47V97L3 75Z" fill="#0a0a0a"/><path d="M93 25 48 47V97L93 75Z" fill="#fdfdfd"/><path d="M93 25 48 47V97L93 75Z" fill="url(#dots-p)"/><path d="M31 11.300 76 33.300V49L63 55.400V39.700L18 17.700Z" fill="var(--tape,#ff7d3f)"/><path d="M48 3 93 25V75L48 97 3 75V25ZM3 25 48 47 93 25M48 47V97" fill="none" stroke="#0a0a0a" stroke-width="3.500" stroke-linejoin="round"/></svg></div>
+    <ol><li><h3>Catalogue</h3><p>What you sell, to whom and where you ship.</p></li><li><h3>Platform</h3><p>Custom or Shopify, with the costs spelled out.</p></li><li><h3>Design</h3><p>Home, product page and cart before any code.</p></li><li><h3>Testing</h3><p>Test orders until everything adds up.</p></li><li><h3>Launch</h3><p>I put it live and show you how to run it.</p></li></ol>
+  </div>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="Selling in Italy and Switzerland"><span class="t">Selling in Italy and Switzerland</span></h2>
+  <div class="tags" data-sc="tags"><div class="tag" style="--n:0"><i aria-hidden="true"></i><span>Switzerland</span><b>CHF 54.00</b><p>TWINT and card</p><p>Price already in francs</p></div><div class="tag" style="--n:1"><i aria-hidden="true"></i><span>Italy</span><b>€49.00</b><p>Card, Apple Pay, Google Pay</p><p>Shipped from Italy</p></div></div>
+  <p class="sc-p">Different prices, shipping and delivery times for each country. TWINT runs through Stripe or Shopify: here is <a class="ilink" href="../../../en/zurich/">how I work in Zurich</a>. Since 28 June 2025 the European Accessibility Act requires accessible online shops; microenterprises are exempt.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 
@@ -402,7 +455,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

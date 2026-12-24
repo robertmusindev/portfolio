@@ -6,6 +6,10 @@
   "short": "Siti vetrina e web app su misura, veloci e facili da aggiornare.",
   "obj": 2,
   "k": 0,
+  "theme": {
+    "paper": "#46b8ff",
+    "ink2": "#1c92f4"
+  },
   "seo": {
     "title": "Siti web su misura per piccole imprese | Robert Musin",
     "description": "Siti vetrina e web app su misura per piccole imprese e professionisti: veloci, facili da aggiornare e pronti per Google. Disegno e codice li seguo io.",
@@ -28,11 +32,26 @@
       "[Artisti e creativi](per/artisti/) che aggiornano il sito da soli."
     ],
     "sheets": [
-      { "obj": 11, "ink": "giallo" },
-      { "obj": 18, "ink": "arancio" },
-      { "obj": 17, "ink": "rosa" },
-      { "obj": 15, "ink": "verde" },
-      { "obj": 19, "ink": "viola" }
+      {
+        "obj": 11,
+        "ink": "giallo"
+      },
+      {
+        "obj": 18,
+        "ink": "arancio"
+      },
+      {
+        "obj": 17,
+        "ink": "rosa"
+      },
+      {
+        "obj": 15,
+        "ink": "verde"
+      },
+      {
+        "obj": 19,
+        "ink": "viola"
+      }
     ]
   },
   "includes": {
@@ -66,19 +85,20 @@
   },
   "local": {
     "title": "Più lingue, regole diverse",
-    "items": [
-      {
-        "t": "Una versione per lingua",
-        "d": "Italiano, inglese o tedesco, ognuna con il suo indirizzo per Google."
-      },
-      {
-        "t": "GDPR e nLPD",
-        "d": "Italia e Svizzera: l'informativa la scrive il tuo consulente, io la pubblico."
-      },
-      {
-        "t": "Di persona o in videochiamata",
-        "d": "A [Milano](milano/), a [Zurigo](zurigo/) oppure online. Le anteprime arrivano via link."
-      }
+    "text": "Ogni versione ha il suo indirizzo per Google. GDPR in Italia, nLPD in Svizzera: l'informativa la scrive il tuo consulente, io la pubblico. Ci vediamo a [Milano](milano/), a [Zurigo](zurigo/) o in videochiamata.",
+    "langs": [
+      [
+        "ciclofficinanaviglio.it",
+        "Bici a posto in giornata"
+      ],
+      [
+        "ciclofficinanaviglio.ch/de",
+        "Velos am selben Tag repariert"
+      ],
+      [
+        "ciclofficinanaviglio.ch/en",
+        "Bikes fixed the same day"
+      ]
     ]
   },
   "process": {
@@ -158,5 +178,53 @@
     "cookie": "cookie",
     "dec": ",",
     "note": "Peso compresso di tutti i file della pagina, tempo prima di vedere qualcosa, cookie salvati."
+  },
+  "scene": {
+    "name": "Ciclofficina Naviglio",
+    "short": "Naviglio",
+    "site": "ciclofficinanaviglio.it",
+    "nav": [
+      "Riparazioni",
+      "Prezzi",
+      "Dove siamo"
+    ],
+    "head": "Bici a posto in giornata",
+    "btn": "Prenota",
+    "field": "Avviso in alto",
+    "msg": "Riapriamo lunedì alle 9",
+    "month": "Gennaio",
+    "wd": [
+      "L",
+      "M",
+      "M",
+      "G",
+      "V",
+      "S",
+      "D"
+    ],
+    "slots": [
+      "9:00",
+      "10:30",
+      "15:00"
+    ],
+    "booked": "Prenotato: giovedì 14, 10:30",
+    "bot": [
+      "cerco indirizzi email",
+      "leggo la pagina",
+      "trovati: 0"
+    ],
+    "form": "Scrivici",
+    "send": "Invia",
+    "lock": "Connessione sicura",
+    "q": "riparazione bici milano navigli",
+    "title": "[Riparazione bici] a [Milano], zona [Navigli]",
+    "desc": "Freni, cambio e gomme. Porti la bici al mattino, la riprendi la sera.",
+    "goal": "Più prenotazioni, meno telefonate",
+    "cards": [
+      "Freni",
+      "Cambio",
+      "Gomme"
+    ],
+    "note": "Ciclofficina Naviglio è inventata."
   }
 }

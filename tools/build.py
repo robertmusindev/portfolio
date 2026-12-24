@@ -147,9 +147,25 @@ for f in (OUT / 'assets').rglob('*'):
     if f.is_file():
         ver[f.relative_to(OUT).as_posix()] = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
 
+def hover_only(css):
+    """Gli effetti al passaggio del mouse valgono solo dove il mouse c'è: sui telefoni restavano accesi dopo un tocco."""
+    def one(m):
+        sels, body = m.group(1), m.group(2)
+        if ':hover' not in sels:
+            return m.group(0)
+        parts = [x.strip() for x in re.split(r',(?![^(]*\))', sels)]
+        hov, rest = [x for x in parts if ':hover' in x], [x for x in parts if ':hover' not in x]
+        return (','.join(rest) + '{' + body + '}' if rest else '') + '@media (hover:hover){' + ','.join(hov) + '{' + body + '}}'
+    return re.sub(r'([^{}]+)\{([^{}]*)\}', one, css)
+
+
 # il font: versione nel nome della richiesta, come CSS e JS
 css_p = OUT / 'assets' / 'css' / 'site.css'
-css_p.write_text(css_p.read_text().replace('../fonts/archivo.woff2', '../fonts/archivo.woff2?v=' + ver['assets/fonts/archivo.woff2']))
+for f in (OUT / 'assets' / 'css').glob('*.css'):
+    if f != css_p:
+        f.write_text(hover_only(f.read_text()))
+        ver[f.relative_to(OUT).as_posix()] = hashlib.sha1(f.read_bytes()).hexdigest()[:8]
+css_p.write_text(hover_only(css_p.read_text()).replace('../fonts/archivo.woff2', '../fonts/archivo.woff2?v=' + ver['assets/fonts/archivo.woff2']))
 ver['assets/css/site.css'] = hashlib.sha1(css_p.read_bytes()).hexdigest()[:8]
 
 # larghezze vere delle immagini, per srcset onesti

@@ -169,7 +169,7 @@ const mt = m.measureText('ÀÉMgjpq'), asc = Math.ceil(mt.actualBoundingBoxAscen
 let W = 0; for (const l of lines) W = Math.max(W, Math.ceil(m.measureText(l).width)); W += pad * 2 + 2; const H = (lines.length - 1) * lh + asc + dsc + pad * 2;
 const b = D.createElement('canvas'); b.width = W; b.height = H; const bx = b.getContext('2d'); this.font(bx, fs); bx.fillStyle = '#fff'; bx.textBaseline = 'alphabetic';
 lines.forEach((l, i) => bx.fillText(l, pad, pad + asc + i * lh));
-const d = bx.getImageData(0, 0, W, H).data, dark = !!this.el.closest('.paper') !== !!this.o.invert, tones = dark ? [3, 2, 0] : [2, 3, 4], ghost = dark ? [3, 3, 3] : [1, 1, 2];
+const d = bx.getImageData(0, 0, W, H).data, own = this.el.closest('.paper,.ink'), dark = (!!own && own.classList.contains('paper')) !== !!this.o.invert, tones = dark ? [3, 2, 0] : [2, 3, 4], ghost = dark ? [3, 3, 3] : [1, 1, 2];
 const fine = fs < 17; const mkImg = map => { const o = new ImageData(W, H), od = o.data; for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255, l = fine ? (a > .7 ? 2 : a > .42 ? 1 : a > .18 ? 0 : -1) : a > .47 ? 2 : -1; if (l >= 0) { const c = PALV[map[l]]; od[i] = c[0]; od[i + 1] = c[1]; od[i + 2] = c[2]; od[i + 3] = 255; } } return o; };
 this.b = toCanvas(mkImg(tones)); this.gh = toCanvas(mkImg(ghost)); this.W = W; this.H = H; this.c.width = W; this.c.height = H;
 Object.assign(this.c.style, { width: W * s + 'px', height: H * s + 'px', marginLeft: -pad * s + 'px', marginTop: -pad * s + 'px', marginBottom: -pad * s + 'px', marginRight: this.o.tight ? -(pad + 2) * s + 'px' : '' });
@@ -1033,57 +1033,86 @@ passFrame() { const gl = this.gl; if (!this.blit) this.blit = glsl(gl, `#version
 in vec2 a; out vec2 v; void main(){ v = a; gl_Position = vec4(a * 2. - 1., 0., 1.); }`, `#version 300 es
 precision highp float; in vec2 v; out vec4 o; uniform sampler2D uTex; void main(){ o = texture(uTex, v); }`, ['uTex']); gl.useProgram(this.blit.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.frame); gl.uniform1i(this.blit.u.uTex, 0); gl.drawElements(gl.TRIANGLES, this.count, gl.UNSIGNED_SHORT, 0); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(this.main.p); }
 }
-const PLATE_VS = `#version 300 es
-precision highp float; in vec2 a; uniform vec2 uV, uS, uPos; uniform vec3 uRot; uniform float uZ, uPad; out vec2 vUV, vPx;
-void main(){
-vec2 q = (a - .5) * (uS + 2. * uPad); vPx = q; vUV = q / uS + .5; vec3 p = vec3(q, uZ); float c = cos(uRot.z), s = sin(uRot.z); p.xy = mat2(c, s, -s, c) * p.xy;
-c = cos(uRot.x); s = sin(uRot.x); p = vec3(p.x, c * p.y - s * p.z, s * p.y + c * p.z); c = cos(uRot.y); s = sin(uRot.y); p = vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z);
-float k = 2200. / (2200. - p.z); vec2 o = p.xy * k + uPos; gl_Position = vec4(o.x / (.5 * uV.x) - 1., 1. - o.y / (.5 * uV.y), 0., 1.);
-}`;
-const PLATE_FS = `#version 300 es
-precision highp float; in vec2 vUV, vPx; out vec4 o; uniform sampler2D uTex; uniform float uK, uCell, uA, uAng, uMode, uDot; uniform vec2 uS; uniform vec3 uInk;
-${GL_NOISE}
-vec4 cmyk(vec3 c){ float k = pow(1. - max(c.r, max(c.g, c.b)), 1.15); return vec4(clamp((1. - c - k) / max(1e-3, 1. - k), 0., 1.), k); }
-void main(){
-if (uMode < .5) { // the sheet, with crop marks and register crosses in its margin
-vec2 p = abs(vPx), h = .5 * uS; float lw = 1.1, m = 0.;
-if (p.x > h.x + 8. && p.x < h.x + 34. && abs(p.y - h.y) < lw || p.y > h.y + 8. && p.y < h.y + 34. && abs(p.x - h.x) < lw) m = 1.;
-vec2 r1 = vec2(vPx.x, p.y - h.y - 24.), r2 = vec2(p.x - h.x - 24., vPx.y), r = length(r1) < length(r2) ? r1 : r2; if (abs(length(r) - 8.) < lw * .8 || max(abs(r.x), abs(r.y)) < 14. && min(abs(r.x), abs(r.y)) < lw * .7) m = 1.;
-o = vec4(mix(vec3(1.), vec3(.05), m * uA), 1.); return;
+/* ---------------- a site printed one ink at a time: four rollers cross a sheet, then the sheet stands up and the dots close into the finished page ----------------
+everything is traced in one pass by a single shader: the table, the sheet, the rollers with what they are about to print */
+const PRESS_FS = `#version 300 es
+precision highp float; precision highp int; out vec4 o;
+uniform vec2 uC, uH, uTop; uniform float uF, uM, uRad, uLen, uCell, uSharp, uTrim, uLod, uTexW, uGrid, uLift; uniform vec3 uO, uX, uY, uZ, uBg; uniform vec4 uL; uniform sampler2D uT;
+const vec3 INK[4] = vec3[4](vec3(.045), vec3(0., .655, .93), vec3(.93, .045, .55), vec3(1., .895, .0));
+const float ANG[4] = float[4](.7854, .2618, 1.309, 0.);
+vec4 cmyk(vec3 c){ float k = pow(max(0., 1. - max(c.r, max(c.g, c.b))), 1.12); return vec4(clamp((1. - c - k) / max(1e-3, 1. - k), 0., 1.), k); }
+vec2 uvOf(vec2 p){ return vec2(p.x / uH.x * .5 + .5, .5 - p.y / uH.y * .5); }
+float spot(vec2 g){ vec2 k = cos(6.28318 * g); return .5 - .25 * (k.x + k.y); }                       // 1 in the middle of a cell, 0 at its corners
+float dots(vec2 p, int i, vec2 ax, vec2 ay){
+float c = cos(ANG[i]), s = sin(ANG[i]); mat2 R = mat2(c, s, -s, c); vec2 g = R * p / uCell, uv = uvOf(((floor(g) + .5) * R) * uCell);
+if (uv.x < 0. || uv.x > 1. || uv.y < 0. || uv.y > 1.) return 0.;
+vec4 q = cmyk(textureLod(uT, uv, uLod).rgb); float v = i == 0 ? q.w : i == 1 ? q.x : i == 2 ? q.y : q.z; if (v < .025) return 0.;
+vec2 gr = 1.5708 * sin(6.28318 * g); float w = clamp((abs(dot(gr, R * ax)) + abs(dot(gr, R * ay))) / uCell * .62, .015, .5), t = clamp(1. - v + .4 * v * (v - .5) * (v - 1.), 0., 1.); return smoothstep(t - w, t + w, spot(g));
 }
-if (uMode > 2.5) { if (bay(floor(gl_FragCoord.xy / uDot)) > uA) discard; o = vec4(vec3(.05), 1.); return; }      // the shadow of the sheet
-if (max(abs(vPx.x) - .5 * uS.x, abs(vPx.y) - .5 * uS.y) > 0.) discard;
-if (uMode > 1.5) { o = vec4(texture(uTex, vUV).rgb, uA); return; }                                                // the finished page
-float ca = cos(uAng), sa = sin(uAng); mat2 R = mat2(ca, sa, -sa, ca); vec2 g = R * vPx / uCell, uv = transpose(R) * (floor(g) + .5) * uCell / uS + .5;
-vec4 q = cmyk(texture(uTex, clamp(uv, .002, .998), 1.5).rgb); float v = uK < .5 ? q.w : uK < 1.5 ? q.x : uK < 2.5 ? q.y : q.z, w = fwidth(g.x) * .9, d; vec2 f = fract(g) - .5;
-if (v < .6) { float r = sqrt(v / 3.14159) * 1.03; d = 1. - smoothstep(r - w, r + w, length(f)); } else { float r = sqrt((1. - v) / 3.14159) * 1.03; d = smoothstep(r - w, r + w, length(.5 - abs(f))); }
-if (v < .012) d = 0.; if (v > .985) d = 1.; o = vec4(mix(vec3(1.), uInk, d * uA), 1.);
+float shade(float v){ v = clamp(v, 0., .94); float w = 1.1 / uGrid; return smoothstep(1. - v - w, 1. - v + w, spot(mat2(.7071, .7071, -.7071, .7071) * gl_FragCoord.xy / uGrid)) * smoothstep(0., .03, v); }
+float gPx; float line(float d, float w){ float a = gPx * 1.2; return 1. - smoothstep(w - a, w + a, abs(d)); }
+float marks(vec2 p){
+vec2 a = abs(p), h = uH; float m = 0., w = .0016, g = .018, l = .05;
+if (a.x > h.x + g && a.x < h.x + g + l) m = max(m, line(a.y - h.y, w)); if (a.y > h.y + g && a.y < h.y + g + l) m = max(m, line(a.x - h.x, w));
+vec2 r1 = vec2(p.x, a.y - h.y - .043), r2 = vec2(a.x - h.x - .043, p.y), r = length(r1) < length(r2) ? r1 : r2; float q = length(r);
+if (q < .06) { m = max(m, line(q - .014, w)); if (max(abs(r.x), abs(r.y)) < .026) m = max(m, max(line(r.x, w * .8), line(r.y, w * .8))); } return m;
+}
+float strip(vec2 p, int i){ vec2 d = abs(p - vec2(-uH.x + .16 + float(i) * .042, -uH.y - .043)) - .017; float e = max(d.x, d.y); return 1. - smoothstep(-gPx, gPx, e); }
+vec3 env(vec3 r){ float a = atan(r.y, r.z); vec3 c = mix(vec3(.34), vec3(.8), max(r.z, 0.)); c += 2.6 * (1. - smoothstep(.09, .15, abs(a + .34))) * smoothstep(-.1, .2, r.z); c += .9 * (1. - smoothstep(.03, .07, abs(a - .32))); return c; }
+vec3 paper(vec2 p, float px, vec2 ax, vec2 ay){
+float w = abs(ax.y) + abs(ay.y); vec3 c = vec3(1.); bool page = abs(p.x) < uH.x && abs(p.y) < uH.y;
+if (page && uSharp >= 1.) return textureLod(uT, uvOf(p), max(0., log2(px * uTexW))).rgb;
+float mk = page || uTrim > .6 ? 0. : marks(p) * (1. - uTrim);
+for (int i = 0; i < 4; i++) { float pr = smoothstep(-w, w, p.y - uL[i]); if (pr <= 0.) continue; float d = page ? dots(p, i, ax, ay) : max(mk, strip(p, i) * (1. - uTrim)); c *= mix(vec3(1.), INK[i], d * pr); }
+if (uSharp > 0. && page) c = mix(c, textureLod(uT, uvOf(p), max(0., log2(px * uTexW))).rgb, uSharp); return c;
+}
+void main(){
+vec3 d = normalize(uX * (gl_FragCoord.x - uC.x) + uY * (gl_FragCoord.y - uC.y) + uZ * uF), acc = vec3(0.); float left = 1., t0 = d.z < -1e-4 ? -uO.z / d.z : 1e4;
+vec2 pp = (uO + d * t0).xy, ax = dFdx(pp), ay = dFdy(pp); float px = t0 / uF; gPx = max(length(ax), length(ay)); float far = smoothstep(uTop.x, uTop.y, gl_FragCoord.y);  // far things dissolve under the title
+for (int i = 0; i < 4; i++) {                                                                       // the rollers, from the nearest
+vec2 oc = vec2(uO.y - uL[i], uO.z - uRad), dv = d.yz; float A = dot(dv, dv), B = dot(oc, dv), h = abs(oc.x * dv.y - oc.y * dv.x) / sqrt(A), C = dot(oc, oc) - uRad * uRad, tm = -B / A; if (tm < uRad * 1.2 || C < uRad * uRad * .6) continue;
+float e = tm / uF, cov = clamp((uRad - h) / e + .5, 0., 1.); if (cov <= 0.) continue; vec3 q = uO + d * ((-B - sqrt(max(0., B * B - A * C))) / A); float a = clamp((uLen - abs(q.x)) / e + .5, 0., 1.) * cov; if (a <= 0.) continue;
+vec3 n = vec3(0., q.y - uL[i], q.z - uRad) / uRad; float th = atan(-n.y, -n.z); if (th < -.6) th += 6.28318; vec2 sp = vec2(q.x, uL[i] - uRad * th); float f = clamp(-dot(d, n), 0., 1.);
+float im = abs(sp.y) < uH.y && abs(q.x) < uH.x ? dots(sp, i, vec2(e, 0.), vec2(0., e / max(.2, f))) : 0.;       // the part of the picture still to come, wrapped around the roller
+vec3 r = reflect(d, n), en = env(r), ink = INK[i];
+if (r.z < -.02) { vec2 g = (q - r * (q.z / r.z)).xy; en = (abs(g.x) < uH.x && abs(g.y) < uH.y && g.y > uL[0] ? textureLod(uT, uvOf(g), 4.).rgb : abs(g.x) < uH.x + uM && abs(g.y) < uH.y + uM ? vec3(1.) : uBg * .8) * .85; }
+float dark = 1. - (.42 + .62 * (.5 + .5 * n.z)) * mix(.55, 1., smoothstep(0., 1.1, q.z / uRad)); vec3 rc = mix(ink, i == 0 ? vec3(.17) : ink * .74, im * .9);
+rc = mix(rc, i == 0 ? vec3(0.) : ink * .15, shade(dark * 1.15) * .92) + en * (.04 + .96 * pow(1. - f, 5.)) + en * (i == 0 ? .075 : .11) * (1. - .5 * im); rc *= mix(.78, 1., smoothstep(0., .012, uLen - abs(q.x)));
+a *= 1. - (far > 0. ? shade(far) + step(.94, far) : 0.); a = clamp(a, 0., 1.); acc += left * a * rc; left *= 1. - a; if (left < .004) break;
+}
+if (left > .004) {
+vec2 hs = uH + uM * (1. - uTrim), e = abs(pp) - hs; float cv = clamp(.5 - max(e.x, e.y) / px, 0., 1.), li = 1.; vec2 sq = abs(pp - vec2(.012, -.018) * (1. + uLift)) - hs; float sd = length(max(sq, 0.)) + min(max(sq.x, sq.y), 0.);
+vec3 tb = uBg * (1. - .34 * exp(-max(sd, 0.) / (.03 + .03 * uLift))), sh = cv > 0. ? mix(tb, paper(pp, px, ax, ay), cv) : tb;
+for (int i = 0; i < 4; i++) { float dy = pp.y - uL[i], r2 = uRad * uRad, k = dy + uRad * .9, ao = r2 / (r2 + dy * dy); li *= 1. - smoothstep(-uRad * .7, uRad * .5, uLen - abs(pp.x)) * (.72 * ao * ao + .3 * exp(-k * k / (r2 * 1.3))); }
+li = mix(1., li, 1. - far); sh = mix(sh, vec3(.05), shade(1. - li) * (1. - cv)); acc += left * sh * mix(1., li, cv);
+}
+o = vec4(acc, 1.);
 }`;
-const PLATES = [{ ink: [.07, .07, .07], a: .7854 }, { ink: [0, .66, .93], a: .2618 }, { ink: [.93, .05, .55], a: 1.309 }, { ink: [1, .93, .05], a: 0 }];
-class Plates {
-constructor(cv, back) { this.back = back; this.gl = null; this.open(cv); }
+class Press {
+constructor(cv, back) { this.back = back; this.gl = null; this.ok = 0; this.open(cv); }
 open(cv) {
-let gl = null; try { gl = cv.getContext('webgl2', { alpha: false, antialias: true }); } catch (e) { gl = null; } if (!gl) return false; const was = this.gl; this.gl = gl; if (!this.setup()) { this.gl = was; return false; } this.cv = cv;
-keep(cv, () => {}, () => { if (this.cv === cv && this.setup()) this.back(); }, () => { if (this.cv !== cv) return true; const c = cv.cloneNode(false); if (!this.open(c)) return false; cv.replaceWith(c); this.back(); return true; }); return true;
+let gl = null; try { gl = cv.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }); } catch (e) { gl = null; } if (!gl) return false; this.gl = gl; this.setup(); this.cv = cv;
+keep(cv, () => {}, () => { if (this.cv === cv) { this.setup(); this.back(); } }, () => { if (this.cv !== cv) return true; const c = cv.cloneNode(false); if (!this.open(c)) return false; cv.replaceWith(c); this.back(); return true; }); return true;
 }
 setup() {
-const gl = this.gl, s = this.s = glsl(gl, PLATE_VS, PLATE_FS, ['uV', 'uS', 'uPos', 'uRot', 'uZ', 'uPad', 'uTex', 'uK', 'uCell', 'uA', 'uAng', 'uMode', 'uInk', 'uDot']); if (!s) return false;
-gl.useProgram(s.p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); if (this.img) this.image(this.img); return true;
+const gl = this.gl, sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; }, p = gl.createProgram(); this.ok = 0; this.psc = gl.getExtension('KHR_parallel_shader_compile'); this.fs = sh(gl.FRAGMENT_SHADER, PRESS_FS);
+gl.attachShader(p, sh(gl.VERTEX_SHADER, '#version 300 es\nin vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }')); gl.attachShader(p, this.fs); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); this.p = p;
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); if (this.img) this.image(this.img);
 }
-image(img) { const gl = this.gl; this.img = img; gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); this.ar = imW(img) / imH(img); }
-draw(W, H, d, s, box, mx, my) {
-const { gl, cv } = this, u = this.s.u; if (!gl || !this.ar) return; if (cv.width !== Math.round(W * d) || cv.height !== Math.round(H * d)) { cv.width = Math.round(W * d); cv.height = Math.round(H * d); }
-const ez = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, w = box.w, h = w / this.ar, flat = ez((s - 3.2) / 1.05), f = 1 - flat, pad = Math.max(30, w * .055), sm = Math.min(1, w / 640);
-gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.91, .91, .898, 1); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND);
-gl.uniform2f(u.uV, W, H); gl.uniform2f(u.uS, w, h); gl.uniform1f(u.uDot, (P + 1) * d); const place = (x, y, z, p) => { gl.uniform2f(u.uPos, box.x + x, box.y + y); gl.uniform1f(u.uZ, z); gl.uniform1f(u.uPad, p); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-gl.uniform3f(u.uRot, .9 * f - my * .05 * (.4 + f), mx * .07 * (.4 + f), -.4 * f);
-gl.blendFunc(gl.ONE, gl.ZERO); gl.uniform1f(u.uMode, 3); gl.uniform1f(u.uA, .5); place(16, 22, 0, pad); gl.uniform1f(u.uMode, 0); gl.uniform1f(u.uA, 1 - ez((s - 4.25) / .45)); place(0, 0, 0, pad);
-gl.blendFunc(gl.DST_COLOR, gl.ZERO); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uCell, Math.max(4.2, w / 165));
-PLATES.forEach((p, i) => {
-const t = ez((s - i - .05) / .8), a = clamp((s - i + .75) / .5, 0, 1); if (a <= 0) return; const z = (1 - t) * (260 + i * 90 * sm) * sm, off = 1 - ez((s - i - .55) / .7);
-gl.uniform1f(u.uK, i); gl.uniform1f(u.uAng, p.a); gl.uniform3f(u.uInk, ...p.ink); gl.uniform1f(u.uA, a); place(off * [6, -10, 9, -7][i], off * [-5, 7, 8, -9][i], z, 0);
-});
-const sharp = ez((s - 4.2) / .55); if (sharp > 0) { gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.uMode, 2); gl.uniform1f(u.uA, sharp); place(0, 0, 0, 0); }
+ready() {
+if (this.ok) return this.ok > 0; const gl = this.gl, p = this.p; if (this.psc && !gl.getProgramParameter(p, this.psc.COMPLETION_STATUS_KHR)) return false;
+if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { this.ok = -1; if (!gl.isContextLost()) console.error(gl.getShaderInfoLog(this.fs) || gl.getProgramInfoLog(p)); return false; }
+const u = this.u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const k = gl.getActiveUniform(p, i).name; u[k] = gl.getUniformLocation(p, k); } gl.useProgram(p); this.ok = 1; return true;
+}
+image(img) { const gl = this.gl; this.img = img; gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); this.ar = imW(img) / imH(img); }
+draw(W, H, d, s, v) {
+const { gl, cv, u } = this, w = Math.round(W * d), h = Math.round(H * d); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+const E5 = x => { x = clamp(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); }, hx = .5, hy = .5 / this.ar, M = .095, R = hy / Math.PI, f = E5((s - 3.98) / .84), V = (hy + M) * 2.24, out = hy + M + R * 1.2, L = [0, 1, 2, 3].map(i => { const y = hy + M + R * .4 - (s - i) * V, k = -out - y; return k > 0 ? y - k * k * 3 : y; });
+const pit = lerp(v.pitch, 0, f) - v.my * .045, yaw = lerp(v.yaw, 0, f), orb = v.mx * .06, F = H * d * v.f, D_ = F / (lerp(v.w, v.ew, f) * d), cp = Math.cos(pit), sp = Math.sin(pit), cy = Math.cos(yaw), sy = Math.sin(yaw), co = Math.cos(orb), so = Math.sin(orb), rot = (x, y, z) => [cy * x - sy * y, sy * x + cy * y, z], X = rot(co, sp * so, -cp * so), Y = rot(0, cp, sp), Z = rot(-so, sp * co, -cp * co);
+const close = ss(4.3, 4.9, s), cell = v.cell / v.w * lerp(1, .3, close);
+gl.viewport(0, 0, w, h); gl.uniform2f(u.uC, lerp(v.cx, v.ex, f) * d, (H - lerp(v.cy, v.ey, f)) * d); gl.uniform1f(u.uF, F); gl.uniform2f(u.uH, hx, hy); gl.uniform1f(u.uM, M); gl.uniform1f(u.uRad, R); gl.uniform1f(u.uLen, hx + M + .05); gl.uniform1f(u.uCell, cell); gl.uniform1f(u.uSharp, ss(4.46, 4.88, s)); gl.uniform1f(u.uTrim, ss(4.12, 4.6, s)); gl.uniform1f(u.uLift, ss(4.2, 4.95, s));
+gl.uniform1f(u.uLod, Math.max(0, Math.log2(cell * imW(this.img)) - .4)); gl.uniform1f(u.uTexW, imW(this.img)); gl.uniform1f(u.uGrid, v.grid * d); gl.uniform2f(u.uTop, (H - v.top - v.fade) * d, (H - v.top) * d);
+gl.uniform3f(u.uO, -Z[0] * D_, -Z[1] * D_, -Z[2] * D_); gl.uniform3f(u.uX, ...X); gl.uniform3f(u.uY, ...Y); gl.uniform3f(u.uZ, ...Z); gl.uniform3f(u.uBg, .9098, .9098, .898); gl.uniform4f(u.uL, ...L); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 }
 const lids = (() => {
@@ -1340,14 +1369,26 @@ else for (const v of small) if (v.vis) { const q = v.box.getBoundingClientRect()
 return { build, update };
 })();
 const method = (() => {
-const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), li = $$('#steps li'), steps = $('#steps'), intro = $('.sec-intro', sec), head = $('h2', sec), CMY = ['#0a0a0a', '#00a8ed', '#ed0d8c', '#ffe600', '#0a0a0a']; let pl = null, s = 0, last = '', want = false, now = -1; li.forEach((l, i) => l.style.setProperty('--c', CMY[i]));
-function load() { want = true; pl = new Plates($('#plates'), () => { last = ''; }); if (!pl.gl) { pl = null; sec.classList.add('no-plates'); const im = mk('img'); im.alt = ''; im.src = sec.dataset.img; pin.appendChild(im); return; } loadImg(sec.dataset.img).then(i => { pl.image(i); last = ''; }).catch(() => {}); }
-function update(dt) {
-const r = sec.getBoundingClientRect(); if (r.top > VH * 2.2 || r.bottom < 0) return; if (!want) load(); const room = r.height - pin.clientHeight, t = RM ? 5 : (room > 60 ? clamp(-r.top / room, 0, 1) : clamp((VH * .62 - r.top) / r.height, 0, 1)) * 5.25; s = RM ? 5 : damp(s, t, 7, dt); const k = RM ? 4 : clamp(Math.floor(s), 0, li.length - 1); if (k !== now) { now = k; li.forEach((l, i) => { l.classList.toggle('now', i === k); l.classList.toggle('on', i <= k); }); }
-if (!pl || !pl.ar || r.top > VH) return; const W = VW, H = pin.clientHeight, wide = W > 900 || W > H * 1.3, up = intro.offsetHeight ? intro : head, w = wide ? Math.min(W * .54, (H * .74) * pl.ar) : Math.min(W * .78, (steps.offsetTop - up.offsetTop - up.offsetHeight) * .78 * pl.ar), mx = FINE ? clamp(mouse.x / W * 2 - 1, -1, 1) : 0, my = FINE ? clamp(mouse.y / H * 2 - 1, -1, 1) : 0; load.mx = damp(load.mx || 0, mx, 4, dt); load.my = damp(load.my || 0, my, 4, dt);
-const box = wide ? { x: W * .66, y: H * .53, w } : { x: W / 2, y: (up.offsetTop + up.offsetHeight + steps.offsetTop) / 2 + 6, w }; const sig = [s.toFixed(3), load.mx.toFixed(2), load.my.toFixed(2), W, H].join(); if (sig === last) return; last = sig; pl.draw(W, H, Math.min(2, DPR()), Math.min(5, s), box, load.mx, load.my);
+const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), head = $('.method-txt', sec), drum = $('#drum'), li = $$('#steps li'), inks = $$('.inks i', sec), N = li.length;
+if (RM) sec.classList.add('flat'); let pr = null, want = RM, s = -.45, q = -1, up = 0, mx = 0, my = 0, last = '', d = 0, slow = 0, drew = false, m = null;
+function load() { want = true; pr = new Press($('#press'), () => { last = ''; }); if (!pr.gl) { pr = null; sec.classList.add('flat'); texts.forEach(t => { if (sec.contains(t.el)) t.layout(); }); return; } loadImg(sec.dataset.img + (VW * DPR() > 1100 ? '-1540.webp' : '-1024.webp')).then(i => { pr.image(i); last = ''; }).catch(() => {}); }
+function measure() {
+const W = VW, H = pin.clientHeight, wide = W > 900 || W > H * 1.3, ar = pr && pr.ar || 1.18, top = head.offsetTop + head.offsetHeight, bot = drum.offsetTop, room = bot - top; d = d || Math.min(DPR(), Math.sqrt(3.4e6 / (W * H)));
+m = { W, H, wide, sv: bot + drum.offsetHeight + parseFloat(getComputedStyle(drum).getPropertyValue('--gap') || 14), v: wide
+? { cx: W * .705, cy: H * .55, w: Math.min(W * .53, H * .98), ex: W * .68, ey: H * .53, ew: Math.min(W * .52, H * .74 * ar), pitch: .97, yaw: .15, f: 1.5, cell: Math.min(W * .53, H * .98) / 165, grid: 3.4, top: 0, fade: H * .14 }
+: { cx: W * .5, cy: top + room * .56, w: W * 1.1, ex: W * .5, ey: top + room * .5, ew: Math.min(W * .9, (room - 26) * ar), pitch: .93, yaw: .09, f: 1.12, cell: W / 96, grid: 3.2, top: top - 4, fade: 74 } };
 }
-return { update, relay() { last = ''; } };
+function update(dt) {
+if (RM || (want && !pr)) return; const r = sec.getBoundingClientRect(); if (r.top > VH * 5 || r.bottom < 0) return; if (!want) load(); if (r.top > VH * 1.05) return; if (!m) measure();
+const room = r.height - m.H, t = r.top > 0 ? -.45 * Math.min(1, r.top / (VH * .8)) : room > 60 ? Math.min(5, -r.top / room * 5.2) : 5; s = Math.abs(t - s) > 2.5 ? t : damp(s, t, 9, dt); if (Math.abs(t - s) < .0005) s = t;
+const k = clamp(Math.floor(s), 0, N - 1), w = Math.min(N - 1, k + (s > 0 ? ss(.7, .98, s - k) : 0)); if (w !== q) { q = w; li.forEach((l, i) => { const a = i - w, on = Math.abs(a) < .98; l.style.visibility = on ? '' : 'hidden'; if (on) l.style.transform = `rotateX(${(-a * 78).toFixed(2)}deg)`; }); }
+inks.forEach((el, i) => { const f = clamp(s - i, 0, 1).toFixed(2); if (el.f !== f) { el.f = f; el.style.setProperty('--f', f); } });
+if (!m.wide) { const u = clamp((innerHeight - m.sv) * .6, 0, 90); if (Math.abs(u - up) > .2) { up = damp(up, u, 5, dt); drum.style.transform = `translate3d(0,${up.toFixed(1)}px,0)`; } }
+if (!pr || !pr.ar || !pr.ready()) return; mx = damp(mx, FINE ? clamp(mouse.x / VW * 2 - 1, -1, 1) : 0, 4, dt); my = damp(my, FINE ? clamp(mouse.y / VH * 2 - 1, -1, 1) : 0, 4, dt);
+if (drew && !HQ && !D.hidden) { slow = rawDt > .034 && rawDt < .5 ? slow + 1 : Math.max(0, slow - .5); if (slow > 14 && d > .6) { d *= .78; slow = 0; last = ''; } }   // a tired card gets fewer pixels, not fewer frames
+const sig = [s.toFixed(4), mx.toFixed(2), my.toFixed(2), m.W, m.H, d, up.toFixed(0)].join(); if ((drew = sig !== last)) { last = sig; const v = Object.assign({}, m.v, { mx, my }); if (!m.wide) { v.cy += up * .4; v.ey += up * .5; } pr.draw(m.W, m.H, d, s, v); }
+}
+return { update, relay() { m = null; last = ''; } };
 })();
 const about = (() => {
 const box = $('#about-art'); if (!box) return null; const say = $('#say'), ps = $$('span', say), objs = ps.map(p => +p.dataset.o), END = objs.length - 1; let view = null, step = -1, t = 0, over = -1, off = 0, now = -1;
@@ -1422,7 +1463,7 @@ const path = () => tornPath(x, pad - m, pad - m, W + 2 * m, H + 2 * m, sd, m * .
 }; return o;
 });
 const bands = $$('.w-band,.q-hero,.who-a').map(el => {
-const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || (o.w === W && Math.abs(o.h - H) < 4)) return; o.w = W; o.h = H; const d = Math.min(1.5, DPR()), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); const n = Math.max(1, Math.round(H / Math.max(500, W * .62))); const low = el.classList.contains('q-band');
+const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || (o.w === W && Math.abs(o.h - H) < 4)) return; o.w = W; o.h = H; const d = Math.min(1.5, DPR()), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); const n = Math.max(1, Math.round(H / Math.max(500, W * .62))); const low = el.matches('.q-band,.sc-band');
 const one = el.dataset.cloud && !el.classList.contains('w-band') && el.dataset.cloud.split(',').map(Number); if (one) { const k = Math.min(1, W / H), q = Math.min(1, H / W), fall = !el.classList.contains('q-hero') ? 1.3 : W > 900 ? 1.75 : 2.5; halftone(x, W, H, el.dataset.ink2, (u, v) => 1.02 - fall * Math.hypot((u - one[0]) * k, (v - one[1]) * q), Math.max(8, W / 100)); return; }
 halftone(x, W, H, el.dataset.ink2, (u, v) => { let a = 0; for (let i = 0; i <= n; i++) a = Math.max(a, 1.04 - 1.9 * Math.hypot((u - (i & 1 ? -.04 : 1.04)) * .9, (v - i / n) * H / W * .9)); return low ? a * clamp((1 - v) * H / 260 - .12, 0, 1) : a; }, Math.max(9, W / 100)); }; return o;
 });
@@ -1520,7 +1561,7 @@ cursor(dt); if (lids) lids.step(dt);
 const buildWood = () => $$('.wood:not(.foot-wm):not(.nf-word):not(#wm)').forEach(el => { if (!el.__wood) new Wood(el); });
 function build() {
 if (hero) attempt(hero.build); attempt(buildWood);
-$$('.px').forEach(el => attempt(() => { if (!el.__pt) new PixelText(el, { instant: !!el.closest('h1') && !hero, tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free; }, get free() { return VW > 900 && !!el.closest('.others'); } }); }));
+$$('.px').forEach(el => attempt(() => { if (!el.__pt) new PixelText(el, { instant: (!!el.closest('h1') && !hero) || !!el.closest('.steps'), tight: el.id === 'mail', shrink: el.id === 'mail', get nowrap() { return el.id === 'mail' || this.free || (VW <= 900 && el.classList.contains('one')); }, get free() { return VW > 900 && !!el.closest('.others'); } }); }));
 for (const m of [works, svc, about, contact, foot, pages]) if (m) attempt(m.build); attempt(edges);
 $$('[data-obj].obj').forEach(b => { const v = new View(b, (b.dataset.mat || 'd') + b.dataset.obj, { seed: +(b.dataset.seed || .4), k: +(b.dataset.k || 0), zoom: +((VW < 900 && b.dataset.zoomM) || b.dataset.zoom || 1), shad: +(b.dataset.shad || .5), x: +(b.dataset.x || 1), melt: RM ? 0 : +(b.dataset.melt || 0), grab: b.dataset.grab !== '0' }); if (v.u.melt) forming(v); });
 for (const f of late) attempt(f); late = null; ready = true;

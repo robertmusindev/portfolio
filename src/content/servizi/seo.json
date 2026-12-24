@@ -6,6 +6,10 @@
   "short": "Struttura, testi e velocità per farti trovare su Google.",
   "obj": 4,
   "k": 0,
+  "theme": {
+    "paper": "#ffd23a",
+    "ink2": "#f09a00"
+  },
   "seo": {
     "title": "SEO per piccole imprese e attività locali | Robert Musin",
     "description": "SEO tecnica, testi e SEO locale per farti trovare su Google da chi cerca quello che fai. Nessuna promessa di primo posto: lavoro su ciò che si misura.",
@@ -27,10 +31,22 @@
       "Vuoi cambiare da solo titoli e descrizioni."
     ],
     "sheets": [
-      { "obj": 2, "ink": "giallo" },
-      { "obj": 4, "ink": "rosa" },
-      { "obj": 12, "ink": "arancio" },
-      { "obj": 3, "ink": "viola" }
+      {
+        "obj": 2,
+        "ink": "giallo"
+      },
+      {
+        "obj": 4,
+        "ink": "rosa"
+      },
+      {
+        "obj": 12,
+        "ink": "arancio"
+      },
+      {
+        "obj": 3,
+        "ink": "viola"
+      }
     ]
   },
   "includes": {
@@ -64,19 +80,23 @@
   },
   "local": {
     "title": "SEO locale e in più lingue",
-    "items": [
-      {
-        "t": "Una pagina per lingua",
-        "d": "Italiano a [Milano](milano/), tedesco e inglese a [Zurigo](zurigo/), collegate tra loro per Google."
-      },
-      {
-        "t": "Dove lavori",
-        "d": "Zone servite e contatti nei dati che Google legge sull'attività."
-      },
-      {
-        "t": "Anche lontano dalle città",
-        "d": "Titoli e testi per le ricerche di zona, come per [Saci Costruzioni](lavori/saci-costruzioni/) in Valsassina."
-      }
+    "text": "Una pagina per lingua, collegate tra loro per Google: italiano a [Milano](milano/), tedesco e inglese a [Zurigo](zurigo/). Funziona anche lontano dalle città, come per [Saci Costruzioni](lavori/saci-costruzioni/) in Valsassina.",
+    "langs": [
+      [
+        "IT",
+        "bottegaargilla.it/corsi",
+        "Corsi di ceramica a Milano"
+      ],
+      [
+        "DE",
+        "bottegaargilla.ch/kurse",
+        "Töpferkurse in Zürich"
+      ],
+      [
+        "EN",
+        "bottegaargilla.ch/en/classes",
+        "Pottery classes in Zurich"
+      ]
     ]
   },
   "process": {
@@ -155,5 +175,54 @@
     "ok": "Ci sta tutto",
     "no": "Troppo lungo: Google lo taglia",
     "note": "Google può cambiare titolo e descrizione. Quando sono scritti bene, spesso li lascia."
+  },
+  "scene": {
+    "site": "bottegaargilla.it",
+    "brand": "Bottega Argilla",
+    "junk": "?p=4817",
+    "path": "corsi",
+    "q": "corsi di ceramica milano",
+    "old": "Home",
+    "title": "[Corsi di ceramica] a [Milano]",
+    "desc": "Piccoli gruppi, anche per chi inizia. Date, prezzi e prenotazione online.",
+    "code": [
+      [
+        "name",
+        "Bottega Argilla"
+      ],
+      [
+        "address",
+        "Milano"
+      ],
+      [
+        "openingHours",
+        "Tu-Sa 10-19"
+      ]
+    ],
+    "panel": [
+      "Bottega Argilla",
+      "Milano",
+      "Aperto da martedì a sabato, 10-19"
+    ],
+    "kb": [
+      [
+        "JPEG",
+        283
+      ],
+      [
+        "WebP",
+        127
+      ],
+      [
+        "AVIF",
+        92
+      ]
+    ],
+    "kb_alt": "La stessa immagine in tre formati",
+    "q2": "serve portare il grembiule?",
+    "a2": "No, il grembiule te lo diamo noi.",
+    "chat": "Dove li fanno quei corsi di ceramica?",
+    "card": "Corsi di ceramica a Milano",
+    "note": "Bottega Argilla è inventata. I pesi delle immagini sono misurati, a parità di nitidezza."
   }
 }

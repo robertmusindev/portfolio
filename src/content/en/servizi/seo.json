@@ -55,19 +55,23 @@
   },
   "local": {
     "title": "Local and multilingual SEO",
-    "items": [
-      {
-        "t": "One page per language",
-        "d": "Italian in [Milan](milan/), German and English in [Zurich](zurich/), linked together for Google."
-      },
-      {
-        "t": "Where you work",
-        "d": "Areas served and contact details in the business data Google reads."
-      },
-      {
-        "t": "Far from the cities too",
-        "d": "Titles and copy for local searches, as for [Saci Costruzioni](work/saci-costruzioni/) in Valsassina."
-      }
+    "text": "One page per language, linked together for Google: Italian in [Milan](milan/), German and English in [Zurich](zurich/). It works far from the cities too, as for [Saci Costruzioni](work/saci-costruzioni/) in Valsassina.",
+    "langs": [
+      [
+        "EN",
+        "argillastudio.ch/en/classes",
+        "Pottery classes in Zurich"
+      ],
+      [
+        "DE",
+        "argillastudio.ch/kurse",
+        "Töpferkurse in Zürich"
+      ],
+      [
+        "IT",
+        "argillastudio.it/corsi",
+        "Corsi di ceramica a Milano"
+      ]
     ]
   },
   "process": {
@@ -141,5 +145,54 @@
     "ok": "It all fits",
     "no": "Too long: Google cuts it",
     "note": "Google can change titles and descriptions. When they are well written, it often leaves them alone."
+  },
+  "scene": {
+    "site": "argillastudio.ch",
+    "brand": "Argilla Studio",
+    "junk": "?p=4817",
+    "path": "classes",
+    "q": "pottery classes zurich",
+    "old": "Home",
+    "title": "[Pottery classes] in [Zurich]",
+    "desc": "Small groups, beginners welcome. Dates, prices and online booking.",
+    "code": [
+      [
+        "name",
+        "Argilla Studio"
+      ],
+      [
+        "address",
+        "Zürich"
+      ],
+      [
+        "openingHours",
+        "Tu-Sa 10-19"
+      ]
+    ],
+    "panel": [
+      "Argilla Studio",
+      "Zurich",
+      "Open Tuesday to Saturday, 10-19"
+    ],
+    "kb": [
+      [
+        "JPEG",
+        283
+      ],
+      [
+        "WebP",
+        127
+      ],
+      [
+        "AVIF",
+        92
+      ]
+    ],
+    "kb_alt": "The same image in three formats",
+    "q2": "do I need to bring an apron?",
+    "a2": "No, we lend you an apron.",
+    "chat": "Where do they run those pottery classes?",
+    "card": "Pottery classes in Zurich",
+    "note": "Argilla Studio is made up. The image sizes are measured, at the same sharpness."
   }
 }

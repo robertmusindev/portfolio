@@ -56,19 +56,20 @@
   },
   "local": {
     "title": "Several languages, different rules",
-    "items": [
-      {
-        "t": "One version per language",
-        "d": "Italian, English or German, each with its own address for Google."
-      },
-      {
-        "t": "GDPR and nFADP",
-        "d": "Italy and Switzerland: your adviser writes the privacy notice, I publish it."
-      },
-      {
-        "t": "In person or on video",
-        "d": "In [Milan](milan/), in [Zurich](zurich/) or online. Previews arrive as a link."
-      }
+    "text": "Each version has its own address for Google. GDPR in Italy, nFADP in Switzerland: your adviser writes the privacy notice, I publish it. We meet in [Milan](milan/), in [Zurich](zurich/) or on a video call.",
+    "langs": [
+      [
+        "limmatbikes.ch/en",
+        "Bikes fixed the same day"
+      ],
+      [
+        "limmatbikes.ch",
+        "Velos am selben Tag repariert"
+      ],
+      [
+        "limmatbikes.ch/it",
+        "Bici a posto in giornata"
+      ]
     ]
   },
   "process": {
@@ -143,5 +144,53 @@
     "cookie": "cookies",
     "dec": ".",
     "note": "Compressed weight of every file on the page, time before you see something, cookies saved."
+  },
+  "scene": {
+    "name": "Limmat Bike Workshop",
+    "short": "Limmat",
+    "site": "limmatbikes.ch",
+    "nav": [
+      "Repairs",
+      "Prices",
+      "Find us"
+    ],
+    "head": "Bikes fixed the same day",
+    "btn": "Book",
+    "field": "Notice at the top",
+    "msg": "We reopen on Monday at 9",
+    "month": "January",
+    "wd": [
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+      "S"
+    ],
+    "slots": [
+      "9:00",
+      "10:30",
+      "15:00"
+    ],
+    "booked": "Booked: Thursday 14, 10:30",
+    "bot": [
+      "looking for email addresses",
+      "reading the page",
+      "found: 0"
+    ],
+    "form": "Write to us",
+    "send": "Send",
+    "lock": "Secure connection",
+    "q": "bike repair zurich",
+    "title": "[Bike repair] in [Zurich], by the Limmat",
+    "desc": "Brakes, gears and tyres. Drop it off in the morning, pick it up in the evening.",
+    "goal": "More bookings, fewer phone calls",
+    "cards": [
+      "Brakes",
+      "Gears",
+      "Tyres"
+    ],
+    "note": "Limmat Bike Workshop is made up."
   }
 }

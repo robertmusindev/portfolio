@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preload" href="../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../assets/css/site.css?v=58e89540">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -361,7 +361,6 @@
   <div class="edge" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
   <div class="svc-top">
     <h2 class="wood" id="svc-h" data-wood="WHAT|I DO" style="--ar:1.532"><span class="t">What I do</span></h2>
-    <p>Six services. One at a time or all together.</p>
   </div>
   <div class="svc-body">
     <div class="svc-wrap">
@@ -409,19 +408,23 @@
   </ul>
 </section>
 
-<section class="method paper" id="process" aria-labelledby="met-h" data-img="../assets/img/lavori/klen-home-1600.webp">
+<section class="method paper" id="process" aria-labelledby="met-h" data-img="../assets/img/stampa/klen">
   <div class="method-pin">
-    <canvas id="plates" aria-hidden="true"></canvas>
+    <canvas id="press" aria-hidden="true"></canvas>
+    <img class="press-img" src="../assets/img/stampa/klen-1024.webp" width="1024" height="864" alt="" loading="lazy" decoding="async">
     <div class="method-txt">
-      <h2 class="px h-l" id="met-h" data-text="How I work"><span class="t">How I work</span></h2>
-      <p class="sec-intro">A site is made like a print: one plate at a time.</p>
+      <h2 class="px h-l one" id="met-h" data-text="How I work"><span class="t">How I work</span></h2>
+      <p class="sec-intro">A site is made like a print: one colour at a time.</p>
+    </div>
+    <div class="drum ink" id="drum">
       <ol class="steps" id="steps">
-        <li><h3>Listen</h3><p>You tell me what you do and what has to happen.</p></li>
-        <li><h3>Design</h3><p>Structure, copy and design: you approve them before any code.</p></li>
-        <li><h3>Build</h3><p>Custom code, with previews to try.</p></li>
-        <li><h3>Launch</h3><p>Live: fast, accessible, ready for Google.</p></li>
-        <li><h3>After</h3><p>I show you how to update it. For support you write to me, and I answer.</p></li>
+        <li><h3 class="px" data-text="Listen"><span class="t">Listen</span></h3><p>You tell me what you do and what has to happen.</p></li>
+        <li><h3 class="px" data-text="Design"><span class="t">Design</span></h3><p>Structure, copy and design: you approve them before any code.</p></li>
+        <li><h3 class="px" data-text="Build"><span class="t">Build</span></h3><p>Custom code, with previews to try.</p></li>
+        <li><h3 class="px" data-text="Launch"><span class="t">Launch</span></h3><p>Live: fast, accessible, ready for Google.</p></li>
+        <li><h3 class="px" data-text="After"><span class="t">After</span></h3><p>I show you how to update it. For support you write to me, and I answer.</p></li>
       </ol>
+      <div class="inks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </div>
 </section>
@@ -550,6 +553,6 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
+<script src="../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
 </body>
 </html>

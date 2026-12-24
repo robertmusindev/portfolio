@@ -121,16 +121,31 @@ const svc = (() => {
   return { build, update };
 })();
 
-/* ---------------- method: a site printed one plate at a time ---------------- */
+/* ---------------- method: a site printed one ink at a time ---------------- */
 const method = (() => {
-  const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), li = $$('#steps li'), steps = $('#steps'), intro = $('.sec-intro', sec), head = $('h2', sec), CMY = ['#0a0a0a', '#00a8ed', '#ed0d8c', '#ffe600', '#0a0a0a']; let pl = null, s = 0, last = '', want = false, now = -1; li.forEach((l, i) => l.style.setProperty('--c', CMY[i]));
-  function load() { want = true; pl = new Plates($('#plates'), () => { last = ''; }); if (!pl.gl) { pl = null; sec.classList.add('no-plates'); const im = mk('img'); im.alt = ''; im.src = sec.dataset.img; pin.appendChild(im); return; } loadImg(sec.dataset.img).then(i => { pl.image(i); last = ''; }).catch(() => {}); }
-  function update(dt) {
-    const r = sec.getBoundingClientRect(); if (r.top > VH * 2.2 || r.bottom < 0) return; if (!want) load(); const room = r.height - pin.clientHeight, t = RM ? 5 : (room > 60 ? clamp(-r.top / room, 0, 1) : clamp((VH * .62 - r.top) / r.height, 0, 1)) * 5.25; s = RM ? 5 : damp(s, t, 7, dt); const k = RM ? 4 : clamp(Math.floor(s), 0, li.length - 1); if (k !== now) { now = k; li.forEach((l, i) => { l.classList.toggle('now', i === k); l.classList.toggle('on', i <= k); }); }
-    if (!pl || !pl.ar || r.top > VH) return; const W = VW, H = pin.clientHeight, wide = W > 900 || W > H * 1.3, up = intro.offsetHeight ? intro : head, w = wide ? Math.min(W * .54, (H * .74) * pl.ar) : Math.min(W * .78, (steps.offsetTop - up.offsetTop - up.offsetHeight) * .78 * pl.ar), mx = FINE ? clamp(mouse.x / W * 2 - 1, -1, 1) : 0, my = FINE ? clamp(mouse.y / H * 2 - 1, -1, 1) : 0; load.mx = damp(load.mx || 0, mx, 4, dt); load.my = damp(load.my || 0, my, 4, dt);
-    const box = wide ? { x: W * .66, y: H * .53, w } : { x: W / 2, y: (up.offsetTop + up.offsetHeight + steps.offsetTop) / 2 + 6, w }; const sig = [s.toFixed(3), load.mx.toFixed(2), load.my.toFixed(2), W, H].join(); if (sig === last) return; last = sig; pl.draw(W, H, Math.min(2, DPR()), Math.min(5, s), box, load.mx, load.my);
+  const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), head = $('.method-txt', sec), drum = $('#drum'), li = $$('#steps li'), inks = $$('.inks i', sec), N = li.length;
+  if (RM) sec.classList.add('flat'); let pr = null, want = RM, s = -.45, q = -1, up = 0, mx = 0, my = 0, last = '', d = 0, slow = 0, drew = false, m = null;
+  function load() { want = true; pr = new Press($('#press'), () => { last = ''; }); if (!pr.gl) { pr = null; sec.classList.add('flat'); texts.forEach(t => { if (sec.contains(t.el)) t.layout(); }); return; } loadImg(sec.dataset.img + (VW * DPR() > 1100 ? '-1540.webp' : '-1024.webp')).then(i => { pr.image(i); last = ''; }).catch(() => {}); }
+  // where things are: read once, not at every frame
+  function measure() {
+    const W = VW, H = pin.clientHeight, wide = W > 900 || W > H * 1.3, ar = pr && pr.ar || 1.18, top = head.offsetTop + head.offsetHeight, bot = drum.offsetTop, room = bot - top; d = d || Math.min(DPR(), Math.sqrt(3.4e6 / (W * H)));
+    m = { W, H, wide, sv: bot + drum.offsetHeight + parseFloat(getComputedStyle(drum).getPropertyValue('--gap') || 14), v: wide
+      ? { cx: W * .705, cy: H * .55, w: Math.min(W * .53, H * .98), ex: W * .68, ey: H * .53, ew: Math.min(W * .52, H * .74 * ar), pitch: .97, yaw: .15, f: 1.5, cell: Math.min(W * .53, H * .98) / 165, grid: 3.4, top: 0, fade: H * .14 }
+      : { cx: W * .5, cy: top + room * .56, w: W * 1.1, ex: W * .5, ey: top + room * .5, ew: Math.min(W * .9, (room - 26) * ar), pitch: .93, yaw: .09, f: 1.12, cell: W / 96, grid: 3.2, top: top - 4, fade: 74 } };
   }
-  return { update, relay() { last = ''; } };
+  function update(dt) {
+    if (RM || (want && !pr)) return; const r = sec.getBoundingClientRect(); if (r.top > VH * 5 || r.bottom < 0) return; if (!want) load(); if (r.top > VH * 1.05) return; if (!m) measure();
+    const room = r.height - m.H, t = r.top > 0 ? -.45 * Math.min(1, r.top / (VH * .8)) : room > 60 ? Math.min(5, -r.top / room * 5.2) : 5; s = Math.abs(t - s) > 2.5 ? t : damp(s, t, 9, dt); if (Math.abs(t - s) < .0005) s = t;
+    // the words turn on their own roller, one step at a time: they rest while the ink is passing
+    const k = clamp(Math.floor(s), 0, N - 1), w = Math.min(N - 1, k + (s > 0 ? ss(.7, .98, s - k) : 0)); if (w !== q) { q = w; li.forEach((l, i) => { const a = i - w, on = Math.abs(a) < .98; l.style.visibility = on ? '' : 'hidden'; if (on) l.style.transform = `rotateX(${(-a * 78).toFixed(2)}deg)`; }); }
+    inks.forEach((el, i) => { const f = clamp(s - i, 0, 1).toFixed(2); if (el.f !== f) { el.f = f; el.style.setProperty('--f', f); } });
+    // on a phone the bar at the bottom comes and goes: the label follows it, slowly
+    if (!m.wide) { const u = clamp((innerHeight - m.sv) * .6, 0, 90); if (Math.abs(u - up) > .2) { up = damp(up, u, 5, dt); drum.style.transform = `translate3d(0,${up.toFixed(1)}px,0)`; } }
+    if (!pr || !pr.ar || !pr.ready()) return; mx = damp(mx, FINE ? clamp(mouse.x / VW * 2 - 1, -1, 1) : 0, 4, dt); my = damp(my, FINE ? clamp(mouse.y / VH * 2 - 1, -1, 1) : 0, 4, dt);
+    if (drew && !HQ && !D.hidden) { slow = rawDt > .034 && rawDt < .5 ? slow + 1 : Math.max(0, slow - .5); if (slow > 14 && d > .6) { d *= .78; slow = 0; last = ''; } }   // a tired card gets fewer pixels, not fewer frames
+    const sig = [s.toFixed(4), mx.toFixed(2), my.toFixed(2), m.W, m.H, d, up.toFixed(0)].join(); if ((drew = sig !== last)) { last = sig; const v = Object.assign({}, m.v, { mx, my }); if (!m.wide) { v.cy += up * .4; v.ey += up * .5; } pr.draw(m.W, m.H, d, s, v); }
+  }
+  return { update, relay() { m = null; last = ''; } };
 })();
 /* ---------------- about: what I do, one thing at a time, in the same liquid metal ---------------- */
 const about = (() => {

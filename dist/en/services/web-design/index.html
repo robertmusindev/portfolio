@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -205,7 +206,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#ff62c6;--in:#0a0a0a" data-ink2="#ee2fa5" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="You are here">
     <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#services">Services</a></li><li aria-current="page">Web design</li></ol>
   </nav>
@@ -217,7 +219,7 @@
       <a class="btn btn-line" href="#demo">Try it here</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="3" data-k="0" data-seed=".37" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="3" data-k="0" data-seed=".37" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -283,23 +285,60 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="Custom web design: what I design"><span class="t">Custom web design: what I design</span></h2>
-  <dl class="inc">
-<div><dt>A prototype to try</dt><dd>Linked screens to open on a phone or a computer.</dd></div><div><dt>Hierarchy and readability</dt><dd>Every page leads to one clear action.</dd></div><div><dt>Visual identity</dt><dd>Colours, type and images consistent on every page.</dd></div><div><dt>Designed for phones</dt><dd>Menus, buttons and forms that work well with a thumb.</dd></div><div><dt>A redesign that keeps Google</dt><dd>I keep the addresses it already knows, or point them to the new ones.</dd></div><div><dt>Design and code together</dt><dd>I handle both, as in <a class="ilink" href="../../../en/services/websites/">websites and web apps</a>.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#ff62c6;--in:#0a0a0a" data-ink2="#ee2fa5" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="Custom web design: what I design"><span class="t">Custom web design: what I design</span></h2>
+<ul class="scs scs-des">
+  <li class="sc" data-sc="proto">
+    <h3>A prototype to try</h3><p>Linked screens to open on a phone or a computer.</p>
+    <div class="sc-a pt" aria-hidden="true">
+      <div class="ph"><b>Today’s bread</b><p><i></i>Rye</p><p><i></i>Spelt</p><p><i></i>Durum</p><em>Book</em></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 84C46 84 54 16 100 16"/></svg><i class="pt-a"></i><i class="pt-b"></i>
+      <div class="ph ph-2"><span></span><b>Booked</b></div>
+      <i class="pt-t"></i>
+    </div>
+  </li>
+  <li class="sc" data-sc="hier">
+    <h3>Hierarchy and readability</h3><p>Every page leads to one clear action.</p>
+    <div class="sc-a hi" aria-hidden="true"><div class="hi-a"><p>Forno Levante</p><p>Sourdough bread</p><p>Open Tuesday to Saturday</p><p>Three flours, wood-fired oven</p><p>Book your bread</p></div><div class="hi-b"><small>Forno Levante</small><b>Tomorrow’s bread</b><p>Sourdough, wood-fired oven.</p><em>Book it</em></div></div>
+  </li>
+  <li class="sc" data-sc="brand">
+    <h3>Visual identity</h3><p>Colours, type and images consistent on every page.</p>
+    <div class="sc-a br" aria-hidden="true" data-i="0"><div class="br-m"><i></i><b>Levante</b></div><div class="br-p"><i></i><i></i><i></i><i></i></div><div class="br-t"><b>Aa</b><i></i></div></div>
+  </li>
+  <li class="sc" data-sc="thumb">
+    <h3>Designed for phones</h3><p>Menus, buttons and forms that work well with a thumb.</p>
+    <div class="sc-a th" aria-hidden="true"><div class="ph th-p"><canvas></canvas><b>The thumb reaches here</b><div class="th-m"><span>Bread</span><span>Cakes</span><span>Hours</span></div></div><svg class="th-h" viewBox="0 0 120 150"><path d="M118 150V96C118 74 108 62 92 52L44 12C34 4 18 14 26 28L52 62C40 76 40 104 52 124L64 150Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="6" stroke-linejoin="round"/><path d="M30 17C34 14 41 15 45 20" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/></svg></div>
+  </li>
+  <li class="sc" data-sc="moves">
+    <h3>A redesign that keeps Google</h3><p>I keep the addresses it already knows, or point them to the new ones.</p>
+    <div class="sc-a mv" aria-hidden="true"><p style="--n:0"><s>/page2.html</s><i></i><b>/bread</b></p><p style="--n:1"><s>/index.php?id=7</s><i></i><b>/cakes</b></p><p style="--n:2"><s>/contact-old</s><i></i><b>/hours</b></p></div>
+  </li>
+  <li class="sc" data-sc="handle">
+    <h3>Design and code together</h3><p>I handle both, as in <a class="ilink" href="../../../en/services/websites/">websites and web apps</a>.</p>
+    <div class="sc-a hd" aria-hidden="true"><div class="hd-a"><div class="hd-b"><em>Book</em><i></i><i></i><i></i><i></i></div></div><pre class="hd-c">.btn {
+  background: <i>#ff62c6</i>;
+  padding: <b>18px <u>40px</u></b>;
+  font-weight: <i>800</i>;
+}</pre></div>
+  </li>
+</ul>
+<p class="sc-note">Forno Levante is made up, the same as in the test above.</p>  </div>
+</section>
+<div class="edge" data-c="#ff62c6" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#ff62c6;--pa2:#ee2fa5">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="How we work on the design"><span class="t">How we work on the design</span></h2>
-  <ol class="cmyk cmyk-5">
-<li><h3>References</h3><p>Sites you like, and who your customers are.</p></li><li><h3>Structure</h3><p>What visitors need to find first.</p></li><li><h3>Style</h3><p>Colours, type and images on one page.</p></li><li><h3>Prototype</h3><p>You try it and tell me what to change.</p></li><li><h3>Build</h3><p>The prototype becomes a real site.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="A design that works in several languages"><span class="t">A design that works in several languages</span></h2>
-  <dl class="pts"><div><dt>Real copy</dt><dd>I design with the words of each language: in German a button is longer.</dd></div><div><dt>First ideas together</dt><dd>In person in <a class="ilink" href="../../../en/milan/">Milan</a> or <a class="ilink" href="../../../en/zurich/">Zurich</a>, or on a video call.</dd></div><div><dt>Your own pace</dt><dd>You try the prototype on your own and send me notes.</dd></div></dl>
-</section>
-</div>
+  <ol class="ly" data-layers><li><i aria-hidden="true"><canvas></canvas></i><h3>References</h3><p>Sites you like, and who your customers are.</p></li><li><i aria-hidden="true"><canvas></canvas></i><h3>Structure</h3><p>What visitors need to find first.</p></li><li><i aria-hidden="true"><canvas></canvas></i><h3>Style</h3><p>Colours, type and images on one page.</p></li><li><i aria-hidden="true"><canvas></canvas></i><h3>Prototype</h3><p>You try it and tell me what to change.</p></li><li><i aria-hidden="true"><canvas></canvas></i><h3>Build</h3><p>The prototype becomes a real site.</p></li></ol>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="A design that works in several languages"><span class="t">A design that works in several languages</span></h2>
+  <div class="gr" data-sc="grow" aria-hidden="true"><div style="--n:0"><b>EN</b><p><em>Book</em><span></span></p></div><div style="--n:1"><b>IT</b><p><em>Prenota</em><span></span></p></div><div style="--n:2"><b>DE</b><p><em>Termin vereinbaren</em><span></span></p></div></div>
+  <p class="sc-p">I design with the real words of each language: in German a button is longer. We look at the first ideas together, in <a class="ilink" href="../../../en/milan/">Milan</a>, in <a class="ilink" href="../../../en/zurich/">Zurich</a> or on a video call; then you try the prototype at your own pace and send me notes.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="related-work" aria-labelledby="rel-h">
@@ -418,7 +457,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>

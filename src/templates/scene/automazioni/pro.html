@@ -1,0 +1,5 @@
+{# i passi come nodi uniti da un filo: la corrente segue la pagina #}
+<section class="p-sec" aria-labelledby="pro-h">
+  {{ ph('h2', s.process.title, 'pro-h', 'h-l') }}
+  <div class="nd" data-nodes><svg aria-hidden="true"><path/><path/></svg><ol>{% for st in s.process.steps %}<li><i aria-hidden="true"></i><h3>{{ st.t }}</h3><p>{{ st.d }}</p></li>{% endfor %}</ol></div>
+</section>

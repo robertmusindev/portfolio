@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=29e3dc0b">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../../assets/css/scene.css?v=51060e5c">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -213,7 +214,8 @@
   <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav-links"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
 </header>
 <main id="main">
-<section class="s-hero paper" aria-labelledby="p-h">
+<section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:#8fe45c;--in:#0a0a0a" data-ink2="#4fb93a" data-cloud="1.02,.86">
+  <canvas class="w-dots" aria-hidden="true"></canvas>
   <nav class="crumbs" aria-label="You are here">
     <ol><li><a href="../../../en/">Home</a></li><li><a href="../../../en/#services">Services</a></li><li aria-current="page">Business software and CRM</li></ol>
   </nav>
@@ -225,7 +227,7 @@
       <a class="btn btn-line" href="#demo">Try it here</a>
     </div>
   </div>
-  <div class="s-obj obj" data-mat="i" data-obj="6" data-k="0" data-seed=".57" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="6" data-k="0" data-seed=".57" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 <div class="edge edge-f" data-c="#000000" aria-hidden="true"><canvas></canvas></div>
 
@@ -290,23 +292,63 @@
   </ul>
 </section>
 
-<section class="p-sec" aria-labelledby="inc-h">
-  <h2 class="px h-l" id="inc-h" data-text="What I build"><span class="t">What I build</span></h2>
-  <dl class="inc">
-<div><dt>Everything in one place</dt><dd>Customers, enquiries, orders and appointments, instead of scattered emails and sheets.</dd></div><div><dt>Your own data and stages</dt><dd>Your stages, like «to call back», «confirmed» or «paid».</dd></div><div><dt>Connected to your website</dt><dd>Forms land straight in the system, as in the <a class="ilink" href="../../../en/work/asd-puma-admin/">ASD Puma admin app</a>.</dd></div><div><dt>Customers recognised</dt><dd>Someone who writes twice ends up on the same record.</dd></div><div><dt>A tidy database</dt><dd>Data on Cloudflare D1, with an archive for closed cases.</dd></div><div><dt>Protected access</dt><dd>Only authorised people get in, through Cloudflare Access.</dd></div>  </dl>
-</section>
+</div>
+<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
+<section class="w-band sc-band" style="--pa:#8fe45c;--in:#0a0a0a" data-ink2="#4fb93a" aria-labelledby="inc-h"><canvas class="w-dots" aria-hidden="true"></canvas>
+  <div class="sc-in paper">
+    <h2 class="px h-l" id="inc-h" data-text="What I build"><span class="t">What I build</span></h2>
+<ul class="scs scs-crm">
+  <li class="sc" data-sc="box">
+    <h3>Everything in one place</h3><p>Customers, enquiries, orders and appointments, instead of scattered emails and sheets.</p>
+    <div class="sc-a bx" aria-hidden="true">
+      <div class="bx-p bx-1"><span>Anna, call back!</span></div><div class="bx-p bx-2"><span>customers_ok_v3.xls</span></div><div class="bx-p bx-3"><span>Re: Re: quote</span></div><div class="bx-p bx-4"><span>Tomorrow at 10?</span></div>
+      <div class="bx-f"><span style="--n:0"><i></i>Customers</span><span style="--n:1"><i></i>Enquiries</span><span style="--n:2"><i></i>Orders</span><span style="--n:3"><i></i>Appointments</span></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="stage">
+    <h3>Your own data and stages</h3><p>Your stages, like «to call back», «confirmed» or «paid».</p>
+    <div class="sc-a fo" aria-hidden="true"><div style="--n:0"><b>to call back</b></div><div style="--n:1"><b>confirmed</b></div><div style="--n:2"><b>paid</b></div><div style="--n:3" class="fo-x"><b>your own stage</b></div></div>
+  </li>
+  <li class="sc" data-sc="form">
+    <h3>Connected to your website</h3><p>Forms land straight in the system, as in the <a class="ilink" href="../../../en/work/asd-puma-admin/">ASD Puma admin app</a>.</p>
+    <div class="sc-a fm" aria-hidden="true">
+      <div class="fm-f"><p><span>Name</span><b>Giulia Conti</b></p><p><span>Class</span><b>Skating</b></p><i>Send</i></div>
+      <div class="fm-t"><b>Enquiries</b><p class="fm-n"><span>Giulia Conti</span><em>new</em></p><p><span>Anna Riva</span></p><p><span>Marco Bassi</span></p></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="twin">
+    <h3>Customers recognised</h3><p>Someone who writes twice ends up on the same record.</p>
+    <div class="sc-a tw" aria-hidden="true">
+<div class="tw-c tw-1"><b>Giulia Conti</b><span><mark>333 ••• 45 67</mark></span></div><div class="tw-c tw-2"><b>Giulia C.</b><span><mark>333 ••• 45 67</mark></span></div>      <div class="tw-o"><b>Giulia Conti</b><span><mark>333 ••• 45 67</mark></span><p style="--n:0"><i></i>From the site, Monday</p><p style="--n:1"><i></i>By phone, Thursday</p></div>
+    </div>
+  </li>
+  <li class="sc" data-sc="sort">
+    <h3>A tidy database</h3><p>Data on Cloudflare D1, with an archive for closed cases.</p>
+    <div class="sc-a db" aria-hidden="true"><p style="--n:0;--o:3"><b>A</b><span>Anna Riva</span><i></i></p><p style="--n:1;--o:-1"><b>B</b><span>Bar Aurora</span><i></i></p><p style="--n:2;--o:2"><b>M</b><span>Marco Bassi</span><i></i></p><p style="--n:3;--o:-3"><b>S</b><span>Studio Lami</span><i></i></p><p style="--n:4;--o:-1"><b>T</b><span>Teo Neri</span><i></i></p><div class="db-a"><b>Archive</b><span style="--n:0">Bottega Neri</span><span style="--n:1">Irene Sala</span></div></div>
+  </li>
+  <li class="sc" data-sc="scan">
+    <h3>Protected access</h3><p>Only authorised people get in, through Cloudflare Access.</p>
+    <div class="sc-a sn" aria-hidden="true"><div class="sn-e"><canvas></canvas><i></i></div><p class="sn-y"><b>Paola, front desk</b><span>gets in</span></p><p class="sn-n"><b>Unknown</b><span>stays out</span></p></div>
+  </li>
+</ul>
+<p class="sc-note">Names and data are made up.</p>  </div>
+</section>
+<div class="edge" data-c="#8fe45c" aria-hidden="true"><canvas></canvas></div>
+
+<div class="paper s-body" style="--pa:#8fe45c;--pa2:#4fb93a">
 <section class="p-sec" aria-labelledby="pro-h">
   <h2 class="px h-l" id="pro-h" data-text="From spreadsheet to system"><span class="t">From spreadsheet to system</span></h2>
-  <ol class="cmyk cmyk-5">
-<li><h3>Observe</h3><p>You show me how you work today.</p></li><li><h3>Design</h3><p>Data, stages and who sees what.</p></li><li><h3>Build</h3><p>One piece at a time, starting with what you need now.</p></li><li><h3>Move</h3><p>I bring in the data you already have.</p></li><li><h3>Support</h3><p>We adjust it as real work demands.</p></li>  </ol>
-</section>
-
-<section class="p-sec p-split" aria-labelledby="loc-h">
-  <h2 class="px h-m" id="loc-h" data-text="Two currencies, two privacy laws"><span class="t">Two currencies, two privacy laws</span></h2>
-  <dl class="pts"><div><dt>Euros and francs</dt><dd>Amounts, dates and numbers in each country&#x27;s format.</dd></div><div><dt>Italian or English</dt><dd>The interface in the language of whoever uses it.</dd></div><div><dt>GDPR and nFADP</dt><dd>We decide together where the data lives and who can get in.</dd></div></dl>
-</section>
-</div>
+  <div class="xl" data-xl='[&#34;=OBSERVE(how_you_work_today)&#34;, &#34;=DESIGN(data, stages)&#34;, &#34;=BUILD(what_you_need_now)&#34;, &#34;=MOVE(data_you_have)&#34;, &#34;=SUPPORT(you)&#34;]'>
+    <div class="xl-f" aria-hidden="true"><b>A1</b><i>fx</i><span>=OBSERVE(how_you_work_today)</span></div>
+    <div class="xl-h" aria-hidden="true"><i></i><i>A</i><i>B</i></div>
+    <ol><li><i aria-hidden="true">1</i><h3>Observe</h3><p>You show me how you work today.</p></li><li><i aria-hidden="true">2</i><h3>Design</h3><p>Data, stages and who sees what.</p></li><li><i aria-hidden="true">3</i><h3>Build</h3><p>One piece at a time, starting with what you need now.</p></li><li><i aria-hidden="true">4</i><h3>Move</h3><p>I bring in the data you already have.</p></li><li><i aria-hidden="true">5</i><h3>Support</h3><p>We adjust it as real work demands.</p></li></ol>
+  </div>
+</section><section class="p-sec" aria-labelledby="loc-h">
+  <h2 class="px h-l" id="loc-h" data-text="Two currencies, two privacy laws"><span class="t">Two currencies, two privacy laws</span></h2>
+  <div class="tt" data-sc="two"><dl style="--n:0"><div class="tt-h">Switzerland</div><div style="--m:0"><dt>Amount</dt><dd>CHF 1&#39;250.00</dd></div><div style="--m:1"><dt>Date</dt><dd>24.12.2026</dd></div><div style="--m:2"><dt>Privacy</dt><dd>nFADP</dd></div></dl><dl style="--n:1"><div class="tt-h">Italy</div><div style="--m:0"><dt>Amount</dt><dd>€1,250.00</dd></div><div style="--m:1"><dt>Date</dt><dd>24/12/2026</dd></div><div style="--m:2"><dt>Privacy</dt><dd>GDPR</dd></div></dl></div>
+  <p class="sc-p">Amounts, dates and numbers in each country&#x27;s format, with the interface in Italian or English. We decide together where the data lives and who can get in.</p>
+</section></div>
 <div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
 
 <section class="p-sec p-rel dots" id="related-work" aria-labelledby="rel-h">
@@ -429,7 +471,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../../assets/js/site.js?v=458225c5" defer onerror="rmPlain()"></script>
-<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script>
+<script src="../../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../../assets/js/scene.js?v=d4c017a4" defer></script>
 </body>
 </html>
