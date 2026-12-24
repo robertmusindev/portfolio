@@ -3,6 +3,7 @@ import { advise } from './advice.js';
 import { connect, inspectSome } from './google.js';
 import { compose, note } from './mail.js';
 import { alreadySaid, chances, collect, isReady } from './report.js';
+import { rescue, tidy } from './requests.js';
 import { watchSite } from './site.js';
 import { answer } from './web.js';
 
@@ -20,6 +21,8 @@ export async function round(env, now) {
     if (note) await env.DB.prepare('INSERT INTO log (at, job, ok, note) VALUES (?, ?, ?, ?)').bind(now.toISOString(), name, ok, note).run();
     return note;
   };
+  await job('richieste', () => rescue(env, c, now));
+  await job('pulizie', () => tidy(env, now));
   await job('sito', () => watchSite(env, c, now));
   await job('google', () => connect(env, c, now));
   const wrote = await job('email', () => weekly(env, c, now, t));

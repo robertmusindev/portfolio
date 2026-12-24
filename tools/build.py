@@ -454,6 +454,18 @@ def build_lang(L):
 for L in LANGS:
     build_lang(L)
 
+# i testi per chi riceve il modulo (functions/api/contatto.js): gli stessi della pagina, più quelli dell'email di conferma
+def reply_texts(L):
+    b, u, home = ALL[L['code']]['site']['brief'], ALL[L['code']]['site']['ui'], ALL[L['code']]['P'][('home',)]
+    needs = b['services'] | {x['id']: x['need'] for x in ALL[L['code']]['sectors'] if x.get('need')}
+    return {k: b[k] for k in ('hi', 'and', 'need', 'times', 'err', 'done', 'mail', 'subject')} | {'needs': needs, 'role': ALL[L['code']]['site']['role'], 'home': '/' + home, 'form': '/' + home + '#' + u['id']['contact'], 'privacy': '/' + ALL[L['code']]['P'][('page', 'privacy')], 'privacy_l': u['privacy']}
+
+
+if not PREVIEW:
+    texts = {'site': BASE.rstrip('/'), 'name': site['name'], 'email': site['email'], 'from': site['mail_from'], 'colors': {x['id']: x['theme']['paper'] for x in ALL['it']['services'] + ALL['it']['sectors']}} | {L['code']: reply_texts(L) for L in LANGS}
+    (ROOT / 'contatti').mkdir(exist_ok=True)
+    (ROOT / 'contatti' / 'testi.js').write_text('// Generato da tools/build.py: i testi si cambiano in src/content/.\nexport default ' + json.dumps(texts, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
+
 # 404, una sola per tutte le lingue
 render('404.html', '404/', {'page': {'title': 'Pagina non trovata | Robert Musin', 'description': 'Questa pagina non esiste. Torna alla home di Robert Musin, web designer e developer.', 'kind': 'error', 'noindex': True, 'url': BASE + '404.html', 'og': BASE + 'og/home.jpg'}}, LANGS[0])
 shutil.rmtree(OUT / '404', ignore_errors=True)
@@ -468,7 +480,11 @@ dates, dated = load(DATES) if DATES.exists() else {}, {}
 
 
 def read_mark(path):
-    h = (OUT / path / 'index.html').read_text(encoding='utf-8')
+    return mark_of((OUT / path / 'index.html').read_text(encoding='utf-8'))
+
+
+def mark_of(h):
+    h = re.sub(r'<form id="brief".*?</form>|<p class="brief-t">.*?</p>|<div class="sent".*?</div>', ' ', h, flags=re.S)  # il modulo è uguale dappertutto: se cambia lui, la pagina non è una pagina nuova
     main = re.sub(r'<(script|style|svg|template)\b.*?</\1>', ' ', re.search(r'<main\b.*?</main>', h, re.S).group(0), flags=re.S)
     seen = re.findall(r'<title>(.*?)</title>', h, re.S) + re.findall(r'<meta name="description" content="([^"]*)"', h)
     seen += re.findall(r'\b(?:href|src)="([^"?]*)', main) + [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', main))]

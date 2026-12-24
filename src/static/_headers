@@ -12,8 +12,10 @@
 /assets/js/*
   Cache-Control: public, max-age=31536000, immutable
 
+# il carattere serve anche alle email del modulo, dove il programma di posta lo sa leggere
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
 
 /assets/img/*
   Cache-Control: public, max-age=604800

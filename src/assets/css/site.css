@@ -416,7 +416,7 @@ html.js .method:not(.flat) .steps li+li:not([style]){visibility:hidden}
 /* contatti: la frase da completare e l'occhio che legge */
 .contact{position:relative;padding:var(--sec) var(--g) 12vh;overflow:clip}
 .contact-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--g);align-items:center;margin-top:6vh}
-.brief-t{color:var(--mut);font-size:var(--f-lead)}
+.brief-t,.brief-m>span:first-child{color:var(--mut);font-size:var(--f-lead)}
 .brief-s{position:relative;margin-top:16px;font-size:clamp(24px,2.65vw,42px);font-weight:600;font-stretch:108%;line-height:1.62}
 .brief-s input,.brief-s select{max-width:100%;padding:0 4px 2px;border:0;border-radius:0;background:var(--rule) repeat-x 0 100%/4px 2px;font-weight:800;color:var(--fg);-webkit-appearance:none;appearance:none}
 .brief-s input{width:9ch}
@@ -425,13 +425,38 @@ html.js .method:not(.flat) .steps li+li:not([style]){visibility:hidden}
 .brief-s select option{background:#000;color:#fdfdfd;font-size:17px}
 .brief-s input::placeholder{color:var(--dim);opacity:1;font-weight:600}
 .brief-s input:focus-visible,.brief-s select:focus-visible{outline:0;background-image:linear-gradient(var(--fg),var(--fg));background-repeat:no-repeat;background-position:0 100%;background-size:100% 3px}
-.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:34px}
+/* i colori che il browser mette da solo quando riempie un campo */
+.brief-s input:-webkit-autofill{-webkit-text-fill-color:var(--fg);caret-color:var(--fg);transition:background-color 99999s}
+/* due righe da riempire: sono la stessa riga di puntini della frase, ripetuta a ogni a capo */
+.brief-m{display:block;margin-top:34px}
+.lines{--l:44px;position:relative;display:block;margin-top:2px}
+.lines textarea,.lines .mirror{display:block;width:100%;min-height:calc(var(--l)*2);margin:0;padding:0 4px;border:0;border-radius:0;background:none;color:var(--fg);resize:none;overflow:hidden;-webkit-appearance:none;appearance:none;font-size:clamp(19px,1.5vw,23px);font-weight:600;font-stretch:108%;line-height:var(--l)}
+.lines .mirror{position:absolute;inset:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word}
+.lines::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#757575 50%,transparent 0) 0 0/4px 100%;-webkit-mask:repeating-linear-gradient(transparent 0 calc(var(--l) - 2px),#000 0 var(--l));mask:repeating-linear-gradient(transparent 0 calc(var(--l) - 2px),#000 0 var(--l))}
+.lines textarea:focus-visible{outline:0}.lines:focus-within::after{background:var(--fg)}
+.trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.brief-e{flex:1 1 0;max-width:36ch;color:#ff7d3f;font-weight:650;font-size:18px;line-height:1.4}.brief-e:empty,.brief-e:not(:empty)+.brief-u{display:none}.brief-e .ilink{color:inherit}
+.brief-s input[aria-invalid]{background:linear-gradient(#ff7d3f,#ff7d3f) 0 100%/100% 3px no-repeat}.brief-s input[aria-invalid]::placeholder{color:#ff7d3f}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px}
+.contact-actions .btn{min-width:168px}
+.brief-u{max-width:34ch;color:var(--mut);font-size:15px;line-height:1.45}
+/* spedito: le parole volano nella pupilla, poi l'occhio fa l'occhiolino */
+.gone .brief-s,.gone .brief-m{visibility:hidden}
+#brief .brief-t{transition:opacity .25s linear}.gone .brief-t{opacity:0}
+.flock{position:absolute;inset:0;z-index:3;pointer-events:none}
+.flock span{position:absolute;white-space:pre;will-change:transform}
+.contact-main{position:relative}
+.contact-main.done{display:grid;align-content:center;justify-items:start}.done .mail-l,.done .mail{display:none}
+.sent:focus{outline:0}
+.sent-t{margin-top:30px;font-size:clamp(22px,2.1vw,34px);font-weight:650;font-stretch:108%;line-height:1.35;overflow-wrap:anywhere}
+.sent-c{margin-top:14px;max-width:44ch;color:var(--mut);font-size:18px}
+.sent .tlink{margin-top:22px;border:0;color:inherit;cursor:pointer}
 .mail-l{margin-top:44px;color:var(--mut)}
 .mail{display:inline-block;margin-top:6px;font-size:clamp(20px,3vw,46px);text-decoration:none;padding-bottom:10px;background:var(--rule) repeat-x 0 100%/4px 3px}
 .mail:hover,.mail:focus-visible{background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 3px no-repeat}
 .eye-big{position:relative;aspect-ratio:1;width:128%;margin-right:-28%}
 .eye-big canvas{position:absolute;left:0;top:0}
-@media (max-width:900px){.contact-grid{grid-template-columns:1fr}.eye-big{order:-1;width:min(64vw,300px);margin:0 auto}.brief-s{font-size:clamp(23px,6.4vw,34px)}.contact-actions .btn{flex:1 1 100%}}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr}.eye-big{order:-1;width:min(64vw,300px);margin:0 auto}.brief-s{font-size:clamp(23px,6.4vw,34px)}.contact-actions .btn{flex:1 1 100%}.brief-e{order:-1;flex:1 1 100%;max-width:none}.brief-u{max-width:none}.contact-main.done{overflow:clip;overflow-clip-margin:8px;align-content:start}}
 
 /* piede: il nome un'altra volta, e l'occhio si chiude */
 .foot{padding:9vh var(--g) 0;background-image:var(--rule);background-repeat:repeat-x;background-size:4px 2px}
@@ -1012,7 +1037,7 @@ html:not(.js) .who-a .wood{font-size:clamp(34px,4.6vw,84px)}html:not(.js) .q-her
 html:not(.js) .logo{padding:6px 8px}
 html:not(.js) .shot{position:static;width:100%;height:auto;opacity:1}
 html:not(.js) .work-art,html:not(.js) .rel-art{aspect-ratio:auto;height:auto}
-html:not(.js) .poster,html:not(.js) .retini,html:not(.js) .edge,html:not(.js) .svc-stage,html:not(.js) .obj,html:not(.js) .eye-big,html:not(.js) .foot-eye,html:not(.js) #copy-msg,html:not(.js) .demo,html:not(.js) .strips{display:none}
+html:not(.js) .poster,html:not(.js) .retini,html:not(.js) .edge,html:not(.js) .svc-stage,html:not(.js) .obj,html:not(.js) .eye-big,html:not(.js) .foot-eye,html:not(.js) .demo,html:not(.js) .strips{display:none}
 html:not(.js) .nav-sub:focus-within .nav-panel,html:not(.js) .nav-sub:hover .nav-panel{visibility:visible;clip-path:none}
 @media (max-width:900px){html:not(.js) .menu-btn{display:none}html:not(.js) .nav{position:static;height:auto;flex-direction:column;align-items:flex-start;padding-top:12px}html:not(.js) .nav-links{position:static;visibility:visible;clip-path:none;padding:0;font-size:22px}}
 

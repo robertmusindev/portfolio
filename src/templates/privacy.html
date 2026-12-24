@@ -11,7 +11,7 @@
 <div class="p-sec p-split">
   <p class="pv-lead">{{ x.hero.lead }}</p>
   <div>
-    <dl class="pts pv-l">{% for it in x['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}{% if loop.index == 3 %} <a class="ilink" href="https://www.cloudflare.com/{{ '' if L.code == 'en' else 'it-it/' }}privacypolicy/" target="_blank" rel="noopener">{{ x.host }}<span class="sr">, {{ ui.new_tab }}</span></a>{% endif %}</dd></div>{% endfor %}</dl>
+    <dl class="pts pv-l">{% for it in x['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}{% for l in it.links or [] %} <a class="ilink" href="{{ l[1] }}" target="_blank" rel="noopener">{{ l[0] }}<span class="sr">, {{ ui.new_tab }}</span></a>{% endfor %}</dd></div>{% endfor %}</dl>
     <p class="pv-u">{{ x.updated }}</p>
   </div>
 </div>

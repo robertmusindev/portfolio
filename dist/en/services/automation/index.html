@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=8437409c">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=fcd47b9a">
 <link rel="stylesheet" href="../../../assets/css/scene.css?v=a67f7657">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came');var r=history.state&&history.state.road;if(r)document.documentElement.style.setProperty('--run',r+'px')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
@@ -386,14 +386,24 @@
   <h2 class="wood" id="ct-h" data-wood="SAME TASK,|EVERY DAY?" style="--ar:4.179"><span class="t">Same task, every day?</span></h2>
   <div class="contact-grid">
     <div class="contact-main">
-      <p class="brief-t">Describe a task that eats your time. I&#39;ll tell you if it can be automated.</p>
-      <form id="brief" action="mailto:info@robertmusin.dev" method="post" enctype="text/plain" data-mail="info@robertmusin.dev" data-subject="New project" aria-label="Ready-made email to complete">
-        <div class="brief-s">Hi Robert, I&#39;m <input type="text" name="name" autocomplete="name" placeholder="your name" aria-label="your name" maxlength="60"> and I work in <input type="text" name="business" autocomplete="organization-title" placeholder="what you do" aria-label="what you do" maxlength="80">. I need <select name="I need" aria-label="What you need"><option>a website</option><option>an online shop</option><option>a new design</option><option>more visibility on Google</option><option>business software</option><option selected>an automation</option><option>someone to write the code</option><option>some advice</option></select>, <select name="when" aria-label="By when"><option>as soon as possible</option><option>in the next few months</option><option>with no rush</option></select>.</div>
+      <form id="brief" action="/api/contatto" method="post" aria-label="Form to write to me" data-mail="info@robertmusin.dev" data-subject="New project" data-t="{&#34;done&#34;: {&#34;copy&#34;: &#34;There\u0027s a confirmation in your inbox. If you can\u0027t see it, check your spam.&#34;, &#34;fix&#34;: &#34;Not right? Change it&#34;, &#34;mail&#34;: &#34;I\u0027ll reply to {x}.&#34;, &#34;tel&#34;: &#34;I\u0027ll call or text you on {x}.&#34;, &#34;thanks&#34;: &#34;Thank you, {name}.&#34;, &#34;wood&#34;: &#34;Got it!&#34;}, &#34;err&#34;: {&#34;domain&#34;: &#34;\u201c{x}\u201d doesn\u0027t receive email: check the address.&#34;, &#34;down&#34;: &#34;It didn\u0027t go through. Try again, or&#34;, &#34;down_a&#34;: &#34;send me this ready-made email&#34;, &#34;name&#34;: &#34;Your name is missing.&#34;, &#34;offline&#34;: &#34;You\u0027re offline. When the connection is back, press Send again.&#34;, &#34;often&#34;: &#34;You\u0027ve written a few times already. I\u0027ll reply as soon as I can.&#34;, &#34;to&#34;: &#34;I need somewhere to reply: an email or a phone number.&#34;, &#34;wrong&#34;: &#34;Something\u0027s not right: check the email or the phone number.&#34;}, &#34;sending&#34;: &#34;One moment&#34;}">
+        <p class="brief-t">Describe a task that eats your time. I&#39;ll tell you if it can be automated.</p>
+        <div class="brief-s">Hi Robert, I&#39;m <input type="text" name="nome" autocomplete="name" enterkeyhint="next" placeholder="your name" aria-label="your name" maxlength="60" required> <span class="opt">and I work in <span class="nb"><input type="text" name="lavoro" autocomplete="organization-title" enterkeyhint="next" placeholder="what you do" aria-label="what you do" maxlength="80">.</span></span> I need <span class="nb"><select name="serve" aria-label="What you need"><option value="siti-web">a website</option><option value="ecommerce">an online shop</option><option value="web-design">a new design</option><option value="seo">more visibility on Google</option><option value="gestionali-crm">business software</option><option value="automazioni" selected>an automation</option><option value="collab">someone to write the code</option><option value="advice">some advice</option></select>,</span> <span class="nb"><select name="quando" aria-label="By when"><option value="0">as soon as possible</option><option value="1">in the next few months</option><option value="2">with no rush</option></select>.</span> Reach me at <input type="text" name="contatto" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="email or phone" aria-label="Your email or phone number" maxlength="120" required></div>
+        <label class="brief-m"><span>A couple more lines, if you like</span><span class="lines"><textarea name="altro" rows="2" maxlength="2000"></textarea></span></label>
+        <label class="trap" aria-hidden="true">Leave this field empty <input type="text" name="conferma" tabindex="-1" autocomplete="off"></label>
+        <input type="hidden" name="lingua" value="en"><input type="hidden" name="pagina" value="/en/services/automation/">
         <div class="contact-actions">
-          <button class="btn btn-fill" type="submit">Open the finished email</button>
-          <button class="btn btn-line" id="copy-msg" type="button" data-done="Message copied" data-fail="Copy failed: please select the text">Copy the message</button>
+          <button class="btn btn-fill" type="submit">Send</button>
+          <p class="brief-e" id="brief-e" role="alert"></p>
+          <p class="brief-u">I only use this to reply to you. <a class="ilink" href="../../../en/privacy/">Privacy</a></p>
         </div>
       </form>
+      <div class="sent" id="sent" tabindex="-1" hidden>
+        <p class="wood" data-wood="GOT IT!" style="--ar:4.891"><span class="t">Got it!</span></p>
+        <p class="sent-t"></p>
+        <p class="sent-c">There&#39;s a confirmation in your inbox. If you can&#39;t see it, check your spam.</p>
+        <button class="tlink" type="button">Not right? Change it</button>
+      </div>
       <p class="mail-l">Or simply write to me:</p>
       <a class="mail px" id="mail" href="mailto:info@robertmusin.dev" data-text="info@robertmusin.dev"><span class="t">info@robertmusin.dev</span></a>
     </div>
@@ -447,7 +457,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../../assets/js/site.js?v=82c6ff72" defer onerror="rmPlain()"></script>
+<script src="../../../assets/js/site.js?v=33f49f8d" defer onerror="rmPlain()"></script>
 <script src="../../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../../assets/js/scene.js?v=00ca7589" defer></script>
 </body>
 </html>

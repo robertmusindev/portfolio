@@ -1,18 +1,29 @@
 {% from '_macros.html' import wood, ph with context %}
 {% set ct = cta if cta is defined and cta else site.contact %}
 {% set b = site.brief %}
+{# il modulo: una frase da completare. Lo riceve functions/api/contatto.js; senza JavaScript parte come un modulo normale #}
 <section class="contact dots" id="{{ ui.id.contact }}" aria-labelledby="ct-h">
   {{ wood('h2', ct.title, 'ct-h') }}
   <div class="contact-grid">
     <div class="contact-main">
-      <p class="brief-t">{{ ct.text }}</p>
-      <form id="brief" action="mailto:{{ site.email }}" method="post" enctype="text/plain" data-mail="{{ site.email }}" data-subject="{{ b.subject }}" aria-label="{{ b.label }}">
-        <div class="brief-s">{{ b.hi }} <input type="text" name="{{ b.name_n }}" autocomplete="name" placeholder="{{ b.name }}" aria-label="{{ b.name }}" maxlength="60"> {{ b.and }} <input type="text" name="{{ b.job_n }}" autocomplete="organization-title" placeholder="{{ b.job }}" aria-label="{{ b.job }}" maxlength="80">. {{ b.need }} <select name="{{ b.what_n }}" aria-label="{{ b.what }}">{% if x is defined and x.need %}<option selected>{{ x.need }}</option>{% endif %}{% for k, v in b.services.items() %}<option{% if (s is defined and k == s.id) or (page.kind == k) %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>, <select name="{{ b.when_n }}" aria-label="{{ b.when }}">{% for v in b.times %}<option>{{ v }}</option>{% endfor %}</select>.</div>
+      <form id="brief" action="/api/contatto" method="post" aria-label="{{ b.label }}" data-mail="{{ site.email }}" data-subject="{{ b.subject }}" data-t="{{ {'err': b.err, 'done': b.done, 'sending': b.sending} | tojson | forceescape }}"{% if preview %} data-prova{% endif %}>
+        <p class="brief-t">{{ ct.text }}</p>
+        <div class="brief-s">{{ b.hi }} <input type="text" name="nome" autocomplete="name" enterkeyhint="next" placeholder="{{ b.name }}" aria-label="{{ b.name }}" maxlength="60" required> <span class="opt">{{ b.and }} <span class="nb"><input type="text" name="lavoro" autocomplete="organization-title" enterkeyhint="next" placeholder="{{ b.job }}" aria-label="{{ b.job }}" maxlength="80">.</span></span> {{ b.need }} <span class="nb"><select name="serve" aria-label="{{ b.what }}">{% if x is defined and x.need %}<option value="{{ x.id }}" selected>{{ x.need }}</option>{% endif %}{% for k, v in b.services.items() %}<option value="{{ k }}"{% if (s is defined and k == s.id) or (page.kind == k) %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>,</span> <span class="nb"><select name="quando" aria-label="{{ b.when }}">{% for v in b.times %}<option value="{{ loop.index0 }}">{{ v }}</option>{% endfor %}</select>.</span> {{ b.reply }} <input type="text" name="contatto" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="{{ b.to }}" aria-label="{{ b.to_l }}" maxlength="120" required></div>
+        <label class="brief-m"><span>{{ b.more }}</span><span class="lines"><textarea name="altro" rows="2" maxlength="2000"></textarea></span></label>
+        <label class="trap" aria-hidden="true">{{ b.trap }} <input type="text" name="conferma" tabindex="-1" autocomplete="off"></label>
+        <input type="hidden" name="lingua" value="{{ L.code }}"><input type="hidden" name="pagina" value="/{{ path }}">
         <div class="contact-actions">
           <button class="btn btn-fill" type="submit">{{ b.send }}</button>
-          <button class="btn btn-line" id="copy-msg" type="button" data-done="{{ b.copied }}" data-fail="{{ ui.copy_fail }}">{{ b['copy'] }}</button>
+          <p class="brief-e" id="brief-e" role="alert"></p>
+          <p class="brief-u">{{ b.use }} <a class="ilink" href="{{ u_page('privacy') }}">{{ ui.privacy }}</a></p>
         </div>
       </form>
+      <div class="sent" id="sent" tabindex="-1" hidden>
+        {{ wood('p', b.done.wood) }}
+        <p class="sent-t"></p>
+        <p class="sent-c">{{ b.done['copy'] }}</p>
+        <button class="tlink" type="button">{{ b.done.fix }}</button>
+      </div>
       <p class="mail-l">{{ b.or }}</p>
       <a class="mail px" id="mail" href="mailto:{{ site.email }}" data-text="{{ site.email }}"><span class="t">{{ site.email }}</span></a>
     </div>

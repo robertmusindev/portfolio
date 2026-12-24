@@ -1,6 +1,6 @@
 # Robert Musin, portfolio
 
-Sito statico in italiano e in inglese: home, sei servizi, tre pagine per mestiere (associazioni sportive, imprese edili, artisti), i lavori, Milano e Zurigo, i prezzi, le collaborazioni, un laboratorio di retino, la privacy e la 404. Tutto quello che si muove è disegnato dal browser: l'occhio, i manifesti, gli oggetti 3D. Nessun servizio esterno, nessun cookie.
+Sito statico in italiano e in inglese: home, sei servizi, tre pagine per mestiere (associazioni sportive, imprese edili, artisti), i lavori, Milano e Zurigo, i prezzi, le collaborazioni, un laboratorio di retino, la privacy e la 404. Tutto quello che si muove è disegnato dal browser: l'occhio, i manifesti, gli oggetti 3D. Nessun cookie. L'unica parte che non è un file è il modulo dei contatti (vedi «Il modulo»).
 
 La cartella **`dist/`** è il sito finito, pronto da pubblicare così com'è. Tutto il resto serve a generarla.
 
@@ -11,6 +11,20 @@ Il sito sta su **Cloudflare Pages**, collegato a questo repository: ogni push su
 Si lavora sul ramo `v3`: finché le modifiche non arrivano su `main` il sito non cambia. Ogni versione pubblicata resta nel pannello di Cloudflare e si può ripristinare da lì.
 
 `index.html` nella radice serve solo a chi arriva dal vecchio indirizzo di GitHub Pages: rimanda a https://robertmusin.dev.
+
+## Il modulo
+
+La frase dei contatti si spedisce da sola. `functions/api/contatto.js` è l'unico indirizzo che risponde un programma (Cloudflare Pages Functions); il lavoro lo fa `contatti/`:
+
+- `ricevi.js` controlla la richiesta, la salva nel database D1 del Radar (tabella `requests` in `radar/schema.sql`) e fa partire due email con Resend: una a Robert, una di conferma a chi ha scritto.
+- `email.js` disegna le due email. I testi della conferma stanno in `src/content/site.json`, voce `brief.mail`.
+- `testi.js` lo scrive la build: non si tocca a mano.
+
+Se Resend non risponde, entro un'ora l'email la manda il Radar per un'altra strada (`radar/src/requests.js`), che cancella anche le richieste dopo dodici mesi. Lo spam si ferma senza immagini da cliccare: un campo nascosto, il tempo di scrittura, un limite di richieste all'ora. Nella conferma il testo libero non compare mai, così nessuno può usarla per scrivere ad altri.
+
+Sul progetto Pages servono due cose: il segreto `RESEND_API_KEY` e il database `radar` collegato con il nome `DB`. Le email partono da `mail.robertmusin.dev`, i cui record DNS sono quelli di Resend.
+
+Le prove (Resend, DNS e IP finti, il codice è quello vero): `cd radar && npm install && npm test`.
 
 ## Cambiare i testi
 
@@ -53,7 +67,7 @@ Per vederlo in locale: `cd dist && python3 -m http.server 8000`, poi apri http:/
 - `src/js/`: il motore, in moduli numerati che la build unisce in `site.js`. `pages/` contiene gli script che servono solo ad alcune pagine (`demo.js`, `lab.js`, `prices.js`, `scene.js`).
   - `10-type.js` titoli in caratteri di legno e in pixel; `20-shaders.js`, `21-objects.js`, `22-engine.js` l'occhio e gli oggetti 3D (raymarching, un solo contesto WebGL, cinque retini)
   - `30-posters.js` i manifesti; `45-tunnel.js` sul telefono, il tunnel di manifesti dentro la pupilla (mentre va, `50-home.js` allunga la strada con `--run`: per quanto si scorra veloce la pagina non lo sorpassa); `31-wall.js` il muro che si strappa; `32-press.js` i quattro rulli d'inchiostro di «Come lavoro» (WebGL2)
-  - `40-lids.js` le palpebre fra una pagina e l'altra; `50-home.js` le scene della home; `60-contact.js` la frase dei contatti; `70-ui.js` menu, cursore, retini; `90-main.js` il ciclo principale
+  - `40-lids.js` le palpebre fra una pagina e l'altra; `50-home.js` le scene della home; `60-contact.js` la frase dei contatti e il suo volo nella pupilla; `70-ui.js` menu, cursore, retini; `90-main.js` il ciclo principale
 - I disegni: ogni punto di una pagina è una piccola scena che parte quando si vede. Stile in `src/assets/css/scene.css` (lo stato finale è quello scritto, con JavaScript si parte da prima: `.sc:not(.go)`), movimento in `src/js/pages/scene.js`.
   - servizi: un modello per pagina in `src/templates/scene/<servizio>/`
   - tutte le altre: `src/templates/_scenes.html`, dove `x.k` nel JSON sceglie il disegno e gli altri campi sono i suoi testi. I numeri e i nomi inventati vanno detti in `note`

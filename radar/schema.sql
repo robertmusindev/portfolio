@@ -37,3 +37,25 @@ CREATE TABLE IF NOT EXISTS log (
   ok   INTEGER NOT NULL,
   note TEXT
 );
+
+-- Le richieste arrivate dal modulo dei contatti (le scrive functions/api/contatto.js del sito).
+CREATE TABLE IF NOT EXISTS requests (
+  id      TEXT PRIMARY KEY,
+  at      TEXT NOT NULL,
+  lang    TEXT NOT NULL,
+  page    TEXT NOT NULL,      -- la pagina da cui hanno scritto
+  name    TEXT NOT NULL,
+  job     TEXT,
+  need    TEXT NOT NULL,      -- cosa serve: la chiave del servizio
+  soon    INTEGER NOT NULL,   -- per quando: la posizione nell'elenco
+  contact TEXT NOT NULL,      -- email o telefono, come l'hanno scritto
+  mail    TEXT,               -- la casella, in forma semplice: per non mandare due conferme alla stessa persona
+  more    TEXT,
+  doubt   INTEGER NOT NULL,   -- 1 = forse spam
+  who     TEXT,               -- codice ricavato dall'IP, solo per contare; il Radar lo cancella dopo un giorno
+  mailed  TEXT,               -- quando è partita l'email a Robert: finché è vuoto ci pensa il Radar
+  copied  TEXT,               -- quando è partita la conferma
+  tries   INTEGER NOT NULL DEFAULT 0,
+  error   TEXT
+);
+CREATE INDEX IF NOT EXISTS requests_at ON requests (at);

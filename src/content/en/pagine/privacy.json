@@ -9,16 +9,17 @@
   "hero": {
     "wood": "Privacy",
     "sub": "a two-minute read",
-    "lead": "This website uses no cookies, does not follow you and has no forms that store data."
+    "lead": "This website uses no cookies and does not follow you. What you write to me is only used to reply."
   },
   "items": [
     { "t": "Who handles the data", "d": "Robert Musin, web designer and developer. For any question write to info@robertmusin.dev." },
-    { "t": "If you write to me", "d": "I use your name, your address and what you tell me only to reply and, if we work together, to run the project. I never pass them on for advertising. I keep them as long as they serve that purpose or as long as the law asks, then I delete them." },
-    { "t": "When you open a page", "d": "Cloudflare, the service that hosts the website, records technical data such as your IP address to keep it running and safe: that is a legitimate interest. Cloudflare is based in the United States and explains how it handles this data in its privacy notice." },
+    { "t": "If you write to me", "d": "The form sends me what you write: your name, your business, what you need, your email or phone number, and the page you are writing from. I use it to reply and, if we work together, to run the project: I handle it because you ask me to. I never pass it on for advertising. If you write me an email, the same applies." },
+    { "t": "Who helps me receive it", "d": "Cloudflare keeps the request in a database in Europe, Resend sends the emails, OVH hosts my mailbox. Cloudflare and Resend are based in the United States: data that reaches them there is covered by the European Union's standard contractual clauses.", "links": [["Resend's privacy policy", "https://resend.com/legal/privacy-policy"]] },
+    { "t": "For how long", "d": "The request stays in the database for twelve months, then it is deleted automatically. In my mailbox I keep it as long as the project needs it or the law asks. To stop spam, the site keeps a code derived from your IP address for one day." },
+    { "t": "When you open a page", "d": "Cloudflare, the service that hosts the website, records technical data such as your IP address to keep it running and safe: that is a legitimate interest. Cloudflare is based in the United States and explains how it handles this data in its privacy notice.", "links": [["Cloudflare's privacy policy", "https://www.cloudflare.com/privacypolicy/"]] },
     { "t": "What stays on your device", "d": "Your browser remembers the screen you picked and whether you have already seen the opening. These are technical preferences: they never leave your device and disappear when you close the tab. On the Pricing page the site looks at your device's time zone and language to show you euros or francs straight away: that stays with you too." },
     { "t": "Photos and webcam in the lab", "d": "Images stay in your browser. They are not uploaded anywhere." },
     { "t": "Your rights", "d": "You can ask me to see, correct or delete your data, or to stop using it: one email is enough. If my answer does not convince you, you can turn to the Italian data protection authority (Garante) or to the FDPIC in Switzerland." }
   ],
-  "host": "Cloudflare's privacy policy",
-  "updated": "Last updated: 23 December 2026."
+  "updated": "Last updated: 24 December 2026."
 }

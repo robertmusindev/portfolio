@@ -25,7 +25,7 @@
   "cta": "Get in touch",
   "contact": {
     "title": "What do you|want to build?",
-    "text": "Complete the sentence: the email writes itself."
+    "text": "Complete the sentence: it comes straight to me."
   },
   "base": "I work with companies and businesses in Milan and Zurich, in person or by video call.",
   "ui": {
@@ -91,16 +91,13 @@
     "what": "What it is"
   },
   "brief": {
-    "label": "Ready-made email to complete",
+    "label": "Form to write to me",
     "hi": "Hi Robert, I'm",
     "name": "your name",
-    "name_n": "name",
     "and": "and I work in",
     "job": "what you do",
-    "job_n": "business",
     "need": "I need",
     "what": "What you need",
-    "what_n": "I need",
     "services": {
       "siti-web": "a website",
       "ecommerce": "an online shop",
@@ -112,15 +109,46 @@
       "advice": "some advice"
     },
     "when": "By when",
-    "when_n": "when",
     "times": [
       "as soon as possible",
       "in the next few months",
       "with no rush"
     ],
-    "send": "Open the finished email",
-    "copy": "Copy the message",
-    "copied": "Message copied",
+    "reply": "Reach me at",
+    "to": "email or phone",
+    "to_l": "Your email or phone number",
+    "more": "A couple more lines, if you like",
+    "send": "Send",
+    "sending": "One moment",
+    "use": "I only use this to reply to you.",
+    "trap": "Leave this field empty",
+    "err": {
+      "name": "Your name is missing.",
+      "to": "I need somewhere to reply: an email or a phone number.",
+      "wrong": "Something's not right: check the email or the phone number.",
+      "domain": "“{x}” doesn't receive email: check the address.",
+      "often": "You've written a few times already. I'll reply as soon as I can.",
+      "offline": "You're offline. When the connection is back, press Send again.",
+      "down": "It didn't go through. Try again, or",
+      "down_a": "send me this ready-made email"
+    },
+    "done": {
+      "wood": "Got it!",
+      "thanks": "Thank you, {name}.",
+      "mail": "I'll reply to {x}.",
+      "tel": "I'll call or text you on {x}.",
+      "copy": "There's a confirmation in your inbox. If you can't see it, check your spam.",
+      "fix": "Not right? Change it"
+    },
+    "mail": {
+      "subject": "{name}, I've got your request",
+      "preview": "I read it myself and I'll reply to this address.",
+      "title": "Got it!",
+      "text": "Hi {name}, thank you. I read your request myself, and I'll reply to this address.",
+      "wrote": "You wrote:",
+      "add": "Want to add something? Just reply to this email.",
+      "why": "You're getting this email because you used the form on robertmusin.dev. If it wasn't you, ignore it: nothing else will follow."
+    },
     "subject": "New project",
     "or": "Or simply write to me:"
   }
