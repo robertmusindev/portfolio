@@ -4,10 +4,9 @@
   <li class="sc" data-sc="quote">
     <h3>{{ it[0].t }}</h3><p>{{ md(it[0].d) }}</p>
     <div class="sc-a pv" aria-hidden="true">
-      <div class="pv-c"><p><b>{{ d.what }}</b><span>{{ d.who }}</span></p><i><em>{{ d.btn }}</em><em>{{ d.sent }}</em></i></div>
+      <div class="pv-c"><p><b>{{ d.what }}</b><span>{{ d.who }}</span></p><i><em>{{ d.btn }}</em><em>{{ d.sent }}</em></i><svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg></div>
       <svg class="pv-w" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M78 0V38Q78 50 66 50H34Q22 50 22 62V100" pathLength="1"/></svg>
       <div class="pv-m"><b>{{ d.mail }}</b>{% for l in d.lines %}<p style="--n:{{ loop.index0 }}"><i></i>{{ l }}</p>{% endfor %}</div>
-      <svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg>
     </div>
   </li>
   <li class="sc" data-sc="alerts">

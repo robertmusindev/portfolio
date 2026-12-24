@@ -8,10 +8,9 @@
 
 {% elif x.k == 'quote' %}
 <div class="sc-a pv" aria-hidden="true">
-  <div class="pv-c"><p><b>{{ x.what }}</b><span>{{ x.who }}</span></p><i><em>{{ x.btn }}</em><em>{{ x.sent }}</em></i></div>
+  <div class="pv-c"><p><b>{{ x.what }}</b><span>{{ x.who }}</span></p><i><em>{{ x.btn }}</em><em>{{ x.sent }}</em></i><svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg></div>
   <svg class="pv-w" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M78 0V38Q78 50 66 50H34Q22 50 22 62V100"/></svg>
   <div class="pv-m"><b>{{ x.mail }}</b>{% for l in x.lines %}<p style="--n:{{ loop.index0 }}"><i></i>{{ l }}</p>{% endfor %}</div>
-  <svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg>
 </div>
 
 {% elif x.k == 'twin' %}
@@ -120,13 +119,13 @@
 <div class="sc-a pp" aria-hidden="true"><i class="pp-d"></i>{% for t in x['list'] %}<div><svg viewBox="0 0 64 56">{% if loop.index == 1 %}<path d="M4 5H60V51H4Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="5"/><path d="M4 5H60V18H4Z"/><path d="M14 28H42M14 38H32" stroke="#0a0a0a" stroke-width="5"/>{% elif loop.index == 2 %}<path d="M36 2 12 32H29L25 54 52 22H34Z" fill="var(--pa)" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/>{% else %}<path d="M8 12V44C8 50 19 53 32 53S56 50 56 44V12" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="5"/><ellipse cx="32" cy="12" rx="24" ry="9" fill="var(--pa)" stroke="#0a0a0a" stroke-width="5"/><path d="M8 28C8 34 19 37 32 37S56 34 56 28" fill="none" stroke="#0a0a0a" stroke-width="5"/>{% endif %}</svg><b>{{ t }}</b></div>{% endfor %}</div>
 
 {% elif x.k == 'menu' %}
-<div class="sc-a mn{{ ' mn-p' if x['list'][0][1] }}" aria-hidden="true">{% if x.logo %}<i class="mn-g" style="--m:url({{ img(x.logo) }})"></i>{% endif %}<div class="mn-l">{% for l in x['list'] %}<b class="{{ 'on' if loop.first }}">{{ l[0] }}</b>{% endfor %}</div>{% if x['list'][0][1] %}<div class="mn-v">{% for l in x['list'] %}<img class="{{ 'on' if loop.first }}" src="{{ img(l[1]) }}" alt="" width="560" height="560" loading="lazy" decoding="async">{% endfor %}</div>{% endif %}{% if x.side %}<img class="mn-s" src="{{ img(x.side) }}" alt="" width="1000" height="617" loading="lazy" decoding="async">{% endif %}</div>
+<div class="sc-a mn{{ ' mn-p' if x['list'][0][1] }}" aria-hidden="true">{% if x.logo %}<i class="mn-g" style="-webkit-mask-image:url({{ img(x.logo) }});mask-image:url({{ img(x.logo) }})"></i>{% endif %}<div class="mn-l">{% for l in x['list'] %}<b class="{{ 'on' if loop.first }}">{{ l[0] }}</b>{% endfor %}</div>{% if x['list'][0][1] %}<div class="mn-v">{% for l in x['list'] %}<img class="{{ 'on' if loop.first }}" src="{{ img(l[1]) }}" alt="" width="560" height="560" loading="lazy" decoding="async">{% endfor %}</div>{% endif %}{% if x.side %}<img class="mn-s" src="{{ img(x.side) }}" alt="" width="1000" height="617" loading="lazy" decoding="async">{% endif %}</div>
 
 {% elif x.k == 'sticker' %}
 <div class="sc-a sj" aria-hidden="true"><div class="sj-p"><b>{{ x.title }}</b><i style="--w:86%"></i><i style="--w:70%"></i><p>{% for b in x.btns %}<em>{{ b }}</em>{% endfor %}</p></div><img src="{{ img(x.img) }}" alt="" width="511" height="516" loading="lazy" decoding="async"></div>
 
 {% elif x.k == 'enter' %}
-<div class="sc-a en" aria-hidden="true"><img src="{{ img(x.img) }}" alt="" width="800" height="376" loading="lazy" decoding="async"><div class="en-a"><i style="--m:url({{ img(x.logo) }})"></i></div><div class="en-b"><i style="--m:url({{ img(x.logo) }})"></i></div><svg class="en-c" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="var(--pa)" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg></div>
+<div class="sc-a en" aria-hidden="true"><img src="{{ img(x.img) }}" alt="" width="800" height="376" loading="lazy" decoding="async"><div class="en-a"><i style="-webkit-mask-image:url({{ img(x.logo) }});mask-image:url({{ img(x.logo) }})"></i></div><div class="en-b"><i style="-webkit-mask-image:url({{ img(x.logo) }});mask-image:url({{ img(x.logo) }})"></i></div><svg class="en-c" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="var(--pa)" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg></div>
 
 {% elif x.k == 'gallery' %}
 <div class="sc-a ft gl" aria-hidden="true"><div class="ft-t">{% for t in x.tabs %}<i class="{{ 'on' if loop.index == 2 }}">{{ t }}</i>{% endfor %}</div><div class="ft-g">{% for t in x.photos %}<i data-k="{{ t[1] }}" style="--n:{{ loop.index0 }}"><img src="{{ img(t[0]) }}" alt="" width="560" height="560" loading="lazy" decoding="async"></i>{% endfor %}</div></div>
