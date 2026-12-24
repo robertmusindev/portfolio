@@ -7,7 +7,7 @@
   "obj": 5,
   "k": 0,
   "seo": {
-    "title": "Automazioni e chatbot per piccole imprese | Robert Musin",
+    "title": "Automazioni e AI per piccole imprese | Robert Musin",
     "description": "Email, notifiche e risposte ai clienti che partono da sole, anche in più lingue. Automazioni e chatbot su misura, con l'intelligenza artificiale se serve.",
     "og_title": "Automazioni|e bot",
     "og_sub": "Email, notifiche e report che partono in automatico, al posto dei compiti ripetitivi."
@@ -37,8 +37,8 @@
     "title": "Cosa si può automatizzare",
     "items": [
       {
-        "t": "Email già pronte",
-        "d": "Conferme con l'importo già calcolato, come nella Segreteria ASD Puma."
+        "t": "Preventivo con un clic",
+        "d": "Arriva un'iscrizione, la segreteria di [ASD Puma](lavori/segreteria-asd-puma/) preme un pulsante e parte l'email con importo, coordinate bancarie e cosa portare."
       },
       {
         "t": "Notifiche e report",
@@ -53,12 +53,12 @@
         "d": "Posti e disponibilità che si aggiornano da soli."
       },
       {
-        "t": "Analisi automatiche",
-        "d": "Come le frecce di acquisto e vendita di OnlyScans Indicator."
+        "t": "Report con il consiglio dell'AI",
+        "d": "Ogni lunedì il mio sito mi scrive come va su Google e cosa migliorare."
       },
       {
         "t": "Strumenti che si parlano",
-        "d": "Sito, gestionale e servizi esterni collegati, spesso a partire da un [gestionale su misura](servizi/gestionali-crm/)."
+        "d": "Sito, [gestionale su misura](servizi/gestionali-crm/) e altri programmi collegati con Make, n8n o codice scritto apposta."
       }
     ]
   },

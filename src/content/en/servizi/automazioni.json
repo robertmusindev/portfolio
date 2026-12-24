@@ -4,7 +4,7 @@
   "tag": "Let the computer do the repetitive work",
   "short": "Emails, notifications and reports that send themselves.",
   "seo": {
-    "title": "Automation and chatbots for small businesses | Robert Musin",
+    "title": "Automation and AI for small businesses | Robert Musin",
     "description": "Emails, notifications, reports and customer replies that send themselves, in several languages. Custom automation and chatbots, with AI when it helps.",
     "og_title": "Automation|and bots",
     "og_sub": "Emails, notifications and reports that go out automatically, instead of repetitive tasks."
@@ -28,8 +28,8 @@
     "title": "What can be automated",
     "items": [
       {
-        "t": "Ready-made emails",
-        "d": "Confirmations with the amount already worked out, as in the ASD Puma admin app."
+        "t": "A quote in one click",
+        "d": "A sign-up comes in, the [ASD Puma](work/asd-puma-admin/) office presses a button, and the email goes out with the amount, bank details and what to bring."
       },
       {
         "t": "Notifications and reports",
@@ -44,12 +44,12 @@
         "d": "Places and availability that update by themselves."
       },
       {
-        "t": "Automatic analysis",
-        "d": "Like the buy and sell arrows of OnlyScans Indicator."
+        "t": "Reports with AI advice",
+        "d": "Every Monday my own website writes to me: how it's doing on Google and what to improve."
       },
       {
         "t": "Tools that talk to each other",
-        "d": "Website, business software and outside services connected, often starting from [custom business software](services/business-software/)."
+        "d": "Website, [custom business software](services/business-software/) and other programs connected with Make, n8n or purpose-written code."
       }
     ]
   },
