@@ -1,6 +1,6 @@
 {# la stessa scheda, scritta come si usa nei due Paesi #}
 <section class="p-sec" aria-labelledby="loc-h">
   {{ ph('h2', s.local.title, 'loc-h', 'h-l') }}
-  <div class="tt" data-sc="two">{% for h in s.local.heads %}{% set i = loop.index %}<dl style="--n:{{ loop.index0 }}"><div class="tt-h">{{ h }}</div>{% for r in s.local.rows %}<div style="--m:{{ loop.index0 }}"><dt>{{ r[0] }}</dt><dd>{{ r[i] }}</dd></div>{% endfor %}</dl>{% endfor %}</div>
+  <div class="tt" data-sc="two">{% for h in s.local.heads %}{% set i = loop.index %}<div class="tt-c" style="--n:{{ loop.index0 }}"><p class="tt-h">{{ h }}</p><dl>{% for r in s.local.rows %}<div style="--m:{{ loop.index0 }}"><dt>{{ r[0] }}</dt><dd>{{ r[i] }}</dd></div>{% endfor %}</dl></div>{% endfor %}</div>
   <p class="sc-p">{{ md(s.local.text) }}</p>
 </section>

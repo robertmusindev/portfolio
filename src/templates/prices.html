@@ -2,7 +2,8 @@
 {% from '_macros.html' import ph, wood, faq_list, edge with context %}
 {% set sw = x.switch %}
 {# i colori delle strisce: i due listini hanno gli stessi quattro, in un altro ordine, così si vede che il foglio è cambiato #}
-{% set inks = [['#ffc42e', '#f08a00'], ['#ff4fc0', '#c4107f'], ['#a4ee5a', '#4cae1b'], ['#b894ff', '#7d4bf0']] %}
+{# ogni foglio ha il colore del suo servizio; la Svizzera è lo stesso colore, più scuro #}
+{% set inks = {'vetrina': ('#46b8ff', '#1c92f4'), 'completo': ('#ff62c6', '#ee2fa5'), 'negozio': ('#ff7d3f', '#ee5a1c'), 'gestionale': ('#8fe45c', '#4fb93a')} %}
 {% block main %}
 <section class="pz" id="pz" aria-labelledby="p-h" data-paese="it">
   <div class="pz-top dots">
@@ -26,7 +27,7 @@
     <li class="pz-i" style="--i:{{ n }}">
       {% for c in ('it', 'ch') %}
       {% set o = it[c] %}
-      {% set k = inks[(n + (0 if c == 'it' else 2)) % 4] %}
+      {% set k = inks[it.key] if c == 'it' else inks[it.key][::-1] %}
       <article class="pz-f paper" data-c="{{ c }}" data-ink2="{{ k[1] }}" data-pa="{{ k[0] }}" style="--pa:{{ k[0] }}">
         <canvas class="pz-cv" aria-hidden="true"></canvas>
         {{ ph('h2', it.name) }}
@@ -53,10 +54,12 @@
   {{ ph('h2', x.pay.title, 'pay-h', 'h-l') }}
   <ol class="cmyk cmyk-3 pay">{% for it in x.pay['items'] %}<li><h3>{{ it.t }}</h3><p>{{ it.d }}</p></li>{% endfor %}</ol>
 </section>
+{# quello che è nel prezzo sta nel cartellino, il resto è appeso a parte #}
 <section class="p-sec pz-two">
-  {% for g in (x.incl, x.excl) %}<div>{{ ph('h2', g.title, None, 'h-m') }}
-    <dl class="pts">{% for it in g['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}</dl></div>
-  {% endfor %}
+  <div class="pz-tg" data-sc="tg"><div class="pz-tg-t"><i aria-hidden="true"></i>{{ ph('h2', x.incl.title, None, 'h-m') }}
+    <dl>{% for it in x.incl['items'] %}<div style="--n:{{ loop.index0 }}"><dt>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}</dl></div></div>
+  <div class="pz-ex" data-sc="ex">{{ ph('h2', x.excl.title, None, 'h-m') }}
+    <dl>{% for it in x.excl['items'] %}<div style="--n:{{ loop.index0 }}"><dt>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}</dl></div>
 </section>
 </div>
 {{ edge() }}
@@ -66,5 +69,7 @@
   {{ faq_list(x.faq) }}
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ asset('assets/js/prices.js') }}" defer></script>
+{% block css %}<link rel="stylesheet" href="{{ asset('assets/css/scene.css') }}">
+{% endblock %}
+{% block scripts %}<script src="{{ asset('assets/js/prices.js') }}" defer></script><script src="{{ asset('assets/js/scene.js') }}" defer></script>
 {% endblock %}

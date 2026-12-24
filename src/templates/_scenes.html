@@ -24,7 +24,7 @@
 <div class="sc-a hb hb-n{{ x.tools | length }}" aria-hidden="true"><svg></svg><b>{{ x.hub }}</b>{% for t in x.tools %}<span class="hb-{{ loop.index }}">{{ t }}</span>{% endfor %}</div>
 
 {% elif x.k == 'windows' %}
-<div class="sc-a wi wi-s" aria-hidden="true">{% for l in x.list %}<div style="--n:{{ loop.index0 }}"><p><i></i><i></i><i></i><span>{{ l[0] }}</span></p><b>{{ l[1] }}</b></div>{% endfor %}</div>
+<div class="sc-a wi wi-s" aria-hidden="true" style="--c:{{ x['list'] | length }}">{% for l in x['list'] %}<div style="--n:{{ loop.index0 }}"><p><i></i><i></i><i></i><span>{{ l[0] }}</span></p><b>{{ l[1] }}</b></div>{% endfor %}</div>
 
 {% elif x.k == 'chat' %}
 <div class="sc-a ch" aria-hidden="true"><p class="ch-a">{{ x.q }}</p><div class="ch-b">{% if x.img %}<img src="{{ img(x.img) }}" alt="" loading="lazy" decoding="async" width="{{ x.w }}" height="{{ x.h }}">{% else %}<canvas class="vase"></canvas>{% endif %}<p><b>{{ x.card }}</b><span>{{ x.url }}</span></p></div></div>
@@ -138,7 +138,7 @@
 <div class="sc-a rs" aria-hidden="true">{% for n in x.names %}<div><canvas class="pix"></canvas><b>{{ n }}</b></div>{% endfor %}</div>
 
 {% elif x.k == 'plates' %}
-<div class="sc-a pl" aria-hidden="true">{% for c in ['#ffe600', '#ed0d8c', '#00a8ed', '#0a0a0a'] %}<canvas data-c="{{ c }}" style="--n:{{ loop.index0 }}"></canvas>{% endfor %}</div>
+<div class="sc-a pl" aria-hidden="true"><canvas></canvas></div>
 
 {% elif x.k == 'formula' %}
 <div class="sc-a fx" aria-hidden="true"><div class="fx-o obj" data-mat="d" data-obj="{{ x.obj }}" data-seed=".3" data-zoom="{{ x.zoom or 1 }}"><canvas class="pix"></canvas></div><pre>{% for l in x.code %}{{ l }}

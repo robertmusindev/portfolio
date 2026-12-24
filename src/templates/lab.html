@@ -38,7 +38,8 @@
 <div class="paper s-body">
 <section class="p-sec" aria-labelledby="wrd-h">
   {{ ph('h2', x.words.title, 'wrd-h', 'h-l') }}
-  <dl class="inc">{% for it in x.words['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}</dl>
+  {# la stessa palla di luce, sei modi di stamparla #}
+  <dl class="sw6">{% for it in x.words['items'] %}{% set k = [('#fbfbf9', '#0a0a0a'), ('#ff4fc0', '#2410cf'), ('#ffc42e', '#d5121e'), ('#a4ee5a', '#0b5d2a'), ('#b894ff', '#5b1aa8'), ('#ef6a3a', '#0a0a0a')][loop.index0] %}<div data-sc="swatch"><dt><canvas aria-hidden="true" data-n="{{ loop.index0 }}" data-pa="{{ k[0] }}" data-in="{{ k[1] }}"></canvas>{{ it.t }}</dt><dd>{{ it.d }}</dd></div>{% endfor %}</dl>
 </section>
 </div>
 {{ edge() }}
@@ -48,5 +49,7 @@
   {{ faq_list(x.faq) }}
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ asset('assets/js/lab.js') }}" defer></script>
+{% block css %}<link rel="stylesheet" href="{{ asset('assets/css/scene.css') }}">
+{% endblock %}
+{% block scripts %}<script src="{{ asset('assets/js/lab.js') }}" defer></script><script src="{{ asset('assets/js/scene.js') }}" defer></script>
 {% endblock %}
