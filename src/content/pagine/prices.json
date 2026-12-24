@@ -1,14 +1,14 @@
 {
   "slug": "prezzi",
   "list": {
-    "vetrina": { "it": 1200, "ch": 1800 },
+    "vetrina": { "it": 1200, "ch": 1800, "base": 1150 },
     "completo": { "it": 2200, "ch": 3000 },
     "negozio": { "it": 2000, "ch": 2800 },
     "gestionale": { "it": 3000, "ch": 3400 }
   },
   "seo": {
-    "title": "Quanto costa un sito web: i miei prezzi | Robert Musin",
-    "description": "Sito vetrina da {vetrina.it}, sito completo da {completo.it}, negozio Shopify da {negozio.it}, gestionale da {gestionale.it}. Cosa comprendono e come si paga.",
+    "title": "Quanto costa un sito web: listino prezzi | Robert Musin",
+    "description": "Listino prezzi: sito vetrina da {vetrina.it}, in Svizzera da {vetrina.base}; sito completo da {completo.it}, negozio Shopify da {negozio.it}, gestionale da {gestionale.it}.",
     "og_title": "Quanto costa|un sito web",
     "og_sub": "I miei prezzi di partenza, per l'Italia e per la Svizzera."
   },
@@ -17,7 +17,7 @@
     "wood_narrow": "Quanto|costa",
     "join": " ",
     "sub": "un sito web, un negozio online o un gestionale",
-    "lead": "Questi sono i prezzi di partenza. Quello preciso lo trovi nel preventivo, scritto prima di cominciare."
+    "lead": "Questo è il mio listino prezzi. Un sito vetrina parte da {vetrina.it} in Italia e da {vetrina.base} in Svizzera; la cifra precisa la trovi nel preventivo, prima di cominciare."
   },
   "switch": {
     "label": "Prezzi per",
@@ -39,7 +39,8 @@
       },
       "ch": {
         "has": ["Fino a 5 pagine, disegnate da zero", "Testi e foto che cambi tu da un pannello", "SEO compresa e modulo contatti"],
-        "plus": "Due lingue e un incontro a Zurigo"
+        "plus": "Due lingue e un incontro a Zurigo",
+        "less": "Una lingua, in video: da {vetrina.base}"
       }
     },
     {
@@ -81,7 +82,7 @@
   ],
   "note": {
     "it": "Ci vediamo a Milano o in videochiamata, come preferisci. Ai prezzi non aggiungo l'IVA.",
-    "ch": "Costa di più perché comprende di più. Ti bastano una lingua e la videochiamata? Vale il prezzo italiano, in franchi al cambio del giorno."
+    "ch": "Costa di più perché comprende di più. Ti bastano una lingua e la videochiamata? Il sito vetrina parte da {vetrina.base}; per gli altri vale il prezzo italiano, in franchi al cambio del giorno."
   },
   "ask": "Chiedimi un preventivo",
   "pay": {
@@ -115,7 +116,7 @@
     },
     {
       "q": "Perché in Svizzera il prezzo è più alto?",
-      "a": "Perché comprende di più: un incontro a Zurigo e, per siti e negozi, due lingue. Se ti bastano una lingua e la videochiamata, vale il prezzo italiano, in franchi al cambio del giorno."
+      "a": "Perché comprende di più: un incontro a Zurigo e, per siti e negozi, due lingue. Se ti bastano una lingua e la videochiamata, il sito vetrina parte da {vetrina.base}; per gli altri vale il prezzo italiano, in franchi al cambio del giorno."
     },
     {
       "q": "Bisogna aggiungere l'IVA?",

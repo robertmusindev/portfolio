@@ -33,7 +33,7 @@
         {{ ph('h2', it.name) }}
         <p class="pz-n"><span class="pz-c">{{ sw[c] }}, </span><span class="pz-da">{{ x['from'] }} </span><span class="wood wood-f" data-wood="{{ money(it.key, c, True) }}"><span class="t">{{ money(it.key, c) }}</span></span></p>
         <div class="pz-t">
-          <ul>{% for h in o.has %}<li>{{ h }}</li>{% endfor %}{% if o.plus %}<li class="plus">{{ o.plus }}</li>{% endif %}</ul>
+          <ul>{% for h in o.has %}<li>{{ h }}</li>{% endfor %}{% if o.plus %}<li class="plus">{{ o.plus }}</li>{% endif %}{% if o.less %}<li class="less">{{ o.less }}</li>{% endif %}</ul>
           <a class="tlink" href="{{ u_svc_id(it.svc) }}">{{ x.more }}<span class="sr">: {{ it.name }}</span></a>
         </div>
       </article>

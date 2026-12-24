@@ -1,8 +1,8 @@
 {
   "slug": "pricing",
   "seo": {
-    "title": "How much does a website cost? My prices | Robert Musin",
-    "description": "Small website from {vetrina.it} in Italy or {vetrina.ch} in Switzerland, online shops and business software. What each price includes and how you pay.",
+    "title": "How much does a website cost? Price list | Robert Musin",
+    "description": "Price list: small website from {vetrina.it} in Italy or {vetrina.base} in Switzerland, Shopify shop from {negozio.it}, business software from {gestionale.it}.",
     "og_title": "How much does|a website cost?",
     "og_sub": "My starting prices, for Italy and for Switzerland."
   },
@@ -11,7 +11,7 @@
     "wood_narrow": "What it|costs",
     "join": ": ",
     "sub": "a website, an online shop or business software",
-    "lead": "These are starting prices. The exact one is in your quote, in writing, before we begin."
+    "lead": "This is my price list. A small website starts at {vetrina.it} in Italy and {vetrina.base} in Switzerland; the exact figure is in your quote, before we begin."
   },
   "switch": {
     "label": "Prices for",
@@ -31,7 +31,8 @@
       },
       "ch": {
         "has": ["Up to 5 pages, designed from scratch", "Text and photos you change yourself", "SEO included, plus a contact form"],
-        "plus": "Two languages and a meeting in Zurich"
+        "plus": "Two languages and a meeting in Zurich",
+        "less": "One language, by video: from {vetrina.base}"
       }
     },
     {
@@ -67,7 +68,7 @@
   ],
   "note": {
     "it": "We meet in Milan or on a video call, as you prefer. I don't add VAT to these prices.",
-    "ch": "It costs more because it includes more. Are one language and video calls enough? Then the Italian price applies, in francs at the day's rate."
+    "ch": "It costs more because it includes more. Are one language and video calls enough? Then a small website starts at {vetrina.base}; for the others the Italian price applies, in francs at the day's rate."
   },
   "ask": "Ask me for a quote",
   "pay": {
@@ -101,7 +102,7 @@
     },
     {
       "q": "Why is the price higher in Switzerland?",
-      "a": "Because it includes more: a meeting in Zurich and, for websites and shops, two languages. If one language and video calls are enough, the Italian price applies, in francs at the day's rate."
+      "a": "Because it includes more: a meeting in Zurich and, for websites and shops, two languages. If one language and video calls are enough, a small website starts at {vetrina.base}; for the others the Italian price applies, in francs at the day's rate."
     },
     {
       "q": "Do I have to add VAT?",

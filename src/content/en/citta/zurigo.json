@@ -4,14 +4,14 @@
   "city_alt": "Zürich",
   "seo": {
     "title": "Web designer in Zurich for small businesses | Robert Musin",
-    "description": "Custom websites, online shops and business software for small businesses in Zurich. We speak English or Italian, and your site can speak German too.",
+    "description": "Custom websites and software for small businesses in Zurich. Public price list: a website starts at {vetrina.base}. In English or Italian, with German on your site.",
     "og_title": "Web designer|in Zurich",
     "og_sub": "Custom websites, online shops and business software for small businesses."
   },
   "hero": {
     "h1": "Web designer in Zurich",
     "h1_sub": "custom websites, online shops and software for small businesses",
-    "lead": "We speak English or Italian, and your customers read their own language. We meet in Zurich or on a video call."
+    "lead": "We speak English or Italian, and your customers read their own language. My [price list is public](pricing/#switzerland): a small website starts at {vetrina.base} with one language and video calls, {vetrina.ch} with two languages and a meeting in Zurich."
   },
   "how": {
     "title": "How we work together",
@@ -115,7 +115,7 @@
   "faq": [
     {
       "q": "How much does a website cost in Zurich?",
-      "a": "A small website starts from {vetrina.ch}, with two languages and a meeting in Zurich; a Shopify shop from {negozio.ch}, business software from {gestionale.ch}. Are one language and video calls enough? Then the Italian price applies, in francs. See [Pricing](pricing/#switzerland)."
+      "a": "A small website starts at {vetrina.base} with one language and video calls, and at {vetrina.ch} with two languages and a meeting in Zurich. A Shopify shop starts at {negozio.ch}, business software at {gestionale.ch}. The full price list is on the [Pricing](pricing/#switzerland) page."
     },
     {
       "q": "Can we meet in Zurich?",

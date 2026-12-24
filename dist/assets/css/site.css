@@ -839,6 +839,7 @@ html.fine.moved .cur{display:block}
 .pz-t li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;background:#0a0a0a}
 .pz-t .plus{font-weight:800}
 .pz-t .plus::before{left:-2px;top:.41em;width:13px;height:13px;background:linear-gradient(#0a0a0a,#0a0a0a) 50%/100% 4px no-repeat,linear-gradient(#0a0a0a,#0a0a0a) 50%/4px 100% no-repeat}
+.pz-t .less::before{left:-2px;top:.41em;width:13px;height:13px;background:linear-gradient(#0a0a0a,#0a0a0a) 50%/100% 4px no-repeat}
 .pz-t .tlink{margin-top:6px}
 .pz-n{grid-area:n;align-self:center;display:block;padding-bottom:clamp(6px,1.1vw,22px)}
 .pz-da{display:block;margin-bottom:10px;font-size:clamp(18px,1.5vw,25px);font-weight:800;font-stretch:115%;line-height:1}
@@ -870,7 +871,7 @@ html.js .pz-i{animation:pz-in .7s calc(var(--i)*.09s + .25s) var(--ease) backwar
 .pz.ok .pz-t ul{display:grid;gap:9px}
 .pz.ok .pz-t li::before{top:.3em}
 .pz.ok .pz-t li:not(:has(.px.in))::before{opacity:0}  /* il quadratino arriva insieme alla sua riga */
-.pz.ok .pz-t .plus::before{top:.14em}
+.pz.ok .pz-t .plus::before,.pz.ok .pz-t .less::before{top:.14em}
 @media (max-width:1239px){.pg-prices .pz-t li{font-size:15px}}
 /* come si paga: tre fasce larghe quanto la quota */
 .pay.cmyk{grid-template-columns:4fr 3fr 3fr}

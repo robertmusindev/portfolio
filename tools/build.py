@@ -51,15 +51,15 @@ def merge(a, b):
     return b
 
 
-# il listino: i numeri stanno solo in pagine/prices.json; negli altri testi si scrive {vetrina.it} o {negozio.ch}
+# il listino: i numeri stanno solo in pagine/prices.json; negli altri testi si scrive {vetrina.it} o {negozio.ch}. «base» è il prezzo svizzero con una lingua e in videochiamata
 PRICES = load(SRC / 'content' / 'pagine' / 'prices.json')
-TOKEN = re.compile(r'\{(' + '|'.join(PRICES['list']) + r')\.(it|ch)\}')
+TOKEN = re.compile(r'\{(' + '|'.join(PRICES['list']) + r')\.(it|ch|base)\}')
 
 
 def money(key, country, lang, sp='\u00a0'):
     """1.200 € e CHF 1'800 in italiano, €1,200 e CHF 1,800 in inglese."""
     n = f"{PRICES['list'][key][country]:,}"
-    if country == 'ch':
+    if country != 'it':
         return 'CHF' + sp + (n if lang == 'en' else n.replace(',', "'"))
     return '€' + n if lang == 'en' else n.replace(',', '.') + sp + '€'
 
@@ -383,6 +383,9 @@ def build_lang(L):
         area = next((a for a in site.get('area', []) if a['name'] == c['city']), city)
         svc = {'@type': 'Service', '@id': BASE + path + '#servizio', 'name': c['hero']['h1'], 'serviceType': by_slug_s['web-design'].get('service_type', 'Web design'), 'description': plain(c['seo']['description']),
                'url': BASE + path, 'provider': PERSON, 'areaServed': area, 'availableChannel': {'@type': 'ServiceChannel', 'serviceUrl': BASE + path, 'availableLanguage': site.get('languages', ['it'])}}
+        low, cur = PRICES['list']['vetrina'], 'CHF' if c['country'] == 'ch' else 'EUR'
+        svc['offers'] = {'@type': 'Offer', 'url': BASE + P[('page', 'prices')] + '#' + C['extra']['prices']['switch']['id'][c['country']], 'priceCurrency': cur,
+                         'priceSpecification': {'@type': 'PriceSpecification', 'priceCurrency': cur, 'minPrice': low['base'] if cur == 'CHF' else low['it']}}
         wp = webpage(path, c['seo']['title'], BASE + path + '#servizio') | {'about': city}
         ld = graph(svc, wp, crumbs(path, [(ui['home'], hp), (c['city'], path)]), faq_ld(c['faq']))
         render('city.html', path, {'page': c['seo'] | {'kind': 'city'}, 'c': c, 'related': related, 'cta': c.get('cta'), 'ld': ld}, L, ('city', c['id']))
@@ -404,6 +407,9 @@ def build_lang(L):
                'priceSpecification': {'@type': 'PriceSpecification', 'priceCurrency': cur, 'minPrice': PRICES['list'][it['key']][c]},
                'itemOffered': {'@type': 'Service', 'name': it['name'], 'description': '. '.join(it[c]['has'] + ([it[c]['plus']] if it[c].get('plus') else [])) + '.', 'provider': PERSON}}
               for c, cur, land in (('it', 'EUR', 'IT'), ('ch', 'CHF', 'CH')) for it in x['items']]
+    offers += [{'@type': 'Offer', 'url': BASE + path + '#' + x['switch']['id']['ch'], 'priceCurrency': 'CHF', 'eligibleRegion': {'@type': 'Country', 'name': 'CH'}, 'seller': PERSON,
+                'priceSpecification': {'@type': 'PriceSpecification', 'priceCurrency': 'CHF', 'minPrice': PRICES['list'][it['key']]['base']},
+                'itemOffered': {'@type': 'Service', 'name': it['name'], 'description': '. '.join(it['ch']['has'] + [it['ch']['less']]) + '.', 'provider': PERSON}} for it in x['items'] if it['ch'].get('less')]
     cat = {'@type': 'OfferCatalog', '@id': BASE + path + '#catalogo', 'name': x['seo']['title'].split(' | ')[0], 'url': BASE + path, 'itemListElement': offers}
     ld = graph(cat, webpage(path, x['seo']['title'], BASE + path + '#catalogo'), crumbs(path, [(ui['home'], hp), (ui['prices'], path)]), faq_ld(x['faq']))
     render('prices.html', path, {'page': x['seo'] | {'kind': 'prices'}, 'x': x, 'cta': x['cta'], 'ld': ld}, L, ('page', 'prices'))
@@ -491,7 +497,7 @@ for L in LANGS:
            f"## {u['services']}", ''] + [f"- [{s['name']}]({link_(('svc', s['id']))}): {s['short']}" for s in C['services']] + [
            '', f"## {u['works']}", ''] + [f"- [{w['name']}]({link_(('work', w['id']))}): {w['summary']}" for w in C['work_pages']] + [
            '', f"## {u['sectors']}", ''] + [f"- [{x['name']}]({link_(('sec', x['id']))}): {x['short']}" for x in C['sectors']] + [
-           '', f"## {u['where']}", ''] + [f"- [{c['city']}]({link_(('city', c['id']))}): {c['hero']['h1']}, {c['hero']['h1_sub']}. {c['hero']['lead']}" for c in C['cities']] + [
+           '', f"## {u['where']}", ''] + [f"- [{c['city']}]({link_(('city', c['id']))}): {c['hero']['h1']}, {c['hero']['h1_sub']}. {plain(c['hero']['lead'])}" for c in C['cities']] + [
            '', f"## {u['contacts']}", '', f"- Email: {site['email']}", f"- GitHub: {site['github']}"] + [f"- [{u[k]}]({link_(('page', k))}): {C['extra'][k]['seo']['description']}" for k in ('prices', 'collab', 'lab')] + ['']
 (OUT / 'llms.txt').write_text('\n'.join(ll), encoding='utf-8')
 (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')

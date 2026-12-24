@@ -7,14 +7,14 @@
  "seed": ".62",
  "seo": {
   "title": "Web designer a Zurigo, in italiano | Robert Musin",
-  "description": "Siti web, e-commerce e gestionali per aziende di Zurigo. Con me parli italiano o inglese, il sito parla anche tedesco. Prezzi in franchi, TWINT e nLPD.",
+  "description": "Siti web e gestionali per aziende di Zurigo, in italiano o in inglese. Listino pubblico: un sito vetrina parte da {vetrina.base}. TWINT, nLPD e più lingue.",
   "og_title": "Web designer a Zurigo,|in italiano",
   "og_sub": "Siti in più lingue, negozi online e gestionali per aziende di Zurigo."
  },
  "hero": {
   "h1": "Web designer a Zurigo, in italiano",
   "h1_sub": "siti in più lingue, negozi online e gestionali",
-  "lead": "Con me parli italiano, i tuoi clienti leggono la loro lingua. Ci vediamo a Zurigo o in videochiamata."
+  "lead": "Con me parli italiano, i tuoi clienti leggono la loro lingua. Il [listino è pubblico](prezzi/#svizzera): un sito vetrina parte da {vetrina.base} con una lingua e in videochiamata, da {vetrina.ch} con due lingue e un incontro a Zurigo."
  },
  "how": {
   "title": "Come lavoriamo",
@@ -123,7 +123,7 @@
  "faq": [
   {
    "q": "Quanto costa un sito per un'azienda di Zurigo?",
-   "a": "Un sito vetrina parte da {vetrina.ch}, con due lingue e un incontro a Zurigo; un negozio Shopify da {negozio.ch}, un gestionale da {gestionale.ch}. Ti bastano una lingua e la videochiamata? Vale il prezzo italiano, in franchi. Vedi [Prezzi](prezzi/#svizzera)."
+   "a": "Un sito vetrina parte da {vetrina.base} con una lingua e in videochiamata, da {vetrina.ch} con due lingue e un incontro a Zurigo. Un negozio Shopify parte da {negozio.ch}, un gestionale da {gestionale.ch}. Il listino completo è in [Prezzi](prezzi/#svizzera)."
   },
   {
    "q": "Ci possiamo vedere a Zurigo?",
