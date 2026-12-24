@@ -6,7 +6,7 @@ const run = (m, dt) => { if (!m.broken) try { m.update(dt); } catch (e) { m.brok
 function loop(now) {
   requestAnimationFrame(loop); const raw = rawDt = (now - tPrev) / 1000, dt = Math.min(.05, Math.max(0, raw)); tPrev = now; T += dt; if (lenis) lenis.raf(now); mouse.sp *= Math.exp(-dt * 6);
   if (ready) {
-    const y = scrollY, dy = y - lastY; lastY = y; if (dy) dirY = dy; vel = vel * .82 + dy * .18; if (nav) nav.classList.toggle('solid', hero ? hero.p > .12 || y - (works ? works.off : 0) > VH * 1.2 : true);
+    const y = scrollY, dy = y - lastY; lastY = y; if (dy) dirY = dy; vel = vel * .82 + dy * .18; if (nav) nav.classList.toggle('solid', hero ? hero.p > .12 || y - (works ? works.off : 0) > VH * (RM ? .6 : 1.2) : true);
     stepRetino(dt); for (const m of mods) run(m, dt); grid.step(dt); if (mouse.moved) { grid.draw(false); mouse.moved = false; } frameN++; let n = 0;
     for (const v of views) {
       if (!v.vis || v.gate === false || (RM && !v.dirty)) continue;

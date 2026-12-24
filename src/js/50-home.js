@@ -8,7 +8,10 @@ if (lenis) {
 }
 // a jump asked by a link has its own destination: until it lands, or until the visitor takes over, nothing on the way may change it
 let going = false, goY = 0, pushT = -9;
-const goTo = (y, o = {}) => { if (lenis) { going = !o.immediate; goY = y; lenis.scrollTo(y, Object.assign({ duration: 1.4, onComplete: () => { going = false; } }, o)); } else scrollTo({ top: y, behavior: RM || o.immediate ? 'auto' : 'smooth' }); };
+const goTo = (y, o = {}) => {
+  if (lenis && !o.immediate) { going = true; goY = y; lenis.scrollTo(y, Object.assign({ duration: 1.4, onComplete: () => { going = false; } }, o)); return; }
+  if (lenis) lenis.reset(); scrollTo({ top: y, behavior: RM || o.immediate ? 'instant' : 'smooth' });  // at once, without asking the glide: the browser may have moved the page on its own
+};
 addEventListener('wheel', e => { going = false; if (e.deltaY > 0) pushT = T; }, { passive: true });
 addEventListener('touchstart', () => { going = false; }, { passive: true });
 addEventListener('keydown', e => { if (/^(ArrowDown|PageDown| )$/.test(e.key)) { going = false; pushT = T; } }, { passive: true });
@@ -34,6 +37,7 @@ const hero = (() => {
   function update(dt) {
     if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, tun = works && works.tun, y = works ? works.road(-r.top, dt) : -r.top, over = !!works && going && goY > scrollY + works.top + works.hold, range = works ? works.base : Math.max(1, r.height - PH); pT = RM ? 0 : clamp(y / range, 0, 1);
     // the dive follows the scroll with a short lag and a speed limit: a fast flick still plays the whole zoom, a little quicker for whoever keeps pushing. A link that jumps over the works has no time for it
+    if (tun && pV < 0 && pT > .44) tun.finish();  // whoever comes back, or arrives from a link, finds the works already there
     if (pV < 0 || (pT >= 1 && r.bottom <= 0)) pV = pT; else { const lim = over ? dt * 4 : dt / 2.6 * (works ? 1 + .75 * works.rush : 1), d = (pT - pV) * (1 - Math.exp(-dt * (over ? 16 : 4))); pV += clamp(d, -lim * 1.6, lim); if (Math.abs(pT - pV) < .0004) pV = pT; }
     // with the wheel or the keys, once the dive is under way the page carries you through the pupil and stops on the works
     if (lenis && FINE && worksSec) { if (pT < .08) snap = true; if (snap && !going && T - pushT < 1.6 && dirY > 0 && pT > .3 && pT < .97) { snap = false; lenis.scrollTo(scrollY + works.top, { duration: 1.9, lock: true, easing: EIO }); } }
@@ -70,7 +74,7 @@ const works = (() => {
   // the browser keeps it with this step of its history: a reload, or the back button, finds the page as long as it was and goes back to the same place
   function note() { const h = history.state; if ((h && h.road || 0) !== off) try { history.replaceState(Object.assign({}, h, { road: off }), ''); } catch (e) { /* a closed frame: nothing to go back to */ } }
   function road(y, dt) {  // y: how far the page is from its top; back comes how far the show has to be
-    if (!tun && !desk) return y; y = Math.max(0, y); const c = S.hold * .3, touch = T - feel < .5, end = S.base + S.hold + run; push = Math.max(0, push - dt * .25); if (tun && touch) tun.make();
+    if (RM) return y; y = Math.max(0, y); const c = S.hold * .3, touch = T - feel < .5, end = S.base + S.hold + run; push = Math.max(0, push - dt * .25); if (tun && touch) tun.make();
     if (y >= end) { open = false; off = run; }  // dragged far away by the bar, or by a search in the page: what is on the screen stays where it is
     else if (tun ? tun.done(hero.p, touch || Math.abs(vel) > .5) : S.shown) { if (open) settle(); }
     else if (!going && (tun || finger || !FINE)) {  // with a mouse, on a big screen, the page already carries you through the pupil
@@ -85,7 +89,7 @@ const works = (() => {
   const yOf = i => topOf(worksSec) + (i + (i ? .16 : 0)) * U;
   function jump(i) { if (desk) goTo(i ? yOf(i) : topOf(worksSec), { duration: 1.5 }); else { const a = arts[i], pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0; track.scrollTo({ left: a.offsetLeft - pad, behavior: RM ? 'auto' : 'smooth' }); } }
   function build() {
-    if (!RM) { S.shown = false; worksSec.classList.add('pre'); worksSec.addEventListener('focusin', e => { if (!S.shown && e.target !== worksSec) { if (tun) scrollTo({ top: scrollY + S.top, behavior: 'instant' }); if (hero) hero.p = 1; enter(true); } }); }
+    if (!RM) { S.shown = false; worksSec.classList.add('pre'); worksSec.addEventListener('focusin', e => { if (!S.shown && e.target !== worksSec) { if (S.dive) scrollTo({ top: scrollY + S.top, behavior: 'instant' }); if (hero) hero.p = 1; enter(true); } }); }
     track.addEventListener('focusin', e => { const a = e.target.closest('.work'), i = arts.indexOf(a); if (desk && i >= 0 && i !== cur) { const y = yOf(i); if (lenis) lenis.scrollTo(y, { immediate: true }); else scrollTo(0, y); } });
     track.addEventListener('scroll', () => { if (desk) return; const x = track.scrollLeft, m = track.scrollWidth - track.clientWidth; let b = 0, bd = 1e9; arts.forEach((a, i) => { const q = Math.abs(a.offsetLeft - arts[0].offsetLeft - x); if (q < bd) { bd = q; b = i; } }); if (x > m - 4) b = N - 1; mark(b); }, { passive: true });
     // the listeners sit on the frame: the canvas may be replaced
@@ -105,8 +109,8 @@ const works = (() => {
     const want = VW > 900 && !RM && !!E; if (want && !wall) { wall = new Wall($('#wall'), N, () => { if (!desk) return; wall.size(VW, pin.clientHeight, d); last = -9; if (awake) compose(++ver); }); if (!wall.gl) wall = null; }
     desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); if (S.was !== desk) { S.was = desk; texts.forEach(t => { if (worksSec.contains(t.el)) t.layout(); }); } U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
     const kept = parseFloat(RT.style.getPropertyValue('--run')) || 0; if (kept) { RT.style.removeProperty('--run'); lay(kept); off = kept; } const dv = measure();
-    const phone = !desk && !RM && !!E && !!dv; if (phone && tun) { tun.hold = S.hold; tun.fit(); } else if (phone) tun = new Tunnel({ host: $('#pin'), hold: S.hold, sec: worksSec, pin, wall: card, track, arts, dots, pop: aper, onland: () => { S.shown = true; worksSec.classList.remove('pre'); }, onleave: leave }); else if (tun) { tun.finish(); tun.pin.style.transform = ''; tun.box.remove(); tun = null; } if (!tun && !desk) { lay(0); off = 0; }
-    if (tun && S.shown && tun.state === 'far') tun.state = 'in'; if (turned && (tun || desk)) scrollTo({ top: at < 0 ? scrollY + low() - was : at * S.base, behavior: 'instant' });  // the phone is turned: the same moment of the show, on the new screen; further down, the same place
+    const phone = !desk && !RM && !!E && !!dv; if (phone && tun) { tun.hold = S.hold; tun.fit(); } else if (phone) tun = new Tunnel({ host: $('#pin'), hold: S.hold, sec: worksSec, pin, wall: card, track, arts, dots, pop: aper, onland: () => { S.shown = true; worksSec.classList.remove('pre'); }, onleave: leave }); else if (tun) { tun.finish(); tun.pin.style.transform = ''; tun.box.remove(); tun = null; } 
+    if (tun && S.shown && tun.state === 'far') tun.state = 'in'; if (turned && !RM) scrollTo({ top: at < 0 ? scrollY + low() - was : at * S.base, behavior: 'instant' });  // the phone is turned: the same moment of the show, on the new screen; further down, the same place
     if (desk) { d = Math.min(1.5, DPR(), Math.sqrt(3.4e6 / (VW * pin.clientHeight))); wall.size(VW, pin.clientHeight, d); if (awake) compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b, { wait: later }); else { b.__card.W = 0; later(() => cio.observe(b)); } }); }
   }
   // sheets are drawn one at a time, when the page has nothing better to do

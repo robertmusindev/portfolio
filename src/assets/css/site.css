@@ -225,7 +225,7 @@ html.js .logo-t{display:none}
 @media (max-width:900px) and (max-height:2400px) and (prefers-reduced-motion:no-preference){
   html.js{--dive:120vh;--hold:50vh}
   html.js .intro{height:calc(100vh + var(--dive) + var(--hold) + var(--run,0px));overflow-anchor:none}
-  html.js .works{margin-top:calc(-100vh - var(--dive) - var(--hold) - var(--run,0px));background:none;overflow-anchor:none}
+  html.js .works{margin-top:calc(-100vh - var(--dive) - var(--hold) - var(--run,0px));background:none;overflow-anchor:none;scroll-margin-top:calc(-1*(var(--dive) + var(--nav) + 16px))}
   html.js .works::after{height:calc(var(--dive) + var(--hold) + var(--run,0px))}
   html.js .works-pin{position:sticky;top:0;min-height:100vh;padding-bottom:4vh;background:#000}
   html.js .works-pin::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--under);background:#000}

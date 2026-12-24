@@ -52,7 +52,7 @@ Per vederlo in locale: `cd dist && python3 -m http.server 8000`, poi apri http:/
 - `src/templates/`: le pagine in Jinja. Le prove dei servizi stanno in `demo/`.
 - `src/js/`: il motore, in moduli numerati che la build unisce in `site.js`. `pages/` contiene gli script che servono solo ad alcune pagine (`demo.js`, `lab.js`, `prices.js`, `scene.js`).
   - `10-type.js` titoli in caratteri di legno e in pixel; `20-shaders.js`, `21-objects.js`, `22-engine.js` l'occhio e gli oggetti 3D (raymarching, un solo contesto WebGL, cinque retini)
-  - `30-posters.js` i manifesti; `45-tunnel.js` sul telefono, il tunnel di manifesti dentro la pupilla; `31-wall.js` il muro che si strappa; `32-press.js` i quattro rulli d'inchiostro di «Come lavoro» (WebGL2)
+  - `30-posters.js` i manifesti; `45-tunnel.js` sul telefono, il tunnel di manifesti dentro la pupilla (mentre va, `50-home.js` allunga la strada con `--run`: per quanto si scorra veloce la pagina non lo sorpassa); `31-wall.js` il muro che si strappa; `32-press.js` i quattro rulli d'inchiostro di «Come lavoro» (WebGL2)
   - `40-lids.js` le palpebre fra una pagina e l'altra; `50-home.js` le scene della home; `60-contact.js` la frase dei contatti; `70-ui.js` menu, cursore, retini; `90-main.js` il ciclo principale
 - I disegni: ogni punto di una pagina è una piccola scena che parte quando si vede. Stile in `src/assets/css/scene.css` (lo stato finale è quello scritto, con JavaScript si parte da prima: `.sc:not(.go)`), movimento in `src/js/pages/scene.js`.
   - servizi: un modello per pagina in `src/templates/scene/<servizio>/`
