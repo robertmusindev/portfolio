@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% from '_macros.html' import ph, wood, shot, faq_list, edge with context %}
+{% from '_scenes.html' import scenes with context %}
 {% block main %}
 <section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:{{ x.theme.paper }};--in:{{ x.theme.ink }}" data-ink2="{{ x.theme.ink2 }}" data-cloud="1.02,.86">
   <canvas class="w-dots" aria-hidden="true"></canvas>
@@ -27,13 +28,14 @@
 </section>
 {{ edge('#000000') }}
 
-<div class="paper s-body">
+<div class="paper s-body grey" style="--pa:{{ x.theme.paper }};--pa2:{{ x.theme.ink2 }}">
 <section class="p-sec" aria-labelledby="need-h">
   {{ ph('h2', x.needs.title, 'need-h', 'h-l') }}
-  <dl class="inc">{% for it in x.needs['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
+  {{ scenes(x.needs['items'], 'scs-sec') }}
+  <p class="sc-note">{{ x.needs.note }}</p>
 </section>
 </div>
-{{ edge() }}
+{{ edge('#e8e8e5') }}
 
 <section class="w-band q-band" style="--pa:{{ x.theme.paper }};--in:{{ x.theme.ink }}" data-ink2="{{ x.theme.ink2 }}" id="{{ ui.id.related }}" aria-labelledby="case-h"><canvas class="w-dots" aria-hidden="true"></canvas>
   <h2 class="q-band-h px" id="case-h" data-text="{{ x.cases_title }}"><span class="t">{{ x.cases_title }}</span></h2>
@@ -54,5 +56,7 @@
   <ul>{% for o in others %}<li><a href="{{ u_sec(o) }}">{{ ph('span', o.name) }}</a></li>{% endfor %}</ul>
 </nav>
 {% endblock %}
-{% block scripts %}<script src="{{ asset('assets/js/demo.js') }}" defer></script>
+{% block css %}<link rel="stylesheet" href="{{ asset('assets/css/scene.css') }}">
+{% endblock %}
+{% block scripts %}<script src="{{ asset('assets/js/demo.js') }}" defer></script><script src="{{ asset('assets/js/scene.js') }}" defer></script>
 {% endblock %}

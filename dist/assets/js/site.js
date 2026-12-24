@@ -644,6 +644,63 @@ cap = max(cap, -hole); vec2 r = vec2(b, 190.); if (rim < r.x) r = vec2(rim, 191.
 }
 void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ float an = atan(q.x, q.z); al = m > 191.5 ? 1. : .9; me = 0.; gl = .8; em = 0.; if (m < 190.5) { float y = q.y + .38; em = step(abs(y), .46) * (.5 + .5 * step(.0, sin(an * 2. + y * 5.))) * .9; } }
 `,
+20: `
+#define CAMZ 4.9
+void setup(){ OR = rY(-.38 + .42 * sin(GT * .45 + uSeed * 4.) + uM.x * .4) * rX(.2 + .12 * sin(GT * .4) + uM.y * .3) * rZ(-.06 + .05 * sin(GT * .3)); }
+vec2 map(vec3 p){ vec3 q = OR * p; float s = sdRB(q, vec3(1.2, .94, .17), .07); s = max(s, -sdRB(q - vec3(0., -.17, .2), vec3(1.09, .67, .07), .02)); return vec2(s, 200.); }
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){
+al = 1.; me = 0.; gl = .8; em = 0.; if (q.z < .06) return; vec2 u = q.xy;
+if (abs(u.x) < 1.08 && u.y < .495 && u.y > -.83 && q.z < .16) {
+float w = .97;
+if (u.x > -.95 && (u.x < .0 && abs(u.y - .27) < .095 || u.x < -.3 && abs(u.y - .02) < .095)) w = .02;
+if (u.x > -.95 && u.x < -.42 && abs(u.y + .3) < .11) w = .36;
+if (u.x > .14 && u.x < .95 && u.y < .37 && u.y > -.41) { w = .62; if (length(u - vec2(.72, .17)) < .125) w = 1.; if (u.y < -.13 + .15 * sin(u.x * 6.2)) w = .02; }
+if (u.y < -.52 && u.y > -.73 && u.x > -.95 && u.x < .95 && mod(u.x + .95, .665) < .565) w = .02;
+em = w;
+} else if (u.y > .56 && q.z > .12) { for (int i = 0; i < 3; i++) if (length(u - vec2(-1. + .18 * float(i), .705)) < .058) em = .95; if (abs(u.y - .705) < .075 && u.x > -.42 && u.x < 1.04) em = .4; }
+}
+`,
+21: `
+#define CAMZ 4.7
+void setup(){ OR = rY(-.42 + .4 * sin(GT * .42 + uSeed * 4.) + uM.x * .4) * rX(.24 + .1 * sin(GT * .5) + uM.y * .3) * rZ(.05 * sin(GT * .35)); }
+vec2 map(vec3 p){
+vec3 q = OR * p + vec3(0., .06, 0.); vec3 l = q - vec3(.08, -.06, 0.); float r = length(l.xy);
+float b = min(sdRB(q, vec3(1.16, .68, .3), .13), sdRB(q - vec3(.08, .72, 0.), vec3(.42, .2, .26), .1));
+float gr = sdRB(q - vec3(-.92, -.02, .3), vec3(.2, .56, .14), .09), bt = cyl(vec2(length(q.xz - vec2(-.82, 0.)), q.y - .74), .15, .08, .03), dl = cyl(vec2(length(q.xz - vec2(.86, 0.)), q.y - .72), .2, .09, .03);
+float ln = min(cyl(vec2(r, l.z - .42), .62, .2, .04), cyl(vec2(r, l.z - .7), .54, .2, .04)); ln = max(ln, -cyl(vec2(r, l.z - .92), .42, .16, .02));
+vec2 h = vec2(min(b, gr), 210.); if (ln < h.x) h = vec2(ln, 211.); if (min(bt, dl) < h.x) h = vec2(min(bt, dl), 212.); return h;
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){
+al = 1.; me = 0.; gl = .85; em = 0.; q += vec3(0., .06, 0.); vec2 l = q.xy - vec2(.08, -.06); float r = length(l);
+if (m < 210.5) { if (q.z > .24 && abs(q.x - .08) < .3 && abs(q.y - .74) < .1) em = .95; if (q.z > .2 && length(q.xy - vec2(.88, .4)) < .09) em = .95; if (abs(q.y - .47) < .022 && abs(q.x) < 1.2) em = .95; }
+else if (m < 211.5) { if (abs(r - .56) < .018 && q.z > .6) em = .95; if (r < .43) { em = .05 + .5 * step(length(l - vec2(-.14, .15)), .1); if (abs(r - .3) < .02) em = .4; } float an = atan(l.y, l.x); if (r > .59 && q.z < .56) em = .85 * step(.5, fract(an * 6.4)) * step(.3, q.z); }
+}
+`,
+22: `
+#define CAMZ 4.4
+void setup(){ OR = rY(-.18 + .42 * sin(GT * .5 + uSeed * 4.) + uM.x * .4) * rX(.1 * sin(GT * .6) + uM.y * .3) * rZ(-.16 + .05 * sin(GT * .4)); }
+vec2 map(vec3 p){
+vec3 q = OR * p / (.93 + .05 * pow(max(0., sin(GT * 2.6)), 8.)); q.y += .1; float far = length(q); if (far > 1.7) return vec2(far - 1.45, 220.);
+float f = q.x * q.x + 2.25 * q.z * q.z + q.y * q.y - 1. - q.y * pow(q.x * q.x + .1125 * q.z * q.z + .0006, .3333);
+return vec2(f / (length(vec3(2. * q.x, 4.5 * q.z, 2. * q.y)) + 1.) * .8, 220.);
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = 1.; me = 0.; gl = .95; em = 0.; }
+`,
+23: `
+#define CAMZ 5.1
+void setup(){ float sh = .05 * sin(GT * 34.) * step(.86, sin(GT * .9 + uSeed * 5.)); OR = rZ(sh) * rY(-.4 + .45 * sin(GT * .45 + uSeed * 4.) + uM.x * .4) * rX(.12 + .08 * sin(GT * .4) + uM.y * .3); }
+vec2 map(vec3 p){
+vec3 q = OR * p + vec3(0., .12, 0.); float r = length(q.xy); vec3 a = vec3(abs(q.x), q.yz);
+float b = cyl(vec2(r, q.z), 1., .3, .08); b = max(b, -cyl(vec2(r, q.z - .32), .86, .08, .01));
+float ft = sdCap(a, vec3(.52, -.72, 0.), vec3(.82, -1.16, 0.), .11), hd = length(vec2(length(q.xy - vec2(0., 1.08)) - .26, q.z)) - .05; hd = max(hd, -(q.y - 1.05));
+vec3 bl = a - vec3(.62, .94, 0.); bl.xy = rot(.62) * bl.xy; float be = max(length(bl * vec3(1., 1.12, 1.)) - .4, -(bl.y + .02)) * .85, st = sdCap(a, vec3(.45, .7, 0.), vec3(.62, .96, 0.), .06), hm = min(sdCap(q, vec3(0., .95, 0.), vec3(0., 1.22, 0.), .05), length(q - vec3(0., 1.24, 0.)) - .11);
+vec2 h = vec2(min(b, ft), 230.); float u = min(min(be, st), min(hd, hm)); if (u < h.x) h = vec2(u, 231.); return h;
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){
+al = 1.; me = 0.; gl = .9; em = 0.; q += vec3(0., .12, 0.); float r = length(q.xy);
+if (m < 230.5 && q.z > .2 && r < .865) { em = .97; float an = atan(q.x, q.y); if (r > .66 && r < .78 && abs(fract(an / TAU * 12. + .5) - .5) < .075) em = .02; if (sdSeg2(q.xy, vec2(0.), vec2(-.26, .34)) < .062) em = .02; if (sdSeg2(q.xy, vec2(0.), vec2(.14, .6)) < .045) em = .02; if (r < .1) em = .02; }
+}
+`,
 12: `
 #define CAMZ 6.4
 void setup(){ OR = rX(.12 + uM.y * .08) * rY(.36 + .16 * sin(GT * .22) + uM.x * .3); }
@@ -1356,17 +1413,19 @@ return S;
 })();
 function morph(v, key, k, dt) { if (v.prog !== key) { v.u.melt = Math.min(1, v.u.melt + dt / .42); if (v.u.melt >= 1 && (!E || E.prog(key) !== WAIT)) { v.prog = key; v.k = k; } } else if (v.u.melt > 0) v.u.melt = Math.max(0, v.u.melt - dt / .8); }
 const svc = (() => {
-const list = $('#svc-list'); if (!list) return null; const items = $$('li', list), box = $('#svc-stage'); let view = null, act = -1, over = -1, overY = 0, small = [];
+const list = $('#svc-list'); if (!list) return null; const items = $$('li', list), box = $('#svc-stage'), sheet = $('#svc-sheet'), leaves = []; let z = 0, view = null, act = -1, over = -1, overY = 0, small = [];
 function build() {
 view = new View(box, 'i' + items[0].dataset.obj, { seed: .5, zoom: .74, shad: .5, melt: 1 }); view.u.X = .9;
 items.forEach((li, i) => { li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = i; overY = scrollY; } }); li.addEventListener('focusin', () => { over = i; overY = scrollY; }); const v = new View($('.svc-obj', li), 'i' + li.dataset.obj, { seed: i * .13 + .2, k: +(li.dataset.k || 0), zoom: .86, shad: .38, melt: RM ? 0 : 1, px: () => 1 }); v.small = true; small.push(v); });
 }
+function draw(c, i) { const W = sheet.clientWidth, H = sheet.clientHeight, d = DPR(), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); x.fillStyle = getComputedStyle(items[i]).getPropertyValue('--c'); x.fillRect(0, 0, W, H); halftone(x, W, H, items[i].dataset.ink2, (u, v) => 1.04 - 1.25 * Math.hypot((u - (i % 2 ? .02 : 1.02)) * .8, v - 1.02), Math.max(10, W / 46)); }
+function turn(i) { if (!sheet.clientWidth) return; const c = leaves[z & 1] || (leaves[z & 1] = sheet.appendChild(mk('canvas'))); draw(c, i); c.style.zIndex = ++z; if (!RM && z > 1) c.animate([{ clipPath: 'circle(0% at 46% 48%)' }, { clipPath: 'circle(125% at 46% 48%)' }], { duration: 760, easing: 'cubic-bezier(.3,.1,.2,1)' }); }
 function update(dt) {
 if (!view) return; const r = list.getBoundingClientRect(); if (r.bottom < -VH * .3 || r.top > VH * 1.4) return;
-if (VW > 900) { if (over >= 0 && Math.abs(scrollY - overY) > 120) over = -1; let b = over; if (b < 0) { let bd = 1e9; items.forEach((li, i) => { const q = li.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - VH * .5); if (dd < bd) { bd = dd; b = i; } }); } if (b !== act) { act = b; items.forEach((li, i) => li.classList.toggle('on', i === b)); } if (RM) { view.prog = 'i' + items[act].dataset.obj; view.u.melt = 0; view.dirty = true; } else morph(view, 'i' + items[act].dataset.obj, +(items[act].dataset.k || 0), dt); }
+if (VW > 900) { if (over >= 0 && Math.abs(scrollY - overY) > 120) over = -1; let b = over; if (b < 0) { let bd = 1e9; items.forEach((li, i) => { const q = li.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - VH * .5); if (dd < bd) { bd = dd; b = i; } }); } if (b !== act) { act = b; items.forEach((li, i) => li.classList.toggle('on', i === b)); turn(b); } if (RM) { view.prog = 'i' + items[act].dataset.obj; view.u.melt = 0; view.dirty = true; } else morph(view, 'i' + items[act].dataset.obj, +(items[act].dataset.k || 0), dt); }
 else for (const v of small) if (v.vis) { const q = v.box.getBoundingClientRect(); if (q.top < VH * .82) v.u.melt = Math.max(0, v.u.melt - dt / 1.1); }
 }
-return { build, update };
+return { build, update, relay() { if (act >= 0 && z) draw(leaves[(z - 1) & 1], act); } };
 })();
 const method = (() => {
 const sec = $('.method'); if (!sec) return null; const pin = $('.method-pin', sec), head = $('.method-txt', sec), drum = $('#drum'), li = $$('#steps li'), inks = $$('.inks i', sec), N = li.length;
@@ -1539,7 +1598,7 @@ if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.
 e.preventDefault(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(null, '', url.hash); const at = tg || $('#main'); at.setAttribute('tabindex', '-1'); at.focus({ preventScroll: true });
 });
 function goHash() { if (location.hash.length < 2) return; let tg = null; try { tg = $(location.hash); } catch (e) { return; } if (tg) goTo(anchorY(tg), { immediate: true }); }
-let tPrev = performance.now(), rawDt = 0, frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0;
+let tPrev = performance.now(), rawDt = 0, frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0, half = false;
 const mods = [hero, works, svc, method, about, pages, contact, foot].filter(Boolean);
 const run = (m, dt) => { if (!m.broken) try { m.update(dt); } catch (e) { m.broken = true; console.error(e); } }, attempt = f => { try { f(); } catch (e) { console.error(e); } };
 function loop(now) {
@@ -1549,12 +1608,12 @@ const y = scrollY, dy = y - lastY; lastY = y; if (dy) dirY = dy; vel = vel * .82
 stepRetino(dt); for (const m of mods) run(m, dt); grid.step(dt); if (mouse.moved) { grid.draw(false); mouse.moved = false; } frameN++; let n = 0;
 for (const v of views) {
 if (!v.vis || v.gate === false || (RM && !v.dirty)) continue;
-if (now < v.rest || (!v.eye && !v.dirty && !v.drag && v.w * v.h < 60000 && v.hover < .5 && (frameN & 1))) { v.acc += dt; continue; }
+if (now < v.rest || (half && !v.eye && !v.dirty && !v.drag && v.w * v.h < 60000 && v.hover < .5 && (frameN & 1))) { v.acc += dt; continue; }
 const t0 = performance.now(); v.dirty = v.render(Math.min(.2, dt + v.acc)) === WAIT; v.acc = 0; n++; const c = performance.now() - t0;
 if (HQ) continue; if (c > 18) { v.rest = now + Math.min(800, c * 2.5); if (++v.heavy >= 2 && v.extra < 5) { v.heavy = 0; v.extra += c > 60 ? 2 : 1; v.min = v.extra; v.fit(); } } else { v.heavy = Math.max(0, v.heavy - .02); if (v.extra > v.min && now > v.next && !v.dirty) { if (c * (v.px / (v.px - 1)) ** 2 < 12) { v.extra--; v.fit(); } v.next = now + 90; } }
 }
 for (const w of woods) w.tick(dt); for (const t of texts) t.tick(dt); if (logo && (frameN & 1)) logo.draw(dt * 2);
-if (!HQ && n && raw < .4 && !D.hidden) { slowT = raw > .028 ? slowT + 1 : Math.max(0, slowT - 1.5); if (slowT > 70) { slowT = -60; views.forEach(v => { if (v.vis && v.min < 2) { v.min++; v.extra = Math.max(v.extra, v.min); v.fit(); } }); } }
+if (!HQ && n && raw < .4 && !D.hidden) { slowT = raw > .028 ? slowT + 1 : Math.max(0, slowT - 1.5); if (slowT > 20) half = true; if (slowT > 70) { slowT = -60; views.forEach(v => { if (v.vis && v.min < 2) { v.min++; v.extra = Math.max(v.extra, v.min); v.fit(); } }); } }
 }
 cursor(dt); if (lids) lids.step(dt);
 }
@@ -1574,7 +1633,7 @@ RT.classList.add('js'); build(); RT.classList.add('ready'); goHash(); if (lids) 
 if (hero) { for (let i = 0; i < 60 && E && E.prog('eye') === WAIT; i++) await sleep(30); const seen = store.get('rm-intro'); await sleep(lids && lids.came ? 160 : seen ? 60 : 420); hero.start(); store.set('rm-intro', '1'); }
 if (E) idle(() => { const more = new Set(); if (svc) $$('#svc-list li').forEach(l => more.add('i' + l.dataset.obj)); if (about) $$('#say span').forEach(p => more.add('m' + p.dataset.o)); $$('[data-poster]').forEach(e => { const o = posterOf(e).obj; if (o !== undefined) more.add('d' + o); }); E.warm(more); });
 }
-window.RMK = { HQ, keep, copyText, $, $$, mk, clamp, lerp, damp, ss, mulberry, sleep, RM, FINE, Wood, View, PixelText, woodH, woodText, halftone, bayPat, tornPath, eye2d, mouse, pageT, E, DPR, BAY, ASCII, store, views, T: () => T, start: f => { if (late) late.push(f); else f(); } };
+window.RMK = { HQ, keep, copyText, $, $$, mk, clamp, lerp, damp, ss, mulberry, sleep, RM, FINE, Wood, View, Eye, PixelText, woodH, woodText, halftone, bayPat, tornPath, eye2d, mouse, pageT, E, DPR, BAY, ASCII, store, views, T: () => T, start: f => { if (late) late.push(f); else f(); } };
 boot().catch(e => { console.error(e); RT.classList.remove('js', 'came'); if (lids) lids.reset(); });
 try { console.log('%c' + ['      ▄▄████████▄▄', '   ▄██▀▀  ▄▄▄▄  ▀▀██▄', '  ██▀   ██▀██▀██   ▀██', '  ██▄   ██▄██▄██   ▄██', '   ▀██▄▄  ▀▀▀▀  ▄▄██▀', '      ▀▀████████▀▀'].join('\n') + '\n\n%c' + (RT.lang === 'it' ? 'Ti ho visto. Se guardi qui, forse dovremmo lavorare insieme:' : 'I can see you. If you look in here, maybe we should work together:') + '\ninfo@robertmusin.dev', 'font:12px/1.15 monospace', 'font:14px/1.5 sans-serif'); } catch (e) { /* no console, no hello */ }
 if (location.hash) { let mine = false; for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(ev, () => { mine = true; }, { once: true, passive: true }); addEventListener('load', () => setTimeout(() => { if (!mine) goHash(); }, 80)); }
@@ -1582,6 +1641,6 @@ let rzT = 0, lastW = VW;
 addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => {
 VW = innerWidth; VH = innerHeight; P = pick(); SP = Math.round(36 / P); RT.style.setProperty('--px', P + 'px'); const wide = Math.abs(VW - lastW) > 2; lastW = VW; grid.fit(); if (lids) lids.fit();
 if (VW > 900 && nav && nav.classList.contains('open')) setMenu(false);  // a tablet turned on its side has no menu to close
-if (wide) { texts.forEach(t => t.layout()); woods.forEach(w => { if (w.el.id !== 'wm') w.layout(); }); } if (hero) hero.layout(); views.forEach(v => v.fit()); if (works && (wide || works.desk || works.tall !== (VH > 2400))) works.layout(); if (foot && wide) foot.layout(); if (contact) contact.refit(); if (method) method.relay(); if (wide) { edges(); cards.forEach(c => { if (!c.box.classList.contains('work-art')) cio.observe(c.box); }); } pages.layout();
+if (wide) { texts.forEach(t => t.layout()); woods.forEach(w => { if (w.el.id !== 'wm') w.layout(); }); } if (hero) hero.layout(); views.forEach(v => v.fit()); if (works && (wide || works.desk || works.tall !== (VH > 2400))) works.layout(); if (foot && wide) foot.layout(); if (contact) contact.refit(); if (method) method.relay(); if (svc && VW > 900) svc.relay(); if (wide) { edges(); cards.forEach(c => { if (!c.box.classList.contains('work-art')) cio.observe(c.box); }); } pages.layout();
 }, 140); });
 })();

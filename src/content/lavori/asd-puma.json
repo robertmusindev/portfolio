@@ -40,29 +40,103 @@
     "items": [
       {
         "t": "Undici pagine, ognuna con il suo indirizzo",
-        "d": "Corsi, prezzario, galleria, campus e contatti, ognuna da aprire e condividere."
+        "d": "Corsi, prezzario, galleria, campus e contatti, ognuna da aprire e condividere.",
+        "x": {
+          "k": "fan",
+          "n": 11,
+          "names": [
+            "Home",
+            "La società",
+            "Corsi",
+            "Prezzario",
+            "Iscrizioni",
+            "Galleria",
+            "Campus estivo",
+            "Contatti",
+            "Prova gratuita"
+          ]
+        }
       },
       {
         "t": "Prova gratuita con i posti contati",
-        "d": "Si sceglie il corso e si prenota; i posti si aggiornano in tempo reale."
+        "d": "Si sceglie il corso e si prenota; i posti si aggiornano in tempo reale.",
+        "x": {
+          "k": "skate",
+          "title": "Prova gratuita",
+          "opts": [
+            "Pattinaggio artistico",
+            "Roller inline"
+          ],
+          "btn": "Prenota",
+          "left": "Posti liberi",
+          "a": 6,
+          "img": "assets/img/pezzi/pattino.webp"
+        }
       },
       {
         "t": "Calcolatore dei prezzi",
-        "d": "Le famiglie vedono quanto spendono e mandano la richiesta da lì."
+        "d": "Le famiglie vedono quanto spendono e mandano la richiesta da lì.",
+        "x": {
+          "k": "calc",
+          "list": [
+            [
+              "Pattinaggio, due volte",
+              60,
+              1
+            ],
+            [
+              "Roller, una volta",
+              35,
+              1
+            ],
+            [
+              "Ginnastica dolce",
+              30,
+              0
+            ]
+          ],
+          "total": "Totale",
+          "sum": 95,
+          "per": "al mese"
+        }
       },
       {
         "t": "Contenuti modificabili dal CMS",
-        "d": "Testi, foto, corsi e prezzi da Sanity, con una guida in PDF per la segreteria."
+        "d": "Testi, foto, corsi e prezzi da Sanity, con una guida in PDF per la segreteria.",
+        "x": {
+          "k": "cms",
+          "field": "Titolo",
+          "msg": "A.S.D. Puma",
+          "img": "assets/img/pezzi/pantera.webp",
+          "h": 228
+        }
       },
       {
         "t": "Quattro moduli sicuri",
-        "d": "Le email partono dal server con Resend; l'indirizzo non passa dal browser."
+        "d": "Le email partono dal server con Resend; l'indirizzo non passa dal browser.",
+        "x": {
+          "k": "spam",
+          "form": "Contattaci",
+          "send": "Invia",
+          "bot": [
+            "cerco indirizzi email",
+            "leggo la pagina",
+            "trovati: 0"
+          ],
+          "n": 4
+        }
       },
       {
         "t": "Pronto per Google",
-        "d": "Ogni pagina esce già con titolo e descrizione, più la sitemap."
+        "d": "Ogni pagina esce già con titolo e descrizione, più la sitemap.",
+        "x": {
+          "k": "crawl",
+          "root": "sitemap.xml",
+          "n": 11
+        }
       }
-    ]
+    ],
+    "note": "Posti e prezzi dei disegni sono inventati."
   },
   "result": {
     "title": "Cosa permette di fare oggi",

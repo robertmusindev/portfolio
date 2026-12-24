@@ -30,29 +30,118 @@
     "items": [
       {
         "t": "An address for each category",
-        "d": "Each category has its own page, to share and for Google to read on its own."
+        "d": "Each category has its own page, to share and for Google to read on its own.",
+        "x": {
+          "k": "menu",
+          "logo": "assets/img/pezzi/klen-logo.webp",
+          "list": [
+            [
+              "All work",
+              ""
+            ],
+            [
+              "3D art",
+              ""
+            ],
+            [
+              "Cover art",
+              ""
+            ],
+            [
+              "Videogames",
+              ""
+            ],
+            [
+              "CS2",
+              ""
+            ],
+            [
+              "Photographs",
+              ""
+            ],
+            [
+              "Graphic dsgn",
+              ""
+            ]
+          ],
+          "side": "assets/img/pezzi/klen-galleria.webp"
+        }
       },
       {
         "t": "The Cry Baby page",
-        "d": "A page for the Counter-Strike 2 sticker, with links to Steam."
+        "d": "A page for the Counter-Strike 2 sticker, with links to Steam.",
+        "x": {
+          "k": "sticker",
+          "title": "Cry Baby",
+          "btns": [
+            "Steam Profile",
+            "Steam Workshop"
+          ],
+          "img": "assets/img/pezzi/cry-baby.webp"
+        }
       },
       {
         "t": "Drag-and-drop ordering",
-        "d": "Work is uploaded in Sanity and ordered by dragging."
+        "d": "Work is uploaded in Sanity and ordered by dragging.",
+        "x": {
+          "k": "drag",
+          "imgs": [
+            "assets/img/pezzi/klen-1.webp",
+            "assets/img/pezzi/klen-2.webp",
+            "assets/img/pezzi/klen-3.webp",
+            "assets/img/pezzi/klen-4.webp"
+          ]
+        }
       },
       {
         "t": "Ready for Google and social media",
-        "d": "Pages are prepared in advance: Google reads them and every link has its preview."
+        "d": "Pages are prepared in advance: Google reads them and every link has its preview.",
+        "x": {
+          "k": "chat",
+          "q": "Have you seen this sticker in CS2?",
+          "card": "Cry Baby",
+          "url": "klen.graphics",
+          "img": "assets/img/pezzi/cry-baby.webp",
+          "w": 511,
+          "h": 516
+        }
       },
       {
         "t": "Lightweight images",
-        "d": "From a CDN, in WebP or AVIF, the lightest format the browser can open."
+        "d": "From a CDN, in WebP or AVIF, the lightest format the browser can open.",
+        "x": {
+          "k": "sizes",
+          "img": "assets/img/lavori/klen-home",
+          "list": [
+            [
+              "Phone",
+              480,
+              24
+            ],
+            [
+              "Tablet",
+              800,
+              49
+            ],
+            [
+              "Computer",
+              1600,
+              120
+            ]
+          ]
+        }
       },
       {
         "t": "Details with character",
-        "d": "Custom cursors, an intro screen and a contact form, designed for Klen."
+        "d": "Custom cursors, an intro screen and a contact form, designed for Klen.",
+        "x": {
+          "k": "enter",
+          "img": "assets/img/lavori/klen-home-800.webp",
+          "logo": "assets/img/pezzi/klen-logo.webp"
+        }
       }
-    ]
+    ],
+    "note": "The illustrations are by Klen."
   },
   "result": {
     "title": "What it makes possible today",

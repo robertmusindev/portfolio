@@ -34,29 +34,134 @@
     "items": [
       {
         "t": "Tutte le richieste in un posto",
-        "d": "Ogni richiesta dal sito entra con il suo stato, pronta da seguire."
+        "d": "Ogni richiesta dal sito entra con il suo stato, pronta da seguire.",
+        "x": {
+          "k": "stats",
+          "total": [
+            "Iscrizioni",
+            26
+          ],
+          "list": [
+            [
+              "Da richiamare",
+              8,
+              "#f08a00"
+            ],
+            [
+              "Confermate",
+              15,
+              "#2f9e5b"
+            ],
+            [
+              "Annullate",
+              3,
+              "#a3a3a0"
+            ]
+          ]
+        }
       },
       {
         "t": "Una famiglia, una scheda",
-        "d": "Riconosce la famiglia dal telefono o dall'email: niente contatti doppi."
+        "d": "Riconosce la famiglia dal telefono o dall'email: niente contatti doppi.",
+        "x": {
+          "k": "twin",
+          "twin": [
+            [
+              "Laura Conti",
+              "Prova di Giulia"
+            ],
+            [
+              "L. Conti",
+              "Iscrizione di Matteo"
+            ]
+          ],
+          "one": "Famiglia Conti",
+          "tel": "333 ••• 45 67"
+        }
       },
       {
         "t": "Preventivo con un clic",
-        "d": "Un pulsante manda alla famiglia l'email con l'importo già calcolato, le coordinate bancarie e cosa portare."
+        "d": "Un pulsante manda alla famiglia l'email con l'importo già calcolato, le coordinate bancarie e cosa portare.",
+        "x": {
+          "k": "quote",
+          "what": "Iscrizione confermata",
+          "who": "Famiglia Conti",
+          "btn": "Invia coordinate",
+          "sent": "Inviate",
+          "mail": "Benvenuti!",
+          "lines": [
+            "Importo già calcolato",
+            "Coordinate bancarie",
+            "Cosa portare"
+          ]
+        }
       },
       {
         "t": "Sedi dei corsi e archivio",
-        "d": "Le sedi si gestiscono da qui; le pratiche chiuse vanno in archivio."
+        "d": "Le sedi si gestiscono da qui; le pratiche chiuse vanno in archivio.",
+        "x": {
+          "k": "venues",
+          "days": [
+            "L",
+            "M",
+            "M",
+            "G",
+            "V",
+            "S"
+          ],
+          "list": [
+            [
+              "Palestra A",
+              [
+                0,
+                2,
+                4
+              ]
+            ],
+            [
+              "Palestra B",
+              [
+                3,
+                5
+              ]
+            ]
+          ],
+          "arch": "Archivio",
+          "closed": [
+            "Prova di maggio",
+            "Campus 2025"
+          ]
+        }
       },
       {
         "t": "Accesso solo per chi è autorizzato",
-        "d": "Protetto da Cloudflare Access: senza permesso i dati non si vedono."
+        "d": "Protetto da Cloudflare Access: senza permesso i dati non si vedono.",
+        "x": {
+          "k": "scan",
+          "yes": [
+            "La segreteria",
+            "Entra"
+          ],
+          "no": [
+            "Chiunque altro",
+            "Resta fuori"
+          ]
+        }
       },
       {
         "t": "Niente da installare",
-        "d": "Cloudflare Pages Functions e database D1: si apre dal browser."
+        "d": "Cloudflare Pages Functions e database D1: si apre dal browser.",
+        "x": {
+          "k": "pipe",
+          "list": [
+            "Browser",
+            "Pages Functions",
+            "D1"
+          ]
+        }
       }
-    ]
+    ],
+    "note": "Le iscrizioni sono quelle della schermata qui sopra. Famiglie, palestre e pratiche dei disegni sono inventate."
   },
   "result": {
     "title": "Cosa permette di fare oggi",

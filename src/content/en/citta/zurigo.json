@@ -36,21 +36,80 @@
     "items": [
       {
         "t": "Several languages",
-        "d": "One version per language, linked for Google. A professional translator writes the German."
+        "d": "One version per language, linked for Google. A professional translator writes the German.",
+        "x": {
+          "k": "windows",
+          "list": [
+            [
+              "company.ch/de",
+              "Willkommen"
+            ],
+            [
+              "company.ch/it",
+              "Benvenuti"
+            ],
+            [
+              "company.ch/en",
+              "Welcome"
+            ]
+          ]
+        }
       },
       {
         "t": "Francs and TWINT",
-        "d": "Prices in francs and euros, cards and TWINT, via Stripe or Shopify. See [E-commerce](services/ecommerce/)."
+        "d": "Prices in francs and euros, cards and TWINT, via Stripe or Shopify. See [E-commerce](services/ecommerce/).",
+        "x": {
+          "k": "tags",
+          "tags": [
+            [
+              "Switzerland",
+              "CHF 49",
+              "Card and TWINT"
+            ],
+            [
+              "Italy",
+              "€ 49",
+              "Card and PayPal"
+            ]
+          ]
+        }
       },
       {
         "t": "nFADP and GDPR",
-        "d": "The Swiss privacy law, and the European one if you also target the EU. Your adviser writes the privacy notice."
+        "d": "The Swiss privacy law, and the European one if you also target the EU. Your adviser writes the privacy notice.",
+        "x": {
+          "k": "laws",
+          "list": [
+            [
+              "nFADP",
+              "Switzerland"
+            ],
+            [
+              "GDPR",
+              "European Union"
+            ]
+          ]
+        }
       },
       {
         "t": "Domain",
-        "d": "A .ch domain for a Swiss audience, or one domain with a folder per language."
+        "d": "A .ch domain for a Swiss audience, or one domain with a folder per language.",
+        "x": {
+          "k": "domain",
+          "list": [
+            [
+              "For a Swiss audience",
+              "company[.ch]"
+            ],
+            [
+              "One folder per language",
+              "company.com[/de]"
+            ]
+          ]
+        }
       }
-    ]
+    ],
+    "note": "Domains and prices in the drawings are examples."
   },
   "works_title": "Selected work",
   "faq": [

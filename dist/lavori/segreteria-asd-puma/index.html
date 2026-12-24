@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../assets/css/site.css?v=af45b25a">
+<link rel="stylesheet" href="../../assets/css/scene.css?v=e1a8ead7">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -178,18 +179,38 @@
 <div class="w-band" style="--pa:#ffc42e" data-ink2="#f08a00" data-cloud="-0.05,1.1"><canvas class="w-dots" aria-hidden="true"></canvas>
 <figure class="print" data-seed="7" data-ang="-1.6"><canvas aria-hidden="true"></canvas><img class="print-i" src="../../assets/img/lavori/segreteria-asd-puma-800.webp" srcset="../../assets/img/lavori/segreteria-asd-puma-480.webp 480w, ../../assets/img/lavori/segreteria-asd-puma-800.webp 800w, ../../assets/img/lavori/segreteria-asd-puma-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 76vw" width="1920" height="1080" alt="Segreteria ASD Puma: elenco delle iscrizioni e scheda di una famiglia, con i dati personali sfocati" loading="lazy" decoding="async"></figure>
 </div>
-<div class="edge edge-f" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
-<div class="paper w-body">
+<div class="edge edge-f" data-c="#e8e8e5" aria-hidden="true"><canvas></canvas></div>
+<div class="paper w-body grey" style="--pa:#ffc42e;--pa2:#f08a00">
 <section class="p-sec" aria-labelledby="did-h">
   <h2 class="px h-l" id="did-h" data-text="Cosa ho fatto"><span class="t">Cosa ho fatto</span></h2>
-  <dl class="inc"><div><dt>Tutte le richieste in un posto</dt><dd>Ogni richiesta dal sito entra con il suo stato, pronta da seguire.</dd></div><div><dt>Una famiglia, una scheda</dt><dd>Riconosce la famiglia dal telefono o dall&#x27;email: niente contatti doppi.</dd></div><div><dt>Preventivo con un clic</dt><dd>Un pulsante manda alla famiglia l&#x27;email con l&#x27;importo già calcolato, le coordinate bancarie e cosa portare.</dd></div><div><dt>Sedi dei corsi e archivio</dt><dd>Le sedi si gestiscono da qui; le pratiche chiuse vanno in archivio.</dd></div><div><dt>Accesso solo per chi è autorizzato</dt><dd>Protetto da Cloudflare Access: senza permesso i dati non si vedono.</dd></div><div><dt>Niente da installare</dt><dd>Cloudflare Pages Functions e database D1: si apre dal browser.</dd></div></dl>
-</section>
+  <ul class="scs scs-n6 scs-work"><li class="sc" data-sc="stats"><h3>Tutte le richieste in un posto</h3><p>Ogni richiesta dal sito entra con il suo stato, pronta da seguire.</p><div class="sc-a sa" aria-hidden="true"><p class="sa-t"><b data-n="26">26</b><span>Iscrizioni</span></p><div class="sa-b"><i style="--n:0;flex-grow:8;background:#f08a00"></i><i style="--n:1;flex-grow:15;background:#2f9e5b"></i><i style="--n:2;flex-grow:3;background:#a3a3a0"></i></div><div class="sa-l"><p style="--c:#f08a00"><b data-n="8">8</b><span><i></i>Da richiamare</span></p><p style="--c:#2f9e5b"><b data-n="15">15</b><span><i></i>Confermate</span></p><p style="--c:#a3a3a0"><b data-n="3">3</b><span><i></i>Annullate</span></p></div></div>
+
+</li><li class="sc" data-sc="twin"><h3>Una famiglia, una scheda</h3><p>Riconosce la famiglia dal telefono o dall&#x27;email: niente contatti doppi.</p><div class="sc-a tw" aria-hidden="true">
+<div class="tw-c tw-1"><b>Laura Conti</b><span><mark>333 ••• 45 67</mark></span></div><div class="tw-c tw-2"><b>L. Conti</b><span><mark>333 ••• 45 67</mark></span></div>  <div class="tw-o"><b>Famiglia Conti</b><span><mark>333 ••• 45 67</mark></span><p style="--n:0"><i></i>Prova di Giulia</p><p style="--n:1"><i></i>Iscrizione di Matteo</p></div>
+</div>
+
+</li><li class="sc" data-sc="quote"><h3>Preventivo con un clic</h3><p>Un pulsante manda alla famiglia l&#x27;email con l&#x27;importo già calcolato, le coordinate bancarie e cosa portare.</p><div class="sc-a pv" aria-hidden="true">
+  <div class="pv-c"><p><b>Iscrizione confermata</b><span>Famiglia Conti</span></p><i><em>Invia coordinate</em><em>Inviate</em></i></div>
+  <svg class="pv-w" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M78 0V38Q78 50 66 50H34Q22 50 22 62V100"/></svg>
+  <div class="pv-m"><b>Benvenuti!</b><p style="--n:0"><i></i>Importo già calcolato</p><p style="--n:1"><i></i>Coordinate bancarie</p><p style="--n:2"><i></i>Cosa portare</p></div>
+  <svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+
+</li><li class="sc" data-sc="venues"><h3>Sedi dei corsi e archivio</h3><p>Le sedi si gestiscono da qui; le pratiche chiuse vanno in archivio.</p><div class="sc-a vn" aria-hidden="true"><div><b>Palestra A</b><p><i class="on" style="--n:0">L</i><i class="" style="--n:1">M</i><i class="on" style="--n:2">M</i><i class="" style="--n:3">G</i><i class="on" style="--n:4">V</i><i class="" style="--n:5">S</i></p></div><div><b>Palestra B</b><p><i class="" style="--n:3">L</i><i class="" style="--n:4">M</i><i class="" style="--n:5">M</i><i class="on" style="--n:6">G</i><i class="" style="--n:7">V</i><i class="on" style="--n:8">S</i></p></div><div class="db-a"><b>Archivio</b><span style="--n:0">Prova di maggio</span><span style="--n:1">Campus 2025</span></div></div>
+
+</li><li class="sc" data-sc="scan"><h3>Accesso solo per chi è autorizzato</h3><p>Protetto da Cloudflare Access: senza permesso i dati non si vedono.</p><div class="sc-a sn" aria-hidden="true"><div class="sn-e"><canvas></canvas><i></i></div><p class="sn-y"><b>La segreteria</b><span>Entra</span></p><p class="sn-n"><b>Chiunque altro</b><span>Resta fuori</span></p></div>
+
+</li><li class="sc" data-sc="pipe"><h3>Niente da installare</h3><p>Cloudflare Pages Functions e database D1: si apre dal browser.</p><div class="sc-a pp" aria-hidden="true"><i class="pp-d"></i><div><svg viewBox="0 0 64 56"><path d="M4 5H60V51H4Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="5"/><path d="M4 5H60V18H4Z"/><path d="M14 28H42M14 38H32" stroke="#0a0a0a" stroke-width="5"/></svg><b>Browser</b></div><div><svg viewBox="0 0 64 56"><path d="M36 2 12 32H29L25 54 52 22H34Z" fill="var(--pa)" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/></svg><b>Pages Functions</b></div><div><svg viewBox="0 0 64 56"><path d="M8 12V44C8 50 19 53 32 53S56 50 56 44V12" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="5"/><ellipse cx="32" cy="12" rx="24" ry="9" fill="var(--pa)" stroke="#0a0a0a" stroke-width="5"/><path d="M8 28C8 34 19 37 32 37S56 34 56 28" fill="none" stroke="#0a0a0a" stroke-width="5"/></svg><b>D1</b></div></div>
+
+</li></ul>
+
+<p class="sc-note">Le iscrizioni sono quelle della schermata qui sopra. Famiglie, palestre e pratiche dei disegni sono inventate.</p></section>
 
 <section class="p-sec w-res" aria-labelledby="res-h">
   <h2 class="lab-h" id="res-h">Cosa permette di fare oggi</h2>
 <p>La segreteria vede in un posto solo chi ha chiesto una prova, chi si è iscritto e a che punto è ogni richiesta.</p><p>Insieme al sito è un unico sistema: le famiglie chiedono online, la segreteria trova tutto in ordine.</p></section>
 </div>
-<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
+<div class="edge" data-c="#e8e8e5" aria-hidden="true"><canvas></canvas></div>
 
 <nav class="w-next" aria-label="Prossimo progetto" data-poster="{&#34;big&#34;:&#34;SACI&#34;,&#34;paper&#34;:&#34;#ef6a3a&#34;,&#34;ink&#34;:&#34;#14264a&#34;,&#34;ink2&#34;:&#34;#b93d12&#34;,&#34;cloud&#34;:[1.05,-0.1]}">
   <a href="../../lavori/saci-costruzioni/"><canvas class="poster" aria-hidden="true"></canvas><span class="w-next-t"><span class="kind">Prossimo progetto</span><span class="px" data-text="Saci Costruzioni"><span class="t">Saci Costruzioni</span></span></span></a>
@@ -259,6 +280,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/site.js?v=a8111981" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/scene.js?v=8b7227cf" defer></script>
 </body>
 </html>

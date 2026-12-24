@@ -40,29 +40,118 @@
     "items": [
       {
         "t": "Un indirizzo per ogni categoria",
-        "d": "Ogni categoria ha la sua pagina, da condividere e che Google legge da sola."
+        "d": "Ogni categoria ha la sua pagina, da condividere e che Google legge da sola.",
+        "x": {
+          "k": "menu",
+          "logo": "assets/img/pezzi/klen-logo.webp",
+          "list": [
+            [
+              "All work",
+              ""
+            ],
+            [
+              "3D art",
+              ""
+            ],
+            [
+              "Cover art",
+              ""
+            ],
+            [
+              "Videogames",
+              ""
+            ],
+            [
+              "CS2",
+              ""
+            ],
+            [
+              "Photographs",
+              ""
+            ],
+            [
+              "Graphic dsgn",
+              ""
+            ]
+          ],
+          "side": "assets/img/pezzi/klen-galleria.webp"
+        }
       },
       {
         "t": "La pagina di Cry Baby",
-        "d": "Dedicata allo sticker in Counter-Strike 2, con i link a Steam."
+        "d": "Dedicata allo sticker in Counter-Strike 2, con i link a Steam.",
+        "x": {
+          "k": "sticker",
+          "title": "Cry Baby",
+          "btns": [
+            "Steam Profile",
+            "Steam Workshop"
+          ],
+          "img": "assets/img/pezzi/cry-baby.webp"
+        }
       },
       {
         "t": "Lavori da riordinare trascinandoli",
-        "d": "Da Sanity si caricano i lavori e l'ordine si decide trascinandoli."
+        "d": "Da Sanity si caricano i lavori e l'ordine si decide trascinandoli.",
+        "x": {
+          "k": "drag",
+          "imgs": [
+            "assets/img/pezzi/klen-1.webp",
+            "assets/img/pezzi/klen-2.webp",
+            "assets/img/pezzi/klen-3.webp",
+            "assets/img/pezzi/klen-4.webp"
+          ]
+        }
       },
       {
         "t": "Pronto per Google e per i social",
-        "d": "Pagine preparate in anticipo: Google le legge e ogni link ha la sua anteprima."
+        "d": "Pagine preparate in anticipo: Google le legge e ogni link ha la sua anteprima.",
+        "x": {
+          "k": "chat",
+          "q": "Hai visto il suo sticker in CS2?",
+          "card": "Cry Baby",
+          "url": "klen.graphics",
+          "img": "assets/img/pezzi/cry-baby.webp",
+          "w": 511,
+          "h": 516
+        }
       },
       {
         "t": "Immagini leggere",
-        "d": "Da un CDN, in WebP o AVIF, il formato più leggero che il browser apre."
+        "d": "Da un CDN, in WebP o AVIF, il formato più leggero che il browser apre.",
+        "x": {
+          "k": "sizes",
+          "img": "assets/img/lavori/klen-home",
+          "list": [
+            [
+              "Telefono",
+              480,
+              24
+            ],
+            [
+              "Tablet",
+              800,
+              49
+            ],
+            [
+              "Computer",
+              1600,
+              120
+            ]
+          ]
+        }
       },
       {
         "t": "Dettagli con carattere",
-        "d": "Cursori personalizzati, schermata d'ingresso e modulo contatti, pensati per Klen."
+        "d": "Cursori personalizzati, schermata d'ingresso e modulo contatti, pensati per Klen.",
+        "x": {
+          "k": "enter",
+          "img": "assets/img/lavori/klen-home-800.webp",
+          "logo": "assets/img/pezzi/klen-logo.webp"
+        }
       }
-    ]
+    ],
+    "note": "Le illustrazioni sono di Klen."
   },
   "result": {
     "title": "Cosa permette di fare oggi",

@@ -33,25 +33,127 @@
     "items": [
       {
         "t": "The services, one by one",
-        "d": "Renovations, construction, roofs, floors and finishing, from the menu, with photos from real sites."
+        "d": "Renovations, construction, roofs, floors and finishing, from the menu, with photos from real sites.",
+        "x": {
+          "k": "menu",
+          "list": [
+            [
+              "Renovations",
+              "assets/img/pezzi/saci-soggiorno.webp"
+            ],
+            [
+              "New buildings",
+              "assets/img/pezzi/saci-struttura.webp"
+            ],
+            [
+              "Roofs",
+              "assets/img/pezzi/saci-tetti.webp"
+            ],
+            [
+              "Floors",
+              "assets/img/pezzi/saci-pavimenti.webp"
+            ],
+            [
+              "Finishes",
+              "assets/img/pezzi/saci-bagno.webp"
+            ]
+          ]
+        }
       },
       {
         "t": "A filterable gallery of past work",
-        "d": "Sorted by type: someone after a new bathroom sees the bathrooms already redone."
+        "d": "Sorted by type: someone after a new bathroom sees the bathrooms already redone.",
+        "x": {
+          "k": "gallery",
+          "tabs": [
+            "All projects",
+            "Renovations",
+            "Floors"
+          ],
+          "photos": [
+            [
+              "assets/img/pezzi/saci-tetti.webp",
+              "0"
+            ],
+            [
+              "assets/img/pezzi/saci-soggiorno.webp",
+              "1"
+            ],
+            [
+              "assets/img/pezzi/saci-pavimenti.webp",
+              "2"
+            ],
+            [
+              "assets/img/pezzi/saci-bagno.webp",
+              "1"
+            ],
+            [
+              "assets/img/pezzi/saci-sala.webp",
+              "1"
+            ]
+          ]
+        }
       },
       {
         "t": "A quote within reach",
-        "d": "The quote button always at the top, WhatsApp right under your thumb."
+        "d": "The quote button always at the top, WhatsApp right under your thumb.",
+        "x": {
+          "k": "stay",
+          "h": "Saci Costruzioni",
+          "btn": "Free quote",
+          "imgs": [
+            "assets/img/pezzi/saci-soggiorno.webp",
+            "assets/img/pezzi/saci-tetti.webp",
+            "assets/img/pezzi/saci-bagno.webp"
+          ]
+        }
       },
       {
         "t": "Why choose the firm",
-        "d": "The firm's four commitments, from a single person in charge to a written guarantee."
+        "d": "The firm's four commitments, from a single person in charge to a written guarantee.",
+        "x": {
+          "k": "promise",
+          "title": "Four promises",
+          "lines": [
+            "Years of real experience",
+            "Checked, traceable materials",
+            "One person in charge",
+            "A written guarantee"
+          ],
+          "stamp": "In writing"
+        }
       },
       {
         "t": "Local SEO",
-        "d": "Titles and copy for searches from Valsassina to the Lecco area, to appear among the top results."
+        "d": "Titles and copy for searches from Valsassina to the Lecco area, to appear among the top results.",
+        "x": {
+          "k": "zone",
+          "qs": [
+            "impresa edile valsassina",
+            "rifare il tetto lecco",
+            "ristrutturare il bagno barzio"
+          ],
+          "pins": [
+            [
+              "Introbio",
+              62,
+              26
+            ],
+            [
+              "Lecco",
+              14,
+              76
+            ],
+            [
+              "Barzio",
+              58,
+              58
+            ]
+          ]
+        }
       }
-    ]
+    ],
+    "note": "The searches on the map are examples. The photos are from the company's own sites."
   },
   "result": {
     "title": "What it makes possible today",

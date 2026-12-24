@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, wood, rel_card, faq_list, edge with context %}
+{% from '_macros.html' import ph, wood, rel_card, faq_list, edge, tram with context %}
+{% from '_scenes.html' import scenes with context %}
 {% block main %}
 <section class="c-hero" aria-labelledby="p-h">
   <nav class="crumbs" aria-label="{{ ui.crumbs }}">
@@ -17,26 +18,32 @@
   </div>
 </section>
 {{ edge('#000000') }}
-<div class="paper s-body">
+<div class="paper s-body c-line" style="--pa:{{ c.theme.paper }};--pa2:{{ c.theme.ink2 }}">
 <section class="p-sec" aria-labelledby="how-h">
   {{ ph('h2', c.how.title, 'how-h', 'h-l') }}
-  <ol class="cmyk cmyk-3">{% for it in c.how['items'] %}<li><h3>{{ it.t }}</h3><p>{{ md(it.d) }}</p></li>{% endfor %}</ol>
+  {# la linea del tram: una fermata per ogni passo #}
+  <div class="way way-t" data-way><div class="way-l" aria-hidden="true"><i></i></div><div class="way-p" aria-hidden="true">{{ tram(c.id, c.tram) }}<i class="tram-b"></i></div>
+    <ol>{% for it in c.how['items'] %}<li><h3>{{ it.t }}</h3><p>{{ md(it.d) }}</p></li>{% endfor %}</ol></div>
 </section>
 
-<section class="p-sec" aria-labelledby="svc-h">
+<section class="p-sec c-svc" aria-labelledby="svc-h">
   {{ ph('h2', c.services_title, 'svc-h', 'h-l') }}
-  <ul class="rows">
-    {% for sv in services %}{% set k = {'siti-web': 'vetrina', 'ecommerce': 'negozio', 'gestionali-crm': 'gestionale'}.get(sv.id) %}<li><a href="{{ u_svc(sv) }}">{{ ph('h3', sv.name) }}<span class="s">{{ sv.short }}{% if k %} <b>{{ extra.prices['from'] | capitalize }} {{ money(k, c.country) }}</b>{% endif %}</span></a></li>{% endfor %}
+  <ul class="sx">
+    {% for sv in services %}{% set k = {'siti-web': 'vetrina', 'ecommerce': 'negozio', 'gestionali-crm': 'gestionale'}.get(sv.id) %}<li style="--pa:{{ sv.theme.paper }}"><a href="{{ u_svc(sv) }}"><picture><source media="(min-width:901px)" srcset="{{ img('assets/img/oggetti/' ~ sv.id ~ '-232.png') }}" width="232" height="232"><img src="{{ img('assets/img/oggetti/' ~ sv.id ~ '-150.png') }}" width="150" height="150" alt="" loading="lazy" decoding="async"></picture>{{ ph('h3', sv.name) }}<span class="s">{{ sv.short }}</span>{% if k %}<b>{{ extra.prices['from'] | capitalize }} {{ money(k, c.country) }}</b>{% endif %}</a></li>{% endfor %}
   </ul>
   <a class="tlink rows-more" href="{{ u_page('prices', '#' ~ extra.prices.switch.id[c.country]) }}">{{ extra.prices.see }}</a>
 </section>
-
-<section class="p-sec p-split" aria-labelledby="notes-h">
-  {{ ph('h2', c.notes.title, 'notes-h', 'h-m') }}
-  <dl class="pts">{% for it in c.notes['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
-</section>
 </div>
 {{ edge() }}
+
+<div class="paper s-body grey c-notes" style="--pa:{{ c.theme.paper }};--pa2:{{ c.theme.ink2 }}">
+<section class="p-sec" aria-labelledby="notes-h">
+  {{ ph('h2', c.notes.title, 'notes-h', 'h-l') }}
+  {{ scenes(c.notes['items'], 'scs-city') }}
+  {% if c.notes.note %}<p class="sc-note">{{ c.notes.note }}</p>{% endif %}
+</section>
+</div>
+{{ edge('#e8e8e5') }}
 
 <section class="p-sec p-rel dots" id="{{ ui.id.related }}" aria-labelledby="rel-h">
   {{ ph('h2', c.works_title, 'rel-h', 'h-l') }}
@@ -47,4 +54,8 @@
   {{ ph('h2', ui.faq, 'faq-h', 'h-l') }}
   {{ faq_list(c.faq) }}
 </section>
+{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ asset('assets/css/scene.css') }}">
+{% endblock %}
+{% block scripts %}<script src="{{ asset('assets/js/scene.js') }}" defer></script>
 {% endblock %}

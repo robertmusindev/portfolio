@@ -29,29 +29,134 @@
     "items": [
       {
         "t": "All requests in one place",
-        "d": "Every request from the site comes in with its status, ready to follow up."
+        "d": "Every request from the site comes in with its status, ready to follow up.",
+        "x": {
+          "k": "stats",
+          "total": [
+            "Enrolments",
+            26
+          ],
+          "list": [
+            [
+              "To call back",
+              8,
+              "#f08a00"
+            ],
+            [
+              "Confirmed",
+              15,
+              "#2f9e5b"
+            ],
+            [
+              "Cancelled",
+              3,
+              "#a3a3a0"
+            ]
+          ]
+        }
       },
       {
         "t": "One family, one record",
-        "d": "It recognises a family by phone or email: no duplicate contacts."
+        "d": "It recognises a family by phone or email: no duplicate contacts.",
+        "x": {
+          "k": "twin",
+          "twin": [
+            [
+              "Laura Conti",
+              "Giulia's trial"
+            ],
+            [
+              "L. Conti",
+              "Matteo's enrolment"
+            ]
+          ],
+          "one": "Conti family",
+          "tel": "333 ••• 45 67"
+        }
       },
       {
         "t": "A quote in one click",
-        "d": "One button sends the family an email with the amount already worked out, the bank details and what to bring."
+        "d": "One button sends the family an email with the amount already worked out, the bank details and what to bring.",
+        "x": {
+          "k": "quote",
+          "what": "Enrolment confirmed",
+          "who": "Conti family",
+          "btn": "Send details",
+          "sent": "Sent",
+          "mail": "Welcome!",
+          "lines": [
+            "Amount already worked out",
+            "Bank details",
+            "What to bring"
+          ]
+        }
       },
       {
         "t": "Course venues and archive",
-        "d": "Venues are managed here; closed cases go to the archive."
+        "d": "Venues are managed here; closed cases go to the archive.",
+        "x": {
+          "k": "venues",
+          "days": [
+            "M",
+            "T",
+            "W",
+            "T",
+            "F",
+            "S"
+          ],
+          "list": [
+            [
+              "Gym A",
+              [
+                0,
+                2,
+                4
+              ]
+            ],
+            [
+              "Gym B",
+              [
+                3,
+                5
+              ]
+            ]
+          ],
+          "arch": "Archive",
+          "closed": [
+            "Trial in May",
+            "2025 camp"
+          ]
+        }
       },
       {
         "t": "Access for authorised people only",
-        "d": "Protected by Cloudflare Access: without permission, the data stays hidden."
+        "d": "Protected by Cloudflare Access: without permission, the data stays hidden.",
+        "x": {
+          "k": "scan",
+          "yes": [
+            "The office",
+            "Comes in"
+          ],
+          "no": [
+            "Anyone else",
+            "Stays out"
+          ]
+        }
       },
       {
         "t": "Nothing to install",
-        "d": "Cloudflare Pages Functions and a D1 database: it opens in the browser."
+        "d": "Cloudflare Pages Functions and a D1 database: it opens in the browser.",
+        "x": {
+          "k": "pipe",
+          "list": [
+            "Browser",
+            "Pages Functions",
+            "D1"
+          ]
+        }
       }
-    ]
+    ],
+    "note": "The enrolments are those of the screen above. Families, gyms and requests in the drawings are made up."
   },
   "result": {
     "title": "What it makes possible today",

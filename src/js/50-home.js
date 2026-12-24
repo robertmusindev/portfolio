@@ -106,19 +106,23 @@ const works = (() => {
 
 // melts the current object, changes it while it is a drop, lets the next one form
 function morph(v, key, k, dt) { if (v.prog !== key) { v.u.melt = Math.min(1, v.u.melt + dt / .42); if (v.u.melt >= 1 && (!E || E.prog(key) !== WAIT)) { v.prog = key; v.k = k; } } else if (v.u.melt > 0) v.u.melt = Math.max(0, v.u.melt - dt / .8); }
-/* ---------------- services: one drop of ink for six objects ---------------- */
+/* ---------------- services: one drop of ink for six objects, and a sheet of the colour of each one ---------------- */
 const svc = (() => {
-  const list = $('#svc-list'); if (!list) return null; const items = $$('li', list), box = $('#svc-stage'); let view = null, act = -1, over = -1, overY = 0, small = [];
+  const list = $('#svc-list'); if (!list) return null; const items = $$('li', list), box = $('#svc-stage'), sheet = $('#svc-sheet'), leaves = []; let z = 0, view = null, act = -1, over = -1, overY = 0, small = [];
   function build() {
     view = new View(box, 'i' + items[0].dataset.obj, { seed: .5, zoom: .74, shad: .5, melt: 1 }); view.u.X = .9;
     items.forEach((li, i) => { li.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { over = i; overY = scrollY; } }); li.addEventListener('focusin', () => { over = i; overY = scrollY; }); const v = new View($('.svc-obj', li), 'i' + li.dataset.obj, { seed: i * .13 + .2, k: +(li.dataset.k || 0), zoom: .86, shad: .38, melt: RM ? 0 : 1, px: () => 1 }); v.small = true; small.push(v); });
   }
+  // the sheet of a service, its paper and its dots: two canvases take turns
+  function draw(c, i) { const W = sheet.clientWidth, H = sheet.clientHeight, d = DPR(), x = c.getContext('2d'); c.width = W * d; c.height = H * d; x.scale(d, d); x.fillStyle = getComputedStyle(items[i]).getPropertyValue('--c'); x.fillRect(0, 0, W, H); halftone(x, W, H, items[i].dataset.ink2, (u, v) => 1.04 - 1.25 * Math.hypot((u - (i % 2 ? .02 : 1.02)) * .8, v - 1.02), Math.max(10, W / 46)); }
+  // the new colour spreads over the old one from behind the object
+  function turn(i) { if (!sheet.clientWidth) return; const c = leaves[z & 1] || (leaves[z & 1] = sheet.appendChild(mk('canvas'))); draw(c, i); c.style.zIndex = ++z; if (!RM && z > 1) c.animate([{ clipPath: 'circle(0% at 46% 48%)' }, { clipPath: 'circle(125% at 46% 48%)' }], { duration: 760, easing: 'cubic-bezier(.3,.1,.2,1)' }); }
   function update(dt) {
     if (!view) return; const r = list.getBoundingClientRect(); if (r.bottom < -VH * .3 || r.top > VH * 1.4) return;
-    if (VW > 900) { if (over >= 0 && Math.abs(scrollY - overY) > 120) over = -1; let b = over; if (b < 0) { let bd = 1e9; items.forEach((li, i) => { const q = li.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - VH * .5); if (dd < bd) { bd = dd; b = i; } }); } if (b !== act) { act = b; items.forEach((li, i) => li.classList.toggle('on', i === b)); } if (RM) { view.prog = 'i' + items[act].dataset.obj; view.u.melt = 0; view.dirty = true; } else morph(view, 'i' + items[act].dataset.obj, +(items[act].dataset.k || 0), dt); }
+    if (VW > 900) { if (over >= 0 && Math.abs(scrollY - overY) > 120) over = -1; let b = over; if (b < 0) { let bd = 1e9; items.forEach((li, i) => { const q = li.getBoundingClientRect(), dd = Math.abs(q.top + q.height / 2 - VH * .5); if (dd < bd) { bd = dd; b = i; } }); } if (b !== act) { act = b; items.forEach((li, i) => li.classList.toggle('on', i === b)); turn(b); } if (RM) { view.prog = 'i' + items[act].dataset.obj; view.u.melt = 0; view.dirty = true; } else morph(view, 'i' + items[act].dataset.obj, +(items[act].dataset.k || 0), dt); }
     else for (const v of small) if (v.vis) { const q = v.box.getBoundingClientRect(); if (q.top < VH * .82) v.u.melt = Math.max(0, v.u.melt - dt / 1.1); }
   }
-  return { build, update };
+  return { build, update, relay() { if (act >= 0 && z) draw(leaves[(z - 1) & 1], act); } };
 })();
 
 /* ---------------- method: a site printed one ink at a time ---------------- */

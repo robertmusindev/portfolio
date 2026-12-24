@@ -19,18 +19,39 @@
     "intro": "Three answers, and the request reaches you complete.",
     "work": "What kind of work?",
     "works": [
-      { "n": "Bathroom", "p": "a new bathroom" },
-      { "n": "Floors", "p": "new floors" },
-      { "n": "Roof", "p": "roof repairs" },
-      { "n": "Whole house", "p": "renovating a house" }
+      {
+        "n": "Bathroom",
+        "p": "a new bathroom"
+      },
+      {
+        "n": "Floors",
+        "p": "new floors"
+      },
+      {
+        "n": "Roof",
+        "p": "roof repairs"
+      },
+      {
+        "n": "Whole house",
+        "p": "renovating a house"
+      }
     ],
     "size": "How big is it?",
     "unit": "m²",
     "when": "When?",
     "whens": [
-      { "n": "As soon as possible", "p": "I'd like to start as soon as possible." },
-      { "n": "This year", "p": "I'd like to finish within the year." },
-      { "n": "Just looking", "p": "For now I'm just looking." }
+      {
+        "n": "As soon as possible",
+        "p": "I'd like to start as soon as possible."
+      },
+      {
+        "n": "This year",
+        "p": "I'd like to finish within the year."
+      },
+      {
+        "n": "Just looking",
+        "p": "For now I'm just looking."
+      }
     ],
     "msg": "Hello, I'd like a quote for {work}: about {m} square metres. {when}",
     "gets": "What you read",
@@ -41,25 +62,159 @@
   "needs": {
     "title": "What a builder needs",
     "items": [
-      { "t": "Work sorted by type", "d": "Whoever wants a new bathroom sees the bathrooms first." },
-      { "t": "The quote always there", "d": "One button on every page, on WhatsApp too." },
-      { "t": "One page per service", "d": "Roofs, floors, renovations: each one gets found on its own." },
-      { "t": "SEO for your area", "d": "Titles and text for the towns you really work in. How [SEO](services/seo/) works." },
-      { "t": "Photos from the site", "d": "Upload them from your phone and they land in the right gallery." },
-      { "t": "Guarantees in plain sight", "d": "Who follows the job, what is put in writing, how to begin." }
-    ]
+      {
+        "t": "Work sorted by type",
+        "d": "Whoever wants a new bathroom sees the bathrooms first.",
+        "x": {
+          "k": "filter",
+          "tabs": [
+            "All",
+            "Bathrooms",
+            "Roofs",
+            "Floors"
+          ],
+          "tiles": [
+            "tetto",
+            "bagno",
+            "pav",
+            "bagno",
+            "pav",
+            "tetto",
+            "bagno",
+            "tetto"
+          ]
+        }
+      },
+      {
+        "t": "The quote always there",
+        "d": "One button on every page, on WhatsApp too.",
+        "x": {
+          "k": "stay",
+          "h": "Our work",
+          "btn": "Get a quote"
+        }
+      },
+      {
+        "t": "One page per service",
+        "d": "Roofs, floors, renovations: each one gets found on its own.",
+        "x": {
+          "k": "tree",
+          "root": "Your company",
+          "leaves": [
+            [
+              "Roofs",
+              "tetto"
+            ],
+            [
+              "Floors",
+              "pav"
+            ],
+            [
+              "Bathrooms",
+              "bagno"
+            ]
+          ]
+        }
+      },
+      {
+        "t": "SEO for your area",
+        "d": "Titles and text for the towns you really work in. How [SEO](services/seo/) works.",
+        "x": {
+          "k": "zone",
+          "qs": [
+            "new roof in Barzio",
+            "new bathroom in Lecco",
+            "floors in Ballabio"
+          ],
+          "pins": [
+            [
+              "Barzio",
+              56,
+              20
+            ],
+            [
+              "Lecco",
+              14,
+              64
+            ],
+            [
+              "Ballabio",
+              30,
+              40
+            ]
+          ]
+        }
+      },
+      {
+        "t": "Photos from the site",
+        "d": "Upload them from your phone and they land in the right gallery.",
+        "x": {
+          "k": "camera",
+          "shot": "tetto",
+          "pick": 1,
+          "albums": [
+            [
+              "Bathrooms",
+              "bagno"
+            ],
+            [
+              "Roofs",
+              "tetto"
+            ],
+            [
+              "Floors",
+              "pav"
+            ]
+          ]
+        }
+      },
+      {
+        "t": "Guarantees in plain sight",
+        "d": "Who follows the job, what is put in writing, how to begin.",
+        "x": {
+          "k": "promise",
+          "title": "How we work",
+          "lines": [
+            "One person in charge",
+            "Times and costs in writing",
+            "We start with a visit"
+          ],
+          "stamp": "Guaranteed"
+        }
+      }
+    ],
+    "note": "Jobs and searches are examples."
   },
   "cases_title": "Actually done",
   "cases": [
-    { "text": "A builder in Valsassina, near Lecco: services, photos of the sites, quotes on WhatsApp too and local SEO." },
-    { "text": "The gallery with filters: renovations, floors, new buildings and finishes." }
+    {
+      "text": "A builder in Valsassina, near Lecco: services, photos of the sites, quotes on WhatsApp too and local SEO."
+    },
+    {
+      "text": "The gallery with filters: renovations, floors, new buildings and finishes."
+    }
   ],
   "faq": [
-    { "q": "Do I need a website if I work by word of mouth?", "a": "Yes: people who are given your name often look it up on Google before they call. If they find photos of your work, they arrive already informed." },
-    { "q": "How long before I show up on Google?", "a": "Usually a few months, and nobody can guarantee a position. We start with the services and towns that have less competition." },
-    { "q": "Who takes the photos?", "a": "Phone photos are fine if there is light: I'll explain how. For your best work it's worth calling a photographer." },
-    { "q": "Can I add new work on my own?", "a": "Yes. Upload the photos from a panel, pick the type of work and the gallery updates." },
-    { "q": "Do you come to the site or the office?", "a": "Yes, in [Milan](milan/) and across Lombardy. Otherwise we talk on a video call and you send me the photos." }
+    {
+      "q": "Do I need a website if I work by word of mouth?",
+      "a": "Yes: people who are given your name often look it up on Google before they call. If they find photos of your work, they arrive already informed."
+    },
+    {
+      "q": "How long before I show up on Google?",
+      "a": "Usually a few months, and nobody can guarantee a position. We start with the services and towns that have less competition."
+    },
+    {
+      "q": "Who takes the photos?",
+      "a": "Phone photos are fine if there is light: I'll explain how. For your best work it's worth calling a photographer."
+    },
+    {
+      "q": "Can I add new work on my own?",
+      "a": "Yes. Upload the photos from a panel, pick the type of work and the gallery updates."
+    },
+    {
+      "q": "Do you come to the site or the office?",
+      "a": "Yes, in [Milan](milan/) and across Lombardy. Otherwise we talk on a video call and you send me the photos."
+    }
   ],
   "cta": {
     "title": "What do|you build?",

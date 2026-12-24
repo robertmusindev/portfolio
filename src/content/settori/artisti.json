@@ -6,7 +6,11 @@
   "short": "Un portfolio che lascia parlare i lavori.",
   "obj": 19,
   "zoom": 0.86,
-  "theme": { "paper": "#b894ff", "ink": "#2410cf", "ink2": "#7d4bf0" },
+  "theme": {
+    "paper": "#b894ff",
+    "ink": "#2410cf",
+    "ink2": "#7d4bf0"
+  },
   "demo_id": "order",
   "seo": {
     "title": "Siti portfolio per artisti e creativi | Robert Musin",
@@ -24,7 +28,14 @@
     "intro": "Trascina le opere nel pannello: il sito cambia mentre le sposti.",
     "panel": "Il tuo pannello",
     "site": "Il tuo sito",
-    "art": ["Sfera", "Onde", "Fiore", "Tunnel", "Occhio", "Scale"],
+    "art": [
+      "Sfera",
+      "Onde",
+      "Fiore",
+      "Tunnel",
+      "Occhio",
+      "Scale"
+    ],
     "up": "Sposta prima",
     "down": "Sposta dopo",
     "moved": "in posizione",
@@ -33,25 +44,132 @@
   "needs": {
     "title": "Cosa serve a un artista",
     "items": [
-      { "t": "Una pagina per linguaggio", "d": "3D, foto, illustrazione: ognuna con il suo link da mandare." },
-      { "t": "I lavori li sposti tu", "d": "Li carichi e li metti in ordine da un pannello, senza chiamarmi." },
-      { "t": "Immagini nitide e leggere", "d": "Ogni schermo riceve la misura e il formato giusti." },
-      { "t": "Anteprime per i social", "d": "Ogni lavoro condiviso esce con la sua immagine." },
-      { "t": "Un carattere tuo", "d": "Ingresso, cursore, dettagli: disegnati su di te, non su un modello." },
-      { "t": "Contatti senza spam", "d": "Un modulo che ti arriva per email, con l'indirizzo fuori dalla pagina." }
-    ]
+      {
+        "t": "Una pagina per linguaggio",
+        "d": "3D, foto, illustrazione: ognuna con il suo link da mandare.",
+        "x": {
+          "k": "windows",
+          "list": [
+            [
+              "iltuonome.it/3d",
+              "3D"
+            ],
+            [
+              "iltuonome.it/foto",
+              "Fotografia"
+            ],
+            [
+              "iltuonome.it/illustrazione",
+              "Illustrazione"
+            ]
+          ]
+        }
+      },
+      {
+        "t": "I lavori li sposti tu",
+        "d": "Li carichi e li metti in ordine da un pannello, senza chiamarmi.",
+        "x": {
+          "k": "drag"
+        }
+      },
+      {
+        "t": "Immagini nitide e leggere",
+        "d": "Ogni schermo riceve la misura e il formato giusti.",
+        "x": {
+          "k": "sizes",
+          "img": "assets/img/lavori/klen-home",
+          "list": [
+            [
+              "Telefono",
+              480,
+              24
+            ],
+            [
+              "Tablet",
+              800,
+              49
+            ],
+            [
+              "Computer",
+              1600,
+              120
+            ]
+          ]
+        }
+      },
+      {
+        "t": "Anteprime per i social",
+        "d": "Ogni lavoro condiviso esce con la sua immagine.",
+        "x": {
+          "k": "chat",
+          "q": "Hai visto il suo ultimo lavoro?",
+          "card": "Don't Cry, sticker",
+          "url": "iltuonome.it/dont-cry",
+          "img": "assets/img/stampa/cry.webp",
+          "w": 640,
+          "h": 420
+        }
+      },
+      {
+        "t": "Un carattere tuo",
+        "d": "Ingresso, cursore, dettagli: disegnati su di te, non su un modello.",
+        "x": {
+          "k": "brand",
+          "name": "Il tuo"
+        }
+      },
+      {
+        "t": "Contatti senza spam",
+        "d": "Un modulo che ti arriva per email, con l'indirizzo fuori dalla pagina.",
+        "x": {
+          "k": "spam",
+          "form": "Scrivimi",
+          "send": "Invia",
+          "bot": [
+            "cerco indirizzi email",
+            "leggo la pagina",
+            "trovati: 0"
+          ]
+        }
+      }
+    ],
+    "note": "Immagini di KLEN, dal suo sito. I pesi sono quelli veri dei file."
   },
   "cases_title": "Fatto davvero",
   "cases": [
-    { "work": "klen-projects", "img": 0, "text": "Artista multidisciplinare: 3D, cover art, videogiochi, fotografia. Un link per ogni categoria." },
-    { "work": "klen-projects", "img": 1, "text": "La pagina di Cry Baby, il suo sticker in Counter-Strike 2.", "same": true }
+    {
+      "work": "klen-projects",
+      "img": 0,
+      "text": "Artista multidisciplinare: 3D, cover art, videogiochi, fotografia. Un link per ogni categoria."
+    },
+    {
+      "work": "klen-projects",
+      "img": 1,
+      "text": "La pagina di Cry Baby, il suo sticker in Counter-Strike 2.",
+      "same": true
+    }
   ],
   "faq": [
-    { "q": "Non basta Instagram?", "a": "Per farsi vedere, spesso sì. Il sito serve quando qualcuno deve sceglierti: trova i lavori in ordine, anche quelli di anni fa, e un modo per scriverti." },
-    { "q": "Posso vendere le opere dal sito?", "a": "Sì: stampe, file o pezzi unici, con un [negozio](servizi/ecommerce/) su misura o con Shopify." },
-    { "q": "Qualcuno può copiare le mie immagini?", "a": "Chi guarda una pagina può sempre salvarla. Per questo si pubblicano versioni a misura di schermo, mai gli originali." },
-    { "q": "Ho pochi lavori pronti: si parte lo stesso?", "a": "Sì. Meglio dieci lavori scelti che cento messi lì: gli altri li aggiungi dopo." },
-    { "q": "Lavori anche a distanza?", "a": "Sì, quasi tutto si può fare in videochiamata. A [Milano](milano/) e a [Zurigo](zurigo/) ci possiamo vedere di persona." }
+    {
+      "q": "Non basta Instagram?",
+      "a": "Per farsi vedere, spesso sì. Il sito serve quando qualcuno deve sceglierti: trova i lavori in ordine, anche quelli di anni fa, e un modo per scriverti."
+    },
+    {
+      "q": "Posso vendere le opere dal sito?",
+      "a": "Sì: stampe, file o pezzi unici, con un [negozio](servizi/ecommerce/) su misura o con Shopify."
+    },
+    {
+      "q": "Qualcuno può copiare le mie immagini?",
+      "a": "Chi guarda una pagina può sempre salvarla. Per questo si pubblicano versioni a misura di schermo, mai gli originali."
+    },
+    {
+      "q": "Ho pochi lavori pronti: si parte lo stesso?",
+      "a": "Sì. Meglio dieci lavori scelti che cento messi lì: gli altri li aggiungi dopo."
+    },
+    {
+      "q": "Lavori anche a distanza?",
+      "a": "Sì, quasi tutto si può fare in videochiamata. A [Milano](milano/) e a [Zurigo](zurigo/) ci possiamo vedere di persona."
+    }
   ],
   "cta": {
     "title": "Fammi vedere|i tuoi lavori",

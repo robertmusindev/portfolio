@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="assets/css/site.css?v=af45b25a">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -364,14 +364,15 @@
   </div>
   <div class="svc-body">
     <div class="svc-wrap">
+      <div class="svc-sheet" id="svc-sheet" aria-hidden="true"></div>
       <div class="svc-stage" id="svc-stage" aria-hidden="true"><canvas class="pix"></canvas></div>
       <ul class="svc-list" id="svc-list">
-        <li data-obj="2" data-k="0"><a href="servizi/siti-web/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Siti web e web app"><span class="t">Siti web e web app</span></h3><span class="s">Siti vetrina e web app su misura, veloci e facili da aggiornare.</span></a></li>
-        <li data-obj="11" data-k="0"><a href="servizi/ecommerce/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="E-commerce"><span class="t">E-commerce</span></h3><span class="s">Negozi online su misura o su Shopify, con pagamenti e ordini.</span></a></li>
-        <li data-obj="3" data-k="0"><a href="servizi/web-design/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Web design"><span class="t">Web design</span></h3><span class="s">Un sito nuovo o da rifare, con un prototipo da provare prima.</span></a></li>
-        <li data-obj="4" data-k="0"><a href="servizi/seo/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="SEO"><span class="t">SEO</span></h3><span class="s">Struttura, testi e velocità per farti trovare su Google.</span></a></li>
-        <li data-obj="6" data-k="0"><a href="servizi/gestionali-crm/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Gestionali e CRM"><span class="t">Gestionali e CRM</span></h3><span class="s">Clienti, ordini e appuntamenti in un solo gestionale web.</span></a></li>
-        <li data-obj="5" data-k="0"><a href="servizi/automazioni/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Automazioni e bot"><span class="t">Automazioni e bot</span></h3><span class="s">Email, notifiche e report che partono da soli.</span></a></li>
+        <li data-obj="20" data-k="0" style="--c:#46b8ff" data-ink2="#1c92f4"><a href="servizi/siti-web/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Siti web e web app"><span class="t">Siti web e web app</span></h3><span class="s">Siti vetrina e web app su misura, veloci e facili da aggiornare.</span></a></li>
+        <li data-obj="11" data-k="0" style="--c:#ff7d3f" data-ink2="#ee5a1c"><a href="servizi/ecommerce/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="E-commerce"><span class="t">E-commerce</span></h3><span class="s">Negozi online su misura o su Shopify, con pagamenti e ordini.</span></a></li>
+        <li data-obj="3" data-k="0" style="--c:#ff62c6" data-ink2="#ee2fa5"><a href="servizi/web-design/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Web design"><span class="t">Web design</span></h3><span class="s">Un sito nuovo o da rifare, con un prototipo da provare prima.</span></a></li>
+        <li data-obj="4" data-k="0" style="--c:#ffd23a" data-ink2="#f09a00"><a href="servizi/seo/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="SEO"><span class="t">SEO</span></h3><span class="s">Struttura, testi e velocità per farti trovare su Google.</span></a></li>
+        <li data-obj="6" data-k="0" style="--c:#8fe45c" data-ink2="#4fb93a"><a href="servizi/gestionali-crm/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Gestionali e CRM"><span class="t">Gestionali e CRM</span></h3><span class="s">Clienti, ordini e appuntamenti in un solo gestionale web.</span></a></li>
+        <li data-obj="5" data-k="0" style="--c:#b79bff" data-ink2="#9069ff"><a href="servizi/automazioni/"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span><h3 class="px" data-text="Automazioni e bot"><span class="t">Automazioni e bot</span></h3><span class="s">Email, notifiche e report che partono da soli.</span></a></li>
       </ul>
     </div>
   </div>
@@ -553,6 +554,6 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="assets/js/site.js?v=a8111981" defer onerror="rmPlain()"></script>
 </body>
 </html>

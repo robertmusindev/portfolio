@@ -1,94 +1,150 @@
 {
-  "slug": "milano",
-  "order": 1,
-  "city": "Milano",
-  "country": "it",
-  "seed": ".43",
-  "seo": {
-    "title": "Web designer freelance a Milano | Robert Musin",
-    "description": "Siti vetrina, e-commerce e gestionali su misura per aziende e professionisti di Milano. Un solo referente, dal design al codice, di persona o in video.",
-    "og_title": "Web designer freelance|a Milano",
-    "og_sub": "Siti vetrina, e-commerce e gestionali su misura, con un solo referente."
-  },
-  "hero": {
-    "h1": "Web designer freelance a Milano",
-    "h1_sub": "siti web, e-commerce e gestionali su misura",
-    "lead": "Disegno il sito, scrivo il codice e lo metto online. Parli sempre con me, di persona o in videochiamata."
-  },
-  "how": {
-    "title": "Come lavoriamo",
-    "items": [
-      {
-        "t": "Primo incontro",
-        "d": "A Milano, da te, oppure in videochiamata."
-      },
-      {
-        "t": "Preventivo scritto",
-        "d": "Con quello che comprende e le date."
-      },
-      {
-        "t": "Anteprime da provare",
-        "d": "Sul telefono e sul computer, a ogni passaggio importante."
-      }
-    ]
-  },
-  "services_title": "Cosa posso fare per la tua attività",
-  "notes": {
-    "title": "Freelance o agenzia?",
-    "items": [
-      {
-        "t": "Un solo referente",
-        "d": "Chi ti risponde è chi disegna e scrive il codice."
-      },
-      {
-        "t": "Niente passaggi in mezzo",
-        "d": "Paghi il lavoro sul sito, scritto nel preventivo prima di partire."
-      },
-      {
-        "t": "Se serve una squadra",
-        "d": "Un fotografo, un copywriter, un altro designer: li coinvolgo io, oppure lavoro con i tuoi."
-      },
-      {
-        "t": "Quando è meglio un'agenzia",
-        "d": "Se ti servono anche campagne, eventi e tante persone insieme. Te lo dico subito."
-      }
-    ]
-  },
-  "works_title": "Alcuni lavori",
-  "related": [
-    "asd-puma",
-    "saci-costruzioni",
-    "klen-projects"
-  ],
-  "faq": [
-    {
-      "q": "Quanto costa un sito web a Milano?",
-      "a": "Un sito vetrina parte da {vetrina.it}, uno con prenotazioni o calcolatori da {completo.it}, un negozio Shopify da {negozio.it}. Il prezzo preciso è nel preventivo scritto. Cosa comprendono lo trovi in [Prezzi](prezzi/#italia)."
-    },
-    {
-      "q": "Ci possiamo vedere a Milano?",
-      "a": "Sì, per il primo incontro e per i passaggi importanti. Il resto lo seguiamo in videochiamata."
-    },
-    {
-      "q": "Ho già un sito: puoi rifarlo?",
-      "a": "Sì. Guardo cosa funziona, tengo gli indirizzi che Google già conosce e rifaccio il resto. Come lavoro lo trovi in [Web design](servizi/web-design/)."
-    },
-    {
-      "q": "E dopo che il sito è online?",
-      "a": "Testi, foto e prezzi li cambi tu da un pannello. Per l'assistenza o una modifica più grande mi scrivi, e rispondo io."
-    },
-    {
-      "q": "Il sito si troverà su Google?",
-      "a": "Titoli, testi e dati li scrivo per chi a Milano cerca quello che fai. Il primo posto non può prometterlo nessuno. I dettagli sono nella pagina [SEO](servizi/seo/)."
-    },
-    {
-      "q": "Lavori anche fuori Milano?",
-      "a": "Sì: nel resto della Lombardia, a [Zurigo](zurigo/) e a distanza."
+ "slug": "milano",
+ "order": 1,
+ "city": "Milano",
+ "country": "it",
+ "seed": ".43",
+ "seo": {
+  "title": "Web designer freelance a Milano | Robert Musin",
+  "description": "Siti vetrina, e-commerce e gestionali su misura per aziende e professionisti di Milano. Un solo referente, dal design al codice, di persona o in video.",
+  "og_title": "Web designer freelance|a Milano",
+  "og_sub": "Siti vetrina, e-commerce e gestionali su misura, con un solo referente."
+ },
+ "hero": {
+  "h1": "Web designer freelance a Milano",
+  "h1_sub": "siti web, e-commerce e gestionali su misura",
+  "lead": "Disegno il sito, scrivo il codice e lo metto online. Parli sempre con me, di persona o in videochiamata."
+ },
+ "how": {
+  "title": "Come lavoriamo",
+  "items": [
+   {
+    "t": "Primo incontro",
+    "d": "A Milano, da te, oppure in videochiamata."
+   },
+   {
+    "t": "Preventivo scritto",
+    "d": "Con quello che comprende e le date."
+   },
+   {
+    "t": "Anteprime da provare",
+    "d": "Sul telefono e sul computer, a ogni passaggio importante."
+   }
+  ]
+ },
+ "services_title": "Cosa posso fare per la tua attività",
+ "notes": {
+  "title": "Freelance o agenzia?",
+  "items": [
+   {
+    "t": "Un solo referente",
+    "d": "Chi ti risponde è chi disegna e scrive il codice.",
+    "x": {
+     "k": "chain",
+     "la": "Con me",
+     "short": [
+      "Tu",
+      "Io"
+     ],
+     "lb": "Con tanti passaggi",
+     "long": [
+      "Tu",
+      "Commerciale",
+      "Project manager",
+      "Designer",
+      "Sviluppatore"
+     ]
     }
-  ],
-  "cta": {
-    "title": "Raccontami|il progetto",
-    "text": "Scrivimi due righe su cosa fai e cosa ti serve. Se vuoi, ci vediamo a Milano."
+   },
+   {
+    "t": "Niente passaggi in mezzo",
+    "d": "Paghi il lavoro sul sito, scritto nel preventivo prima di partire.",
+    "x": {
+     "k": "lines",
+     "title": "Preventivo",
+     "yes": [
+      "Design",
+      "Codice",
+      "Messa online"
+     ],
+     "no": [
+      "Commerciale",
+      "Ufficio in centro"
+     ]
+    }
+   },
+   {
+    "t": "Se serve una squadra",
+    "d": "Un fotografo, un copywriter, un altro designer: li coinvolgo io, oppure lavoro con i tuoi.",
+    "x": {
+     "k": "hub",
+     "hub": "Il tuo sito",
+     "tools": [
+      "Fotografo",
+      "Copywriter",
+      "Designer"
+     ]
+    }
+   },
+   {
+    "t": "Quando è meglio un'agenzia",
+    "d": "Se ti servono anche campagne, eventi e tante persone insieme. Te lo dico subito.",
+    "x": {
+     "k": "sign",
+     "list": [
+      [
+       "Agenzia",
+       "Campagne, eventi, tante persone"
+      ],
+      [
+       "Freelance",
+       "Sito, negozio, gestionale"
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ "works_title": "Alcuni lavori",
+ "related": [
+  "asd-puma",
+  "saci-costruzioni",
+  "klen-projects"
+ ],
+ "faq": [
+  {
+   "q": "Quanto costa un sito web a Milano?",
+   "a": "Un sito vetrina parte da {vetrina.it}, uno con prenotazioni o calcolatori da {completo.it}, un negozio Shopify da {negozio.it}. Il prezzo preciso è nel preventivo scritto. Cosa comprendono lo trovi in [Prezzi](prezzi/#italia)."
   },
-  "obj": 12
+  {
+   "q": "Ci possiamo vedere a Milano?",
+   "a": "Sì, per il primo incontro e per i passaggi importanti. Il resto lo seguiamo in videochiamata."
+  },
+  {
+   "q": "Ho già un sito: puoi rifarlo?",
+   "a": "Sì. Guardo cosa funziona, tengo gli indirizzi che Google già conosce e rifaccio il resto. Come lavoro lo trovi in [Web design](servizi/web-design/)."
+  },
+  {
+   "q": "E dopo che il sito è online?",
+   "a": "Testi, foto e prezzi li cambi tu da un pannello. Per l'assistenza o una modifica più grande mi scrivi, e rispondo io."
+  },
+  {
+   "q": "Il sito si troverà su Google?",
+   "a": "Titoli, testi e dati li scrivo per chi a Milano cerca quello che fai. Il primo posto non può prometterlo nessuno. I dettagli sono nella pagina [SEO](servizi/seo/)."
+  },
+  {
+   "q": "Lavori anche fuori Milano?",
+   "a": "Sì: nel resto della Lombardia, a [Zurigo](zurigo/) e a distanza."
+  }
+ ],
+ "cta": {
+  "title": "Raccontami|il progetto",
+  "text": "Scrivimi due righe su cosa fai e cosa ti serve. Se vuoi, ci vediamo a Milano."
+ },
+ "obj": 12,
+ "theme": {
+  "paper": "#ffd02e",
+  "ink2": "#f2a300"
+ },
+ "tram": "MILANO"
 }

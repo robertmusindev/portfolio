@@ -18,19 +18,27 @@
     "items": [
       {
         "t": "Designer",
-        "d": "Mi passi le schermate: il sito va online come le hai disegnate."
+        "d": "Mi passi le schermate: il sito va online come le hai disegnate.",
+        "obj": 3,
+        "ink": "rosa"
       },
       {
         "t": "Agenzie e studi",
-        "d": "Avete il cliente e le scadenze. Io entro dove serve, dal singolo modulo al sito intero."
+        "d": "Avete il cliente e le scadenze. Io entro dove serve, dal singolo modulo al sito intero.",
+        "obj": 23,
+        "ink": "giallo"
       },
       {
         "t": "Fotografi e videomaker",
-        "d": "Le tue immagini al centro, nitide e veloci da aprire."
+        "d": "Le tue immagini al centro, nitide e veloci da aprire.",
+        "obj": 21,
+        "ink": "acqua"
       },
       {
         "t": "Chi gestisce i social",
-        "d": "Una pagina pronta ad accogliere chi arriva dai post."
+        "d": "Una pagina pronta ad accogliere chi arriva dai post.",
+        "obj": 22,
+        "ink": "viola"
       }
     ]
   },
@@ -53,7 +61,9 @@
         "t": "Consegno",
         "d": "Sito online e una spiegazione semplice per usarlo."
       }
-    ]
+    ],
+    "you": "Tu",
+    "me": "Io"
   },
   "proof": {
     "title": "È già successo",

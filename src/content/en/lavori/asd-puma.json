@@ -30,29 +30,103 @@
     "items": [
       {
         "t": "Eleven pages, each with its own address",
-        "d": "Courses, prices, gallery, camp and contact, each one to open and share."
+        "d": "Courses, prices, gallery, camp and contact, each one to open and share.",
+        "x": {
+          "k": "fan",
+          "n": 11,
+          "names": [
+            "Home",
+            "The club",
+            "Courses",
+            "Prices",
+            "Enrolment",
+            "Gallery",
+            "Summer camp",
+            "Contact",
+            "Free trial"
+          ]
+        }
       },
       {
         "t": "Free trial with limited places",
-        "d": "Pick a course and book; places update in real time."
+        "d": "Pick a course and book; places update in real time.",
+        "x": {
+          "k": "skate",
+          "title": "Free trial",
+          "opts": [
+            "Artistic skating",
+            "Inline skating"
+          ],
+          "btn": "Book",
+          "left": "Places left",
+          "a": 6,
+          "img": "assets/img/pezzi/pattino.webp"
+        }
       },
       {
         "t": "Price calculator",
-        "d": "Families see what they'll spend and send the request from there."
+        "d": "Families see what they'll spend and send the request from there.",
+        "x": {
+          "k": "calc",
+          "list": [
+            [
+              "Skating, twice a week",
+              60,
+              1
+            ],
+            [
+              "Inline, once a week",
+              35,
+              1
+            ],
+            [
+              "Gentle gym",
+              30,
+              0
+            ]
+          ],
+          "total": "Total",
+          "sum": 95,
+          "per": "a month"
+        }
       },
       {
         "t": "Content editable from the CMS",
-        "d": "Text, photos, courses and prices from Sanity, with a PDF guide for the office."
+        "d": "Text, photos, courses and prices from Sanity, with a PDF guide for the office.",
+        "x": {
+          "k": "cms",
+          "field": "Title",
+          "msg": "A.S.D. Puma",
+          "img": "assets/img/pezzi/pantera.webp",
+          "h": 228
+        }
       },
       {
         "t": "Four secure forms",
-        "d": "Emails go out from the server with Resend; the address never reaches the browser."
+        "d": "Emails go out from the server with Resend; the address never reaches the browser.",
+        "x": {
+          "k": "spam",
+          "form": "Contact us",
+          "send": "Send",
+          "bot": [
+            "looking for emails",
+            "reading the page",
+            "found: 0"
+          ],
+          "n": 4
+        }
       },
       {
         "t": "Ready for Google",
-        "d": "Every page ships with its title and description, plus the sitemap."
+        "d": "Every page ships with its title and description, plus the sitemap.",
+        "x": {
+          "k": "crawl",
+          "root": "sitemap.xml",
+          "n": 11
+        }
       }
-    ]
+    ],
+    "note": "Places and prices in the drawings are made up."
   },
   "result": {
     "title": "What it makes possible today",

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
 {% from '_macros.html' import ph, wood, shot, edge with context %}
+{% from '_scenes.html' import scenes with context %}
 {% block main %}
 <section class="w-hero" aria-labelledby="p-h" data-poster="{{ poster(w) }}">
   <div class="w-poster"><canvas class="poster" aria-hidden="true"></canvas>{% for im in w.images[:2] %}{{ shot(im, img, 'shot', '100vw', False, False) }}{% endfor %}</div>
@@ -35,13 +36,15 @@
 {% endif %}
 <figure class="print" data-seed="{{ loop.index * 7 }}" data-ang="{{ [-1.6, 1.3, -1.1][loop.index0 % 3] }}"><canvas aria-hidden="true"></canvas>{{ shot(im, img, 'print-i', '(max-width: 900px) 90vw, 76vw') }}</figure>
 {% if loop.last %}</div>
-{{ edge('#fbfbf9', 'edge-f') }}{% endif %}
+{{ edge('#e8e8e5', 'edge-f') }}{% endif %}
 {% endfor %}
 
-<div class="paper w-body">
+{# quello che ho fatto, con pezzi veri del progetto e nel suo colore #}
+<div class="paper w-body grey" style="--pa:{{ (w.theme or w.poster).paper }};--pa2:{{ (w.theme or w.poster).ink2 }}">
 <section class="p-sec" aria-labelledby="did-h">
   {{ ph('h2', w.did.title, 'did-h', 'h-l') }}
-  <dl class="inc">{% for it in w.did['items'] %}<div><dt>{{ it.t }}</dt><dd>{{ md(it.d) }}</dd></div>{% endfor %}</dl>
+  {{ scenes(w.did['items'], 'scs-work') }}
+  {% if w.did.note %}<p class="sc-note">{{ w.did.note }}</p>{% endif %}
 </section>
 
 {% if w.result %}
@@ -51,9 +54,13 @@
 </section>
 {% endif %}
 </div>
-{{ edge() }}
+{{ edge('#e8e8e5') }}
 
 <nav class="w-next" aria-label="{{ ui.next }}" data-poster="{{ poster(next) }}">
   <a href="{{ u_work(next) }}"><canvas class="poster" aria-hidden="true"></canvas><span class="w-next-t"><span class="kind">{{ ui.next }}</span>{{ ph('span', next.name) }}</span></a>
 </nav>
+{% endblock %}
+{% block css %}<link rel="stylesheet" href="{{ asset('assets/css/scene.css') }}">
+{% endblock %}
+{% block scripts %}<script src="{{ asset('assets/js/scene.js') }}" defer></script>
 {% endblock %}

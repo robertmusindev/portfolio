@@ -41,27 +41,67 @@
     "items": [
       {
         "t": "Un occhio vivo",
-        "d": "Segue il cursore, sbatte le palpebre, si addormenta. È calcolato punto per punto, senza immagini."
+        "d": "Segue il cursore, sbatte le palpebre, si addormenta. È calcolato punto per punto, senza immagini.",
+        "x": {
+          "k": "eyelive"
+        }
       },
       {
         "t": "Cinque retini",
-        "d": "Matrice, punti, linee, grana e caratteri. Quando cambi, il nuovo si allarga su tutta la pagina."
+        "d": "Matrice, punti, linee, grana e caratteri. Quando cambi, il nuovo si allarga su tutta la pagina.",
+        "x": {
+          "k": "screens",
+          "names": [
+            "Matrice",
+            "Punti",
+            "Linee",
+            "Grana",
+            "Caratteri"
+          ]
+        }
       },
       {
         "t": "Manifesti da strappare",
-        "d": "Una griglia 3D arrotola il foglio, una maschera decide dove si rompe la carta."
+        "d": "Una griglia 3D arrotola il foglio, una maschera decide dove si rompe la carta.",
+        "x": {
+          "k": "crop",
+          "img": "assets/img/lavori/portfolio-webgl-manifesti-1600.webp",
+          "x": 31,
+          "y": 9,
+          "z": 1.7,
+          "w": 1600,
+          "h": 900
+        }
       },
       {
         "t": "Quadricromia",
-        "d": "Una pagina vera divisa in ciano, magenta, giallo e nero, ognuno con il suo angolo di stampa."
+        "d": "Una pagina vera divisa in ciano, magenta, giallo e nero, ognuno con il suo angolo di stampa.",
+        "x": {
+          "k": "plates"
+        }
       },
       {
         "t": "Oggetti senza modelli",
-        "d": "Il Duomo, gli ingranaggi e la lente sono formule (raymarching), non file 3D."
+        "d": "Il Duomo, gli ingranaggi e la lente sono formule (raymarching), non file 3D.",
+        "x": {
+          "k": "formula",
+          "obj": 12,
+          "code": [
+            "float sdBox(vec3 p, vec3 b) {",
+            "  vec3 q = abs(p) - b;",
+            "  return length(max(q, 0.)) +",
+            "    min(max(q.x, max(q.y, q.z)), 0.);",
+            "}"
+          ]
+        }
       },
       {
         "t": "Attento a chi guarda",
-        "d": "Con «riduci movimento» tutto resta fermo. Su un computer lento i punti si ingrandiscono da soli."
+        "d": "Con «riduci movimento» tutto resta fermo. Su un computer lento i punti si ingrandiscono da soli.",
+        "x": {
+          "k": "motion",
+          "label": "Riduci movimento"
+        }
       }
     ]
   },
@@ -98,5 +138,9 @@
   "cta": {
     "title": "Vuoi un sito|che si ricorda?",
     "text": "Completa la frase: l'email si scrive da sola."
+  },
+  "theme": {
+    "paper": "#00a8ed",
+    "ink2": "#ed0d8c"
   }
 }

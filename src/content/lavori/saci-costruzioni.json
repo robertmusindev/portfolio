@@ -45,25 +45,127 @@
     "items": [
       {
         "t": "I servizi, uno per uno",
-        "d": "Ristrutturazioni, costruzioni, tetti, pavimenti e finiture, dal menu, con foto di cantieri veri."
+        "d": "Ristrutturazioni, costruzioni, tetti, pavimenti e finiture, dal menu, con foto di cantieri veri.",
+        "x": {
+          "k": "menu",
+          "list": [
+            [
+              "Ristrutturazioni",
+              "assets/img/pezzi/saci-soggiorno.webp"
+            ],
+            [
+              "Costruzioni",
+              "assets/img/pezzi/saci-struttura.webp"
+            ],
+            [
+              "Tetti",
+              "assets/img/pezzi/saci-tetti.webp"
+            ],
+            [
+              "Pavimenti",
+              "assets/img/pezzi/saci-pavimenti.webp"
+            ],
+            [
+              "Finiture",
+              "assets/img/pezzi/saci-bagno.webp"
+            ]
+          ]
+        }
       },
       {
         "t": "Galleria dei lavori con i filtri",
-        "d": "Divisa per tipo: chi cerca un bagno nuovo vede subito i bagni rifatti."
+        "d": "Divisa per tipo: chi cerca un bagno nuovo vede subito i bagni rifatti.",
+        "x": {
+          "k": "gallery",
+          "tabs": [
+            "Tutti i progetti",
+            "Ristrutturazioni",
+            "Pavimenti"
+          ],
+          "photos": [
+            [
+              "assets/img/pezzi/saci-tetti.webp",
+              "0"
+            ],
+            [
+              "assets/img/pezzi/saci-soggiorno.webp",
+              "1"
+            ],
+            [
+              "assets/img/pezzi/saci-pavimenti.webp",
+              "2"
+            ],
+            [
+              "assets/img/pezzi/saci-bagno.webp",
+              "1"
+            ],
+            [
+              "assets/img/pezzi/saci-sala.webp",
+              "1"
+            ]
+          ]
+        }
       },
       {
         "t": "Preventivo a portata di mano",
-        "d": "Il pulsante del preventivo sempre in alto, WhatsApp a portata di pollice."
+        "d": "Il pulsante del preventivo sempre in alto, WhatsApp a portata di pollice.",
+        "x": {
+          "k": "stay",
+          "h": "Saci Costruzioni",
+          "btn": "Preventivo gratuito",
+          "imgs": [
+            "assets/img/pezzi/saci-soggiorno.webp",
+            "assets/img/pezzi/saci-tetti.webp",
+            "assets/img/pezzi/saci-bagno.webp"
+          ]
+        }
       },
       {
         "t": "Perché scegliere l'impresa",
-        "d": "I quattro impegni dell'impresa, da un solo responsabile alla garanzia scritta."
+        "d": "I quattro impegni dell'impresa, da un solo responsabile alla garanzia scritta.",
+        "x": {
+          "k": "promise",
+          "title": "Quattro impegni",
+          "lines": [
+            "Anni di competenza reale",
+            "Materiali verificati e tracciati",
+            "Un solo responsabile",
+            "Garanzia contrattuale scritta"
+          ],
+          "stamp": "Per iscritto"
+        }
       },
       {
         "t": "SEO locale",
-        "d": "Titoli e testi per le ricerche dalla Valsassina al Lecchese, per comparire tra i primi risultati."
+        "d": "Titoli e testi per le ricerche dalla Valsassina al Lecchese, per comparire tra i primi risultati.",
+        "x": {
+          "k": "zone",
+          "qs": [
+            "impresa edile valsassina",
+            "rifare il tetto lecco",
+            "ristrutturare il bagno barzio"
+          ],
+          "pins": [
+            [
+              "Introbio",
+              62,
+              26
+            ],
+            [
+              "Lecco",
+              14,
+              76
+            ],
+            [
+              "Barzio",
+              58,
+              58
+            ]
+          ]
+        }
       }
-    ]
+    ],
+    "note": "Le ricerche sulla mappa sono esempi. Le foto sono dei cantieri dell'impresa."
   },
   "result": {
     "title": "Cosa permette di fare oggi",

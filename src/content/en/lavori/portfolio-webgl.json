@@ -33,27 +33,67 @@
     "items": [
       {
         "t": "A living eye",
-        "d": "It follows the cursor, blinks and falls asleep. It is computed dot by dot, with no images."
+        "d": "It follows the cursor, blinks and falls asleep. It is computed dot by dot, with no images.",
+        "x": {
+          "k": "eyelive"
+        }
       },
       {
         "t": "Five screens",
-        "d": "Matrix, dots, lines, grain and characters. When you switch, the new one spreads across the page."
+        "d": "Matrix, dots, lines, grain and characters. When you switch, the new one spreads across the page.",
+        "x": {
+          "k": "screens",
+          "names": [
+            "Matrix",
+            "Dots",
+            "Lines",
+            "Grain",
+            "Letters"
+          ]
+        }
       },
       {
         "t": "Posters to tear off",
-        "d": "A 3D grid rolls up the sheet, a mask decides where the paper breaks."
+        "d": "A 3D grid rolls up the sheet, a mask decides where the paper breaks.",
+        "x": {
+          "k": "crop",
+          "img": "assets/img/lavori/portfolio-webgl-manifesti-1600.webp",
+          "x": 31,
+          "y": 9,
+          "z": 1.7,
+          "w": 1600,
+          "h": 900
+        }
       },
       {
         "t": "Four-colour printing",
-        "d": "A real page split into cyan, magenta, yellow and black, each with its own screen angle."
+        "d": "A real page split into cyan, magenta, yellow and black, each with its own screen angle.",
+        "x": {
+          "k": "plates"
+        }
       },
       {
         "t": "Objects without models",
-        "d": "The Duomo, the gears and the lens are formulas (raymarching), not 3D files."
+        "d": "The Duomo, the gears and the lens are formulas (raymarching), not 3D files.",
+        "x": {
+          "k": "formula",
+          "obj": 12,
+          "code": [
+            "float sdBox(vec3 p, vec3 b) {",
+            "  vec3 q = abs(p) - b;",
+            "  return length(max(q, 0.)) +",
+            "    min(max(q.x, max(q.y, q.z)), 0.);",
+            "}"
+          ]
+        }
       },
       {
         "t": "Mindful of who is looking",
-        "d": "With “reduce motion” everything stays still. On a slow computer the dots get bigger by themselves."
+        "d": "With “reduce motion” everything stays still. On a slow computer the dots get bigger by themselves.",
+        "x": {
+          "k": "motion",
+          "label": "Reduce motion"
+        }
       }
     ]
   },

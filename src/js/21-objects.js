@@ -291,6 +291,67 @@ vec2 map(vec3 p){
 }
 void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ float an = atan(q.x, q.z); al = m > 191.5 ? 1. : .9; me = 0.; gl = .8; em = 0.; if (m < 190.5) { float y = q.y + .38; em = step(abs(y), .46) * (.5 + .5 * step(.0, sin(an * 2. + y * 5.))) * .9; } }
 `,
+20: `
+#define CAMZ 4.9
+// a browser window: a thick slab with a page printed on it, three lights and an address
+void setup(){ OR = rY(-.38 + .42 * sin(GT * .45 + uSeed * 4.) + uM.x * .4) * rX(.2 + .12 * sin(GT * .4) + uM.y * .3) * rZ(-.06 + .05 * sin(GT * .3)); }
+vec2 map(vec3 p){ vec3 q = OR * p; float s = sdRB(q, vec3(1.2, .94, .17), .07); s = max(s, -sdRB(q - vec3(0., -.17, .2), vec3(1.09, .67, .07), .02)); return vec2(s, 200.); }
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){
+  al = 1.; me = 0.; gl = .8; em = 0.; if (q.z < .06) return; vec2 u = q.xy;
+  if (abs(u.x) < 1.08 && u.y < .495 && u.y > -.83 && q.z < .16) {
+    float w = .97;
+    if (u.x > -.95 && (u.x < .0 && abs(u.y - .27) < .095 || u.x < -.3 && abs(u.y - .02) < .095)) w = .02;
+    if (u.x > -.95 && u.x < -.42 && abs(u.y + .3) < .11) w = .36;
+    if (u.x > .14 && u.x < .95 && u.y < .37 && u.y > -.41) { w = .62; if (length(u - vec2(.72, .17)) < .125) w = 1.; if (u.y < -.13 + .15 * sin(u.x * 6.2)) w = .02; }
+    if (u.y < -.52 && u.y > -.73 && u.x > -.95 && u.x < .95 && mod(u.x + .95, .665) < .565) w = .02;
+    em = w;
+  } else if (u.y > .56 && q.z > .12) { for (int i = 0; i < 3; i++) if (length(u - vec2(-1. + .18 * float(i), .705)) < .058) em = .95; if (abs(u.y - .705) < .075 && u.x > -.42 && u.x < 1.04) em = .4; }
+}
+`,
+21: `
+#define CAMZ 4.7
+// a camera seen from the front: body, prism, the lens with its rings, a button on top
+void setup(){ OR = rY(-.42 + .4 * sin(GT * .42 + uSeed * 4.) + uM.x * .4) * rX(.24 + .1 * sin(GT * .5) + uM.y * .3) * rZ(.05 * sin(GT * .35)); }
+vec2 map(vec3 p){
+  vec3 q = OR * p + vec3(0., .06, 0.); vec3 l = q - vec3(.08, -.06, 0.); float r = length(l.xy);
+  float b = min(sdRB(q, vec3(1.16, .68, .3), .13), sdRB(q - vec3(.08, .72, 0.), vec3(.42, .2, .26), .1));
+  float gr = sdRB(q - vec3(-.92, -.02, .3), vec3(.2, .56, .14), .09), bt = cyl(vec2(length(q.xz - vec2(-.82, 0.)), q.y - .74), .15, .08, .03), dl = cyl(vec2(length(q.xz - vec2(.86, 0.)), q.y - .72), .2, .09, .03);
+  float ln = min(cyl(vec2(r, l.z - .42), .62, .2, .04), cyl(vec2(r, l.z - .7), .54, .2, .04)); ln = max(ln, -cyl(vec2(r, l.z - .92), .42, .16, .02));
+  vec2 h = vec2(min(b, gr), 210.); if (ln < h.x) h = vec2(ln, 211.); if (min(bt, dl) < h.x) h = vec2(min(bt, dl), 212.); return h;
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){
+  al = 1.; me = 0.; gl = .85; em = 0.; q += vec3(0., .06, 0.); vec2 l = q.xy - vec2(.08, -.06); float r = length(l);
+  if (m < 210.5) { if (q.z > .24 && abs(q.x - .08) < .3 && abs(q.y - .74) < .1) em = .95; if (q.z > .2 && length(q.xy - vec2(.88, .4)) < .09) em = .95; if (abs(q.y - .47) < .022 && abs(q.x) < 1.2) em = .95; }
+  else if (m < 211.5) { if (abs(r - .56) < .018 && q.z > .6) em = .95; if (r < .43) { em = .05 + .5 * step(length(l - vec2(-.14, .15)), .1); if (abs(r - .3) < .02) em = .4; } float an = atan(l.y, l.x); if (r > .59 && q.z < .56) em = .85 * step(.5, fract(an * 6.4)) * step(.3, q.z); }
+}
+`,
+22: `
+#define CAMZ 4.4
+// a heart full of air
+void setup(){ OR = rY(-.18 + .42 * sin(GT * .5 + uSeed * 4.) + uM.x * .4) * rX(.1 * sin(GT * .6) + uM.y * .3) * rZ(-.16 + .05 * sin(GT * .4)); }
+vec2 map(vec3 p){
+  vec3 q = OR * p / (.93 + .05 * pow(max(0., sin(GT * 2.6)), 8.)); q.y += .1; float far = length(q); if (far > 1.7) return vec2(far - 1.45, 220.);
+  float f = q.x * q.x + 2.25 * q.z * q.z + q.y * q.y - 1. - q.y * pow(q.x * q.x + .1125 * q.z * q.z + .0006, .3333);
+  return vec2(f / (length(vec3(2. * q.x, 4.5 * q.z, 2. * q.y)) + 1.) * .8, 220.);
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){ al = 1.; me = 0.; gl = .95; em = 0.; }
+`,
+23: `
+#define CAMZ 5.1
+// an alarm clock: face, ring, two bells, the hammer, two feet
+void setup(){ float sh = .05 * sin(GT * 34.) * step(.86, sin(GT * .9 + uSeed * 5.)); OR = rZ(sh) * rY(-.4 + .45 * sin(GT * .45 + uSeed * 4.) + uM.x * .4) * rX(.12 + .08 * sin(GT * .4) + uM.y * .3); }
+vec2 map(vec3 p){
+  vec3 q = OR * p + vec3(0., .12, 0.); float r = length(q.xy); vec3 a = vec3(abs(q.x), q.yz);
+  float b = cyl(vec2(r, q.z), 1., .3, .08); b = max(b, -cyl(vec2(r, q.z - .32), .86, .08, .01));
+  float ft = sdCap(a, vec3(.52, -.72, 0.), vec3(.82, -1.16, 0.), .11), hd = length(vec2(length(q.xy - vec2(0., 1.08)) - .26, q.z)) - .05; hd = max(hd, -(q.y - 1.05));
+  vec3 bl = a - vec3(.62, .94, 0.); bl.xy = rot(.62) * bl.xy; float be = max(length(bl * vec3(1., 1.12, 1.)) - .4, -(bl.y + .02)) * .85, st = sdCap(a, vec3(.45, .7, 0.), vec3(.62, .96, 0.), .06), hm = min(sdCap(q, vec3(0., .95, 0.), vec3(0., 1.22, 0.), .05), length(q - vec3(0., 1.24, 0.)) - .11);
+  vec2 h = vec2(min(b, ft), 230.); float u = min(min(be, st), min(hd, hm)); if (u < h.x) h = vec2(u, 231.); return h;
+}
+void mats(float m, vec3 q, out float al, out float me, out float gl, out float em){
+  al = 1.; me = 0.; gl = .9; em = 0.; q += vec3(0., .12, 0.); float r = length(q.xy);
+  if (m < 230.5 && q.z > .2 && r < .865) { em = .97; float an = atan(q.x, q.y); if (r > .66 && r < .78 && abs(fract(an / TAU * 12. + .5) - .5) < .075) em = .02; if (sdSeg2(q.xy, vec2(0.), vec2(-.26, .34)) < .062) em = .02; if (sdSeg2(q.xy, vec2(0.), vec2(.14, .6)) < .045) em = .02; if (r < .1) em = .02; }
+}
+`,
 12: `
 #define CAMZ 6.4
 // Milano, the Duomo: a gabled front with six buttresses, a forest of spires, the lantern with the tall one

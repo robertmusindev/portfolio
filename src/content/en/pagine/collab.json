@@ -53,7 +53,9 @@
         "t": "I deliver",
         "d": "The site live, and a simple explanation of how to use it."
       }
-    ]
+    ],
+    "you": "You",
+    "me": "Me"
   },
   "proof": {
     "title": "It has already happened",

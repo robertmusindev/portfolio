@@ -59,10 +59,11 @@
   </div>
   <div class="svc-body">
     <div class="svc-wrap">
+      <div class="svc-sheet" id="svc-sheet" aria-hidden="true"></div>
       <div class="svc-stage" id="svc-stage" aria-hidden="true"><canvas class="pix"></canvas></div>
       <ul class="svc-list" id="svc-list">
         {% for s in services %}
-        <li data-obj="{{ s.obj }}" data-k="{{ s.k }}"><a href="{{ u_svc(s) }}"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span>{{ ph('h3', s.name) }}<span class="s">{{ s.short }}</span></a></li>
+        <li data-obj="{{ s.obj }}" data-k="{{ s.k }}" style="--c:{{ s.theme.paper }}" data-ink2="{{ s.theme.ink2 }}"><a href="{{ u_svc(s) }}"><span class="svc-obj" aria-hidden="true"><canvas class="pix"></canvas></span>{{ ph('h3', s.name) }}<span class="s">{{ s.short }}</span></a></li>
         {% endfor %}
       </ul>
     </div>

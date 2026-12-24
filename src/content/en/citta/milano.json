@@ -35,19 +35,62 @@
     "items": [
       {
         "t": "One person to talk to",
-        "d": "The person who answers you is the one who designs and codes."
+        "d": "The person who answers you is the one who designs and codes.",
+        "x": {
+          "k": "chain",
+          "la": "With me",
+          "short": [
+            "You",
+            "Me"
+          ],
+          "lb": "With many steps",
+          "long": [
+            "You",
+            "Sales",
+            "Project manager",
+            "Designer",
+            "Developer"
+          ]
+        }
       },
       {
         "t": "Two languages",
-        "d": "English and Italian, each with its own address for Google."
+        "d": "English and Italian, each with its own address for Google.",
+        "x": {
+          "k": "windows",
+          "list": [
+            [
+              "company.com/en",
+              "English"
+            ],
+            [
+              "company.com/it",
+              "Italiano"
+            ]
+          ]
+        }
       },
       {
         "t": "Privacy and cookies",
-        "d": "GDPR and the Italian data protection authority's rules. Without profiling cookies, the banner stays simple."
+        "d": "GDPR and the Italian data protection authority's rules. Without profiling cookies, the banner stays simple.",
+        "x": {
+          "k": "cookie",
+          "title": "Cookies",
+          "text": "Only the necessary ones.",
+          "btn": "OK"
+        }
       },
       {
         "t": "Accessibility",
-        "d": "Since 2025 the European Accessibility Act has required it of online shops. I build it into every site."
+        "d": "Since 2025 the European Accessibility Act has required it of online shops. I build it into every site.",
+        "x": {
+          "k": "access",
+          "keys": [
+            "Menu",
+            "Cart",
+            "Pay"
+          ]
+        }
       }
     ]
   },

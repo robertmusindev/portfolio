@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../assets/css/site.css?v=af45b25a">
+<link rel="stylesheet" href="../../assets/css/scene.css?v=e1a8ead7">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -176,18 +177,35 @@
 <figure class="print" data-seed="7" data-ang="-1.6"><canvas aria-hidden="true"></canvas><img class="print-i" src="../../assets/img/lavori/portfolio-webgl-home-800.webp" srcset="../../assets/img/lavori/portfolio-webgl-home-480.webp 480w, ../../assets/img/lavori/portfolio-webgl-home-800.webp 800w, ../../assets/img/lavori/portfolio-webgl-home-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 76vw" width="1600" height="900" alt="La prima schermata di questo sito: il nome Robert Musin in caratteri giganti, con la O che è un occhio aperto stampato a retino" loading="lazy" decoding="async"></figure>
 <figure class="print" data-seed="14" data-ang="1.3"><canvas aria-hidden="true"></canvas><img class="print-i" src="../../assets/img/lavori/portfolio-webgl-manifesti-800.webp" srcset="../../assets/img/lavori/portfolio-webgl-manifesti-480.webp 480w, ../../assets/img/lavori/portfolio-webgl-manifesti-800.webp 800w, ../../assets/img/lavori/portfolio-webgl-manifesti-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 76vw" width="1600" height="900" alt="La sezione dei lavori: il manifesto viola di KLEN si stacca dal muro e sotto compare quello verde di OnlyScans, con i bordi di carta strappata intorno" loading="lazy" decoding="async"></figure>
 </div>
-<div class="edge edge-f" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
-<div class="paper w-body">
+<div class="edge edge-f" data-c="#e8e8e5" aria-hidden="true"><canvas></canvas></div>
+<div class="paper w-body grey" style="--pa:#00a8ed;--pa2:#ed0d8c">
 <section class="p-sec" aria-labelledby="did-h">
   <h2 class="px h-l" id="did-h" data-text="Cosa c&#39;è sotto"><span class="t">Cosa c&#39;è sotto</span></h2>
-  <dl class="inc"><div><dt>Un occhio vivo</dt><dd>Segue il cursore, sbatte le palpebre, si addormenta. È calcolato punto per punto, senza immagini.</dd></div><div><dt>Cinque retini</dt><dd>Matrice, punti, linee, grana e caratteri. Quando cambi, il nuovo si allarga su tutta la pagina.</dd></div><div><dt>Manifesti da strappare</dt><dd>Una griglia 3D arrotola il foglio, una maschera decide dove si rompe la carta.</dd></div><div><dt>Quadricromia</dt><dd>Una pagina vera divisa in ciano, magenta, giallo e nero, ognuno con il suo angolo di stampa.</dd></div><div><dt>Oggetti senza modelli</dt><dd>Il Duomo, gli ingranaggi e la lente sono formule (raymarching), non file 3D.</dd></div><div><dt>Attento a chi guarda</dt><dd>Con «riduci movimento» tutto resta fermo. Su un computer lento i punti si ingrandiscono da soli.</dd></div></dl>
+  <ul class="scs scs-n6 scs-work"><li class="sc" data-sc="eyelive"><h3>Un occhio vivo</h3><p>Segue il cursore, sbatte le palpebre, si addormenta. È calcolato punto per punto, senza immagini.</p><div class="sc-a el" aria-hidden="true"><div class="el-e"></div></div>
+
+</li><li class="sc" data-sc="screens"><h3>Cinque retini</h3><p>Matrice, punti, linee, grana e caratteri. Quando cambi, il nuovo si allarga su tutta la pagina.</p><div class="sc-a rs" aria-hidden="true"><div><canvas class="pix"></canvas><b>Matrice</b></div><div><canvas class="pix"></canvas><b>Punti</b></div><div><canvas class="pix"></canvas><b>Linee</b></div><div><canvas class="pix"></canvas><b>Grana</b></div><div><canvas class="pix"></canvas><b>Caratteri</b></div></div>
+
+</li><li class="sc" data-sc="crop"><h3>Manifesti da strappare</h3><p>Una griglia 3D arrotola il foglio, una maschera decide dove si rompe la carta.</p><div class="sc-a cp" aria-hidden="true" style="--x:31%;--y:9%;--z:1.7"><img src="../../assets/img/lavori/portfolio-webgl-manifesti-1600.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
+</li><li class="sc" data-sc="plates"><h3>Quadricromia</h3><p>Una pagina vera divisa in ciano, magenta, giallo e nero, ognuno con il suo angolo di stampa.</p><div class="sc-a pl" aria-hidden="true"><canvas data-c="#ffe600" style="--n:0"></canvas><canvas data-c="#ed0d8c" style="--n:1"></canvas><canvas data-c="#00a8ed" style="--n:2"></canvas><canvas data-c="#0a0a0a" style="--n:3"></canvas></div>
+
+</li><li class="sc" data-sc="formula"><h3>Oggetti senza modelli</h3><p>Il Duomo, gli ingranaggi e la lente sono formule (raymarching), non file 3D.</p><div class="sc-a fx" aria-hidden="true"><div class="fx-o obj" data-mat="d" data-obj="12" data-seed=".3" data-zoom="1"><canvas class="pix"></canvas></div><pre>float sdBox(vec3 p, vec3 b) {
+  vec3 q = abs(p) - b;
+  return length(max(q, 0.)) +
+    min(max(q.x, max(q.y, q.z)), 0.);
+}
+</pre></div>
+
+</li><li class="sc" data-sc="motion"><h3>Attento a chi guarda</h3><p>Con «riduci movimento» tutto resta fermo. Su un computer lento i punti si ingrandiscono da soli.</p><div class="sc-a mt" aria-hidden="true"><div class="mt-w"><canvas></canvas></div><p><span>Riduci movimento</span><i></i></p></div>
+
+</li></ul>
+
 </section>
 
 <section class="p-sec w-res" aria-labelledby="res-h">
   <h2 class="lab-h" id="res-h">Cosa ne è uscito</h2>
 <p>Un sito che si ricorda e si apre in fretta, con 100 su 100 in accessibilità, buone pratiche e SEO su Lighthouse.</p><p>Il retino è diventato anche uno strumento gratuito: provalo nel <a class="ilink" href="../../laboratorio/">laboratorio</a>.</p></section>
 </div>
-<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
+<div class="edge" data-c="#e8e8e5" aria-hidden="true"><canvas></canvas></div>
 
 <nav class="w-next" aria-label="Prossimo progetto" data-poster="{&#34;big&#34;:&#34;PUMA&#34;,&#34;paper&#34;:&#34;#ff4fc0&#34;,&#34;ink&#34;:&#34;#0a0a0a&#34;,&#34;ink2&#34;:&#34;#c4107f&#34;,&#34;cloud&#34;:[1.05,1.1]}">
   <a href="../../lavori/asd-puma/"><canvas class="poster" aria-hidden="true"></canvas><span class="w-next-t"><span class="kind">Prossimo progetto</span><span class="px" data-text="ASD Puma"><span class="t">ASD Puma</span></span></span></a>
@@ -257,6 +275,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/site.js?v=a8111981" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/scene.js?v=8b7227cf" defer></script>
 </body>
 </html>

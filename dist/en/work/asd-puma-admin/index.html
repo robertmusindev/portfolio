@@ -31,7 +31,8 @@
 <link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
 <link rel="manifest" href="../../../site.webmanifest">
 <link rel="preload" href="../../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../assets/css/site.css?v=58e89540">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=af45b25a">
+<link rel="stylesheet" href="../../../assets/css/scene.css?v=e1a8ead7">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -178,18 +179,38 @@
 <div class="w-band" style="--pa:#ffc42e" data-ink2="#f08a00" data-cloud="-0.05,1.1"><canvas class="w-dots" aria-hidden="true"></canvas>
 <figure class="print" data-seed="7" data-ang="-1.6"><canvas aria-hidden="true"></canvas><img class="print-i" src="../../../assets/img/lavori/segreteria-asd-puma-800.webp" srcset="../../../assets/img/lavori/segreteria-asd-puma-480.webp 480w, ../../../assets/img/lavori/segreteria-asd-puma-800.webp 800w, ../../../assets/img/lavori/segreteria-asd-puma-1600.webp 1600w" sizes="(max-width: 900px) 90vw, 76vw" width="1920" height="1080" alt="ASD Puma Admin: the list of registrations and a family&#39;s record, with personal data blurred" loading="lazy" decoding="async"></figure>
 </div>
-<div class="edge edge-f" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
-<div class="paper w-body">
+<div class="edge edge-f" data-c="#e8e8e5" aria-hidden="true"><canvas></canvas></div>
+<div class="paper w-body grey" style="--pa:#ffc42e;--pa2:#f08a00">
 <section class="p-sec" aria-labelledby="did-h">
   <h2 class="px h-l" id="did-h" data-text="What I did"><span class="t">What I did</span></h2>
-  <dl class="inc"><div><dt>All requests in one place</dt><dd>Every request from the site comes in with its status, ready to follow up.</dd></div><div><dt>One family, one record</dt><dd>It recognises a family by phone or email: no duplicate contacts.</dd></div><div><dt>A quote in one click</dt><dd>One button sends the family an email with the amount already worked out, the bank details and what to bring.</dd></div><div><dt>Course venues and archive</dt><dd>Venues are managed here; closed cases go to the archive.</dd></div><div><dt>Access for authorised people only</dt><dd>Protected by Cloudflare Access: without permission, the data stays hidden.</dd></div><div><dt>Nothing to install</dt><dd>Cloudflare Pages Functions and a D1 database: it opens in the browser.</dd></div></dl>
-</section>
+  <ul class="scs scs-n6 scs-work"><li class="sc" data-sc="stats"><h3>All requests in one place</h3><p>Every request from the site comes in with its status, ready to follow up.</p><div class="sc-a sa" aria-hidden="true"><p class="sa-t"><b data-n="26">26</b><span>Enrolments</span></p><div class="sa-b"><i style="--n:0;flex-grow:8;background:#f08a00"></i><i style="--n:1;flex-grow:15;background:#2f9e5b"></i><i style="--n:2;flex-grow:3;background:#a3a3a0"></i></div><div class="sa-l"><p style="--c:#f08a00"><b data-n="8">8</b><span><i></i>To call back</span></p><p style="--c:#2f9e5b"><b data-n="15">15</b><span><i></i>Confirmed</span></p><p style="--c:#a3a3a0"><b data-n="3">3</b><span><i></i>Cancelled</span></p></div></div>
+
+</li><li class="sc" data-sc="twin"><h3>One family, one record</h3><p>It recognises a family by phone or email: no duplicate contacts.</p><div class="sc-a tw" aria-hidden="true">
+<div class="tw-c tw-1"><b>Laura Conti</b><span><mark>333 ••• 45 67</mark></span></div><div class="tw-c tw-2"><b>L. Conti</b><span><mark>333 ••• 45 67</mark></span></div>  <div class="tw-o"><b>Conti family</b><span><mark>333 ••• 45 67</mark></span><p style="--n:0"><i></i>Giulia&#39;s trial</p><p style="--n:1"><i></i>Matteo&#39;s enrolment</p></div>
+</div>
+
+</li><li class="sc" data-sc="quote"><h3>A quote in one click</h3><p>One button sends the family an email with the amount already worked out, the bank details and what to bring.</p><div class="sc-a pv" aria-hidden="true">
+  <div class="pv-c"><p><b>Enrolment confirmed</b><span>Conti family</span></p><i><em>Send details</em><em>Sent</em></i></div>
+  <svg class="pv-w" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M78 0V38Q78 50 66 50H34Q22 50 22 62V100"/></svg>
+  <div class="pv-m"><b>Welcome!</b><p style="--n:0"><i></i>Amount already worked out</p><p style="--n:1"><i></i>Bank details</p><p style="--n:2"><i></i>What to bring</p></div>
+  <svg class="pv-h" viewBox="0 0 34 34"><path d="M4 2 30 18 18.500 20.500 25 32 19 34 13 22.500 4 30Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+
+</li><li class="sc" data-sc="venues"><h3>Course venues and archive</h3><p>Venues are managed here; closed cases go to the archive.</p><div class="sc-a vn" aria-hidden="true"><div><b>Gym A</b><p><i class="on" style="--n:0">M</i><i class="" style="--n:1">T</i><i class="on" style="--n:2">W</i><i class="" style="--n:3">T</i><i class="on" style="--n:4">F</i><i class="" style="--n:5">S</i></p></div><div><b>Gym B</b><p><i class="" style="--n:3">M</i><i class="" style="--n:4">T</i><i class="" style="--n:5">W</i><i class="on" style="--n:6">T</i><i class="" style="--n:7">F</i><i class="on" style="--n:8">S</i></p></div><div class="db-a"><b>Archive</b><span style="--n:0">Trial in May</span><span style="--n:1">2025 camp</span></div></div>
+
+</li><li class="sc" data-sc="scan"><h3>Access for authorised people only</h3><p>Protected by Cloudflare Access: without permission, the data stays hidden.</p><div class="sc-a sn" aria-hidden="true"><div class="sn-e"><canvas></canvas><i></i></div><p class="sn-y"><b>The office</b><span>Comes in</span></p><p class="sn-n"><b>Anyone else</b><span>Stays out</span></p></div>
+
+</li><li class="sc" data-sc="pipe"><h3>Nothing to install</h3><p>Cloudflare Pages Functions and a D1 database: it opens in the browser.</p><div class="sc-a pp" aria-hidden="true"><i class="pp-d"></i><div><svg viewBox="0 0 64 56"><path d="M4 5H60V51H4Z" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="5"/><path d="M4 5H60V18H4Z"/><path d="M14 28H42M14 38H32" stroke="#0a0a0a" stroke-width="5"/></svg><b>Browser</b></div><div><svg viewBox="0 0 64 56"><path d="M36 2 12 32H29L25 54 52 22H34Z" fill="var(--pa)" stroke="#0a0a0a" stroke-width="5" stroke-linejoin="round"/></svg><b>Pages Functions</b></div><div><svg viewBox="0 0 64 56"><path d="M8 12V44C8 50 19 53 32 53S56 50 56 44V12" fill="#fdfdfd" stroke="#0a0a0a" stroke-width="5"/><ellipse cx="32" cy="12" rx="24" ry="9" fill="var(--pa)" stroke="#0a0a0a" stroke-width="5"/><path d="M8 28C8 34 19 37 32 37S56 34 56 28" fill="none" stroke="#0a0a0a" stroke-width="5"/></svg><b>D1</b></div></div>
+
+</li></ul>
+
+<p class="sc-note">The enrolments are those of the screen above. Families, gyms and requests in the drawings are made up.</p></section>
 
 <section class="p-sec w-res" aria-labelledby="res-h">
   <h2 class="lab-h" id="res-h">What it makes possible today</h2>
 <p>The office sees in one place who asked for a trial, who signed up and where every request stands.</p><p>Together with the website it&#x27;s one system: families ask online, the office finds everything in order.</p></section>
 </div>
-<div class="edge" data-c="#fbfbf9" aria-hidden="true"><canvas></canvas></div>
+<div class="edge" data-c="#e8e8e5" aria-hidden="true"><canvas></canvas></div>
 
 <nav class="w-next" aria-label="Next project" data-poster="{&#34;big&#34;:&#34;SACI&#34;,&#34;paper&#34;:&#34;#ef6a3a&#34;,&#34;ink&#34;:&#34;#14264a&#34;,&#34;ink2&#34;:&#34;#b93d12&#34;,&#34;cloud&#34;:[1.05,-0.1]}">
   <a href="../../../en/work/saci-costruzioni/"><canvas class="poster" aria-hidden="true"></canvas><span class="w-next-t"><span class="kind">Next project</span><span class="px" data-text="Saci Costruzioni"><span class="t">Saci Costruzioni</span></span></span></a>
@@ -259,6 +280,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../../assets/js/site.js?v=e5f12351" defer onerror="rmPlain()"></script>
+<script src="../../../assets/js/site.js?v=a8111981" defer onerror="rmPlain()"></script>
+<script src="../../../assets/js/scene.js?v=8b7227cf" defer></script>
 </body>
 </html>
