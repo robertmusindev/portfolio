@@ -26,8 +26,8 @@ export async function receive(ctx) {
     id: typeof raw.id === 'string' && /^[\w-]{8,64}$/.test(raw.id) ? raw.id : crypto.randomUUID(),                 // lo stesso messaggio rimandato dopo un errore ha lo stesso id: non arriva due volte
     at: new Date(now).toISOString(), lang,
     page: /^\/[\w/-]{0,120}$/.test(raw.pagina) ? raw.pagina : '/',
-    name: line(raw.nome, 60), job: line(raw.lavoro, 80), contact: line(raw.contatto, 120), more: text(raw.altro, 2000),
-    need: Object.hasOwn(T.it.needs, raw.serve) ? raw.serve : 'advice', soon: /^[0-2]$/.test(raw.quando) ? +raw.quando : 0
+    name: line(raw.nome, 60), contact: line(raw.contatto, 120), more: text(raw.altro, 2000),
+    need: Object.hasOwn(T.it.needs, raw.serve) ? raw.serve : 'advice'                // chi non sceglie niente cerca un consiglio
   };
   const mail = emailIn(r.contact);
   const yes = copy => answer(200, { ok: true, copy, ...(!js && { name: r.name, to: mail || r.contact, mail: Boolean(mail) }) });
@@ -48,8 +48,8 @@ export async function receive(ctx) {
       .bind(r.who, ago(now, HOUR), r.mail, ago(now, DAY)).first();
     if (n.mine >= LIMITS.perHour) return no(429, 'often');
     if (n.day >= LIMITS.perDay) return no(503, 'down');
-    const { meta } = await env.DB.prepare('INSERT OR IGNORE INTO requests (id, at, lang, page, name, job, need, soon, contact, mail, more, doubt, who) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)')
-      .bind(r.id, r.at, r.lang, r.page, r.name, r.job, r.need, r.soon, r.contact, r.mail, r.more, r.doubt, r.who).run();
+    const { meta } = await env.DB.prepare('INSERT OR IGNORE INTO requests (id, at, lang, page, name, need, contact, mail, more, doubt, who) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11)')
+      .bind(r.id, r.at, r.lang, r.page, r.name, r.need, r.contact, r.mail, r.more, r.doubt, r.who).run();
     if (!meta.changes) return yes(Boolean(mail && js && !r.doubt));
   } catch (e) { console.error('contatto, database:', e?.message || e); n = null; }
 

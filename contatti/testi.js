@@ -10,20 +10,9 @@ export default {
   "web-design": "#ff62c6",
   "seo": "#ffd23a",
   "gestionali-crm": "#8fe45c",
-  "automazioni": "#b79bff",
-  "associazioni-sportive": "#ff4fc0",
-  "imprese-edili": "#ef6a3a",
-  "artisti": "#b894ff"
+  "automazioni": "#b79bff"
  },
  "it": {
-  "hi": "Ciao Robert, sono",
-  "and": "e mi occupo di",
-  "need": "Mi serve",
-  "times": [
-   "il prima possibile",
-   "nei prossimi mesi",
-   "senza fretta"
-  ],
   "err": {
    "name": "Manca il tuo nome.",
    "to": "Manca dove risponderti: un'email o un telefono.",
@@ -32,7 +21,8 @@ export default {
    "often": "Hai già scritto più volte. Ti rispondo appena posso.",
    "offline": "Sei senza connessione. Appena torna, premi di nuovo Invia.",
    "down": "Non è partito. Riprova, oppure",
-   "down_a": "mandami questa email già scritta"
+   "down_a": "mandami questa email già scritta",
+   "body": "Ciao Robert, sono {name}. Mi serve {need}."
   },
   "done": {
    "wood": "Ricevuto!",
@@ -47,7 +37,7 @@ export default {
    "preview": "La leggo io e ti rispondo a questo indirizzo.",
    "title": "Ricevuto!",
    "text": "Ciao {name}, grazie. La tua richiesta la leggo io, e ti rispondo a questo indirizzo.",
-   "wrote": "Mi hai scritto:",
+   "wrote": "Mi hai chiesto:",
    "add": "Vuoi aggiungere qualcosa? Rispondi a questa email.",
    "why": "Ricevi questa email perché hai usato il modulo di robertmusin.dev. Se non sei stato tu, ignorala: non arriverà altro."
   },
@@ -60,10 +50,7 @@ export default {
    "gestionali-crm": "un gestionale",
    "automazioni": "un'automazione",
    "collab": "qualcuno che scriva il codice",
-   "advice": "un consiglio",
-   "associazioni-sportive": "un sito per l'ASD",
-   "imprese-edili": "un sito per l'impresa",
-   "artisti": "un portfolio"
+   "advice": "un consiglio"
   },
   "role": "Web designer e developer freelance",
   "home": "/",
@@ -72,14 +59,6 @@ export default {
   "privacy_l": "Privacy"
  },
  "en": {
-  "hi": "Hi Robert, I'm",
-  "and": "and I work in",
-  "need": "I need",
-  "times": [
-   "as soon as possible",
-   "in the next few months",
-   "with no rush"
-  ],
   "err": {
    "name": "Your name is missing.",
    "to": "I need somewhere to reply: an email or a phone number.",
@@ -88,7 +67,8 @@ export default {
    "often": "You've written a few times already. I'll reply as soon as I can.",
    "offline": "You're offline. When the connection is back, press Send again.",
    "down": "It didn't go through. Try again, or",
-   "down_a": "send me this ready-made email"
+   "down_a": "send me this ready-made email",
+   "body": "Hi Robert, I'm {name}. I need {need}."
   },
   "done": {
    "wood": "Got it!",
@@ -103,7 +83,7 @@ export default {
    "preview": "I read it myself and I'll reply to this address.",
    "title": "Got it!",
    "text": "Hi {name}, thank you. I read your request myself, and I'll reply to this address.",
-   "wrote": "You wrote:",
+   "wrote": "You asked for:",
    "add": "Want to add something? Just reply to this email.",
    "why": "You're getting this email because you used the form on robertmusin.dev. If it wasn't you, ignore it: nothing else will follow."
   },
@@ -116,10 +96,7 @@ export default {
    "gestionali-crm": "business software",
    "automazioni": "an automation",
    "collab": "someone to write the code",
-   "advice": "some advice",
-   "associazioni-sportive": "a website for my club",
-   "imprese-edili": "a website for my firm",
-   "artisti": "a portfolio"
+   "advice": "some advice"
   },
   "role": "Freelance web designer and developer",
   "home": "/en/",

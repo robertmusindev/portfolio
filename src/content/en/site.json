@@ -25,7 +25,7 @@
   "cta": "Get in touch",
   "contact": {
     "title": "What do you|want to build?",
-    "text": "Complete the sentence: it comes straight to me."
+    "text": "Four quick questions. I reply myself."
   },
   "base": "I work with companies and businesses in Milan and Zurich, in person or by video call.",
   "ui": {
@@ -92,12 +92,7 @@
   },
   "brief": {
     "label": "Form to write to me",
-    "hi": "Hi Robert, I'm",
-    "name": "your name",
-    "and": "and I work in",
-    "job": "what you do",
-    "need": "I need",
-    "what": "What you need",
+    "need": "What do you need?",
     "services": {
       "siti-web": "a website",
       "ecommerce": "an online shop",
@@ -108,16 +103,12 @@
       "collab": "someone to write the code",
       "advice": "some advice"
     },
-    "when": "By when",
-    "times": [
-      "as soon as possible",
-      "in the next few months",
-      "with no rush"
-    ],
-    "reply": "Reach me at",
-    "to": "email or phone",
-    "to_l": "Your email or phone number",
-    "more": "A couple more lines, if you like",
+    "unsure": "I'm not sure yet",
+    "name": "What's your name?",
+    "to": "Where can I reply?",
+    "to_ph": "email or phone",
+    "more": "A few lines about the project",
+    "more_opt": "if you like",
     "send": "Send",
     "sending": "One moment",
     "use": "I only use this to reply to you.",
@@ -130,7 +121,8 @@
       "often": "You've written a few times already. I'll reply as soon as I can.",
       "offline": "You're offline. When the connection is back, press Send again.",
       "down": "It didn't go through. Try again, or",
-      "down_a": "send me this ready-made email"
+      "down_a": "send me this ready-made email",
+      "body": "Hi Robert, I'm {name}. I need {need}."
     },
     "done": {
       "wood": "Got it!",
@@ -145,7 +137,7 @@
       "preview": "I read it myself and I'll reply to this address.",
       "title": "Got it!",
       "text": "Hi {name}, thank you. I read your request myself, and I'll reply to this address.",
-      "wrote": "You wrote:",
+      "wrote": "You asked for:",
       "add": "Want to add something? Just reply to this email.",
       "why": "You're getting this email because you used the form on robertmusin.dev. If it wasn't you, ignore it: nothing else will follow."
     },

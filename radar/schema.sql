@@ -45,9 +45,7 @@ CREATE TABLE IF NOT EXISTS requests (
   lang    TEXT NOT NULL,
   page    TEXT NOT NULL,      -- la pagina da cui hanno scritto
   name    TEXT NOT NULL,
-  job     TEXT,
   need    TEXT NOT NULL,      -- cosa serve: la chiave del servizio
-  soon    INTEGER NOT NULL,   -- per quando: la posizione nell'elenco
   contact TEXT NOT NULL,      -- email o telefono, come l'hanno scritto
   mail    TEXT,               -- la casella, in forma semplice: per non mandare due conferme alla stessa persona
   more    TEXT,

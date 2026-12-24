@@ -457,12 +457,11 @@ for L in LANGS:
 # i testi per chi riceve il modulo (functions/api/contatto.js): gli stessi della pagina, più quelli dell'email di conferma
 def reply_texts(L):
     b, u, home = ALL[L['code']]['site']['brief'], ALL[L['code']]['site']['ui'], ALL[L['code']]['P'][('home',)]
-    needs = b['services'] | {x['id']: x['need'] for x in ALL[L['code']]['sectors'] if x.get('need')}
-    return {k: b[k] for k in ('hi', 'and', 'need', 'times', 'err', 'done', 'mail', 'subject')} | {'needs': needs, 'role': ALL[L['code']]['site']['role'], 'home': '/' + home, 'form': '/' + home + '#' + u['id']['contact'], 'privacy': '/' + ALL[L['code']]['P'][('page', 'privacy')], 'privacy_l': u['privacy']}
+    return {k: b[k] for k in ('err', 'done', 'mail', 'subject')} | {'needs': b['services'], 'role': ALL[L['code']]['site']['role'], 'home': '/' + home, 'form': '/' + home + '#' + u['id']['contact'], 'privacy': '/' + ALL[L['code']]['P'][('page', 'privacy')], 'privacy_l': u['privacy']}
 
 
 if not PREVIEW:
-    texts = {'site': BASE.rstrip('/'), 'name': site['name'], 'email': site['email'], 'from': site['mail_from'], 'colors': {x['id']: x['theme']['paper'] for x in ALL['it']['services'] + ALL['it']['sectors']}} | {L['code']: reply_texts(L) for L in LANGS}
+    texts = {'site': BASE.rstrip('/'), 'name': site['name'], 'email': site['email'], 'from': site['mail_from'], 'colors': {x['id']: x['theme']['paper'] for x in ALL['it']['services']}} | {L['code']: reply_texts(L) for L in LANGS}
     (ROOT / 'contatti').mkdir(exist_ok=True)
     (ROOT / 'contatti' / 'testi.js').write_text('// Generato da tools/build.py: i testi si cambiano in src/content/.\nexport default ' + json.dumps(texts, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
 

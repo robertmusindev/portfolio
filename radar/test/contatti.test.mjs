@@ -36,17 +36,17 @@ async function site({ db = true, key = 're_prova\n' } = {}) {
   s.post = (o, h = {}) => s.mf.dispatchFetch(URL_, { method: 'POST', redirect: 'manual', headers: { 'content-type': 'application/json', origin: 'https://robertmusin.dev', 'cf-connecting-ip': '203.0.113.7', ...h }, body: JSON.stringify({ ...marco, id: crypto.randomUUID(), ...o }) });
   return s;
 }
-const marco = { ms: 24000, nome: 'Marco Rossi', lavoro: 'ristorazione', serve: 'siti-web', quando: '0', contatto: 'marco@latrattoria.it', altro: 'Il sito di oggi è vecchio.\nVorrei prenotazioni online.', conferma: '', lingua: 'it', pagina: '/zurigo/' };
+const marco = { ms: 24000, nome: 'Marco Rossi', serve: 'siti-web', contatto: 'marco@latrattoria.it', altro: 'Il sito di oggi è vecchio.\nVorrei prenotazioni online.', conferma: '', lingua: 'it', pagina: '/zurigo/' };
 
 test('una richiesta buona: salvata, email a Robert, conferma a chi scrive', async () => {
   const s = await site(), r = await s.post();
   assert.equal(r.status, 200); assert.deepEqual(await r.json(), { ok: true, copy: true });
   await until(() => s.mails.length === 2); const [a, b] = s.mails;
   assert.deepEqual(a.to, ['info@robertmusin.dev']); assert.equal(a.reply_to, 'marco@latrattoria.it'); assert.equal(a.from, 'Marco Rossi dal sito <sito@mail.robertmusin.dev>');
-  assert.equal(a.subject, 'Marco Rossi: un sito web, il prima possibile'); assert.match(a.text, /Ciao Robert, sono Marco Rossi e mi occupo di ristorazione\. Mi serve un sito web, il prima possibile\./); assert.match(a.text, /Vorrei prenotazioni online\./);
+  assert.equal(a.subject, 'Marco Rossi: un sito web'); assert.match(a.text, /Cosa serve: un sito web/); assert.match(a.text, /Vorrei prenotazioni online\./); assert.match(a.html, /mail\/siti-web\.png/);
   assert.match(a.text, /Dalla pagina robertmusin\.dev\/zurigo\/, \S+ \d+ \S+ alle \d\d:\d\d\. La conferma automatica è partita\./);
   assert.deepEqual(b.to, ['marco@latrattoria.it']); assert.equal(b.reply_to, 'info@robertmusin.dev'); assert.equal(b.from, 'Robert Musin <info@mail.robertmusin.dev>'); assert.equal(b.subject, 'Marco Rossi, ho ricevuto la tua richiesta');
-  assert.doesNotMatch(b.html + b.text, /prenotazioni/); assert.equal(b.headers['Auto-Submitted'], 'auto-replied');
+  assert.match(b.text, /Mi hai chiesto: un sito web\./); assert.doesNotMatch(b.html + b.text, /prenotazioni/); assert.equal(b.headers['Auto-Submitted'], 'auto-replied');
   assert.equal(a.auth, 'Bearer re_prova'); assert.equal(a.agent, 'robertmusin.dev'); assert.notEqual(a.key, b.key);
   const [row] = await until(async () => { const x = await s.rows(); return x[0]?.copied && x; });
   assert.equal(row.page, '/zurigo/'); assert.ok(row.mailed); assert.equal(row.doubt, 0); assert.match(row.who, /^[0-9a-f]{18}$/); assert.equal(row.more, marco.altro);
@@ -60,9 +60,9 @@ test('lo stesso messaggio rimandato non arriva due volte', async () => {
 });
 
 test('con il telefono non parte nessuna conferma, e c’è il link a WhatsApp', async () => {
-  const s = await site(), r = await s.post({ contatto: '079 123 45 67', lavoro: '', altro: '' });
+  const s = await site(), r = await s.post({ contatto: '079 123 45 67', altro: '', serve: undefined });
   assert.deepEqual(await r.json(), { ok: true, copy: false }); await until(() => s.mails.length); await new Promise(r => setTimeout(r, 200));
-  assert.equal(s.mails.length, 1); assert.equal(s.mails[0].reply_to, 'info@robertmusin.dev'); assert.match(s.mails[0].html, /https:\/\/wa\.me\/41791234567/); assert.match(s.mails[0].text, /sono Marco Rossi\. Mi serve/);
+  assert.equal(s.mails.length, 1); assert.equal(s.mails[0].reply_to, 'info@robertmusin.dev'); assert.match(s.mails[0].html, /https:\/\/wa\.me\/41791234567/); assert.equal(s.mails[0].subject, 'Marco Rossi: un consiglio');
   assert.deepEqual(['333 1234567', '+41 79 123 45 67', '0039 333 1234567', '02 1234567', '044 123 45 67'].map(mobileIn), ['393331234567', '41791234567', '393331234567', '', '']);
 });
 
@@ -93,7 +93,7 @@ test('chi sembra un programma: resta scritto, arriva come «forse spam», nessun
 
 test('nessuno può usare la conferma per scrivere ad altri', async () => {
   const s = await site();
-  await s.post({ nome: 'Vinci subito www.truffa.example', lavoro: 'chiama 3331234567' }); await until(() => s.mails.length === 2);
+  await s.post({ nome: 'Vinci subito www.truffa.example', altro: 'chiama 3331234567' }); await until(() => s.mails.length === 2);
   assert.doesNotMatch(s.mails[1].html + s.mails[1].text + s.mails[1].subject, /truffa|3331234567|Vinci/); assert.equal(s.mails[1].subject, 'Ho ricevuto la tua richiesta'); assert.match(s.mails[1].text, /Ciao, grazie\./);
   assert.deepEqual(await (await s.post()).json(), { ok: true, copy: false });                                 // una conferma al giorno per indirizzo
   await until(() => s.mails.length === 3); assert.match(s.mails[2].text, /La conferma automatica non è partita/);
@@ -134,15 +134,15 @@ test('senza database, o senza chiave, non si perde niente', async () => {
 
 test('senza JavaScript risponde una pagina', async () => {
   const s = await site(), form = o => s.mf.dispatchFetch(URL_, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://robertmusin.dev' }, body: new URLSearchParams({ ...marco, ms: '', ...o }) });
-  const r = await form({ lingua: 'en', nome: 'Anna <b>Meier</b>', serve: 'associazioni-sportive', contatto: 'anna@verein.ch' }), h = await r.text();
+  const r = await form({ lingua: 'en', nome: 'Anna <b>Meier</b>', serve: 'seo', contatto: 'anna@verein.ch' }), h = await r.text();
   assert.match(r.headers.get('content-type'), /text\/html/); assert.match(h, /<html lang="en">/); assert.match(h, /<h1>Got it!<\/h1>/); assert.match(h, /Thank you, Anna &lt;b&gt;Meier&lt;\/b&gt;\. I&#39;ll reply to anna@verein\.ch\.|Thank you, Anna &lt;b&gt;Meier&lt;\/b&gt;\. I'll reply to anna@verein\.ch\./);
-  await until(() => s.mails.length); assert.equal(s.mails.length, 1); assert.match(s.mails[0].html, /Hi Robert, I'm .*Anna &lt;b&gt;Meier&lt;\/b&gt;.*a website for my club/); assert.equal(s.mails[0].subject, "Anna <b>Meier</b>: un sito per l'ASD, il prima possibile"); assert.match(s.mails[0].text, /Ha scritto in inglese\. La conferma automatica non è partita/);
+  await until(() => s.mails.length); assert.equal(s.mails.length, 1); assert.match(s.mails[0].html, /<h1[^>]*>Anna &lt;b&gt;Meier&lt;\/b&gt;<\/h1>.*Più visibilità su Google/); assert.equal(s.mails[0].subject, 'Anna <b>Meier</b>: più visibilità su Google'); assert.match(s.mails[0].text, /Ha scritto dal sito in inglese\. La conferma automatica non è partita/);
   assert.equal((await s.rows()).length, 1);
   const bad = await form({ contatto: '' }); assert.equal(bad.status, 400); assert.match(await bad.text(), /Manca dove risponderti/);
 });
 
 test('le due email, da guardare', async () => {
-  const r = { ...{ id: 'x', at: '2026-12-24T13:05:00.000Z', lang: 'it', page: '/zurigo/', name: 'Francesca Bianchi', job: 'una pizzeria con consegna', need: 'ecommerce', soon: 0, contact: 'francesca.bianchi@pizzerialalanterna.ch', more: 'Il sito attuale è vecchio e dal telefono non si legge. Vorrei far ordinare online: oggi ricevo tutto su WhatsApp e mi perdo i pezzi.\n\nSe possibile anche in tedesco.', doubt: 0 } };
-  if (process.env.GUARDA) for (const [n, m] of [['robert', forRobert(r, true)], ['cliente', forClient(r)], ['cliente_en', forClient({ ...r, lang: 'en', need: 'gestionali-crm', job: 'food delivery' })], ['robert_tel', forRobert({ ...r, contact: '+41 79 123 45 67', more: '', need: 'advice', lang: 'en', job: '' }, false)]]) { await writeFile(`${process.env.GUARDA}/${n}.html`, m.html); await writeFile(`${process.env.GUARDA}/${n}.txt`, `Da: ${m.from}\nA: ${m.to}\nRispondi a: ${m.reply_to}\nOggetto: ${m.subject}\n\n${m.text}`); }
+  const r = { ...{ id: 'x', at: '2026-12-24T13:05:00.000Z', lang: 'it', page: '/zurigo/', name: 'Francesca Bianchi', need: 'ecommerce', contact: 'francesca.bianchi@pizzerialalanterna.ch', more: 'Il sito attuale è vecchio e dal telefono non si legge. Vorrei far ordinare online: oggi ricevo tutto su WhatsApp e mi perdo i pezzi.\n\nSe possibile anche in tedesco.', doubt: 0 } };
+  if (process.env.GUARDA) for (const [n, m] of [['robert', forRobert(r, true)], ['cliente', forClient(r)], ['cliente_en', forClient({ ...r, lang: 'en', need: 'gestionali-crm' })], ['robert_tel', forRobert({ ...r, contact: '+41 79 123 45 67', more: '', need: 'advice', lang: 'en' }, false)]]) { await writeFile(`${process.env.GUARDA}/${n}.html`, m.html); await writeFile(`${process.env.GUARDA}/${n}.txt`, `Da: ${m.from}\nA: ${m.to}\nRispondi a: ${m.reply_to}\nOggetto: ${m.subject}\n\n${m.text}`); }
   assert.ok(forClient(r).html.length < 60000);                                                             // Gmail taglia le email sopra i 102 KB
 });

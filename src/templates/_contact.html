@@ -1,15 +1,32 @@
 {% from '_macros.html' import wood, ph with context %}
 {% set ct = cta if cta is defined and cta else site.contact %}
 {% set b = site.brief %}
-{# il modulo: una frase da completare. Lo riceve functions/api/contatto.js; senza JavaScript parte come un modulo normale #}
+{# il servizio della pagina è già scelto; nelle Collaborazioni al posto di «non lo so ancora» c'è chi cerca qualcuno che scriva il codice #}
+{% set on = s.id if s is defined else 'siti-web' if page.kind == 'sector' else 'collab' if page.kind == 'collab' else '' %}
+{% set last = 'collab' if page.kind == 'collab' else 'advice' %}
+{# il modulo lo riceve functions/api/contatto.js; senza JavaScript parte come un modulo normale #}
 <section class="contact dots" id="{{ ui.id.contact }}" aria-labelledby="ct-h">
   {{ wood('h2', ct.title, 'ct-h') }}
   <div class="contact-grid">
     <div class="contact-main">
-      <form id="brief" action="/api/contatto" method="post" aria-label="{{ b.label }}" data-mail="{{ site.email }}" data-subject="{{ b.subject }}" data-t="{{ {'err': b.err, 'done': b.done, 'sending': b.sending} | tojson | forceescape }}"{% if preview %} data-prova{% endif %}>
+      <form id="brief" class="brief" action="/api/contatto" method="post" aria-label="{{ b.label }}" data-mail="{{ site.email }}" data-subject="{{ b.subject }}" data-t="{{ {'err': b.err, 'done': b.done, 'sending': b.sending, 'need': b.services} | tojson | forceescape }}"{% if preview %} data-prova{% endif %}>
         <p class="brief-t">{{ ct.text }}</p>
-        <div class="brief-s">{{ b.hi }} <input type="text" name="nome" autocomplete="name" enterkeyhint="next" placeholder="{{ b.name }}" aria-label="{{ b.name }}" maxlength="60" required> <span class="opt">{{ b.and }} <span class="nb"><input type="text" name="lavoro" autocomplete="organization-title" enterkeyhint="next" placeholder="{{ b.job }}" aria-label="{{ b.job }}" maxlength="80">.</span></span> {{ b.need }} <span class="nb"><select name="serve" aria-label="{{ b.what }}">{% if x is defined and x.need %}<option value="{{ x.id }}" selected>{{ x.need }}</option>{% endif %}{% for k, v in b.services.items() %}<option value="{{ k }}"{% if (s is defined and k == s.id) or (page.kind == k) %} selected{% endif %}>{{ v }}</option>{% endfor %}</select>,</span> <span class="nb"><select name="quando" aria-label="{{ b.when }}">{% for v in b.times %}<option value="{{ loop.index0 }}">{{ v }}</option>{% endfor %}</select>.</span> {{ b.reply }} <input type="text" name="contatto" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="{{ b.to }}" aria-label="{{ b.to_l }}" maxlength="120" required></div>
-        <label class="brief-m"><span>{{ b.more }}</span><span class="lines"><textarea name="altro" rows="2" maxlength="2000"></textarea></span></label>
+        <fieldset class="picks">
+          <legend>{{ b.need }}</legend>
+          <div class="picks-g">
+            {% for sv in services %}
+            {% set l = b.services[sv.id] %}
+            <label class="pick" style="--pa:{{ sv.theme.paper }}"><input type="radio" name="serve" value="{{ sv.id }}"{% if sv.id == on %} checked{% endif %}><img src="{{ img('assets/img/oggetti/' ~ sv.id ~ '-96.png') }}" width="96" height="96" alt="" loading="lazy" decoding="async"><span>{{ l[0] | upper }}{{ l[1:] }}</span></label>
+            {% endfor %}
+            {% set l = b.services.collab if last == 'collab' else b.unsure %}
+            <label class="pick pick-w"><input type="radio" name="serve" value="{{ last }}"{% if last == on %} checked{% endif %}><span>{{ l[0] | upper }}{{ l[1:] }}</span></label>
+          </div>
+        </fieldset>
+        <div class="brief-f">
+          <label class="fld"><span>{{ b.name }}</span><input type="text" name="nome" autocomplete="name" enterkeyhint="next" maxlength="60" required></label>
+          <label class="fld"><span>{{ b.to }}</span><input type="text" name="contatto" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="{{ b.to_ph }}" maxlength="120" required></label>
+          <label class="fld fld-w"><span>{{ b.more }}<i>, {{ b.more_opt }}</i></span><textarea name="altro" rows="3" maxlength="2000"></textarea></label>
+        </div>
         <label class="trap" aria-hidden="true">{{ b.trap }} <input type="text" name="conferma" tabindex="-1" autocomplete="off"></label>
         <input type="hidden" name="lingua" value="{{ L.code }}"><input type="hidden" name="pagina" value="/{{ path }}">
         <div class="contact-actions">

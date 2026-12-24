@@ -32,7 +32,7 @@
   "cta": "Scrivimi",
   "contact": {
     "title": "Cosa vuoi|costruire?",
-    "text": "Completa la frase: arriva dritta a me."
+    "text": "Quattro domande veloci. Ti rispondo io."
   },
   "base": "Lavoro con aziende e attività di Milano e Zurigo, di persona o in videochiamata.",
   "area": [
@@ -116,12 +116,7 @@
   },
   "brief": {
     "label": "Modulo per scrivermi",
-    "hi": "Ciao Robert, sono",
-    "name": "il tuo nome",
-    "and": "e mi occupo di",
-    "job": "quello che fai",
-    "need": "Mi serve",
-    "what": "Di cosa hai bisogno",
+    "need": "Cosa ti serve?",
     "services": {
       "siti-web": "un sito web",
       "ecommerce": "un negozio online",
@@ -132,16 +127,12 @@
       "collab": "qualcuno che scriva il codice",
       "advice": "un consiglio"
     },
-    "when": "Per quando",
-    "times": [
-      "il prima possibile",
-      "nei prossimi mesi",
-      "senza fretta"
-    ],
-    "reply": "Rispondimi qui:",
-    "to": "email o telefono",
-    "to_l": "La tua email o il tuo telefono",
-    "more": "Due righe in più, se vuoi",
+    "unsure": "Non lo so ancora",
+    "name": "Come ti chiami?",
+    "to": "Dove ti rispondo?",
+    "to_ph": "email o telefono",
+    "more": "Due righe sul progetto",
+    "more_opt": "se vuoi",
     "send": "Invia",
     "sending": "Un attimo",
     "use": "Uso questi dati solo per risponderti.",
@@ -154,7 +145,8 @@
       "often": "Hai già scritto più volte. Ti rispondo appena posso.",
       "offline": "Sei senza connessione. Appena torna, premi di nuovo Invia.",
       "down": "Non è partito. Riprova, oppure",
-      "down_a": "mandami questa email già scritta"
+      "down_a": "mandami questa email già scritta",
+      "body": "Ciao Robert, sono {name}. Mi serve {need}."
     },
     "done": {
       "wood": "Ricevuto!",
@@ -169,7 +161,7 @@
       "preview": "La leggo io e ti rispondo a questo indirizzo.",
       "title": "Ricevuto!",
       "text": "Ciao {name}, grazie. La tua richiesta la leggo io, e ti rispondo a questo indirizzo.",
-      "wrote": "Mi hai scritto:",
+      "wrote": "Mi hai chiesto:",
       "add": "Vuoi aggiungere qualcosa? Rispondi a questa email.",
       "why": "Ricevi questa email perché hai usato il modulo di robertmusin.dev. Se non sei stato tu, ignorala: non arriverà altro."
     },

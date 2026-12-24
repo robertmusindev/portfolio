@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <link rel="manifest" href="../../site.webmanifest">
 <link rel="preload" href="../../assets/fonts/archivo.woff2?v=4bad3b54" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/site.css?v=fcd47b9a">
+<link rel="stylesheet" href="../../assets/css/site.css?v=cd41bd68">
 <link rel="stylesheet" href="../../assets/css/scene.css?v=a67f7657">
 <script>(function(c){c.add('js');try{if(sessionStorage.getItem('rm-lids')==='1')c.add('came');var r=history.state&&history.state.road;if(r)document.documentElement.style.setProperty('--run',r+'px')}catch(e){}window.rmPlain=function(){if(!c.contains('ready'))c.remove('js','came')};window.rmWait=setTimeout(rmPlain,9000);addEventListener('error',function(e){if(/site\.js/.test(e.filename||''))rmPlain()})})(document.documentElement.classList)</script>
 <script type="application/ld+json">{
@@ -394,10 +394,25 @@
   <h2 class="wood" id="ct-h" data-wood="COSA VUOI|VENDERE ONLINE?" style="--ar:4.564"><span class="t">Cosa vuoi vendere online?</span></h2>
   <div class="contact-grid">
     <div class="contact-main">
-      <form id="brief" action="/api/contatto" method="post" aria-label="Modulo per scrivermi" data-mail="info@robertmusin.dev" data-subject="Nuovo progetto" data-t="{&#34;done&#34;: {&#34;copy&#34;: &#34;Nella tua posta trovi una conferma. Se non la vedi, guarda nello spam.&#34;, &#34;fix&#34;: &#34;Non \u00e8 giusto? Correggi&#34;, &#34;mail&#34;: &#34;Ti rispondo a {x}.&#34;, &#34;tel&#34;: &#34;Ti chiamo o ti scrivo al {x}.&#34;, &#34;thanks&#34;: &#34;Grazie, {name}.&#34;, &#34;wood&#34;: &#34;Ricevuto!&#34;}, &#34;err&#34;: {&#34;domain&#34;: &#34;\u00ab{x}\u00bb non riceve email: controlla l\u0027indirizzo.&#34;, &#34;down&#34;: &#34;Non \u00e8 partito. Riprova, oppure&#34;, &#34;down_a&#34;: &#34;mandami questa email gi\u00e0 scritta&#34;, &#34;name&#34;: &#34;Manca il tuo nome.&#34;, &#34;offline&#34;: &#34;Sei senza connessione. Appena torna, premi di nuovo Invia.&#34;, &#34;often&#34;: &#34;Hai gi\u00e0 scritto pi\u00f9 volte. Ti rispondo appena posso.&#34;, &#34;to&#34;: &#34;Manca dove risponderti: un\u0027email o un telefono.&#34;, &#34;wrong&#34;: &#34;C\u0027\u00e8 qualcosa che non va: controlla l\u0027email o il telefono.&#34;}, &#34;sending&#34;: &#34;Un attimo&#34;}">
+      <form id="brief" class="brief" action="/api/contatto" method="post" aria-label="Modulo per scrivermi" data-mail="info@robertmusin.dev" data-subject="Nuovo progetto" data-t="{&#34;done&#34;: {&#34;copy&#34;: &#34;Nella tua posta trovi una conferma. Se non la vedi, guarda nello spam.&#34;, &#34;fix&#34;: &#34;Non \u00e8 giusto? Correggi&#34;, &#34;mail&#34;: &#34;Ti rispondo a {x}.&#34;, &#34;tel&#34;: &#34;Ti chiamo o ti scrivo al {x}.&#34;, &#34;thanks&#34;: &#34;Grazie, {name}.&#34;, &#34;wood&#34;: &#34;Ricevuto!&#34;}, &#34;err&#34;: {&#34;body&#34;: &#34;Ciao Robert, sono {name}. Mi serve {need}.&#34;, &#34;domain&#34;: &#34;\u00ab{x}\u00bb non riceve email: controlla l\u0027indirizzo.&#34;, &#34;down&#34;: &#34;Non \u00e8 partito. Riprova, oppure&#34;, &#34;down_a&#34;: &#34;mandami questa email gi\u00e0 scritta&#34;, &#34;name&#34;: &#34;Manca il tuo nome.&#34;, &#34;offline&#34;: &#34;Sei senza connessione. Appena torna, premi di nuovo Invia.&#34;, &#34;often&#34;: &#34;Hai gi\u00e0 scritto pi\u00f9 volte. Ti rispondo appena posso.&#34;, &#34;to&#34;: &#34;Manca dove risponderti: un\u0027email o un telefono.&#34;, &#34;wrong&#34;: &#34;C\u0027\u00e8 qualcosa che non va: controlla l\u0027email o il telefono.&#34;}, &#34;need&#34;: {&#34;advice&#34;: &#34;un consiglio&#34;, &#34;automazioni&#34;: &#34;un\u0027automazione&#34;, &#34;collab&#34;: &#34;qualcuno che scriva il codice&#34;, &#34;ecommerce&#34;: &#34;un negozio online&#34;, &#34;gestionali-crm&#34;: &#34;un gestionale&#34;, &#34;seo&#34;: &#34;pi\u00f9 visibilit\u00e0 su Google&#34;, &#34;siti-web&#34;: &#34;un sito web&#34;, &#34;web-design&#34;: &#34;un nuovo design&#34;}, &#34;sending&#34;: &#34;Un attimo&#34;}">
         <p class="brief-t">Raccontami cosa vendi e a chi. Se su misura o su Shopify, lo capiamo insieme.</p>
-        <div class="brief-s">Ciao Robert, sono <input type="text" name="nome" autocomplete="name" enterkeyhint="next" placeholder="il tuo nome" aria-label="il tuo nome" maxlength="60" required> <span class="opt">e mi occupo di <span class="nb"><input type="text" name="lavoro" autocomplete="organization-title" enterkeyhint="next" placeholder="quello che fai" aria-label="quello che fai" maxlength="80">.</span></span> Mi serve <span class="nb"><select name="serve" aria-label="Di cosa hai bisogno"><option value="siti-web">un sito web</option><option value="ecommerce" selected>un negozio online</option><option value="web-design">un nuovo design</option><option value="seo">più visibilità su Google</option><option value="gestionali-crm">un gestionale</option><option value="automazioni">un&#39;automazione</option><option value="collab">qualcuno che scriva il codice</option><option value="advice">un consiglio</option></select>,</span> <span class="nb"><select name="quando" aria-label="Per quando"><option value="0">il prima possibile</option><option value="1">nei prossimi mesi</option><option value="2">senza fretta</option></select>.</span> Rispondimi qui: <input type="text" name="contatto" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="email o telefono" aria-label="La tua email o il tuo telefono" maxlength="120" required></div>
-        <label class="brief-m"><span>Due righe in più, se vuoi</span><span class="lines"><textarea name="altro" rows="2" maxlength="2000"></textarea></span></label>
+        <fieldset class="picks">
+          <legend>Cosa ti serve?</legend>
+          <div class="picks-g">
+            <label class="pick" style="--pa:#46b8ff"><input type="radio" name="serve" value="siti-web"><img src="../../assets/img/oggetti/siti-web-96.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>Un sito web</span></label>
+            <label class="pick" style="--pa:#ff7d3f"><input type="radio" name="serve" value="ecommerce" checked><img src="../../assets/img/oggetti/ecommerce-96.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>Un negozio online</span></label>
+            <label class="pick" style="--pa:#ff62c6"><input type="radio" name="serve" value="web-design"><img src="../../assets/img/oggetti/web-design-96.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>Un nuovo design</span></label>
+            <label class="pick" style="--pa:#ffd23a"><input type="radio" name="serve" value="seo"><img src="../../assets/img/oggetti/seo-96.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>Più visibilità su Google</span></label>
+            <label class="pick" style="--pa:#8fe45c"><input type="radio" name="serve" value="gestionali-crm"><img src="../../assets/img/oggetti/gestionali-crm-96.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>Un gestionale</span></label>
+            <label class="pick" style="--pa:#b79bff"><input type="radio" name="serve" value="automazioni"><img src="../../assets/img/oggetti/automazioni-96.png" width="96" height="96" alt="" loading="lazy" decoding="async"><span>Un&#39;automazione</span></label>
+            <label class="pick pick-w"><input type="radio" name="serve" value="advice"><span>Non lo so ancora</span></label>
+          </div>
+        </fieldset>
+        <div class="brief-f">
+          <label class="fld"><span>Come ti chiami?</span><input type="text" name="nome" autocomplete="name" enterkeyhint="next" maxlength="60" required></label>
+          <label class="fld"><span>Dove ti rispondo?</span><input type="text" name="contatto" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="email o telefono" maxlength="120" required></label>
+          <label class="fld fld-w"><span>Due righe sul progetto<i>, se vuoi</i></span><textarea name="altro" rows="3" maxlength="2000"></textarea></label>
+        </div>
         <label class="trap" aria-hidden="true">Lascia vuoto questo campo <input type="text" name="conferma" tabindex="-1" autocomplete="off"></label>
         <input type="hidden" name="lingua" value="it"><input type="hidden" name="pagina" value="/servizi/ecommerce/">
         <div class="contact-actions">
@@ -465,7 +480,7 @@
   </div>
 </footer><div class="cur" aria-hidden="true"><i id="cur-i"></i><b id="cur-b"></b></div>
 <script src="../../assets/js/lenis.min.js?v=11655e3b" defer></script>
-<script src="../../assets/js/site.js?v=33f49f8d" defer onerror="rmPlain()"></script>
+<script src="../../assets/js/site.js?v=13a68519" defer onerror="rmPlain()"></script>
 <script src="../../assets/js/demo.js?v=5c2403b5" defer></script><script src="../../assets/js/scene.js?v=00ca7589" defer></script>
 </body>
 </html>

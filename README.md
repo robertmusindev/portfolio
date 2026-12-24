@@ -14,7 +14,7 @@ Si lavora sul ramo `v3`: finché le modifiche non arrivano su `main` il sito non
 
 ## Il modulo
 
-La frase dei contatti si spedisce da sola. `functions/api/contatto.js` è l'unico indirizzo che risponde un programma (Cloudflare Pages Functions); il lavoro lo fa `contatti/`:
+Quattro domande: cosa ti serve (un riquadro per servizio, con il suo colore), come ti chiami, dove ti rispondo, due righe facoltative. Nella pagina di un servizio il suo riquadro è già scelto. `functions/api/contatto.js` è l'unico indirizzo che risponde un programma (Cloudflare Pages Functions); il lavoro lo fa `contatti/`:
 
 - `ricevi.js` controlla la richiesta, la salva nel database D1 del Radar (tabella `requests` in `radar/schema.sql`) e fa partire due email con Resend: una a Robert, una di conferma a chi ha scritto.
 - `email.js` disegna le due email. I testi della conferma stanno in `src/content/site.json`, voce `brief.mail`.
@@ -32,7 +32,7 @@ Tutti i testi stanno in `src/content/`, in file JSON:
 
 | File | Cosa contiene |
 | --- | --- |
-| `site.json` | Nome, email, GitHub, menu, frase dei contatti (`brief`), P.IVA, testi dell'interfaccia (`ui`) |
+| `site.json` | Nome, email, GitHub, menu, modulo dei contatti (`brief`), P.IVA, testi dell'interfaccia (`ui`) |
 | `home.json` | Tutti i testi della home, titolo e descrizione per Google |
 | `servizi/*.json` | Una pagina per servizio: il colore (`theme`, lo stesso in home, menu, città e prezzi), titolo, testi, i testi dei disegni (`scene`), a chi serve (`for`: per ogni frase, in `sheets`, l'oggetto 3D e il colore del foglio), la prova interattiva (`demo`), domande frequenti, lavori collegati |
 | `lavori/*.json` | Una pagina per lavoro: testi, immagini, strumenti, link, e il manifesto (`poster`). Con `"page": false` il lavoro compare solo in home. In `did` ogni punto ha il suo disegno in `x` (vedi «I disegni») |
@@ -67,7 +67,7 @@ Per vederlo in locale: `cd dist && python3 -m http.server 8000`, poi apri http:/
 - `src/js/`: il motore, in moduli numerati che la build unisce in `site.js`. `pages/` contiene gli script che servono solo ad alcune pagine (`demo.js`, `lab.js`, `prices.js`, `scene.js`).
   - `10-type.js` titoli in caratteri di legno e in pixel; `20-shaders.js`, `21-objects.js`, `22-engine.js` l'occhio e gli oggetti 3D (raymarching, un solo contesto WebGL, cinque retini)
   - `30-posters.js` i manifesti; `45-tunnel.js` sul telefono, il tunnel di manifesti dentro la pupilla (mentre va, `50-home.js` allunga la strada con `--run`: per quanto si scorra veloce la pagina non lo sorpassa); `31-wall.js` il muro che si strappa; `32-press.js` i quattro rulli d'inchiostro di «Come lavoro» (WebGL2)
-  - `40-lids.js` le palpebre fra una pagina e l'altra; `50-home.js` le scene della home; `60-contact.js` la frase dei contatti e il suo volo nella pupilla; `70-ui.js` menu, cursore, retini; `90-main.js` il ciclo principale
+  - `40-lids.js` le palpebre fra una pagina e l'altra; `50-home.js` le scene della home; `60-contact.js` il modulo dei contatti e il suo volo nella pupilla; `70-ui.js` menu, cursore, retini; `90-main.js` il ciclo principale
 - I disegni: ogni punto di una pagina è una piccola scena che parte quando si vede. Stile in `src/assets/css/scene.css` (lo stato finale è quello scritto, con JavaScript si parte da prima: `.sc:not(.go)`), movimento in `src/js/pages/scene.js`.
   - servizi: un modello per pagina in `src/templates/scene/<servizio>/`
   - tutte le altre: `src/templates/_scenes.html`, dove `x.k` nel JSON sceglie il disegno e gli altri campi sono i suoi testi. I numeri e i nomi inventati vanno detti in `note`

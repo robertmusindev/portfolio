@@ -52,7 +52,7 @@ html.js .px:not(.ok)>.t,html.js .wood:not(.ok)>.t{opacity:0;animation:show 0s 2.
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);font:650 16px/1.1 Archivo,sans-serif;font-stretch:112%;text-decoration:none;white-space:nowrap;isolation:isolate;cursor:pointer}
 .btn-fill{background:var(--fg);color:var(--bg)}
 .btn::before{content:"";position:absolute;inset:-2px;z-index:-1;background:var(--fg);-webkit-mask-size:8px 8px;mask-size:8px 8px;opacity:0}
-.btn-fill::before{background:var(--bg)}
+.btn-fill::before{inset:0;background:var(--bg)}  /* il bordo resta: senza, sotto il mouse il bottone spariva nello sfondo */
 .btn:hover::before{animation:ret .24s steps(1) forwards;opacity:1}
 .btn-line:hover{color:var(--bg);transition:color 0s .08s}
 .btn-fill:hover{color:var(--fg);transition:color 0s .08s}
@@ -416,47 +416,69 @@ html.js .method:not(.flat) .steps li+li:not([style]){visibility:hidden}
 /* contatti: la frase da completare e l'occhio che legge */
 .contact{position:relative;padding:var(--sec) var(--g) 12vh;overflow:clip}
 .contact-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--g);align-items:center;margin-top:6vh}
-.brief-t,.brief-m>span:first-child{color:var(--mut);font-size:var(--f-lead)}
-.brief-s{position:relative;margin-top:16px;font-size:clamp(24px,2.65vw,42px);font-weight:600;font-stretch:108%;line-height:1.62}
-.brief-s input,.brief-s select{max-width:100%;padding:0 4px 2px;border:0;border-radius:0;background:var(--rule) repeat-x 0 100%/4px 2px;font-weight:800;color:var(--fg);-webkit-appearance:none;appearance:none}
-.brief-s input{width:9ch}
-.brief-s .ruler{position:absolute;left:0;top:0;visibility:hidden;white-space:pre;pointer-events:none}
-.brief-s select{padding-right:26px;background:var(--rule) repeat-x 0 100%/4px 2px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 5' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h9v1H0zM1 1h7v1H1zM2 2h5v1H2zM3 3h3v1H3zM4 4h1v1H4z' fill='%23fdfdfd'/%3E%3C/svg%3E") no-repeat right 4px center/14px 8px;cursor:pointer}
-.brief-s select option{background:#000;color:#fdfdfd;font-size:17px}
-.brief-s input::placeholder{color:var(--dim);opacity:1;font-weight:600}
-.brief-s input:focus-visible,.brief-s select:focus-visible{outline:0;background-image:linear-gradient(var(--fg),var(--fg));background-repeat:no-repeat;background-position:0 100%;background-size:100% 3px}
+.brief-t{color:var(--mut);font-size:var(--f-lead)}
+/* le domande: la prima si tocca, le altre sono caselle vere */
+.picks{min-width:0;margin:30px 0 0;padding:0;border:0}
+.picks legend,.fld>span{display:block;width:fit-content;padding:0;margin-bottom:12px;background:var(--bg);box-shadow:0 0 0 6px var(--bg);font-size:clamp(20px,1.5vw,24px);font-weight:750;font-stretch:110%;line-height:1.25}
+.fld i{color:var(--mut);font-style:normal;font-weight:500;font-stretch:100%}
+.picks-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pick{position:relative;display:flex;flex-direction:column;align-items:center;min-height:148px;padding:4px 6px 12px;background:var(--pa);color:#0a0a0a;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick img{display:block;width:96px;height:96px;flex:none;image-rendering:pixelated;transition:transform .35s var(--ease)}
+.pick span{margin-top:auto;align-self:stretch;font-size:15px;font-weight:750;font-stretch:96%;line-height:1.16;text-align:center;text-wrap:balance}
+.pick:hover img{transform:translateY(-4px) rotate(-3deg)}
+/* scelto uno, gli altri si spengono; quello scelto ha il bordo e la spunta */
+.picks-g:has(:checked) .pick:not(:has(:checked)){background:#a9a9a6}
+.pick:has(:checked){outline:3px solid var(--fg);outline-offset:3px;z-index:1}
+.pick:has(:checked)::after{content:"";position:absolute;right:0;top:0;width:26px;height:26px;background:#0a0a0a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 7' shape-rendering='crispEdges'%3E%3Cpath d='M8 0h1v1H8zM7 1h2v1H7zM6 2h2v1H6zM0 3h1v1H0zM5 3h2v1H5zM0 4h2v1H0zM4 4h2v1H4zM1 5h4v1H1zM2 6h2v1H2z' fill='%23fdfdfd'/%3E%3C/svg%3E") center/18px 14px no-repeat}
+.pick:has(:focus-visible){outline:3px dashed var(--fg);outline-offset:3px}
+.pick-w{grid-column:1/-1;justify-self:start;flex-direction:row;min-height:50px;padding:0 24px;background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 2px #757575}
+.pick-w span{margin:0;align-self:center;font-size:16px;font-weight:650;font-stretch:108%}.pick-w:hover{box-shadow:inset 0 0 0 2px var(--fg)}
+.picks-g:has(:checked) .pick-w:not(:has(:checked)){background:var(--bg)}.pick-w:has(:checked){padding-right:44px;background:var(--fg);color:#0a0a0a}
+.brief-f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;margin-top:34px}
+.fld{position:relative;display:block;min-width:0}.fld-w{grid-column:1/-1}
+.fld input,.fld textarea,.fld .mirror{display:block;width:100%;margin:0;padding:14px 16px;border:2px solid #757575;border-radius:0;background:var(--bg);color:var(--fg);font-size:20px;font-weight:650;font-stretch:104%;line-height:1.4;-webkit-appearance:none;appearance:none}
+.fld textarea{min-height:116px;resize:none;overflow:hidden}
+.fld .mirror{position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word}
+.fld input::placeholder{color:var(--dim);opacity:1;font-weight:500}
+.fld input:hover,.fld textarea:hover{border-color:var(--mut)}
+.fld input:focus,.fld textarea:focus{outline:2px solid var(--fg);outline-offset:-2px;border-color:var(--fg)}
 /* i colori che il browser mette da solo quando riempie un campo */
-.brief-s input:-webkit-autofill{-webkit-text-fill-color:var(--fg);caret-color:var(--fg);transition:background-color 99999s}
-/* due righe da riempire: sono la stessa riga di puntini della frase, ripetuta a ogni a capo */
-.brief-m{display:block;margin-top:34px}
-.lines{--l:44px;position:relative;display:block;margin-top:2px}
-.lines textarea,.lines .mirror{display:block;width:100%;min-height:calc(var(--l)*2);margin:0;padding:0 4px;border:0;border-radius:0;background:none;color:var(--fg);resize:none;overflow:hidden;-webkit-appearance:none;appearance:none;font-size:clamp(19px,1.5vw,23px);font-weight:600;font-stretch:108%;line-height:var(--l)}
-.lines .mirror{position:absolute;inset:0;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word}
-.lines::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#757575 50%,transparent 0) 0 0/4px 100%;-webkit-mask:repeating-linear-gradient(transparent 0 calc(var(--l) - 2px),#000 0 var(--l));mask:repeating-linear-gradient(transparent 0 calc(var(--l) - 2px),#000 0 var(--l))}
-.lines textarea:focus-visible{outline:0}.lines:focus-within::after{background:var(--fg)}
+.fld input:-webkit-autofill{-webkit-text-fill-color:var(--fg);caret-color:var(--fg);transition:background-color 99999s}
+.fld input[aria-invalid]{border-color:#ff7d3f;outline-color:#ff7d3f}
 .trap{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .brief-e{flex:1 1 0;max-width:36ch;color:#ff7d3f;font-weight:650;font-size:18px;line-height:1.4}.brief-e:empty,.brief-e:not(:empty)+.brief-u{display:none}.brief-e .ilink{color:inherit}
-.brief-s input[aria-invalid]{background:linear-gradient(#ff7d3f,#ff7d3f) 0 100%/100% 3px no-repeat}.brief-s input[aria-invalid]::placeholder{color:#ff7d3f}
-.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px}
-.contact-actions .btn{min-width:168px}
+.contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px}
+.contact-actions .btn{min-width:200px;min-height:60px;font-size:18px}
 .brief-u{max-width:34ch;color:var(--mut);font-size:15px;line-height:1.45}
-/* spedito: le parole volano nella pupilla, poi l'occhio fa l'occhiolino */
-.gone .brief-s,.gone .brief-m{visibility:hidden}
-#brief .brief-t{transition:opacity .25s linear}.gone .brief-t{opacity:0}
+/* spedito: domande e risposte volano nella pupilla, poi l'occhio fa l'occhiolino */
+#brief[aria-busy] .btn{pointer-events:none}
+.gone>*{opacity:0;transition:opacity .22s linear}.gone .contact-actions{opacity:1}
 .flock{position:absolute;inset:0;z-index:3;pointer-events:none}
-.flock span{position:absolute;white-space:pre;will-change:transform}
+.flock>*{position:absolute;margin:0;will-change:transform}.flock>span{white-space:pre}
 .contact-main{position:relative}
-.contact-main.done{display:grid;align-content:center;justify-items:start}.done .mail-l,.done .mail{display:none}
+.contact-main.done{display:grid;align-content:start;justify-items:start}.done .mail-l,.done .mail{display:none}
 .sent:focus{outline:0}
 .sent-t{margin-top:30px;font-size:clamp(22px,2.1vw,34px);font-weight:650;font-stretch:108%;line-height:1.35;overflow-wrap:anywhere}
 .sent-c{margin-top:14px;max-width:44ch;color:var(--mut);font-size:18px}
 .sent .tlink{margin-top:22px;border:0;color:inherit;cursor:pointer}
 .mail-l{margin-top:44px;color:var(--mut)}
-.mail{display:inline-block;margin-top:6px;font-size:clamp(20px,3vw,46px);text-decoration:none;padding-bottom:10px;background:var(--rule) repeat-x 0 100%/4px 3px}
+.mail{display:inline-block;margin-top:4px;font-size:clamp(20px,1.7vw,28px);text-decoration:none;padding-bottom:8px;background:var(--rule) repeat-x 0 100%/4px 2px}
 .mail:hover,.mail:focus-visible{background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 3px no-repeat}
 .eye-big{position:relative;aspect-ratio:1;width:128%;margin-right:-28%}
 .eye-big canvas{position:absolute;left:0;top:0}
-@media (max-width:900px){.contact-grid{grid-template-columns:1fr}.eye-big{order:-1;width:min(64vw,300px);margin:0 auto}.brief-s{font-size:clamp(23px,6.4vw,34px)}.contact-actions .btn{flex:1 1 100%}.brief-e{order:-1;flex:1 1 100%;max-width:none}.brief-u{max-width:none}.contact-main.done{overflow:clip;overflow-clip-margin:8px;align-content:start}}
+/* l'occhio prende il colore di quello che hai scelto: moltiplicato, tocca solo il bianco */
+.eye-big{background:var(--bg);isolation:isolate}
+/* sul computer l'occhio resta accanto a chi compila */
+@media (min-width:901px){.eye-big{align-self:start;position:sticky;top:calc(var(--nav) + 22px)}}
+.eye-big.eye-big::after{content:"";position:absolute;inset:0;background:var(--pick,#fff);mix-blend-mode:multiply;transition:background-color .35s linear;pointer-events:none}
+@media (max-width:1440px){.pick:not(.pick-w) span{font-size:14px;font-stretch:89%}}
+@media (max-width:1240px){.picks-g{grid-template-columns:repeat(3,minmax(0,1fr))}.pick:not(.pick-w) span{font-size:15px;font-stretch:100%}}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;margin-top:4vh}.eye-big{order:-1;width:min(52vw,250px);margin:0 auto}.contact-actions .btn{flex:1 1 100%}.brief-e{order:-1;flex:1 1 100%;max-width:none}.brief-u{max-width:none}.contact-main.done{overflow:clip;overflow-clip-margin:8px;align-content:start}}
+@media (max-width:600px){.picks-g{gap:8px}.pick{min-height:138px;padding:2px 4px 10px}.pick:not(.pick-w) span{font-size:14px;font-stretch:90%}.pick-w{justify-self:stretch;justify-content:center;min-height:52px;padding:0 16px}.pick-w:has(:checked){padding-right:16px}.brief-f{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:30px}}
+/* «Un'automazione» è una parola sola: sui telefoni stretti il carattere si stringe invece di uscire */
+@media (max-width:400px){.pick:not(.pick-w) span{font-stretch:80%}}
+@media (max-width:350px){.pick:not(.pick-w) span{font-size:13px;font-stretch:70%}}
 
 /* piede: il nome un'altra volta, e l'occhio si chiude */
 .foot{padding:9vh var(--g) 0;background-image:var(--rule);background-repeat:repeat-x;background-size:4px 2px}
