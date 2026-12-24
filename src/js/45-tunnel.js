@@ -13,7 +13,7 @@ function bill(x, W, H, p) {
 class Tunnel {
   constructor(o) {
     Object.assign(this, o); // host: the pinned opening; sec, pin, wall, track, arts, dots: the works; pop: a canvas above them; hold: how far they stay still after the dive
-    this.state = 'far'; this.t = 0; this.c = 0; this.c0 = 0; this.rate = store.get('rm-tunnel') ? 1.25 : 1; this.bits = []; this.hits = 0; this.made = this.ready = false; this.quake = 0;
+    this.state = 'far'; this.t = 0; this.rush = 0; this.late = 0; this.c = 0; this.c0 = 0; this.rate = store.get('rm-tunnel') ? 1.25 : 1; this.bits = []; this.hits = 0; this.made = this.ready = false; this.quake = 0;
     const b = this.box = mk('div', 'tun'); b.setAttribute('aria-hidden', 'true'); this.sky = b.appendChild(mk('canvas', 'tun-s')); this.sx = this.sky.getContext('2d');
     this.P = this.arts.map(posterOf); const rnd = mulberry(11);
     // x, y: where it passes, in screens from the centre; d: how deep it hangs; then its tilt
@@ -25,7 +25,7 @@ class Tunnel {
   fit() {
     // the eye is centred on the small viewport, the paper covers the large one: on phones the address bar comes and goes
     const W = this.W = this.box.clientWidth, H = this.H = this.box.clientHeight, art = $('.work-art', this.arts[0]); this.cy = this.host.clientHeight / 2; this.cw = art.clientWidth; this.ch = art.clientHeight; this.q = Math.max(3, P * 1.5);
-    this.sky.width = Math.ceil(W / this.q); this.sky.height = Math.ceil(H / this.q); this.wallTop = this.wall.offsetTop; this.lift = clamp(this.pin.offsetHeight - H, 0, this.hold * .3); this.made = this.ready = false; if (this.state !== 'far' && this.state !== 'in') this.finish();
+    this.sky.width = Math.ceil(W / this.q); this.sky.height = Math.ceil(H / this.q); this.wallTop = this.wall.offsetTop; this.lift = clamp(this.pin.offsetHeight - H + under(), 0, this.hold * .3); this.half = Math.hypot(W / 2, Math.max(this.cy, H - this.cy)); this.made = this.ready = false; if (this.state !== 'far' && this.state !== 'in') this.finish();
   }
   // the posters without pictures: coloured paper and a name. Nothing to download, so they are always ready
   async make() {
@@ -50,27 +50,30 @@ class Tunnel {
     for (let i = 1; i < n && fold > .02; i++) { y += gf * fold; x.save(); x.translate(r.x + M, y); x.scale(1, fold); x.beginPath(); nameLine(x, T_, 0, 0, w, hf, .05, (i * 1.15 + .2 + t * 5) % 4.6 - .3, .85); x.fill(); x.restore(); y += hf * fold; }
     x.restore();
   }
+  // the works are in place: whoever is still pushing gets a moment more, to see the pictures land
+  done(p, busy) { return this.state === 'in' ? p > .97 : this.state === 'wall' && this.t > HIT + TB + (busy ? .5 : .06); }
   // p: how far the dive is; R: radius of the pupil; y: how far the page is past the point where the works begin
   step(dt, p, R, y) {
     if (!this.made && p > .02) this.make();
     this.climb(y); if (this.state === 'in') { this.pupil(p, R); return; } const here = y > -this.H * .2;
-    // gone too far, or the posters are not ready: no show, just the works
-    if (this.state === 'far' && here && (p > .62 && y > this.hold + this.H * .3 || p > .92 && !this.ready)) { this.finish(); return; }
+    // gone too far (the page was dragged by its bar), or the posters are not ready after a while: no show, just the works
+    this.late = this.state === 'far' && here && p > .86 && !this.ready ? this.late + dt : 0;
+    if (this.state === 'far' && here && (p > .62 && y > this.hold + this.H * .3 || this.late > 1.4)) { this.finish(); return; }
     const S = this.state;
     if (S === 'far') {
       if (p < .44) { this.show(false); this.c = 0; return; }
-      this.show(true); this.c = damp(this.c || -1500, lerp(-1500, 700, ss(.44, .66, p)), 9, dt); if (p >= .62 && here && this.ready) { this.state = 'fly'; this.t = 0; this.c0 = this.c; } else if (p > .9 && here) { this.finish(); return; }
+      this.show(true); this.c = damp(this.c || -1500, lerp(-1500, 700, ss(.44, .66, p)), 9, dt); if (p >= .62 && here && this.ready) { this.state = 'fly'; this.t = 0; this.c0 = this.c; }
     } else if (S === 'fly') {
-      const back = p < .58; this.t += (back ? -2.4 : 1) * dt * this.rate; if (this.t <= 0) { this.state = 'far'; return; }
+      const back = p < .58; this.t += (back ? -2.4 : 1 + .5 * this.rush) * dt * this.rate; if (this.t <= 0) { this.state = 'far'; return; }
       const u = clamp(this.t / TA, 0, 1), v0 = 2300 * TA, v1 = 6800 * TA, c1 = DEEP, u2 = u * u, u3 = u2 * u; this.c = (2 * u3 - 3 * u2 + 1) * this.c0 + (u3 - 2 * u2 + u) * v0 + (3 * u2 - 2 * u3) * c1 + (u3 - u2) * v1;
       if (this.t >= TA) { this.land(); return; }
     } else { this.wallStep(dt, p); return; }
     this.fly(dt, R);
   }
-  show(on) { if (on === this.on) return; this.on = on; this.box.classList.toggle('on', on); if (on) { this.cy = this.host.clientHeight / 2; this.box.style.setProperty('--cy', this.cy + 'px'); } }
+  show(on) { if (on === this.on) return; this.on = on; this.box.classList.toggle('on', on); if (on) { this.cy = this.host.clientHeight / 2; this.half = Math.hypot(this.W / 2, Math.max(this.cy, this.H - this.cy)); this.box.style.setProperty('--cy', this.cy + 'px'); } }
   // one frame of the tunnel
   fly(dt, R) {
-    const { W, H, c, q } = this, F = 900, half = Math.hypot(W, H) / 2; this.box.style.clipPath = R < half ? `circle(${(R * .97).toFixed(1)}px at 50% ${this.cy.toFixed(1)}px)` : '';
+    const { W, H, c, q, half } = this, F = 900; this.box.style.clipPath = R < half ? `circle(${(R * .97).toFixed(1)}px at 50% ${this.cy.toFixed(1)}px)` : '';
     this.way.forEach((w, i) => {
       const e = this.el[i], Z = c - (w ? w[2] : DEEP), s = F / (F - Z); if (Z > 640 || s < .1) { if (!e.off) { e.off = true; e.style.visibility = 'hidden'; } return; }
       if (e.off !== false) { e.off = false; e.style.visibility = 'visible'; }
@@ -107,7 +110,7 @@ class Tunnel {
   // the camera steps back, the wall comes together
   wallStep(dt, p) {
     if (p < .6) { this.finish(); return; }
-    const t = this.t += dt * this.rate, { W, H, wall, to } = this, x = this.px, u = clamp((t - HIT) / TB, 0, 1), s = 1.15, e = 1 + (s + 1) * Math.pow(u - 1, 3) + s * (u - 1) * (u - 1), f = Math.min(1, 1 - Math.pow(1 - u, 3));
+    const t = this.t += dt * this.rate * (1 + .3 * this.rush), { W, H, wall, to } = this, x = this.px, u = clamp((t - HIT) / TB, 0, 1), s = 1.15, e = 1 + (s + 1) * Math.pow(u - 1, 3) + s * (u - 1) * (u - 1), f = Math.min(1, 1 - Math.pow(1 - u, 3));
     x.setTransform(this.pd, 0, 0, this.pd, 0, 0); x.clearRect(0, 0, W, H); this.quake = Math.max(0, this.quake - dt / .26); const sh = this.quake * this.quake * 9, qx = Math.round((Math.random() - .5) * sh), qy = Math.round((Math.random() - .5) * sh);
     // the wall around the poster
     const z = Math.exp(.72 * (1 - e)), dx = W / 2 - (to.x + to.w / 2), dy = H / 2 - (to.y + to.h / 2); wall.style.transform = u < 1 || sh > .4 ? `translate3d(${(dx * (1 - e) + qx).toFixed(1)}px,${(dy * (1 - e) + qy).toFixed(1)}px,0) scale(${z.toFixed(4)})` : '';
@@ -131,8 +134,8 @@ class Tunnel {
   }
   // on the way back the wall is seen through the pupil, smaller and smaller, until the eye closes over it
   pupil(p, R) {
-    const half = Math.hypot(this.W, this.H) / 2, s = this.pin.style, w = this.wall.style, whole = () => { if (this.cut) { this.cut = false; s.clipPath = s.pointerEvents = w.transform = w.transformOrigin = ''; } };
-    if (p < .46) { whole(); this.state = 'far'; this.c = 0; this.onleave(); return; } if (R >= half || p > .82) { whole(); return; }
+    const half = this.half, s = this.pin.style, w = this.wall.style, whole = () => { if (this.cut) { this.cut = false; s.clipPath = s.pointerEvents = w.transform = w.transformOrigin = ''; } };
+    if (p < .44) { whole(); this.state = 'far'; this.c = 0; this.onleave(); return; } if (R >= half || p > .82) { whole(); return; }
     const k = lerp(.16, 1, Math.pow(clamp(R / half, 0, 1), .85)); this.cut = true; s.pointerEvents = 'none'; s.clipPath = `circle(${(R * .97).toFixed(1)}px at 50% ${this.cy.toFixed(1)}px)`; w.transformOrigin = `50% ${(this.cy - this.wallTop).toFixed(1)}px`; w.transform = `scale(${k.toFixed(4)})`;
   }
 }

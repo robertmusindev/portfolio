@@ -4,7 +4,7 @@
   color-scheme:dark;
   --k:#000;--w:#fdfdfd;--pap:#fbfbf9;
   --bg:#000;--fg:#fdfdfd;--mut:#b9b9b9;--dim:#8a8a8a;--line:#5f5f5f;--soft:#1c1c1c;
-  --g:clamp(18px,4.2vw,72px);--px:2px;--nav:76px;--sec:clamp(110px,13vw,210px);
+  --g:clamp(18px,4.2vw,72px);--px:2px;--nav:76px;--under:0px;--sec:clamp(110px,13vw,210px);
   --f-lead:clamp(18px,1.42vw,23px);--ease:cubic-bezier(.22,1,.36,1);
   --rule:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h2v2H0z' fill='%23757575'/%3E%3C/svg%3E")
 }
@@ -27,7 +27,7 @@ main,.foot{position:relative;z-index:1}
 #grid{position:fixed;left:0;top:0;z-index:0;pointer-events:none}
 .skip{position:fixed;left:var(--g);top:12px;z-index:400;padding:12px 18px;background:var(--w);color:var(--k);font-weight:700;text-decoration:none;transform:translateY(-200%)}
 .skip:focus{transform:none}
-.came body::after{content:"";position:fixed;inset:0;z-index:249;background:#000;pointer-events:none;animation:gone 0s 2.5s forwards}
+.came body::after{content:"";position:fixed;inset:0 0 calc(-1*var(--under));z-index:249;background:#000;pointer-events:none;animation:gone 0s 2.5s forwards}
 @keyframes gone{to{visibility:hidden}}
 .lids{position:fixed;left:0;top:0;z-index:250;pointer-events:none;visibility:hidden}
 /* il testo sta sul nero: i puntini della griglia non passano mai tra le lettere */
@@ -108,14 +108,14 @@ html.js .logo-t{display:none}
 .menu-btn{display:none;min-height:44px;padding:0 14px;border:2px solid #fdfdfd;background:#000;color:#fdfdfd;font:650 15px/1 Archivo,sans-serif;font-stretch:110%}
 .menu-close,.menu-extra{display:none}
 @media (max-width:900px){
-  :root{--nav:64px}
+  :root{--nav:64px;--under:90px}
   .menu-btn{display:inline-flex;align-items:center;position:relative;z-index:2}
   .logo{width:100px;height:44px}
-  .nav-links{position:fixed;inset:0;z-index:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:var(--nav) var(--g) 6vh;background:#000;font-size:clamp(32px,8.6vw,52px);font-weight:800;font-stretch:125%;line-height:1.12;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease),visibility 0s .42s;overflow-y:auto;overscroll-behavior:contain}
+  .nav-links{position:fixed;inset:0;z-index:1;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:var(--nav) var(--g) 6vh;background:#000;box-shadow:0 var(--under) 0 #000;font-size:clamp(32px,8.6vw,52px);font-weight:800;font-stretch:125%;line-height:1.12;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease),visibility 0s .42s;overflow-y:auto;overscroll-behavior:contain}
   /* le voci non si stringono mai una sull'altra: se lo schermo è basso il menu si scorre, dalla prima all'ultima */
   .nav-links{justify-content:safe center}.nav-links>*{flex:none}
   .nav-links>a,.nav-sub-btn{min-height:0;padding:6px 0;background:none!important;color:#fdfdfd!important}
-  .nav.open .nav-links{visibility:visible;clip-path:inset(0);transition:clip-path .6s var(--ease);pointer-events:auto}
+  .nav.open .nav-links{visibility:visible;clip-path:inset(0 0 calc(-1*var(--under)) 0);transition:clip-path .6s var(--ease);pointer-events:auto}
   .nav.open .menu-open{display:none}.nav.open .menu-close{display:inline}
   .nav-links .nav-cta{order:-1;min-height:56px;margin:0 0 26px;padding:0 22px;font-size:20px;background:#fdfdfd!important;color:#000!important}
   .nav-links:has(.nav-sub.open){justify-content:flex-start;padding-top:calc(var(--nav) + 4vh)}
@@ -171,10 +171,11 @@ html.js .logo-t{display:none}
 }
 @media (max-width:520px){.hero-side{flex-wrap:wrap}.retini label{width:32px;height:32px}}
 @media (max-width:900px) and (max-height:640px){.hero .retini{display:none}}
-/* quando la barra del browser si ritira lo schermo si allunga: l'occhio arriva fino in fondo anche allora */
+/* quando la barra del browser si ritira lo schermo si allunga: l'occhio arriva fino in fondo anche allora.
+   Su iPhone la pagina si vede anche sotto la barretta dell'indirizzo, oltre la finestra: --under è quel pezzo in più */
 @supports (height:100lvh){@media (max-width:900px){
-  .intro-pin{overflow:visible;clip-path:inset(0 0 calc(100svh - 100lvh) 0)}
-  .stage{bottom:calc(100svh - 100lvh)}
+  .intro-pin{overflow:visible;clip-path:inset(0 0 calc(100svh - 100lvh - var(--under)) 0)}
+  .stage{bottom:calc(100svh - 100lvh - var(--under))}
 }}
 
 /* lavori: manifesti incollati uno sull'altro, scorrendo si strappano */
@@ -218,18 +219,19 @@ html.js .logo-t{display:none}
   .work .kind{margin:6px 0 8px}
 }
 .shot{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-/* telefono: dentro la pupilla c'è un tunnel di manifesti. I lavori stanno fermi sotto l'occhio per tutta la discesa (--dive) e ancora un po' (--hold):
-   una spinta lunga del dito non li scavalca, e tornando su li si rivede nella pupilla */
+/* telefono: dentro la pupilla c'è un tunnel di manifesti. I lavori stanno fermi sotto l'occhio per tutta la discesa (--dive) e ancora un po' (--hold);
+   finché lo spettacolo è in corso il codice allunga la strada (--run): per quanto si scorra veloce la pagina non lo sorpassa. Tornando su li si rivede nella pupilla */
 @media (max-width:900px) and (max-height:2400px) and (prefers-reduced-motion:no-preference){
   html.js{--dive:120vh;--hold:50vh}
-  html.js .intro{height:calc(100vh + var(--dive) + var(--hold))}
-  html.js .works{margin-top:calc(-100vh - var(--dive) - var(--hold));background:none}
-  html.js .works::after{height:calc(var(--dive) + var(--hold))}
+  html.js .intro{height:calc(100vh + var(--dive) + var(--hold) + var(--run,0px));overflow-anchor:none}
+  html.js .works{margin-top:calc(-100vh - var(--dive) - var(--hold) - var(--run,0px));background:none;overflow-anchor:none}
+  html.js .works::after{height:calc(var(--dive) + var(--hold) + var(--run,0px))}
   html.js .works-pin{position:sticky;top:0;min-height:100vh;padding-bottom:4vh;background:#000}
+  html.js .works-pin::after{content:"";position:absolute;left:0;right:0;top:100%;height:var(--under);background:#000}
   html.js .works.pre{opacity:1}
   html.js .works.pre .works-pin{opacity:0}
 }
-.tun{position:sticky;top:0;z-index:2;height:100vh;margin-bottom:-100vh;overflow:hidden;pointer-events:none;visibility:hidden}
+.tun{position:sticky;top:0;z-index:2;height:calc(100vh + var(--under));margin-bottom:calc(-100vh - var(--under));overflow:hidden;pointer-events:none;visibility:hidden}
 .tun.on{visibility:visible}
 .tun canvas{position:absolute}
 .tun:not(.on) canvas{visibility:hidden!important}

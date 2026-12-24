@@ -52,9 +52,9 @@ if (sub && subBtn) {
   D.addEventListener('pointerdown', e => { if (wide() && !sub.contains(e.target)) setSub(false); });
 }
 // where a section really starts: the works begin when the dive ends
-const anchorY = el => el === worksSec ? topOf(el) + (works ? works.dive + (works.desk ? 1 : 0) : 0) : el.classList.contains('svc') ? topOf(el) + (VW > 900 && works && works.desk ? 0 : 0) : el.classList.contains('method') ? topOf(el) + 1 : topOf(el) - (VW > 900 ? 76 : 64) + 2;
+const anchorY = el => el === worksSec ? topOf(el) + (works ? works.dive + works.off + (works.desk ? 1 : 0) : 0) : el.classList.contains('svc') ? topOf(el) + (VW > 900 && works && works.desk ? 0 : 0) : el.classList.contains('method') ? topOf(el) + 1 : topOf(el) - (VW > 900 ? 76 : 64) + 2;
 D.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const a = e.target.closest('a[href*="#"]'); if (!a || a.target) return; const url = new URL(a.href, location.href); if (url.pathname !== location.pathname || !url.hash) return; const tg = url.hash === '#main' || url.hash === '#top' ? 0 : $(url.hash); if (tg === null) return;
-  e.preventDefault(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(null, '', url.hash); const at = tg || $('#main'); at.setAttribute('tabindex', '-1'); at.focus({ preventScroll: true });
+  e.preventDefault(); if (works) works.settle(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(history.state, '', url.hash); const at = tg || $('#main'); at.setAttribute('tabindex', '-1'); at.focus({ preventScroll: true });
 });
 function goHash() { if (location.hash.length < 2) return; let tg = null; try { tg = $(location.hash); } catch (e) { return; } if (tg) goTo(anchorY(tg), { immediate: true }); }

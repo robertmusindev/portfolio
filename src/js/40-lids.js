@@ -1,7 +1,7 @@
 /* ---------------- between one page and the next the site blinks ---------------- */
 const lids = (() => {
   if (RM) { store.del('rm-lids'); RT.classList.remove('came'); return null; } const cv = mk('canvas', 'lids pix'); cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv); const x = cv.getContext('2d'); let w = 1, h = 1, q = 4, c = 0, tgt = 0, cb = null, wait = 0;
-  function fit() { q = Math.max(3, P + 1); w = Math.ceil(VW / q); h = Math.ceil(VH / q); cv.width = w; cv.height = h; cv.style.width = w * q + 'px'; cv.style.height = h * q + 'px'; draw(); }
+  function fit() { q = Math.max(3, P + 1); w = Math.ceil(VW / q); h = Math.ceil((VH + under()) / q); cv.width = w; cv.height = h; cv.style.width = w * q + 'px'; cv.style.height = h * q + 'px'; draw(); }
   function draw() {
     if (c <= 0) { cv.style.visibility = 'hidden'; return; } cv.style.visibility = 'visible'; x.clearRect(0, 0, w, h);
     const e = c * c * (3 - 2 * c), A = (1 - e) * h * 1.08, N = 48, up = [], lo = []; for (let i = 0; i <= N; i++) { const u = i / N * 2 - 1, a = A * (1 - (u / 1.45) ** 2), m = h * (.5 + .05 * (1 - u * u) * e); up.push([i / N * w, m - a]); lo.push([i / N * w, m + a]); }
@@ -27,7 +27,7 @@ D.addEventListener('click', e => {
 /* ---------------- the grid of dots behind the black pages ---------------- */
 const grid = (() => {
   const cv = $('#grid'); if (!cv) return { fit() {}, draw() {}, pulse() {}, step() {} }; const x = cv.getContext('2d'); let w = 0, h = 0, lx = -1e9, ly = -1e9, pz = null;
-  function fit() { w = Math.ceil(VW / P) + 1; h = Math.ceil(VH / P) + 1; cv.width = w; cv.height = h; cv.style.width = w * P + 'px'; cv.style.height = h * P + 'px'; draw(true); }
+  function fit() { w = Math.ceil(VW / P) + 1; h = Math.ceil((VH + under()) / P) + 1; cv.width = w; cv.height = h; cv.style.width = w * P + 'px'; cv.style.height = h * P + 'px'; draw(true); }
   function draw(force) {
     const mx = mouse.x / P, my = mouse.y / P; if (!force && Math.abs(mx - lx) < .4 && Math.abs(my - ly) < .4) return; lx = mx; ly = my; x.clearRect(0, 0, w, h);
     const Rr = FINE && !RM && mouse.real ? 96 / P : 0, lit = [[], [], []], k = pz ? Math.min(1, pz.t / 1.15) : 0, ringR = pz ? (1 - Math.pow(1 - k, 3)) * Math.hypot(w, h) * .62 : 0, band = (18 + 30 * (1 - k)) / P;

@@ -22,6 +22,7 @@ let VW = innerWidth, VH = innerHeight, T = 0;
 const pick = () => VW < 1700 ? 2 : VW < 2600 ? 3 : 4;
 let P = pick(), SP = Math.round(36 / P);
 const DPR = () => Math.min(2, window.devicePixelRatio || 1);
+const under = () => parseFloat(getComputedStyle(RT).getPropertyValue('--under')) || 0;
 clearTimeout(window.rmWait); RT.classList.add('js');  // on a very slow line the page has already gone back to plain text: from here on it is drawn again
 if (FINE) RT.classList.add('fine');
 RT.style.setProperty('--px', P + 'px');
@@ -1174,7 +1175,7 @@ gl.uniform3f(u.uO, -Z[0] * D_, -Z[1] * D_, -Z[2] * D_); gl.uniform3f(u.uX, ...X)
 }
 const lids = (() => {
 if (RM) { store.del('rm-lids'); RT.classList.remove('came'); return null; } const cv = mk('canvas', 'lids pix'); cv.setAttribute('aria-hidden', 'true'); D.body.appendChild(cv); const x = cv.getContext('2d'); let w = 1, h = 1, q = 4, c = 0, tgt = 0, cb = null, wait = 0;
-function fit() { q = Math.max(3, P + 1); w = Math.ceil(VW / q); h = Math.ceil(VH / q); cv.width = w; cv.height = h; cv.style.width = w * q + 'px'; cv.style.height = h * q + 'px'; draw(); }
+function fit() { q = Math.max(3, P + 1); w = Math.ceil(VW / q); h = Math.ceil((VH + under()) / q); cv.width = w; cv.height = h; cv.style.width = w * q + 'px'; cv.style.height = h * q + 'px'; draw(); }
 function draw() {
 if (c <= 0) { cv.style.visibility = 'hidden'; return; } cv.style.visibility = 'visible'; x.clearRect(0, 0, w, h);
 const e = c * c * (3 - 2 * c), A = (1 - e) * h * 1.08, N = 48, up = [], lo = []; for (let i = 0; i <= N; i++) { const u = i / N * 2 - 1, a = A * (1 - (u / 1.45) ** 2), m = h * (.5 + .05 * (1 - u * u) * e); up.push([i / N * w, m - a]); lo.push([i / N * w, m + a]); }
@@ -1196,7 +1197,7 @@ e.preventDefault(); lids.close(() => { location.href = url.href; });
 });
 const grid = (() => {
 const cv = $('#grid'); if (!cv) return { fit() {}, draw() {}, pulse() {}, step() {} }; const x = cv.getContext('2d'); let w = 0, h = 0, lx = -1e9, ly = -1e9, pz = null;
-function fit() { w = Math.ceil(VW / P) + 1; h = Math.ceil(VH / P) + 1; cv.width = w; cv.height = h; cv.style.width = w * P + 'px'; cv.style.height = h * P + 'px'; draw(true); }
+function fit() { w = Math.ceil(VW / P) + 1; h = Math.ceil((VH + under()) / P) + 1; cv.width = w; cv.height = h; cv.style.width = w * P + 'px'; cv.style.height = h * P + 'px'; draw(true); }
 function draw(force) {
 const mx = mouse.x / P, my = mouse.y / P; if (!force && Math.abs(mx - lx) < .4 && Math.abs(my - ly) < .4) return; lx = mx; ly = my; x.clearRect(0, 0, w, h);
 const Rr = FINE && !RM && mouse.real ? 96 / P : 0, lit = [[], [], []], k = pz ? Math.min(1, pz.t / 1.15) : 0, ringR = pz ? (1 - Math.pow(1 - k, 3)) * Math.hypot(w, h) * .62 : 0, band = (18 + 30 * (1 - k)) / P;
@@ -1220,7 +1221,7 @@ x.fillStyle = p.ink; x.beginPath(); for (let i = 0; i < n; i++) nameLine(x, T_, 
 class Tunnel {
 constructor(o) {
 Object.assign(this, o); // host: the pinned opening; sec, pin, wall, track, arts, dots: the works; pop: a canvas above them; hold: how far they stay still after the dive
-this.state = 'far'; this.t = 0; this.c = 0; this.c0 = 0; this.rate = store.get('rm-tunnel') ? 1.25 : 1; this.bits = []; this.hits = 0; this.made = this.ready = false; this.quake = 0;
+this.state = 'far'; this.t = 0; this.rush = 0; this.late = 0; this.c = 0; this.c0 = 0; this.rate = store.get('rm-tunnel') ? 1.25 : 1; this.bits = []; this.hits = 0; this.made = this.ready = false; this.quake = 0;
 const b = this.box = mk('div', 'tun'); b.setAttribute('aria-hidden', 'true'); this.sky = b.appendChild(mk('canvas', 'tun-s')); this.sx = this.sky.getContext('2d');
 this.P = this.arts.map(posterOf); const rnd = mulberry(11);
 this.way = [null, [.60, -.27, 4350, -9, -26, 7], [-.62, .27, 3500, 8, 26, -6], [.62, .25, 2650, 10, -27, -6], [-.60, -.25, 1800, -11, 27, 7], [.52, .05, 950, 6, -24, 0]];
@@ -1230,7 +1231,7 @@ this.sec.insertBefore(b, this.pin); this.fit();
 }
 fit() {
 const W = this.W = this.box.clientWidth, H = this.H = this.box.clientHeight, art = $('.work-art', this.arts[0]); this.cy = this.host.clientHeight / 2; this.cw = art.clientWidth; this.ch = art.clientHeight; this.q = Math.max(3, P * 1.5);
-this.sky.width = Math.ceil(W / this.q); this.sky.height = Math.ceil(H / this.q); this.wallTop = this.wall.offsetTop; this.lift = clamp(this.pin.offsetHeight - H, 0, this.hold * .3); this.made = this.ready = false; if (this.state !== 'far' && this.state !== 'in') this.finish();
+this.sky.width = Math.ceil(W / this.q); this.sky.height = Math.ceil(H / this.q); this.wallTop = this.wall.offsetTop; this.lift = clamp(this.pin.offsetHeight - H + under(), 0, this.hold * .3); this.half = Math.hypot(W / 2, Math.max(this.cy, H - this.cy)); this.made = this.ready = false; if (this.state !== 'far' && this.state !== 'in') this.finish();
 }
 async make() {
 if (this.made || !this.cw) return; this.made = true; const W = this.W, H = this.H;
@@ -1252,24 +1253,26 @@ x.beginPath(); nameLine(x, T_, r.x + M, y, w, h, .05, (.2 + t * 5) % 4.6 - .3, w
 for (let i = 1; i < n && fold > .02; i++) { y += gf * fold; x.save(); x.translate(r.x + M, y); x.scale(1, fold); x.beginPath(); nameLine(x, T_, 0, 0, w, hf, .05, (i * 1.15 + .2 + t * 5) % 4.6 - .3, .85); x.fill(); x.restore(); y += hf * fold; }
 x.restore();
 }
+done(p, busy) { return this.state === 'in' ? p > .97 : this.state === 'wall' && this.t > HIT + TB + (busy ? .5 : .06); }
 step(dt, p, R, y) {
 if (!this.made && p > .02) this.make();
 this.climb(y); if (this.state === 'in') { this.pupil(p, R); return; } const here = y > -this.H * .2;
-if (this.state === 'far' && here && (p > .62 && y > this.hold + this.H * .3 || p > .92 && !this.ready)) { this.finish(); return; }
+this.late = this.state === 'far' && here && p > .86 && !this.ready ? this.late + dt : 0;
+if (this.state === 'far' && here && (p > .62 && y > this.hold + this.H * .3 || this.late > 1.4)) { this.finish(); return; }
 const S = this.state;
 if (S === 'far') {
 if (p < .44) { this.show(false); this.c = 0; return; }
-this.show(true); this.c = damp(this.c || -1500, lerp(-1500, 700, ss(.44, .66, p)), 9, dt); if (p >= .62 && here && this.ready) { this.state = 'fly'; this.t = 0; this.c0 = this.c; } else if (p > .9 && here) { this.finish(); return; }
+this.show(true); this.c = damp(this.c || -1500, lerp(-1500, 700, ss(.44, .66, p)), 9, dt); if (p >= .62 && here && this.ready) { this.state = 'fly'; this.t = 0; this.c0 = this.c; }
 } else if (S === 'fly') {
-const back = p < .58; this.t += (back ? -2.4 : 1) * dt * this.rate; if (this.t <= 0) { this.state = 'far'; return; }
+const back = p < .58; this.t += (back ? -2.4 : 1 + .5 * this.rush) * dt * this.rate; if (this.t <= 0) { this.state = 'far'; return; }
 const u = clamp(this.t / TA, 0, 1), v0 = 2300 * TA, v1 = 6800 * TA, c1 = DEEP, u2 = u * u, u3 = u2 * u; this.c = (2 * u3 - 3 * u2 + 1) * this.c0 + (u3 - 2 * u2 + u) * v0 + (3 * u2 - 2 * u3) * c1 + (u3 - u2) * v1;
 if (this.t >= TA) { this.land(); return; }
 } else { this.wallStep(dt, p); return; }
 this.fly(dt, R);
 }
-show(on) { if (on === this.on) return; this.on = on; this.box.classList.toggle('on', on); if (on) { this.cy = this.host.clientHeight / 2; this.box.style.setProperty('--cy', this.cy + 'px'); } }
+show(on) { if (on === this.on) return; this.on = on; this.box.classList.toggle('on', on); if (on) { this.cy = this.host.clientHeight / 2; this.half = Math.hypot(this.W / 2, Math.max(this.cy, this.H - this.cy)); this.box.style.setProperty('--cy', this.cy + 'px'); } }
 fly(dt, R) {
-const { W, H, c, q } = this, F = 900, half = Math.hypot(W, H) / 2; this.box.style.clipPath = R < half ? `circle(${(R * .97).toFixed(1)}px at 50% ${this.cy.toFixed(1)}px)` : '';
+const { W, H, c, q, half } = this, F = 900; this.box.style.clipPath = R < half ? `circle(${(R * .97).toFixed(1)}px at 50% ${this.cy.toFixed(1)}px)` : '';
 this.way.forEach((w, i) => {
 const e = this.el[i], Z = c - (w ? w[2] : DEEP), s = F / (F - Z); if (Z > 640 || s < .1) { if (!e.off) { e.off = true; e.style.visibility = 'hidden'; } return; }
 if (e.off !== false) { e.off = false; e.style.visibility = 'visible'; }
@@ -1300,7 +1303,7 @@ drawPoster(x, W, H, this.P[0], imgs, { top: W * .06, part, at }); if (part >= 0 
 }
 wallStep(dt, p) {
 if (p < .6) { this.finish(); return; }
-const t = this.t += dt * this.rate, { W, H, wall, to } = this, x = this.px, u = clamp((t - HIT) / TB, 0, 1), s = 1.15, e = 1 + (s + 1) * Math.pow(u - 1, 3) + s * (u - 1) * (u - 1), f = Math.min(1, 1 - Math.pow(1 - u, 3));
+const t = this.t += dt * this.rate * (1 + .3 * this.rush), { W, H, wall, to } = this, x = this.px, u = clamp((t - HIT) / TB, 0, 1), s = 1.15, e = 1 + (s + 1) * Math.pow(u - 1, 3) + s * (u - 1) * (u - 1), f = Math.min(1, 1 - Math.pow(1 - u, 3));
 x.setTransform(this.pd, 0, 0, this.pd, 0, 0); x.clearRect(0, 0, W, H); this.quake = Math.max(0, this.quake - dt / .26); const sh = this.quake * this.quake * 9, qx = Math.round((Math.random() - .5) * sh), qy = Math.round((Math.random() - .5) * sh);
 const z = Math.exp(.72 * (1 - e)), dx = W / 2 - (to.x + to.w / 2), dy = H / 2 - (to.y + to.h / 2); wall.style.transform = u < 1 || sh > .4 ? `translate3d(${(dx * (1 - e) + qx).toFixed(1)}px,${(dy * (1 - e) + qy).toFixed(1)}px,0) scale(${z.toFixed(4)})` : '';
 if (u < 1) {
@@ -1318,8 +1321,8 @@ if (this.state === 'in') return; this.state = 'in'; this.rate = 1.25; this.show(
 this.sec.classList.remove('fly', 'told', 'pre'); (this.words || []).forEach(t => { t.on = true; }); this.onland();
 }
 pupil(p, R) {
-const half = Math.hypot(this.W, this.H) / 2, s = this.pin.style, w = this.wall.style, whole = () => { if (this.cut) { this.cut = false; s.clipPath = s.pointerEvents = w.transform = w.transformOrigin = ''; } };
-if (p < .46) { whole(); this.state = 'far'; this.c = 0; this.onleave(); return; } if (R >= half || p > .82) { whole(); return; }
+const half = this.half, s = this.pin.style, w = this.wall.style, whole = () => { if (this.cut) { this.cut = false; s.clipPath = s.pointerEvents = w.transform = w.transformOrigin = ''; } };
+if (p < .44) { whole(); this.state = 'far'; this.c = 0; this.onleave(); return; } if (R >= half || p > .82) { whole(); return; }
 const k = lerp(.16, 1, Math.pow(clamp(R / half, 0, 1), .85)); this.cut = true; s.pointerEvents = 'none'; s.clipPath = `circle(${(R * .97).toFixed(1)}px at 50% ${this.cy.toFixed(1)}px)`; w.transformOrigin = `50% ${(this.cy - this.wallTop).toFixed(1)}px`; w.transform = `scale(${k.toFixed(4)})`;
 }
 }
@@ -1329,8 +1332,8 @@ const free = () => { if (lenis.isScrolling === 'smooth' && !lenis.isLocked) leni
 addEventListener('keydown', e => { if (/^(Arrow(Up|Down)|Page(Up|Down)|Home|End| )$/.test(e.key) && !(e.target.closest && e.target.closest('input,textarea,select,button'))) free(); }, { passive: true });
 for (const ev of ['pointerdown', 'mousedown']) addEventListener(ev, e => { if (e.target === RT) free(); }, { passive: true });
 }
-let going = false, pushT = -9;
-const goTo = (y, o = {}) => { if (lenis) { going = !o.immediate; lenis.scrollTo(y, Object.assign({ duration: 1.4, onComplete: () => { going = false; } }, o)); } else scrollTo({ top: y, behavior: RM || o.immediate ? 'auto' : 'smooth' }); };
+let going = false, goY = 0, pushT = -9;
+const goTo = (y, o = {}) => { if (lenis) { going = !o.immediate; goY = y; lenis.scrollTo(y, Object.assign({ duration: 1.4, onComplete: () => { going = false; } }, o)); } else scrollTo({ top: y, behavior: RM || o.immediate ? 'auto' : 'smooth' }); };
 addEventListener('wheel', e => { going = false; if (e.deltaY > 0) pushT = T; }, { passive: true });
 addEventListener('touchstart', () => { going = false; }, { passive: true });
 addEventListener('keydown', e => { if (/^(ArrowDown|PageDown| )$/.test(e.key)) { going = false; pushT = T; } }, { passive: true });
@@ -1339,33 +1342,34 @@ const EIO = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 const hero = (() => {
 const pin = $('#pin'); if (!pin) return null;
 const sec = $('#top'), wm = $('#wm'), txt = $('#hero'), stage = $('#stage'), hit = mk('div', 'eye-hit'); hit.setAttribute('aria-hidden', 'true'); pin.appendChild(hit);
-const eye = new Eye({ base: .6, shut: !RM }), at = { x: 0, y: 0, r: 90 }; let wood = null, view = null, pV = -1, snap = true, on = false, dead = false, cta = 0;
+const eye = new Eye({ base: .6, shut: !RM }), at = { x: 0, y: 0, r: 90 }; let wood = null, view = null, pV = -1, snap = true, on = false, dead = false, cta = 0, reach = 500;
 const api = { eye, sec, get p() { return pV; }, set p(v) { pV = v; }, get t() { return pT; }, start, layout, update, build }; let pT = 0;
 function build() {
 wood = new Wood(wm, { px: P, tall: true, manual: true, always: true, amp: .6, eye: (x, y, r) => { at.x = wm.offsetLeft + x; at.y = wm.offsetTop + y; at.r = r; }, maxH: () => pin.clientHeight - wm.offsetTop - txt.offsetHeight - (pin.clientHeight - txt.offsetTop - txt.offsetHeight) - Math.max(16, pin.clientHeight * .026) });
-view = new View(stage, 'eye', { seed: .37 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; placeHit();
+view = new View(stage, 'eye', { seed: .37 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; placeHit(); far();
 hit.addEventListener('click', () => { eye.poke(); if (navigator.vibrate) navigator.vibrate(12); });
 for (const b of $$('.btn', txt)) { b.addEventListener('pointerenter', () => { cta = 1; }); b.addEventListener('pointerleave', () => { cta = 0; }); }
 }
 function placeHit() { Object.assign(hit.style, { left: at.x - at.r + 'px', top: at.y - at.r + 'px', width: at.r * 2 + 'px', height: at.r * 2 + 'px' }); }
-function layout() { if (!wood) return; wood.layout(); placeHit(); }
+function layout() { if (!wood) return; wood.layout(); placeHit(); far(); }
+function far() { reach = Math.hypot(VW / 2, Math.max(pin.clientHeight / 2, stage.clientHeight - pin.clientHeight / 2)); }
 function start() { on = true; eye.shut = false; eye.wake = .7; eye.born = T; lifeT = T; wood.on = true; if (RM) wood.g = 1; wood.sig = ''; }
 function update(dt) {
-if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, tun = works && works.tun, range = Math.max(1, worksSec ? works.top - r.top : r.height - PH); pT = RM ? 0 : clamp(-r.top / range, 0, 1);
-if (pV < 0 || (pT >= 1 && r.bottom <= 0)) pV = pT; else { const lim = dt / 2.6, d = (pT - pV) * (1 - Math.exp(-dt * 4)); pV += clamp(d, -lim * 1.6, lim); if (Math.abs(pT - pV) < .0004) pV = pT; }
+if (!view) return; const r = sec.getBoundingClientRect(), PH = pin.clientHeight, tun = works && works.tun, y = tun ? works.road(-r.top, dt) : -r.top, over = !!tun && going && goY > scrollY + works.top + works.hold, range = tun ? works.dive : Math.max(1, worksSec ? works.top - r.top : r.height - PH); pT = RM ? 0 : clamp(y / range, 0, 1);
+if (pV < 0 || (pT >= 1 && r.bottom <= 0)) pV = pT; else { const lim = over ? dt * 4 : dt / 2.6 * (tun ? 1 + .75 * tun.rush : 1), d = (pT - pV) * (1 - Math.exp(-dt * (over ? 16 : 4))); pV += clamp(d, -lim * 1.6, lim); if (Math.abs(pT - pV) < .0004) pV = pT; }
 if (lenis && FINE && worksSec) { if (pT < .08) snap = true; if (snap && !going && T - pushT < 1.6 && dirY > 0 && pT > .3 && pT < .97) { snap = false; lenis.scrollTo(scrollY + works.top, { duration: 1.9, lock: true, easing: EIO }); } }
-if (r.bottom < -40) { view.gate = false; if (works && !works.shown) works.enter(true); return; }
-const p = pV, z = clamp((p - .03) / .79, 0, 1), diag = Math.hypot(VW, PH), Z = Math.max(4, 1.62 * diag / at.r), k = Math.exp(Math.log(Z) * Math.pow(z, 1.75)), mv = ss(.02, .5, z);
+if (r.bottom < -40) { view.gate = false; if (works && !works.shown || tun && tun.state !== 'in') works.enter(true); return; }
+const p = pV, z = clamp((p - .03) / .79, 0, 1), Z = Math.max(4, 3.24 * reach / at.r), k = Math.exp(Math.log(Z) * Math.pow(z, 1.75)), mv = ss(.02, .5, z);
 const ex = lerp(at.x, VW / 2, mv), ey = lerp(at.y, PH / 2, mv), calm = 1 - ss(.08, .45, z);
 eye.dil = Math.max(cta, 0); eye.want = z > .001 ? lerp(eye.o.base, 1, ss(0, .2, z)) : null; eye.step(dt, at.x, r.top + at.y);
 const e = view.eye; e.x = ex; e.y = ey; e.r = at.r * k; e.open = z > .25 ? 1 : eye.open; e.pup = lerp(eye.pup, .78, ss(.45, .95, z)); view.mx = eye.gx * calm; view.my = eye.gy * calm; view.u.S = ss(.3, .6, z);
 view.u.G = damp(view.u.G, 0, 4, dt); if (on && Math.random() < dt * .16 && z < .02 && !RM) view.u.G = .5;
 if (!E) { const x = view.ctx, q = 1 / view.px; x.clearRect(0, 0, view.w, view.h); eye2d(x, ex * q, ey * q, e.r * q, e.open, view.mx, view.my, '#fdfdfd', '#000'); }
 wm.style.transform = z > 0 ? `translate3d(${(ex - at.x * k - wm.offsetLeft * (1 - k)).toFixed(1)}px,${(ey - at.y * k - wm.offsetTop * (1 - k)).toFixed(1)}px,0) scale(${k.toFixed(4)})` : '';
-const far = k > 9; if (far !== dead) { dead = far; wm.style.visibility = far ? 'hidden' : ''; } hit.style.pointerEvents = z > .01 ? 'none' : '';
+const gone = k > 9; if (gone !== dead) { dead = gone; wm.style.visibility = gone ? 'hidden' : ''; } hit.style.pointerEvents = z > .01 ? 'none' : '';
 const f = 1 - ss(.02, .22, z); txt.style.opacity = z > 0 ? f.toFixed(3) : ''; txt.style.transition = z > 0 ? 'none' : ''; txt.style.visibility = f < .01 ? 'hidden' : '';
 view.gate = r.bottom > 0 && !(works && works.shown && pV > .97);
-if (tun) tun.step(dt, p, e.r * .486 * e.pup, -r.top - range);  // on a phone the pupil opens on a tunnel
+if (tun) { if (over && tun.state !== 'in' && (p > .6 || tun.state !== 'far')) tun.finish(); tun.step(dt, p, e.r * .486 * e.pup, y - range); }  // on a phone the pupil opens on a tunnel
 else if (works) { const tall = VH > 2400; if (!works.shown && (tall || (pV >= .8 && works.top <= PH * .2))) works.enter(tall || frameN < 4 || r.bottom <= 0); else if (works.shown && !tall && pV < .74 && !RM) works.leave(); }
 }
 return api;
@@ -1373,8 +1377,21 @@ return api;
 const worksSec = $('section.works');
 const works = (() => {
 if (!worksSec) return null; const pin = $('#wpin'), track = $('#track'), arts = $$('.work', track), N = arts.length, dots = $$('.wdots button'), card = $('.wcard'), aper = $('#aper');
-let wall = null, tun = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, slow = 0, drew = false, fresh = 0, awake = false, held = 0, waiting = [], cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; }, get tun() { return desk ? null : tun; }, dive: 0, hold: 0, get top() { return worksSec.getBoundingClientRect().top + S.dive; } };  // top: where they begin, seen from the window; on a phone they lie under the whole dive
+let wall = null, tun = null, desk = false, U = 1, pos = -1, last = -9, lift = 0, corner = 0, slow = 0, drew = false, fresh = 0, awake = false, held = 0, waiting = [], cur = -1, ap = -1, rest = 0, vis = false, d = 1, ver = 0, run = 0, off = 0, open = false, push = 0, feel = -9; const S = { shown: true, enter, leave, layout, update, jump, build, get desk() { return desk; }, get tun() { return desk ? null : tun; }, dive: 0, hold: 0, get off() { return off; }, road, settle, get top() { return worksSec.getBoundingClientRect().top + S.dive + off; } };  // top: where they begin, seen from the window; on a phone they lie under the whole dive
 const P_ = arts.map(posterOf); dots.forEach((b, i) => { b.style.setProperty('--c', P_[i].paper); b.addEventListener('click', () => jump(i)); }); arts.forEach((a, i) => { $('.work-art', a).style.setProperty('--pa', P_[i].paper); });
+function lay(px) { px = Math.max(0, Math.round(px)); if (px === run) return; run = px; for (const e of [hero.sec, worksSec]) e.style.setProperty('--run', px + 'px'); if (lenis) lenis.resize(); }
+function settle() { if (!tun || (!open && run === off)) return; open = false; const y = -hero.sec.getBoundingClientRect().top; if (y < S.dive + S.hold + run) lay(Math.max(off, y - S.dive - S.hold * .3)); off = run; note(); }
+function note() { const h = history.state; if ((h && h.road || 0) !== off) try { history.replaceState(Object.assign({}, h, { road: off }), ''); } catch (e) { /* a closed frame: nothing to go back to */ } }
+function road(y, dt) {  // y: how far the page is from its top; back comes how far the show has to be
+y = Math.max(0, y); const c = S.hold * .3, touch = T - feel < .5, end = S.dive + S.hold + run; push = Math.max(0, push - dt * .25); if (touch) tun.make();
+if (y >= end) { open = false; off = run; }  // dragged far away by the bar, or by a search in the page: what is on the screen stays where it is
+else if (tun.done(hero.p, touch || Math.abs(vel) > .5)) { if (open) settle(); }
+else if (!going) {
+const over = y - off - S.dive - c; if (over > 0) { off += over; push = Math.min(3, push + over / VH); } else if (y < off) { off = y; push = 0; }
+if (y > off || touch) { if (!open || end - y < VH * 3) { open = true; lay(y + VH * 6); } } else if (run !== off && hero.p < .003 && Math.abs(vel) < .05) settle();
+}
+tun.rush = clamp(push / 2.2, 0, 1); return y - off;
+}
 const sheet = s => { const i = Math.min(N, Math.floor(s)), f = s - i; return i >= N ? N : i + (f < .36 ? 0 : Math.pow((f - .36) / .64, 1.2)); };
 const yOf = i => topOf(worksSec) + (i + (i ? .16 : 0)) * U;
 function jump(i) { if (desk) goTo(i ? yOf(i) : topOf(worksSec), { duration: 1.5 }); else { const a = arts[i], pad = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0; track.scrollTo({ left: a.offsetLeft - pad, behavior: RM ? 'auto' : 'smooth' }); } }
@@ -1385,14 +1402,18 @@ track.addEventListener('scroll', () => { if (desk) return; const x = track.scrol
 pin.addEventListener('click', e => { if (!wall || e.target !== wall.cv) return; if (cur < N - 1) jump(cur + 1); else goTo(topOf(worksSec) + N * U + VH, { duration: 1.6 }); });
 pin.addEventListener('pointermove', e => { const D_ = DIRS[Math.min(N - 1, Math.max(0, cur)) % DIRS.length]; corner = wall && e.target === wall.cv && Math.hypot(e.clientX - (D_[0] > 0 ? VW : 0), e.clientY - (D_[1] > 0 ? VH : 0)) < 340 ? 1 : 0; }); pin.addEventListener('pointerleave', () => { corner = 0; });
 layout(); for (const ev of ['scroll', 'pointermove', 'touchstart', 'keydown']) addEventListener(ev, wakeUp, { once: true, passive: true }); setTimeout(wakeUp, 7000);
+for (const ev of ['touchstart', 'touchmove', 'wheel', 'keydown']) addEventListener(ev, () => { feel = T; }, { passive: true });
+addEventListener('pagehide', settle); D.addEventListener('visibilitychange', () => { if (D.hidden) settle(); });
 }
 function wakeUp() { if (awake) return; awake = true; if (desk) compose(++ver); waiting.forEach(f => f()); waiting = []; }
 const later = f => { if (awake) f(); else waiting.push(f); };
 function mark(i) { if (i === cur) return; cur = i; dots.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-current', String(k === i)); }); if (desk) arts.forEach((a, k) => a.classList.toggle('on', k === i)); const t = arts[i] && $('.px', arts[i]); if (t && t.__pt && desk) { t.__pt.on = true; t.__pt.burst(.9); } }
 function layout() {
+if (run) { const y = scrollY - off; settle(); lay(0); off = 0; scrollTo({ top: Math.max(0, y), behavior: 'instant' }); }
 const want = VW > 900 && !RM && !!E; if (want && !wall) { wall = new Wall($('#wall'), N, () => { if (!desk) return; wall.size(VW, pin.clientHeight, d); last = -9; if (awake) compose(++ver); }); if (!wall.gl) wall = null; }
 desk = want && !!wall; worksSec.classList.toggle('is-wall', desk); worksSec.classList.toggle('is-list', !desk); if (S.was !== desk) { S.was = desk; texts.forEach(t => { if (worksSec.contains(t.el)) t.layout(); }); } U = VH * .92; worksSec.style.height = desk ? VH * 2 + N * U + 'px' : ''; cur = -1; last = -9;
-const cs = getComputedStyle(RT), dv = parseFloat(cs.getPropertyValue('--dive')) || 0, hl = parseFloat(cs.getPropertyValue('--hold')) || 0, len = dv ? worksSec.offsetHeight - pin.offsetHeight : 0; S.dive = dv ? len * dv / (dv + hl) : 0; S.hold = len - S.dive; S.tall = VH > 2400;
+const cs = getComputedStyle(RT), dv = parseFloat(cs.getPropertyValue('--dive')) || 0, hl = parseFloat(cs.getPropertyValue('--hold')) || 0, was = parseFloat(RT.style.getPropertyValue('--run')) || 0; if (was) { RT.style.removeProperty('--run'); if (dv) { lay(was); off = was; } }
+const len = dv ? worksSec.offsetHeight - pin.offsetHeight - run : 0; S.dive = dv ? len * dv / (dv + hl) : 0; S.hold = len - S.dive; S.tall = VH > 2400;
 const phone = !desk && !RM && !!E && !!dv; if (phone && tun) { tun.hold = S.hold; tun.fit(); } else if (phone) tun = new Tunnel({ host: $('#pin'), hold: S.hold, sec: worksSec, pin, wall: card, track, arts, dots, pop: aper, onland: () => { S.shown = true; worksSec.classList.remove('pre'); }, onleave: leave }); else if (tun) { tun.finish(); tun.pin.style.transform = ''; tun.box.remove(); tun = null; }
 if (desk) { d = Math.min(1.5, DPR(), Math.sqrt(3.4e6 / (VW * pin.clientHeight))); wall.size(VW, pin.clientHeight, d); if (awake) compose(++ver); mark(clamp(Math.round(pos), 0, N - 1)); } else { arts.forEach(a => a.classList.remove('on')); mark(0); $$('.work-art', track).forEach(b => { if (!b.__card) new Card(b, { wait: later }); else { b.__card.W = 0; later(() => cio.observe(b)); } }); }
 }
@@ -1592,10 +1613,10 @@ sub.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && des
 sub.addEventListener('focusout', e => { if (wide() && !sub.contains(e.relatedTarget)) setSub(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && sub.classList.contains('open')) { setSub(false); subBtn.focus(); e.stopImmediatePropagation(); } }, true);
 D.addEventListener('pointerdown', e => { if (wide() && !sub.contains(e.target)) setSub(false); });
 }
-const anchorY = el => el === worksSec ? topOf(el) + (works ? works.dive + (works.desk ? 1 : 0) : 0) : el.classList.contains('svc') ? topOf(el) + (VW > 900 && works && works.desk ? 0 : 0) : el.classList.contains('method') ? topOf(el) + 1 : topOf(el) - (VW > 900 ? 76 : 64) + 2;
+const anchorY = el => el === worksSec ? topOf(el) + (works ? works.dive + works.off + (works.desk ? 1 : 0) : 0) : el.classList.contains('svc') ? topOf(el) + (VW > 900 && works && works.desk ? 0 : 0) : el.classList.contains('method') ? topOf(el) + 1 : topOf(el) - (VW > 900 ? 76 : 64) + 2;
 D.addEventListener('click', e => {
 if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; const a = e.target.closest('a[href*="#"]'); if (!a || a.target) return; const url = new URL(a.href, location.href); if (url.pathname !== location.pathname || !url.hash) return; const tg = url.hash === '#main' || url.hash === '#top' ? 0 : $(url.hash); if (tg === null) return;
-e.preventDefault(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(null, '', url.hash); const at = tg || $('#main'); at.setAttribute('tabindex', '-1'); at.focus({ preventScroll: true });
+e.preventDefault(); if (works) works.settle(); const y = tg ? anchorY(tg) : 0; goTo(y, { duration: clamp(Math.abs(y - scrollY) / 2600, .9, 2.4), easing: EIO }); if (url.hash !== '#main') history.replaceState(history.state, '', url.hash); const at = tg || $('#main'); at.setAttribute('tabindex', '-1'); at.focus({ preventScroll: true });
 });
 function goHash() { if (location.hash.length < 2) return; let tg = null; try { tg = $(location.hash); } catch (e) { return; } if (tg) goTo(anchorY(tg), { immediate: true }); }
 let tPrev = performance.now(), rawDt = 0, frameN = 0, ready = false, lastY = scrollY, dirY = 0, slowT = 0, half = false;
@@ -1604,7 +1625,7 @@ const run = (m, dt) => { if (!m.broken) try { m.update(dt); } catch (e) { m.brok
 function loop(now) {
 requestAnimationFrame(loop); const raw = rawDt = (now - tPrev) / 1000, dt = Math.min(.05, Math.max(0, raw)); tPrev = now; T += dt; if (lenis) lenis.raf(now); mouse.sp *= Math.exp(-dt * 6);
 if (ready) {
-const y = scrollY, dy = y - lastY; lastY = y; if (dy) dirY = dy; vel = vel * .82 + dy * .18; if (nav) nav.classList.toggle('solid', hero ? hero.p > .12 || y > VH * 1.2 : true);
+const y = scrollY, dy = y - lastY; lastY = y; if (dy) dirY = dy; vel = vel * .82 + dy * .18; if (nav) nav.classList.toggle('solid', hero ? hero.p > .12 || y - (works ? works.off : 0) > VH * 1.2 : true);
 stepRetino(dt); for (const m of mods) run(m, dt); grid.step(dt); if (mouse.moved) { grid.draw(false); mouse.moved = false; } frameN++; let n = 0;
 for (const v of views) {
 if (!v.vis || v.gate === false || (RM && !v.dirty)) continue;
