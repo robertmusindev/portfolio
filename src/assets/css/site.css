@@ -137,7 +137,7 @@ html.js .logo-t{display:none}
 }
 
 /* apertura: il nome come un manifesto a caratteri di legno; la O è un occhio, scorrendo ci si entra */
-.intro{position:relative;height:240vh;z-index:2}
+.intro{position:relative;height:calc(240vh + var(--run,0px));z-index:2;overflow-anchor:none}
 .intro-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .wm{position:absolute;left:var(--g);right:var(--g);width:auto;top:calc(var(--nav) + 1.2vh);will-change:transform;transform-origin:0 0}
 .wm-c{display:block}
@@ -204,7 +204,7 @@ html.js .logo-t{display:none}
 .work-links .tlink:only-child{margin-right:auto}
 @media (max-width:900px){
   .works{margin-top:-100vh;background:#000}
-  .works-pin{position:static;height:auto;padding:calc(var(--nav) + 5vh) 0 0;overflow:visible}
+  .works-pin{position:static;height:auto;padding:calc(var(--nav) + 2.4vh) 0 0;overflow:visible}
   .works::after{content:"";display:block;height:11vh}
   .wall,.aper{display:none}
   .wcard{position:static;width:auto;min-width:0;background:none;transition:none}
@@ -213,7 +213,8 @@ html.js .logo-t{display:none}
   .works-track{--cw:min(82vw,430px);display:flex;gap:18px;padding:26px var(--g) 10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);overscroll-behavior-x:contain;scrollbar-width:none}
   .works-track::-webkit-scrollbar{display:none}
   .work{flex:0 0 var(--cw);padding:0;visibility:visible;opacity:1;clip-path:none;scroll-snap-align:start}
-  .work-art{display:block;position:relative;width:100%;aspect-ratio:4/5;background:var(--pa,#1c1c1c)}
+  /* il manifesto si accorcia sugli schermi bassi: titolo, testo e collegamenti restano tutti sopra la barra dell'indirizzo */
+  .work-art{display:block;position:relative;width:100%;height:clamp(var(--cw)*.8,100vh - 400px,var(--cw)*1.25);background:var(--pa,#1c1c1c)}
   .work-art .poster{position:absolute;inset:0;width:100%;height:100%}
   .work h3{margin-top:18px;font-size:clamp(25px,7vw,34px)}
   .work .kind{margin:6px 0 8px}
@@ -335,7 +336,9 @@ html.js .method:not(.flat) .steps li+li:not([style]){visibility:hidden}
 .inks i:nth-child(5){background:conic-gradient(#00a8ed 25%,#ed0d8c 0 50%,#ffe600 0 75%,#fdfdfd 0) 0 0/100% 100% no-repeat;clip-path:inset(0 calc(100% - var(--f,0)*100%) 0 0);box-shadow:none}
 .inks::after{content:"";position:absolute;right:0;top:0;width:14px;height:14px;background:#333;z-index:-1}
 @media (max-width:900px){
-  .method{height:calc(100vh + 5 * 50vh)}
+  .method{height:calc(100vh + 5 * 50vh + var(--under));padding-bottom:var(--under)}
+  .method-pin{overflow:visible;clip-path:inset(0 0 calc(-1*var(--under)) 0)}
+  #press{height:calc(100% + var(--under))}
   .method-txt{width:auto;margin:0 var(--g);padding-top:calc(var(--nav) + 14px)}
   .method-txt .sec-intro{max-width:none;margin-top:4px;font-size:17px;line-height:1.4}
   .drum{--gap:14px;right:var(--g);bottom:calc(100vh - 100svh + var(--gap));width:auto;height:136px}
@@ -349,7 +352,7 @@ html.js .method:not(.flat) .steps li+li:not([style]){visibility:hidden}
 @media (max-width:900px) and (max-height:640px){.method-txt .sec-intro{display:none}}
 @media (max-height:520px) and (min-width:640px){.method-txt{width:38vw;padding-top:calc(var(--nav) + 4px)}.method-txt .sec-intro{display:none}.drum{right:auto;width:38vw;--gap:12px;height:140px}}
 /* ferma: senza scheda grafica, senza JavaScript o con meno movimento restano la pagina finita e i cinque passi */
-.method.flat,html:not(.js) .method{height:auto}
+.method.flat,html:not(.js) .method{height:auto;padding-bottom:0}
 .flat .method-pin,html:not(.js) .method-pin{position:relative;height:auto;overflow:visible;padding:0 var(--g) var(--sec)}
 .flat #press,.flat .inks,html:not(.js) #press,html:not(.js) .inks{display:none}
 .flat .method-txt,html:not(.js) .method-txt{width:auto;margin-left:0}
@@ -1006,7 +1009,7 @@ html:not(.js) .who-a .wood{font-size:clamp(34px,4.6vw,84px)}html:not(.js) .q-her
 @media (max-width:900px){html:not(.js) .who-a .wood{font-size:13vw}}
 html:not(.js) .logo{padding:6px 8px}
 html:not(.js) .shot{position:static;width:100%;height:auto;opacity:1}
-html:not(.js) .work-art,html:not(.js) .rel-art{aspect-ratio:auto}
+html:not(.js) .work-art,html:not(.js) .rel-art{aspect-ratio:auto;height:auto}
 html:not(.js) .poster,html:not(.js) .retini,html:not(.js) .edge,html:not(.js) .svc-stage,html:not(.js) .obj,html:not(.js) .eye-big,html:not(.js) .foot-eye,html:not(.js) #copy-msg,html:not(.js) .demo,html:not(.js) .strips{display:none}
 html:not(.js) .nav-sub:focus-within .nav-panel,html:not(.js) .nav-sub:hover .nav-panel{visibility:visible;clip-path:none}
 @media (max-width:900px){html:not(.js) .menu-btn{display:none}html:not(.js) .nav{position:static;height:auto;flex-direction:column;align-items:flex-start;padding-top:12px}html:not(.js) .nav-links{position:static;visibility:visible;clip-path:none;padding:0;font-size:22px}}
