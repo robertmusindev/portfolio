@@ -5,6 +5,7 @@
   "tag": "Clienti, ordini e appuntamenti in ordine",
   "short": "Clienti, ordini e appuntamenti in un solo gestionale web.",
   "obj": 6,
+  "zoom": 1.0,
   "k": 0,
   "theme": {
     "paper": "#8fe45c",

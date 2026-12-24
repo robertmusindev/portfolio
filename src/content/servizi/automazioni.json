@@ -5,6 +5,7 @@
   "tag": "Il lavoro ripetitivo lo fa il computer",
   "short": "Email, notifiche e report che partono da soli.",
   "obj": 5,
+  "zoom": 1.0,
   "k": 0,
   "theme": {
     "paper": "#b79bff",

@@ -5,6 +5,8 @@
   "tag": "Veloci, su misura, pronti per Google",
   "short": "Siti vetrina e web app su misura, veloci e facili da aggiornare.",
   "obj": 20,
+  "zoom": 0.8,
+  "zoom_m": 0.92,
   "k": 0,
   "theme": {
     "paper": "#46b8ff",

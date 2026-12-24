@@ -20,10 +20,10 @@ Tutti i testi stanno in `src/content/`, in file JSON:
 | --- | --- |
 | `site.json` | Nome, email, GitHub, menu, frase dei contatti (`brief`), P.IVA, testi dell'interfaccia (`ui`) |
 | `home.json` | Tutti i testi della home, titolo e descrizione per Google |
-| `servizi/*.json` | Una pagina per servizio: titolo, testi, a chi serve (`for`: per ogni frase, in `sheets`, l'oggetto 3D e il colore del foglio), la prova interattiva (`demo`), domande frequenti, lavori collegati |
-| `lavori/*.json` | Una pagina per lavoro: testi, immagini, strumenti, link, e il manifesto (`poster`). Con `"page": false` il lavoro compare solo in home |
+| `servizi/*.json` | Una pagina per servizio: il colore (`theme`, lo stesso in home, menu, città e prezzi), titolo, testi, i testi dei disegni (`scene`), a chi serve (`for`: per ogni frase, in `sheets`, l'oggetto 3D e il colore del foglio), la prova interattiva (`demo`), domande frequenti, lavori collegati |
+| `lavori/*.json` | Una pagina per lavoro: testi, immagini, strumenti, link, e il manifesto (`poster`). Con `"page": false` il lavoro compare solo in home. In `did` ogni punto ha il suo disegno in `x` (vedi «I disegni») |
 | `settori/*.json` | Le pagine «Per chi»: testi, colori della carta (`theme`), oggetto 3D (`obj`), prova interattiva (`demo_id`) e i lavori già fatti da mostrare (`cases`). Compaiono anche in home, nel menu e nel piede |
-| `citta/*.json` | Milano e Zurigo |
+| `citta/*.json` | Milano e Zurigo: il colore (`theme`) e la scritta sul tram (`tram`) |
 | `pagine/prices.json` | La pagina Prezzi. I numeri stanno solo qui, nella voce `list`, in euro e in franchi: negli altri testi si scrive `{vetrina.it}` o `{negozio.ch}` e la build mette la cifra |
 | `pagine/*.json` | Collaborazioni, Laboratorio e Privacy |
 | `en/...` | La versione inglese: stessi nomi di file, ma con **solo i testi** (e lo `slug` inglese). Quello che manca resta uguale all'italiano |
@@ -50,10 +50,14 @@ Per vederlo in locale: `cd dist && python3 -m http.server 8000`, poi apri http:/
 ## Come è fatto
 
 - `src/templates/`: le pagine in Jinja. Le prove dei servizi stanno in `demo/`.
-- `src/js/`: il motore, in moduli numerati che la build unisce in `site.js`. `pages/` contiene gli script di una pagina sola (`demo.js`, `lab.js`, `prices.js`).
+- `src/js/`: il motore, in moduli numerati che la build unisce in `site.js`. `pages/` contiene gli script che servono solo ad alcune pagine (`demo.js`, `lab.js`, `prices.js`, `scene.js`).
   - `10-type.js` titoli in caratteri di legno e in pixel; `20-shaders.js`, `21-objects.js`, `22-engine.js` l'occhio e gli oggetti 3D (raymarching, un solo contesto WebGL, cinque retini)
-  - `30-posters.js` i manifesti; `45-tunnel.js` sul telefono, il tunnel di manifesti dentro la pupilla; `31-wall.js` il muro che si strappa; `32-plates.js` la quadricromia del metodo
+  - `30-posters.js` i manifesti; `45-tunnel.js` sul telefono, il tunnel di manifesti dentro la pupilla; `31-wall.js` il muro che si strappa; `32-press.js` i quattro rulli d'inchiostro di «Come lavoro» (WebGL2)
   - `40-lids.js` le palpebre fra una pagina e l'altra; `50-home.js` le scene della home; `60-contact.js` la frase dei contatti; `70-ui.js` menu, cursore, retini; `90-main.js` il ciclo principale
+- I disegni: ogni punto di una pagina è una piccola scena che parte quando si vede. Stile in `src/assets/css/scene.css` (lo stato finale è quello scritto, con JavaScript si parte da prima: `.sc:not(.go)`), movimento in `src/js/pages/scene.js`.
+  - servizi: un modello per pagina in `src/templates/scene/<servizio>/`
+  - tutte le altre: `src/templates/_scenes.html`, dove `x.k` nel JSON sceglie il disegno e gli altri campi sono i suoi testi. I numeri e i nomi inventati vanno detti in `note`
+  - pezzi veri dei lavori in `src/assets/img/pezzi/`, i sei oggetti dei servizi in `src/assets/img/oggetti/`
 - `src/og/`: le immagini per i social, fotografate dalle pagine vere con `tools/capture.py` (serve Chrome con Playwright). Rifalle se cambi un titolo.
 - `tools/build.py`: pagine, dati strutturati (JSON-LD), `sitemap.xml`, `robots.txt`, `llms.txt`, manifest e icone (`tools/icons.py`).
 - `tools/glyphs.py`: i contorni delle lettere di legno, da rifare solo se cambia il font.

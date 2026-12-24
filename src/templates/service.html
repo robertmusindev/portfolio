@@ -14,7 +14,7 @@
       <a class="btn btn-line" href="#demo">{{ ui.demo }}</a>
     </div>
   </div>
-  <div class="s-obj q-obj obj" data-mat="i" data-obj="{{ s.obj }}" data-k="{{ s.k }}" data-seed=".{{ s.order }}7" data-melt="1" data-zoom="1.12" data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
+  <div class="s-obj q-obj obj" data-mat="i" data-obj="{{ s.obj }}" data-k="{{ s.k }}" data-seed=".{{ s.order }}7" data-melt="1" data-zoom="{{ s.zoom or 1.12 }}"{% if s.zoom %} data-zoom-m="{{ s.zoom_m or 1.12 }}"{% endif %} data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>
 {{ edge('#000000', 'edge-f') }}
 

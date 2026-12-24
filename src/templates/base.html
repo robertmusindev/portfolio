@@ -58,7 +58,7 @@
       <button class="nav-sub-btn" id="nav-sub-btn" type="button" aria-expanded="false" aria-controls="nav-svc">{{ n.label }}<i aria-hidden="true"></i></button>
       <div class="nav-panel" id="nav-svc">
         <ul>
-          {% for sv in services %}<li><a href="{{ u_svc(sv) }}"{% if page.kind == 'service' and s is defined and s.id == sv.id %} aria-current="page"{% endif %}><b>{{ sv.name }}</b><span>{{ sv.tag }}</span></a></li>
+          {% for sv in services %}<li style="--c:{{ sv.theme.paper }}"><a href="{{ u_svc(sv) }}"{% if page.kind == 'service' and s is defined and s.id == sv.id %} aria-current="page"{% endif %}><b>{{ sv.name }}</b><span>{{ sv.tag }}</span></a></li>
           {% endfor %}
         </ul>
         <div class="np-for"><span>{{ ui.sectors }}</span>{% for x_ in sectors %}<a href="{{ u_sec(x_) }}"{% if page.kind == 'sector' and x is defined and x.id == x_.id %} aria-current="page"{% endif %}>{{ x_.name }}</a>{% endfor %}</div>
