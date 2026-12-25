@@ -6,6 +6,45 @@
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000
 
+# Per Bing: lingua e paese di ogni pagina. Il dominio .dev non dice dove lavoro e Bing si fida poco di hreflang.
+# Google decide da solo guardando il testo, quindi per lui non cambia niente. Una pagina nuova va aggiunta qui.
+/
+  Content-Language: it-IT
+
+/collaborazioni/*
+  Content-Language: it-IT
+
+/laboratorio/*
+  Content-Language: it-IT
+
+/lavori/*
+  Content-Language: it-IT
+
+/milano/*
+  Content-Language: it-IT
+
+/per/*
+  Content-Language: it-IT
+
+/prezzi/*
+  Content-Language: it-IT
+
+/privacy/*
+  Content-Language: it-IT
+
+/servizi/*
+  Content-Language: it-IT
+
+/zurigo/*
+  Content-Language: it-CH
+
+/en/*
+  Content-Language: en-CH
+
+/en/milan/*
+  ! Content-Language
+  Content-Language: en-IT
+
 /assets/css/*
   Cache-Control: public, max-age=31536000, immutable
 
