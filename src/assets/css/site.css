@@ -491,13 +491,9 @@ html.js .method:not(.flat) .steps li+li:not([style]){visibility:hidden}
 .mail:hover,.mail:focus-visible{background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 3px no-repeat}
 .eye-big{position:relative;aspect-ratio:1;width:128%;margin-right:-28%}
 .eye-big canvas{position:absolute;left:0;top:0}
-/* l'occhio prende il colore di quello che hai scelto: moltiplicato, tocca solo il bianco */
-.eye-big{background:var(--bg);isolation:isolate}
+.eye-big{background:var(--bg)}
 /* sul computer l'occhio resta accanto a chi compila */
 @media (min-width:901px){.eye-big{align-self:start;position:sticky;top:calc(var(--nav) + 22px)}}
-/* the black goes 2px past the tint: with a screen at 125% or 150% the edges fall between two pixels, and the colour would leave a thread */
-.eye-big.eye-big::before{content:"";position:absolute;inset:-2px;background:var(--bg)}
-.eye-big.eye-big::after{content:"";position:absolute;inset:0;background:var(--pick,#fff);mix-blend-mode:multiply;transition:background-color .35s linear;pointer-events:none}
 @media (max-width:1440px){.pick:not(.pick-w) span{font-size:14px;font-stretch:89%}}
 @media (max-width:1240px){.picks-g{grid-template-columns:repeat(3,minmax(0,1fr))}.pick:not(.pick-w) span{font-size:15px;font-stretch:100%}}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr;margin-top:4vh}.eye-big{order:-1;width:min(52vw,250px);margin:0 auto}.contact-actions .btn{flex:1 1 100%}.brief-e{order:-1;flex:1 1 100%;max-width:none}.brief-u{max-width:none}.contact-main.done{overflow:clip;overflow-clip-margin:8px;align-content:start}}

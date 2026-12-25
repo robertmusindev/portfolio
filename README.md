@@ -32,7 +32,8 @@ Tutti i testi stanno in `src/content/`, in file JSON:
 
 | File | Cosa contiene |
 | --- | --- |
-| `site.json` | Nome, email, GitHub, menu, modulo dei contatti (`brief`), P.IVA, testi dell'interfaccia (`ui`) |
+| `site.json` | Nome, email, numero di WhatsApp (`phone`: il link della chat nasce da qui), GitHub, menu, modulo dei contatti (`brief`, con la promessa delle 24 ore), P.IVA, testi dell'interfaccia (`ui`) |
+| `voci.json` | Le parole dei clienti: chi parla, il lavoro collegato, la frase breve (home, città, mestieri) e quella lunga (pagina del lavoro). Si copiano come le hanno scritte: i tagli si segnano con […] |
 | `home.json` | Tutti i testi della home, titolo e descrizione per Google |
 | `servizi/*.json` | Una pagina per servizio: il colore (`theme`, lo stesso in home, menu, città e prezzi), titolo, testi, i testi dei disegni (`scene`), a chi serve (`for`: per ogni frase, in `sheets`, l'oggetto 3D e il colore del foglio), la prova interattiva (`demo`), domande frequenti, lavori collegati |
 | `lavori/*.json` | Una pagina per lavoro: testi, immagini, strumenti, link, e il manifesto (`poster`). Con `"page": false` il lavoro compare solo in home. In `did` ogni punto ha il suo disegno in `x` (vedi «I disegni») |

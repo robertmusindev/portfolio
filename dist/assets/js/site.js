@@ -841,7 +841,9 @@ const own = v.scr !== undefined; gl.uniform4f(u.uScr, own ? v.scr : screen_.a, o
 gl.uniform1f(u.uT, T + v.seed * 97); gl.uniform1f(u.uS, o.S); gl.uniform1f(u.uH, o.H); gl.uniform1f(u.uG, o.G); gl.uniform1f(u.uK, v.k); gl.uniform1f(u.uSeed, v.seed); gl.uniform1f(u.uX, o.X); gl.uniform1f(u.uZoom, o.zoom); gl.uniform1f(u.uMelt, o.melt); gl.uniform1f(u.uShad, o.shad);
 if (v.eye) { gl.uniform4f(u.uEye, v.eye.x * k, v.h - v.eye.y * k, v.eye.r * k, 0); gl.uniform1f(u.uOpen, v.eye.open); gl.uniform1f(u.uPup, v.eye.pup); }
 gl.drawArrays(gl.TRIANGLES, 0, 3);
-v.ctx.clearRect(0, 0, v.w, v.h); v.ctx.drawImage(cv, 0, cv.height - v.h, v.w, v.h, 0, 0, v.w, v.h);
+const x = v.ctx, all = (how, c) => { x.globalCompositeOperation = how; x.fillStyle = c; x.fillRect(0, 0, v.w, v.h); x.globalCompositeOperation = 'source-over'; };
+x.clearRect(0, 0, v.w, v.h); if (v.tint) all('source-over', '#000'); x.drawImage(cv, 0, cv.height - v.h, v.w, v.h, 0, 0, v.w, v.h);
+if (v.tint) all('multiply', v.tint);
 return true;
 }
 return open() ? { prog, draw, warm, letters(c) { letters = c; if (!lost) tex(0, c); }, set onback(f) { back = f; } } : null;
@@ -1501,12 +1503,13 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); retur
 const contact = (() => {
 const box = $('#eye-big'); if (!box) return null;
 const form = $('#brief'), sent = $('#sent'), eye = new Eye({ base: .62 }), born = performance.now(), F = form && form.elements, S = form && JSON.parse(form.dataset.t);
-let view = null, field = null, typed = 0, warm = 0, busy = false, id = '';
+let view = null, field = null, typed = 0, warm = 0, busy = false, id = '', goal = [255, 255, 255], tone = goal;
 const said = i => i.value.trim(), put = (t, o) => t.replace(/\{(\w+)\}/g, (m, k) => o[k]), isMail = v => (v.match(/[^\s@<>"(),;:]+@[^\s@<>"(),;:]+\.[a-z]{2,}/i) || [''])[0], picked = () => $('.pick input:checked', form), grow = () => { const t = F.altro; t.style.height = 'auto'; t.style.height = t.offsetHeight - t.clientHeight + t.scrollHeight + 'px'; };
-const tint = () => { const p = picked(), c = p && p.parentElement.style.getPropertyValue('--pa'); if (c) box.style.setProperty('--pick', c); else box.style.removeProperty('--pick'); };
+const tint = () => { const p = picked(), c = p && p.parentElement.style.getPropertyValue('--pa').trim(); goal = c ? [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)) : [255, 255, 255]; };
+const colour = dt => { if (tone === goal) return; tone = RM || tone.every((v, i) => Math.abs(v - goal[i]) < 2) ? goal : tone.map((v, i) => damp(v, goal[i], 8, dt)); view.tint = tone.every(v => v > 254) ? '' : `rgb(${tone.map(Math.round)})`; view.dirty = true; };
 function build() {
 view = new View(box, 'eye', { seed: .71 }); view.eye = { x: 0, y: 0, r: 1, open: 0, pup: .4 }; box.addEventListener('click', () => eye.poke()); if (!form) return;
-form.noValidate = true; tint(); grow();
+form.noValidate = true; tint(); grow(); colour(9);
 for (const i of $$('input,textarea', form)) {
 i.addEventListener('input', () => { if (i === F.altro) grow(); if (i.type === 'radio') { tint(); eye.wake = .35; } else typed = 1; if (i.hasAttribute('aria-invalid')) clear(); }); i.addEventListener('focus', () => { field = i.closest('label') || i; lifeT = T; }); i.addEventListener('blur', () => { field = null; });
 if (i.enterKeyHint === 'next') i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); F.contatto.focus(); } });
@@ -1559,11 +1562,11 @@ if (!RM && VW <= 900) main.animate([{ height: h + 'px' }, { height: main.offsetH
 }
 function fix() { sent.hidden = true; form.hidden = false; form.parentElement.classList.remove('done'); form.parentElement.style.minHeight = ''; id = ''; grow(); F.contatto.focus(); }
 function update(dt) {
-if (!view || !view.vis) return; const r = box.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+if (!view || !view.vis) return; const r = box.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; colour(dt);
 typed = Math.max(0, typed - dt * 1.6); eye.dil = busy ? 1.2 : Math.max(warm, typed); if (busy) lifeT = T;
 if (busy) eye.look = [0, 0]; else if (field) { const q = field.getBoundingClientRect(), i = $('input,textarea', field), n = i && i.type !== 'radio' ? 40 + i.value.length * 10 : q.width / 2; lifeT = T; eye.look = [clamp((q.left + Math.min(q.width, n) - cx) / (VW * .45), -1, 1), clamp(-(q.top + q.height / 2 - cy) / (VH * .55), -1, 1)]; } else eye.look = null;
 eye.step(dt, cx, cy); Object.assign(view.eye, { x: r.width / 2, y: r.height / 2, r: Math.min(r.width, r.height) / 2 - 2, open: eye.open, pup: eye.pup }); view.mx = eye.gx; view.my = eye.gy;
-if (!E) { const x = view.ctx, k = 1 / view.px; x.clearRect(0, 0, view.w, view.h); eye2d(x, view.eye.x * k, view.eye.y * k, view.eye.r * k, eye.open, eye.gx, eye.gy, '#fdfdfd', '#000'); }
+if (!E) { const x = view.ctx, k = 1 / view.px; x.clearRect(0, 0, view.w, view.h); eye2d(x, view.eye.x * k, view.eye.y * k, view.eye.r * k, eye.open, eye.gx, eye.gy, view.tint || '#fdfdfd', '#000'); }
 }
 return { build, update, refit() { if (!form) return; grow(); form.parentElement.style.minHeight = sent.style.marginTop = ''; } };
 })();

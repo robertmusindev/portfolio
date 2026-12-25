@@ -56,7 +56,10 @@ const E = (() => {
     gl.uniform1f(u.uT, T + v.seed * 97); gl.uniform1f(u.uS, o.S); gl.uniform1f(u.uH, o.H); gl.uniform1f(u.uG, o.G); gl.uniform1f(u.uK, v.k); gl.uniform1f(u.uSeed, v.seed); gl.uniform1f(u.uX, o.X); gl.uniform1f(u.uZoom, o.zoom); gl.uniform1f(u.uMelt, o.melt); gl.uniform1f(u.uShad, o.shad);
     if (v.eye) { gl.uniform4f(u.uEye, v.eye.x * k, v.h - v.eye.y * k, v.eye.r * k, 0); gl.uniform1f(u.uOpen, v.eye.open); gl.uniform1f(u.uPup, v.eye.pup); }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    v.ctx.clearRect(0, 0, v.w, v.h); v.ctx.drawImage(cv, 0, cv.height - v.h, v.w, v.h, 0, 0, v.w, v.h);
+    const x = v.ctx, all = (how, c) => { x.globalCompositeOperation = how; x.fillStyle = c; x.fillRect(0, 0, v.w, v.h); x.globalCompositeOperation = 'source-over'; };
+    x.clearRect(0, 0, v.w, v.h); if (v.tint) all('source-over', '#000'); x.drawImage(cv, 0, cv.height - v.h, v.w, v.h, 0, 0, v.w, v.h);
+    // a colour laid over the picture touches only its white. It is mixed here because a CSS blend over a canvas can fail in Safari: it showed a plain square
+    if (v.tint) all('multiply', v.tint);
     return true;
   }
   // the letters some objects carry on their faces: drawn once the font is here, kept for the day the card comes back
