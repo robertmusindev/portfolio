@@ -16,6 +16,9 @@
 {% endfor %}
 {% endif %}
 <meta name="author" content="{{ site.name }}">
+{% if page.url == site.url %}
+<meta name="msvalidate.01" content="{{ site.bing }}">
+{% endif %}
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 {% if not page.noindex %}
