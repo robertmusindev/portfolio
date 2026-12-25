@@ -70,7 +70,7 @@
     <a href="{{ link('', '#' ~ ui.id[n.id]) }}"{% if n.id == 'works' and page.kind == 'work' %} aria-current="true"{% endif %}>{{ n.label }}</a>
     {% endif %}
     {% endfor %}
-    <span class="menu-extra"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="{{ site.github }}" rel="me noopener" target="_blank">GitHub</a></span>
+    <span class="menu-extra"><a href="mailto:{{ site.email }}">{{ site.email }}</a><a href="{{ site.wa }}" target="_blank" rel="noopener">WhatsApp</a><a href="{{ site.github }}" rel="me noopener" target="_blank">GitHub</a></span>
     {% for o in langs %}
     <a class="lang" href="{{ o.href }}" hreflang="{{ o.code }}" lang="{{ o.code }}" aria-label="{{ o.label }}, {{ o.name }}">{{ o.label }}</a>{% endfor %}
     <a class="nav-cta" href="{{ '#' ~ ui.id.contact if page.kind != 'error' else 'mailto:' ~ site.email }}">{{ site.cta }}</a>

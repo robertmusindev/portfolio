@@ -1,3 +1,4 @@
+{% from '_macros.html' import chat with context %}
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-brand">
@@ -36,6 +37,7 @@
       <h2>{{ ui.contacts }}</h2>
       <ul>
         <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li>{{ chat('WhatsApp ' ~ site.phone_nb) }}</li>
         <li><a href="{{ u_page('collab') }}">{{ ui.collab }}</a></li>
         <li><a href="{{ site.github }}" rel="me noopener" target="_blank">GitHub<span class="sr">, {{ ui.new_tab }}</span></a></li>
       </ul>

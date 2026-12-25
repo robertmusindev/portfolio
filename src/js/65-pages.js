@@ -26,6 +26,9 @@ $$('.w-next a').forEach(a => {
     if (Math.abs(tx - cx) + Math.abs(ty - cy) > .004) { cx = damp(cx, tx, 4, dt); cy = damp(cy, ty, 4, dt); dirty = true; } if (!dirty || (fr = !fr)) return; dirty = false; drawPoster(x, W, H, Object.assign({}, p, { cloud: [cx, cy] }), [], { bare: true });
   });
 });
+// what a client says is printed one word at a time, at the pace of who reads
+const says = RM ? [] : $$('.say p').map(p => { const W = p.textContent.trim().split(/\s+/), s = W.map(w => { const e = mk('span'); e.textContent = w; return e; }); p.textContent = ''; s.forEach((e, i) => { if (i) p.append(' '); p.append(e); }); return { p, s, n: 0 }; });
+if (says.length) pageT.push(() => { for (const q of says) { if (q.n === q.s.length) continue; const r = q.p.getBoundingClientRect(); if (r.top > VH || r.bottom < 0) continue; const n = Math.round(clamp((VH * .9 - r.top) / (VH * .3 + r.height * .7), 0, 1) * q.s.length); for (; q.n < n; q.n++) q.s[q.n].classList.add('on'); } });
 // objects made of ink start as a drop and take their shape
 const forming = v => { pageT.push(dt => { if (!v.vis || v.u.melt <= 0) return; v.t0 = (v.t0 || 0) + dt; if (v.t0 > .35) v.u.melt = Math.max(0, v.u.melt - dt / 1.25); }); };
 /* 404: the zero is an eye, and it is looking for the page too */

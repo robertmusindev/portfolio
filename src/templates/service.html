@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, wood, rel_card, faq_list, edge with context %}
+{% from '_macros.html' import ph, wood, rel_card, faq_list, edge, soon with context %}
 {% block main %}
 <section class="s-hero q-hero paper" aria-labelledby="p-h" style="--pa:{{ s.theme.paper }};--in:#0a0a0a" data-ink2="{{ s.theme.ink2 }}" data-cloud="1.02,.86">
   <canvas class="w-dots" aria-hidden="true"></canvas>
@@ -13,6 +13,7 @@
       <a class="btn btn-fill" href="#{{ ui.id.contact }}">{{ ui.write }}</a>
       <a class="btn btn-line" href="#demo">{{ ui.demo }}</a>
     </div>
+    {{ soon() }}
   </div>
   <div class="s-obj q-obj obj" data-mat="i" data-obj="{{ s.obj }}" data-k="{{ s.k }}" data-seed=".{{ s.order }}7" data-melt="1" data-zoom="{{ s.zoom or 1.12 }}"{% if s.zoom %} data-zoom-m="{{ s.zoom_m or 1.12 }}"{% endif %} data-shad=".5" aria-hidden="true"><canvas class="pix"></canvas></div>
 </section>

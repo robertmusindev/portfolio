@@ -15,7 +15,9 @@ const contact = (() => {
       if (i.enterKeyHint === 'next') i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); F.contatto.focus(); } });
     }
     form.addEventListener('submit', send); $('.tlink', sent).addEventListener('click', fix);
-    for (const m of [$('#mail'), $('.btn', form)]) if (m) { m.addEventListener('pointerenter', () => { warm = 1; }); m.addEventListener('pointerleave', () => { warm = 0; }); }
+    // WhatsApp opens with the message already started: it says what was chosen in the form
+    const wa = $('#wa'); wa.addEventListener('click', () => { const p = picked(); wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(p ? put(S.wa.need, { need: S.need[p.value] }) : S.wa.hi); });
+    for (const m of [wa, $('#mail'), $('.btn', form)]) if (m) { m.addEventListener('pointerenter', () => { warm = 1; }); m.addEventListener('pointerleave', () => { warm = 0; }); }
   }
   const clear = () => { $$('[aria-invalid]', form).forEach(i => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }); $('.brief-e', form).textContent = ''; };
   // what is missing is said in words, and the eye looks at the empty box

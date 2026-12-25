@@ -3,6 +3,8 @@ export default {
  "site": "https://robertmusin.dev",
  "name": "Robert Musin",
  "email": "info@robertmusin.dev",
+ "phone": "+39 324 075 3153",
+ "wa": "https://wa.me/393240753153",
  "from": "mail.robertmusin.dev",
  "colors": {
   "siti-web": "#46b8ff",
@@ -27,16 +29,16 @@ export default {
   "done": {
    "wood": "Ricevuto!",
    "thanks": "Grazie, {name}.",
-   "mail": "Ti rispondo a {x}.",
-   "tel": "Ti chiamo o ti scrivo al {x}.",
+   "mail": "Ti rispondo entro 24 ore a {x}.",
+   "tel": "Ti chiamo o ti scrivo entro 24 ore al {x}.",
    "copy": "Nella tua posta trovi una conferma. Se non la vedi, guarda nello spam.",
    "fix": "Non è giusto? Correggi"
   },
   "mail": {
    "subject": "{name}, ho ricevuto la tua richiesta",
-   "preview": "La leggo io e ti rispondo a questo indirizzo.",
+   "preview": "La leggo io e ti rispondo entro 24 ore.",
    "title": "Ricevuto!",
-   "text": "Ciao {name}, grazie. La tua richiesta la leggo io, e ti rispondo a questo indirizzo.",
+   "text": "Ciao {name}, grazie. La tua richiesta la leggo io, e ti rispondo entro 24 ore a questo indirizzo.",
    "wrote": "Mi hai chiesto:",
    "add": "Vuoi aggiungere qualcosa? Rispondi a questa email.",
    "why": "Ricevi questa email perché hai usato il modulo di robertmusin.dev. Se non sei stato tu, ignorala: non arriverà altro."
@@ -73,16 +75,16 @@ export default {
   "done": {
    "wood": "Got it!",
    "thanks": "Thank you, {name}.",
-   "mail": "I'll reply to {x}.",
-   "tel": "I'll call or text you on {x}.",
+   "mail": "I'll reply to {x} within 24 hours.",
+   "tel": "I'll call or text you on {x} within 24 hours.",
    "copy": "There's a confirmation in your inbox. If you can't see it, check your spam.",
    "fix": "Not right? Change it"
   },
   "mail": {
    "subject": "{name}, I've got your request",
-   "preview": "I read it myself and I'll reply to this address.",
+   "preview": "I read it myself and I'll reply within 24 hours.",
    "title": "Got it!",
-   "text": "Hi {name}, thank you. I read your request myself, and I'll reply to this address.",
+   "text": "Hi {name}, thank you. I read your request myself, and I'll reply to this address within 24 hours.",
    "wrote": "You asked for:",
    "add": "Want to add something? Just reply to this email.",
    "why": "You're getting this email because you used the form on robertmusin.dev. If it wasn't you, ignore it: nothing else will follow."

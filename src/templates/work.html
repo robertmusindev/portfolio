@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, wood, shot, edge with context %}
+{% from '_macros.html' import ph, wood, shot, edge, voice with context %}
 {% from '_scenes.html' import scenes with context %}
 {% block main %}
 <section class="w-hero" aria-labelledby="p-h" data-poster="{{ poster(w) }}">
@@ -53,6 +53,9 @@
   {% for t in w.result.text %}<p>{{ md(t) }}</p>{% endfor %}
 </section>
 {% endif %}
+{% for q in voices['items'] if q.work == w.id %}
+<section class="p-sec says says-w" aria-label="{{ ui.voices }}">{{ voice(q, 'ink', True, False) }}<p class="says-n">{{ voices.note_one }}</p></section>
+{% endfor %}
 </div>
 {{ edge('#e8e8e5') }}
 

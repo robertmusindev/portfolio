@@ -135,7 +135,7 @@ test('senza database, o senza chiave, non si perde niente', async () => {
 test('senza JavaScript risponde una pagina', async () => {
   const s = await site(), form = o => s.mf.dispatchFetch(URL_, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', origin: 'https://robertmusin.dev' }, body: new URLSearchParams({ ...marco, ms: '', ...o }) });
   const r = await form({ lingua: 'en', nome: 'Anna <b>Meier</b>', serve: 'seo', contatto: 'anna@verein.ch' }), h = await r.text();
-  assert.match(r.headers.get('content-type'), /text\/html/); assert.match(h, /<html lang="en">/); assert.match(h, /<h1>Got it!<\/h1>/); assert.match(h, /Thank you, Anna &lt;b&gt;Meier&lt;\/b&gt;\. I&#39;ll reply to anna@verein\.ch\.|Thank you, Anna &lt;b&gt;Meier&lt;\/b&gt;\. I'll reply to anna@verein\.ch\./);
+  assert.match(r.headers.get('content-type'), /text\/html/); assert.match(h, /<html lang="en">/); assert.match(h, /<h1>Got it!<\/h1>/); assert.match(h, /Thank you, Anna &lt;b&gt;Meier&lt;\/b&gt;\. I'll reply to anna@verein\.ch within 24 hours\./);
   await until(() => s.mails.length); assert.equal(s.mails.length, 1); assert.match(s.mails[0].html, /<h1[^>]*>Anna &lt;b&gt;Meier&lt;\/b&gt;<\/h1>.*Più visibilità su Google/); assert.equal(s.mails[0].subject, 'Anna <b>Meier</b>: più visibilità su Google'); assert.match(s.mails[0].text, /Ha scritto dal sito in inglese\. La conferma automatica non è partita/);
   assert.equal((await s.rows()).length, 1);
   const bad = await form({ contatto: '' }); assert.equal(bad.status, 400); assert.match(await bad.text(), /Manca dove risponderti/);
@@ -144,5 +144,8 @@ test('senza JavaScript risponde una pagina', async () => {
 test('le due email, da guardare', async () => {
   const r = { ...{ id: 'x', at: '2026-12-24T13:05:00.000Z', lang: 'it', page: '/zurigo/', name: 'Francesca Bianchi', need: 'ecommerce', contact: 'francesca.bianchi@pizzerialalanterna.ch', more: 'Il sito attuale è vecchio e dal telefono non si legge. Vorrei far ordinare online: oggi ricevo tutto su WhatsApp e mi perdo i pezzi.\n\nSe possibile anche in tedesco.', doubt: 0 } };
   if (process.env.GUARDA) for (const [n, m] of [['robert', forRobert(r, true)], ['cliente', forClient(r)], ['cliente_en', forClient({ ...r, lang: 'en', need: 'gestionali-crm' })], ['robert_tel', forRobert({ ...r, contact: '+41 79 123 45 67', more: '', need: 'advice', lang: 'en' }, false)]]) { await writeFile(`${process.env.GUARDA}/${n}.html`, m.html); await writeFile(`${process.env.GUARDA}/${n}.txt`, `Da: ${m.from}\nA: ${m.to}\nRispondi a: ${m.reply_to}\nOggetto: ${m.subject}\n\n${m.text}`); }
+  const a = forRobert(r, true), b = forClient(r), c = forClient({ ...r, lang: 'en' });                     // la promessa delle 24 ore c'è in tutte e due, a Robert con il giorno e l'ora
+  for (const x of [a.text, a.html]) assert.match(x, /Hai promesso 24 ore: rispondi entro venerdì 25 dicembre alle 14:05\./); assert.doesNotMatch(forRobert({ ...r, doubt: 1 }, false).text, /promesso/);
+  assert.match(b.text, /ti rispondo entro 24 ore/); assert.match(b.text, /WhatsApp \+39 324 075 3153/); assert.match(b.html, /href="https:\/\/wa\.me\/393240753153"/); assert.match(c.text, /within 24 hours/);
   assert.ok(forClient(r).html.length < 60000);                                                             // Gmail taglia le email sopra i 102 KB
 });

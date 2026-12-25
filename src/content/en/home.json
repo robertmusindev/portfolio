@@ -8,6 +8,7 @@
   "hero": {
     "role": "Freelance web designer and developer",
     "lead": "I design and build custom websites, online shops and business software for companies in Milan and Zurich.",
+    "from": "Websites from {vetrina.it} or {vetrina.base}.",
     "cta_primary": "See my work",
     "cta_secondary": "Get in touch"
   },

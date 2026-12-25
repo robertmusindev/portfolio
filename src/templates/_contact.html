@@ -1,4 +1,4 @@
-{% from '_macros.html' import wood, ph with context %}
+{% from '_macros.html' import wood, ph, chat with context %}
 {% set ct = cta if cta is defined and cta else site.contact %}
 {% set b = site.brief %}
 {# il servizio della pagina è già scelto; nelle Collaborazioni al posto di «non lo so ancora» c'è chi cerca qualcuno che scriva il codice #}
@@ -9,7 +9,7 @@
   {{ wood('h2', ct.title, 'ct-h') }}
   <div class="contact-grid">
     <div class="contact-main">
-      <form id="brief" class="brief" action="/api/contatto" method="post" aria-label="{{ b.label }}" data-mail="{{ site.email }}" data-subject="{{ b.subject }}" data-t="{{ {'err': b.err, 'done': b.done, 'sending': b.sending, 'need': b.services} | tojson | forceescape }}"{% if preview %} data-prova{% endif %}>
+      <form id="brief" class="brief" action="/api/contatto" method="post" aria-label="{{ b.label }}" data-mail="{{ site.email }}" data-subject="{{ b.subject }}" data-t="{{ {'err': b.err, 'done': b.done, 'sending': b.sending, 'need': b.services, 'wa': b.wa} | tojson | forceescape }}"{% if preview %} data-prova{% endif %}>
         <p class="brief-t">{{ ct.text }}</p>
         <fieldset class="picks">
           <legend>{{ b.need }}</legend>
@@ -32,7 +32,7 @@
         <div class="contact-actions">
           <button class="btn btn-fill" type="submit">{{ b.send }}</button>
           <p class="brief-e" id="brief-e" role="alert"></p>
-          <p class="brief-u">{{ b.use }} <a class="ilink" href="{{ u_page('privacy') }}">{{ ui.privacy }}</a></p>
+          <p class="brief-u"><b>{{ b.soon }}.</b> {{ b.use }} <a class="ilink" href="{{ u_page('privacy') }}">{{ ui.privacy }}</a></p>
         </div>
       </form>
       <div class="sent" id="sent" tabindex="-1" hidden>
@@ -42,6 +42,7 @@
         <button class="tlink" type="button">{{ b.done.fix }}</button>
       </div>
       <p class="mail-l">{{ b.or }}</p>
+      {{ chat('WhatsApp ' ~ site.phone_nb, 'mail px', b.wa.need.replace('{need}', b.services[on]) if on else b.wa.hi, 'wa') }}
       <a class="mail px" id="mail" href="mailto:{{ site.email }}" data-text="{{ site.email }}"><span class="t">{{ site.email }}</span></a>
     </div>
     <div class="eye-big" id="eye-big" aria-hidden="true"><canvas class="pix"></canvas></div>

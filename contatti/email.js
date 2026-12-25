@@ -37,12 +37,13 @@ const title = s => `<h1 style="${F}margin:0 0 18px;font-size:42px;line-height:1.
 export function forRobert(r, copy) {
   const mail = emailIn(r.contact), mobile = mail ? '' : mobileIn(r.contact), name = r.name.replace(/["<>\\,;:@]/g, ' ').replace(/\s+/g, ' ').trim() || 'Qualcuno', need = T.it.needs[r.need];
   const subject = `${r.doubt ? 'Forse spam. ' : ''}${r.name}: ${need}`;
-  const when = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(r.at)).replace(/ alle ore |, (?=\d\d:)/, ' alle ');
+  const say = d => new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(d).replace(/ alle ore |, (?=\d\d:)/, ' alle ');
+  const when = say(new Date(r.at)), by = r.doubt ? '' : `Hai promesso 24 ore: rispondi entro ${say(new Date(Date.parse(r.at) + 864e5))}.`;
   const from = `${T.site.replace('https://', '')}${r.page}`, notes = [r.lang === 'en' ? 'Ha scritto dal sito in inglese.' : '', copy ? 'La conferma automatica è partita.' : mail ? 'La conferma automatica non è partita.' : ''].filter(Boolean).join(' ');
-  const text = [r.name.toUpperCase(), `Cosa serve: ${need}`, r.more, r.contact, mail ? 'Se premi Rispondi scrivi già a questo indirizzo.' : mobile ? `WhatsApp: https://wa.me/${mobile}` : '', `Dalla pagina ${from}, ${when}. ${notes}`.trim()].filter(Boolean).join('\n\n') + '\n';
+  const text = [r.name.toUpperCase(), `Cosa serve: ${need}`, r.more, r.contact, mail ? 'Se premi Rispondi scrivi già a questo indirizzo.' : mobile ? `WhatsApp: https://wa.me/${mobile}` : '', by, `Dalla pagina ${from}, ${when}. ${notes}`.trim()].filter(Boolean).join('\n\n') + '\n';
   const html = wrap('it', subject, '', title(r.name) + sheet(r.need, '', first(need), r.more)
     + `<p style="${F}margin:0 0 6px;font-size:24px;line-height:1.3;font-weight:800;word-break:break-word">${mail ? link('mailto:' + mail, r.contact) : link('tel:' + r.contact.replace(/[^\d+]/g, ''), r.contact)}</p>`
-    + `<p style="${P}">${mail ? 'Se premi «Rispondi» scrivi già a questo indirizzo.' : mobile ? link('https://wa.me/' + mobile, 'Scrivi su WhatsApp') : 'Ha lasciato un telefono, non un’email.'}</p>`
+    + `<p style="${P}">${mail ? 'Se premi «Rispondi» scrivi già a questo indirizzo.' : mobile ? link('https://wa.me/' + mobile, 'Scrivi su WhatsApp') : 'Ha lasciato un telefono, non un’email.'}${by && `<br>${esc(by)}`}</p>`
     + `<p style="${SMALL};margin-top:26px">Dalla pagina ${link(T.site + r.page, from)}, ${esc(when)}. ${esc(notes)}</p>`);
   return { from: `${name} dal sito <sito@${T.from}>`, to: [T.email], reply_to: mail || T.email, subject, text, html, tags: [{ name: 'tipo', value: 'richiesta' }] };
 }
@@ -53,10 +54,10 @@ export function forClient(r) {
   const t = T[r.lang].mail, name = /^[\p{L}\p{M}'’ .-]+$/u.test(r.name) && !/https?|www|\.\p{L}{2,}/iu.test(r.name) ? r.name : '', need = first(T[r.lang].needs[r.need]);
   const say = s => (name ? fill(s, { name }) : first(s.replace(/^\{name\}, |\s?\{name\}/, '')));
   const subject = say(t.subject), hello = say(t.text), site = T.site.replace('https://', '');
-  const text = [t.title.toUpperCase(), hello, `${t.wrote} ${T[r.lang].needs[r.need]}.`, t.add, `${T.name}\n${T[r.lang].role}\n${T.site}${T[r.lang].home}`, `${t.why} ${T[r.lang].privacy_l}: ${T.site}${T[r.lang].privacy}`].join('\n\n') + '\n';
+  const text = [t.title.toUpperCase(), hello, `${t.wrote} ${T[r.lang].needs[r.need]}.`, t.add, `${T.name}\n${T[r.lang].role}\n${T.site}${T[r.lang].home}\nWhatsApp ${T.phone}`, `${t.why} ${T[r.lang].privacy_l}: ${T.site}${T[r.lang].privacy}`].join('\n\n') + '\n';
   const html = wrap(r.lang, subject, t.preview, `<img src="${T.site}/assets/img/mail/occhio.gif" width="160" height="160" alt="" style="display:block;width:160px;height:160px;border:0;margin:0 0 22px -4px">` + title(t.title)
     + `<p style="${P}">${esc(hello)}</p>` + sheet(r.need, t.wrote, need) + `<p style="${P}">${esc(t.add)}</p>`
-    + `<p style="${P};margin-top:28px"><b style="font-weight:800">${esc(T.name)}</b><br>${esc(T[r.lang].role)}<br>${link(T.site + T[r.lang].home, site)}</p>`
+    + `<p style="${P};margin-top:28px"><b style="font-weight:800">${esc(T.name)}</b><br>${esc(T[r.lang].role)}<br>${link(T.site + T[r.lang].home, site)}<br>${link(T.wa, 'WhatsApp ' + T.phone)}</p>`
     + `<p style="${SMALL};margin-top:34px;opacity:.72">${esc(t.why)} ${link(T.site + T[r.lang].privacy, T[r.lang].privacy_l)}</p>`);
   return { from: `${T.name} <info@${T.from}>`, to: [emailIn(r.contact)], reply_to: T.email, subject, text, html, headers: { 'Auto-Submitted': 'auto-replied', 'X-Auto-Response-Suppress': 'All' }, tags: [{ name: 'tipo', value: 'conferma' }] };
 }

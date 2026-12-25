@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, wood, rel_card, faq_list, edge, tram with context %}
+{% from '_macros.html' import ph, wood, rel_card, faq_list, edge, tram, soon, voice with context %}
 {% from '_scenes.html' import scenes with context %}
 {% block main %}
 <section class="c-hero" aria-labelledby="p-h">
@@ -15,6 +15,7 @@
       <a class="btn btn-fill" href="#{{ ui.id.contact }}">{{ ui.write }}</a>
       <a class="btn btn-line" href="#{{ ui.id.related }}">{{ ui.see_works }}</a>
     </div>
+    {{ soon() }}
   </div>
 </section>
 {{ edge('#000000') }}
@@ -48,6 +49,11 @@
 <section class="p-sec p-rel dots" id="{{ ui.id.related }}" aria-labelledby="rel-h">
   {{ ph('h2', c.works_title, 'rel-h', 'h-l') }}
   <div class="rel rel-{{ related | length }}">{% for w in related %}{{ rel_card(w, img) }}{% endfor %}</div>
+  <div class="says">
+    <h3 class="sr">{{ ui.voices }}</h3>
+    {% for q in voices['items'] if q.work %}{{ voice(q, 'light', False, False) }}{% endfor %}
+    <p class="says-n">{{ voices.note }}</p>
+  </div>
 </section>
 
 <section class="faq dots" aria-labelledby="faq-h">

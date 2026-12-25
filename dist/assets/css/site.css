@@ -143,7 +143,25 @@ html.js .logo-t{display:none}
 .role{font-size:clamp(24px,2.25vw,40px)}
 .hero .lead{max-width:41ch;margin-top:14px;color:#d6d6d6}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+/* entro quando rispondo, e la chat: in home sotto la frase, nelle altre pagine sotto i pulsanti */
+.soon{margin-top:18px;font-size:17px;line-height:1.45;font-weight:650;text-wrap:balance}.soon .ilink{color:inherit}.hero .soon{margin-top:10px}
+@media (max-width:389px){.hero-cta+.soon{font-size:15.5px}}
 .hero-side{display:flex;flex-direction:column;align-items:flex-end;gap:20px}
+/* le parole dei clienti: grandi, stampate sul foglio, con il segno « nell'inchiostro del lavoro */
+.says{display:grid;gap:clamp(58px,10vh,120px);margin-top:clamp(84px,16vh,180px)}
+.say{position:relative;margin:0;width:min(100%,clamp(560px,62vw,1080px));padding-left:clamp(76px,7.6vw,136px)}
+.say:nth-of-type(even){margin-left:auto}
+.say::before{content:"";position:absolute;left:0;top:.35vw;width:clamp(48px,4.8vw,86px);aspect-ratio:4/3;background:var(--qi);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h3v1h-3zM3 1h3v1h-3zM2 2h3v1h-3zM1 3h3v1h-3zM0 4h3v1h-3zM1 5h3v1h-3zM2 6h3v1h-3zM3 7h3v1h-3zM4 8h3v1h-3zM9 0h3v1h-3zM8 1h3v1h-3zM7 2h3v1h-3zM6 3h3v1h-3zM5 4h3v1h-3zM6 5h3v1h-3zM7 6h3v1h-3zM8 7h3v1h-3zM9 8h3v1h-3z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 9' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h3v1h-3zM3 1h3v1h-3zM2 2h3v1h-3zM1 3h3v1h-3zM0 4h3v1h-3zM1 5h3v1h-3zM2 6h3v1h-3zM3 7h3v1h-3zM4 8h3v1h-3zM9 0h3v1h-3zM8 1h3v1h-3zM7 2h3v1h-3zM6 3h3v1h-3zM5 4h3v1h-3zM6 5h3v1h-3zM7 6h3v1h-3zM8 7h3v1h-3zM9 8h3v1h-3z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.say blockquote{margin:0}
+.say p{font-size:clamp(25px,2.75vw,48px);font-weight:760;font-stretch:110%;line-height:1.15;letter-spacing:-.008em;text-wrap:pretty}
+.say p span{opacity:.14;transition:opacity .3s linear}.say p .on{opacity:1}
+.say figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 26px;margin-top:clamp(14px,1.5vw,24px);color:var(--mut);font-size:18px;line-height:1.45}
+.say figcaption b{color:var(--fg);font-weight:750;font-stretch:110%}
+.says-n{color:var(--mut);font-size:15px}
+.says-w{gap:clamp(26px,4vh,44px);margin-top:0}.says-w .say p{font-size:clamp(24px,2.35vw,40px)}.says-w .says-n,.says-b .says-n{margin-left:clamp(76px,7.6vw,136px)}
+/* sul foglio colorato le parole stanno su un'etichetta nera, come le altre scritte di quella fascia */
+.says-b{--fg:#fdfdfd;--mut:#c9c9c9;position:relative;gap:clamp(14px,2vh,22px);width:min(100%,clamp(620px,70vw,1180px));margin-top:clamp(60px,9vw,130px);padding:clamp(28px,3.2vw,54px) clamp(22px,3.4vw,58px) clamp(24px,2.8vw,46px);background:#0a0a0a;color:#fdfdfd}.says-b .say{width:auto}.says-b .say p{font-size:clamp(23px,2.35vw,40px)}
+@media (max-width:900px){.says{gap:52px;margin-top:62px}.say{padding:52px 0 0}.say::before{top:0;width:48px}.say p{font-size:clamp(23px,6.6vw,34px)}.say figcaption{font-size:17px}.says-w,.says-b{gap:14px}.says-w .says-n,.says-b .says-n{margin-left:0}}
 /* scelta del retino */
 .retini{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
 .retini div{display:flex;gap:6px}
@@ -162,7 +180,13 @@ html.js .logo-t{display:none}
   .hero .lead{margin-top:10px;font-size:17px}
 }
 @media (max-width:520px){.hero-side{flex-wrap:wrap}.retini label{width:32px;height:32px}}
+@media (max-width:340px){.hero-cta .btn{padding:0 15px}}
 @media (max-width:900px) and (max-height:640px){.hero .retini{display:none}}
+/* sui telefoni bassi (o con le barre del browser aperte) la promessa continua sulla riga della frase: il nome resta grande */
+@media (max-width:900px) and (max-height:700px){.hero .lead,.hero .soon{display:inline;background:none;box-shadow:none}.hero-say{background:var(--bg);box-shadow:0 0 0 6px var(--bg)}.hero-say .role{margin-bottom:10px}}
+@media (max-width:900px) and (max-height:500px) and (orientation:portrait){.hero .lead{display:none}}
+/* telefono in orizzontale: testo a sinistra, pulsanti a destra */
+@media (max-width:900px) and (max-height:480px) and (orientation:landscape){.hero{grid-template-columns:minmax(0,1fr) auto;gap:20px}.hero-cta{flex-wrap:nowrap}.hero-say .role{font-size:24px}.hero .lead,.hero .soon{font-size:16px}}
 /* quando la barra del browser si ritira lo schermo si allunga: l'occhio arriva fino in fondo anche allora.
    Su iPhone la pagina si vede anche sotto la barretta dell'indirizzo, oltre la finestra: --under è quel pezzo in più */
 @supports (height:100lvh){@media (max-width:900px){
@@ -434,7 +458,7 @@ html.js .method:not(.flat) .steps li+li:not([style]){visibility:hidden}
 .brief-e{flex:1 1 0;max-width:36ch;color:#ff7d3f;font-weight:650;font-size:18px;line-height:1.4}.brief-e:empty,.brief-e:not(:empty)+.brief-u{display:none}.brief-e .ilink{color:inherit}
 .contact-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:26px}
 .contact-actions .btn{min-width:200px;min-height:60px;font-size:18px}
-.brief-u{max-width:34ch;color:var(--mut);font-size:15px;line-height:1.45}
+.brief-u{max-width:34ch;color:var(--mut);font-size:15px;line-height:1.45}.brief-u b{display:block;color:var(--fg);font-size:17px;font-weight:650}
 /* spedito: domande e risposte volano nella pupilla, poi l'occhio fa l'occhiolino */
 #brief[aria-busy] .btn{pointer-events:none}
 .gone>*{opacity:0;transition:opacity .22s linear}.gone .contact-actions{opacity:1}
@@ -447,7 +471,7 @@ html.js .method:not(.flat) .steps li+li:not([style]){visibility:hidden}
 .sent-c{margin-top:14px;max-width:44ch;color:var(--mut);font-size:18px}
 .sent .tlink{margin-top:22px;border:0;color:inherit;cursor:pointer}
 .mail-l{margin-top:44px;color:var(--mut)}
-.mail{display:inline-block;margin-top:4px;font-size:clamp(20px,1.7vw,28px);text-decoration:none;padding-bottom:8px;background:var(--rule) repeat-x 0 100%/4px 2px}.mail:focus-visible{background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 3px no-repeat}@media (hover:hover){.mail:hover{background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 3px no-repeat}}
+.mail{display:block;width:fit-content;max-width:100%;margin-top:4px;font-size:clamp(20px,1.7vw,28px);text-decoration:none;padding-bottom:8px;background:var(--rule) repeat-x 0 100%/4px 2px}.mail:focus-visible{background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 3px no-repeat}@media (hover:hover){.mail:hover{background:linear-gradient(var(--fg),var(--fg)) 0 100%/100% 3px no-repeat}}
 .eye-big{position:relative;aspect-ratio:1;width:128%;margin-right:-28%}
 .eye-big canvas{position:absolute;left:0;top:0}
 /* l'occhio prende il colore di quello che hai scelto: moltiplicato, tocca solo il bianco */
@@ -783,7 +807,7 @@ html.fine.moved .cur{display:block}
 .q-hero .wood{color:var(--in)}
 .q-hero .h-sub{font-weight:800}
 .q-hero .lead{font-weight:600}
-.q-hero .btn-line{background:var(--pa)}
+.q-hero .btn-line{background:var(--pa)}.q-hero .soon{width:fit-content;background:var(--pa);box-shadow:0 0 0 7px var(--pa)}  /* sopra la nuvola di punti si legge solo con la sua carta dietro */
 .w-band.q-band{display:grid;gap:clamp(54px,7vw,110px);padding-bottom:clamp(110px,12vw,200px)}
 .q-band>.w-dots{z-index:0}
 .q-band-h{position:relative;z-index:1;justify-self:start;margin:0;padding:12px 18px;background:#0a0a0a;color:#fdfdfd;font-size:clamp(28px,3.4vw,56px)}

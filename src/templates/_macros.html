@@ -38,6 +38,25 @@
 </div>
 {%- endmacro %}
 
+{# la promessa sotto i pulsanti: entro quando rispondo, e la chat #}
+{% macro soon(pre='') -%}
+<p class="soon">{% if pre %}{{ pre }} {% endif %}{{ site.brief.soon }}, {{ site.brief.also }} {{ chat('WhatsApp', 'ilink', site.brief.wa.hi) }}.</p>
+{%- endmacro %}
+
+{# un link che apre WhatsApp con il messaggio già iniziato #}
+{% macro chat(text, cls='', hi='', id=None) -%}
+<a{% if cls %} class="{{ cls }}"{% endif %}{% if id %} id="{{ id }}"{% endif %} href="{{ site.wa }}{% if hi %}?text={{ hi | urlencode }}{% endif %}" target="_blank" rel="noopener"{% if 'px' in cls %} data-text="{{ text }}"><span class="t">{{ text }}</span>{% else %}>{{ text }}{% endif %}<span class="sr">, {{ ui.new_tab }}</span></a>
+{%- endmacro %}
+
+{# le parole di un cliente, così come le ha scritte: si stampano una alla volta mentre le leggi. «ink» è l'inchiostro del segno: scuro sulla carta, chiaro sul nero #}
+{% macro voice(q, ink='ink', full=False, case=True) -%}
+{% set w = (work_pages | selectattr('id', 'equalto', q.work) | first) if q.work else None %}
+<figure class="say" style="--qi:{{ q[ink] }}">
+  <blockquote><p>{{ q.full if full and q.full else q.text }}</p></blockquote>
+  <figcaption><span><b>{{ q.who }}</b>{% if q.role %}, {{ q.role }}{% endif %}</span>{% if w and case %}<a class="tlink" href="{{ u_work(w) }}">{{ ui.read_case }}<span class="sr">: {{ w.name }}</span></a>{% endif %}</figcaption>
+</figure>
+{%- endmacro %}
+
 {# le due inquadrature del bordo strappato fra un foglio e l'altro #}
 {% macro edge(col='#fbfbf9', cls='') -%}
 <div class="edge{{ ' ' ~ cls if cls }}" data-c="{{ col }}" aria-hidden="true"><canvas></canvas></div>

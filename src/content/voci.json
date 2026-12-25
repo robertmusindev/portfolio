@@ -1,0 +1,31 @@
+{
+  "note": "Recensioni lasciate su Google.",
+  "note_one": "Recensione lasciata su Google.",
+  "items": [
+    {
+      "work": "klen-projects",
+      "who": "KLEN",
+      "role": "artista multidisciplinare",
+      "ink": "#2410cf",
+      "light": "#b894ff",
+      "text": "Mi sono affidato a Robert per la realizzazione del mio portfolio e il risultato ha superato le aspettative.",
+      "full": "Mi sono affidato a Robert per la realizzazione del mio portfolio e il risultato ha superato le aspettative. Il sito è moderno, professionale e valorizza perfettamente tutti i miei lavori. Robert è stato disponibile, veloce e attento a ogni dettaglio: assolutamente consigliato."
+    },
+    {
+      "who": "Angelica B.",
+      "role": "",
+      "ink": "#0b6bd6",
+      "light": "#46b8ff",
+      "text": "Mi sono fatta fare un sito per la mia attività e lo adoro. […] Mi sta aiutando moltissimo nella gestione della mia attività."
+    },
+    {
+      "work": "saci-costruzioni",
+      "who": "Saci Costruzioni",
+      "role": "impresa edile in Valsassina",
+      "ink": "#c2410c",
+      "light": "#ef6a3a",
+      "text": "Sito web fatto con i dettagli, proprio quelli che contano veramente per un'azienda in fase di crescita.",
+      "full": "In tempi molto brevi sono riusciti a crearmi un sito molto professionale […]. Sito web fatto con i dettagli, proprio quelli che contano veramente per un'azienda in fase di crescita."
+    }
+  ]
+}

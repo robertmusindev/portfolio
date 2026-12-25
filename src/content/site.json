@@ -4,6 +4,7 @@
   "url": "https://robertmusin.dev/",
   "mail_from": "mail.robertmusin.dev",
   "email": "info@robertmusin.dev",
+  "phone": "+39 324 075 3153",
   "github": "https://github.com/robertmusindev",
   "piva": "",
   "year": 2026,
@@ -86,6 +87,7 @@
     "new_tab": "si apre in una nuova scheda",
     "write": "Scrivimi",
     "see_works": "Guarda i lavori",
+    "voices": "Cosa dicono i clienti",
     "related": "Lavori collegati",
     "faq": "Domande frequenti",
     "other_services": "Altri servizi",
@@ -135,7 +137,13 @@
     "more_opt": "se vuoi",
     "send": "Invia",
     "sending": "Un attimo",
+    "soon": "Rispondo entro 24 ore",
+    "also": "anche su",
     "use": "Uso questi dati solo per risponderti.",
+    "wa": {
+      "hi": "Ciao Robert, ti scrivo dal tuo sito.",
+      "need": "Ciao Robert, mi serve {need}."
+    },
     "trap": "Lascia vuoto questo campo",
     "err": {
       "name": "Manca il tuo nome.",
@@ -151,16 +159,16 @@
     "done": {
       "wood": "Ricevuto!",
       "thanks": "Grazie, {name}.",
-      "mail": "Ti rispondo a {x}.",
-      "tel": "Ti chiamo o ti scrivo al {x}.",
+      "mail": "Ti rispondo entro 24 ore a {x}.",
+      "tel": "Ti chiamo o ti scrivo entro 24 ore al {x}.",
       "copy": "Nella tua posta trovi una conferma. Se non la vedi, guarda nello spam.",
       "fix": "Non è giusto? Correggi"
     },
     "mail": {
       "subject": "{name}, ho ricevuto la tua richiesta",
-      "preview": "La leggo io e ti rispondo a questo indirizzo.",
+      "preview": "La leggo io e ti rispondo entro 24 ore.",
       "title": "Ricevuto!",
-      "text": "Ciao {name}, grazie. La tua richiesta la leggo io, e ti rispondo a questo indirizzo.",
+      "text": "Ciao {name}, grazie. La tua richiesta la leggo io, e ti rispondo entro 24 ore a questo indirizzo.",
       "wrote": "Mi hai chiesto:",
       "add": "Vuoi aggiungere qualcosa? Rispondi a questa email.",
       "why": "Ricevi questa email perché hai usato il modulo di robertmusin.dev. Se non sei stato tu, ignorala: non arriverà altro."

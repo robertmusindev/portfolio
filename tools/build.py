@@ -88,9 +88,12 @@ def content(L):
             d['_src'].append(SRC / 'content' / 'pagine' / 'prices.json')
         return fill(d, L['code'])
     C = {'site': ld('site.json'), 'home': ld('home.json')}
+    C['site']['wa'] = 'https://wa.me/' + re.sub(r'\D', '', C['site']['phone'])
+    C['site']['phone_nb'] = C['site']['phone'].replace(' ', '\u00a0')
     for k, folder in (('services', 'servizi'), ('cities', 'citta'), ('works', 'lavori'), ('sectors', 'settori')):
         C[k] = sorted((ld(f'{folder}/{f.name}') for f in (SRC / 'content' / folder).glob('*.json')), key=lambda d: d['order'])
     C['work_pages'] = [w for w in C['works'] if w.get('page', True)]
+    C['voices'] = ld('voci.json')
     C['extra'] = {f.stem: ld(f'pagine/{f.name}') | {'id': f.stem} for f in (SRC / 'content' / 'pagine').glob('*.json')}
     # percorsi di ogni pagina in questa lingua, con una chiave comune per collegare le traduzioni
     P = {('home',): L['prefix']}
@@ -295,7 +298,7 @@ def render(tpl, path, ctx, L, key=None):
             if O['code'] != L['code'] and key in ALL[O['code']]['P']:
                 others.append({'code': O['code'], 'label': ALL[O['code']]['site']['ui']['lang_label'], 'name': ALL[O['code']]['site']['ui']['lang_name'], 'href': to(ALL[O['code']]['P'][key])})
     html = env.get_template(tpl).render(
-        site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], sectors=C['sectors'], works=C['works'], work_pages=C['work_pages'], extra=C['extra'], L=L,
+        site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], sectors=C['sectors'], works=C['works'], work_pages=C['work_pages'], voices=C['voices'], extra=C['extra'], L=L,
         alts=alternates(key) if key else [], langs=others, locales=[O['locale'] for O in LANGS if O['code'] != L['code']],
         link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]), u_sec=lambda x: to(C['P'][('sec', x['id'])]), u_page=lambda k, frag='': to(C['P'][('page', k)], frag), u_svc_id=lambda i: to(C['P'][('svc', i)]), poster=poster, money=lambda k, c, wood=False: money(k, c, L['code'], ' ' if wood else '\u00a0'),
         asset=asset, img=img, imgw=imgw, md=md, root=root, path=path, base=BASE, today=TODAY, preview=PREVIEW, **ctx)
@@ -344,7 +347,7 @@ def build_lang(L):
     hp = P[('home',)]
     # home
     pro = {'@type': 'ProfessionalService', '@id': BASE + '#attivita', 'name': site['name'] + ', ' + site['role'].lower(),
-           'url': BASE + hp, 'email': 'mailto:' + site['email'], 'image': BASE + 'og/home.jpg', 'founder': PERSON, 'knowsLanguage': site.get('languages', ['it']),
+           'url': BASE + hp, 'email': 'mailto:' + site['email'], 'telephone': site['phone'], 'image': BASE + 'og/home.jpg', 'founder': PERSON, 'knowsLanguage': site.get('languages', ['it']),
            'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': ui['services'], 'itemListElement': [
                {'@type': 'Offer', 'itemOffered': {'@id': BASE + P[('svc', s['id'])] + '#servizio', 'name': s['name']}} for s in services]}} | AREA | ADDR
     render('home.html', hp, {'page': home['seo'] | {'kind': 'home'}, 'home': home,
@@ -461,7 +464,7 @@ def reply_texts(L):
 
 
 if not PREVIEW:
-    texts = {'site': BASE.rstrip('/'), 'name': site['name'], 'email': site['email'], 'from': site['mail_from'], 'colors': {x['id']: x['theme']['paper'] for x in ALL['it']['services']}} | {L['code']: reply_texts(L) for L in LANGS}
+    texts = {'site': BASE.rstrip('/'), 'name': site['name'], 'email': site['email'], 'phone': site['phone'], 'wa': site['wa'], 'from': site['mail_from'], 'colors': {x['id']: x['theme']['paper'] for x in ALL['it']['services']}} | {L['code']: reply_texts(L) for L in LANGS}
     (ROOT / 'contatti').mkdir(exist_ok=True)
     (ROOT / 'contatti' / 'testi.js').write_text('// Generato da tools/build.py: i testi si cambiano in src/content/.\nexport default ' + json.dumps(texts, ensure_ascii=False, indent=1) + ';\n', encoding='utf-8')
 
@@ -483,7 +486,8 @@ def read_mark(path):
 
 
 def mark_of(h):
-    h = re.sub(r'<form id="brief".*?</form>|<p class="brief-t">.*?</p>|<div class="sent".*?</div>', ' ', h, flags=re.S)  # il modulo è uguale dappertutto: se cambia lui, la pagina non è una pagina nuova
+    # il modulo, la riga delle 24 ore e la chat sono uguali dappertutto: se cambiano loro, la pagina non è una pagina nuova
+    h = re.sub(r'<form id="brief".*?</form>|<p class="(?:brief-t|soon)">.*?</p>|<div class="sent".*?</div>|<a class="mail px" id="wa".*?</a>', ' ', h, flags=re.S)
     main = re.sub(r'<(script|style|svg|template)\b.*?</\1>', ' ', re.search(r'<main\b.*?</main>', h, re.S).group(0), flags=re.S)
     seen = re.findall(r'<title>(.*?)</title>', h, re.S) + re.findall(r'<meta name="description" content="([^"]*)"', h)
     seen += re.findall(r'\b(?:href|src)="([^"?]*)', main) + [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', main))]
@@ -513,7 +517,7 @@ for L in LANGS:
            '', f"## {u['works']}", ''] + [f"- [{w['name']}]({link_(('work', w['id']))}): {w['summary']}" for w in C['work_pages']] + [
            '', f"## {u['sectors']}", ''] + [f"- [{x['name']}]({link_(('sec', x['id']))}): {x['short']}" for x in C['sectors']] + [
            '', f"## {u['where']}", ''] + [f"- [{c['city']}]({link_(('city', c['id']))}): {c['hero']['h1']}, {c['hero']['h1_sub']}. {plain(c['hero']['lead'])}" for c in C['cities']] + [
-           '', f"## {u['contacts']}", '', f"- Email: {site['email']}", f"- GitHub: {site['github']}"] + [f"- [{u[k]}]({link_(('page', k))}): {C['extra'][k]['seo']['description']}" for k in ('prices', 'collab', 'lab')] + ['']
+           '', f"## {u['contacts']}", '', f"- Email: {site['email']}", f"- WhatsApp: {site['phone']}", f"- {C['site']['brief']['soon']}", f"- GitHub: {site['github']}"] + [f"- [{u[k]}]({link_(('page', k))}): {C['extra'][k]['seo']['description']}" for k in ('prices', 'collab', 'lab')] + ['']
 (OUT / 'llms.txt').write_text('\n'.join(ll), encoding='utf-8')
 (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')
 (OUT / 'site.webmanifest').write_text(json.dumps({

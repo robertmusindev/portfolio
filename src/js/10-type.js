@@ -48,7 +48,7 @@ class Wood {
     this.c = mk('canvas', 'pix'); this.c.setAttribute('aria-hidden', 'true'); el.appendChild(this.c); this.x = this.c.getContext('2d', { willReadFrequently: true });
     this.vis = false; this.on = !!(o.instant || RM); this.g = this.on ? 1 : 0; this.wave = Math.random() * 6; this.amp = 0; this.sig = ''; el.__wood = this; woods.push(this); wio.observe(el); this.layout(); el.classList.add('ok');
   }
-  lines() { const s = ((VW < 700 || (this.o.tall && VW < 1100 && VH > VW * 1.1)) && this.el.dataset.narrow) || this.el.dataset.wood; return s.split('|').map(l => { const a = []; for (let i = 0; i < l.length; i++) { if (l[i] === '@' && this.o.eye) a.push('@o'); else a.push(l[i]); } return a; }); }
+  lines() { const s = ((this.o.tall ? VH > VW && VW < 700 || VW < 1100 && VH > VW * 1.1 : VW < 700) && this.el.dataset.narrow) || this.el.dataset.wood; return s.split('|').map(l => { const a = []; for (let i = 0; i < l.length; i++) { if (l[i] === '@' && this.o.eye) a.push('@o'); else a.push(l[i]); } return a; }); }
   layout() {
     const W = this.el.clientWidth, o = this.o; if (!W) return; this.W = W;
     const L = this.lines(), hw = this.el.classList.contains('wood-f') && parseFloat(getComputedStyle(this.el).getPropertyValue('--hw')); let hs = L.map(l => o.fixed ? o.fixed() : hw ? W * hw : woodH(l, W, o.gap));  // wood-f: every line as tall as --hw times the width, whatever it says

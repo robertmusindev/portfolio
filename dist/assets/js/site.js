@@ -87,7 +87,7 @@ this.el = el; this.o = Object.assign({ px: P, gap: .055, lead: .075, amp: .62 },
 this.c = mk('canvas', 'pix'); this.c.setAttribute('aria-hidden', 'true'); el.appendChild(this.c); this.x = this.c.getContext('2d', { willReadFrequently: true });
 this.vis = false; this.on = !!(o.instant || RM); this.g = this.on ? 1 : 0; this.wave = Math.random() * 6; this.amp = 0; this.sig = ''; el.__wood = this; woods.push(this); wio.observe(el); this.layout(); el.classList.add('ok');
 }
-lines() { const s = ((VW < 700 || (this.o.tall && VW < 1100 && VH > VW * 1.1)) && this.el.dataset.narrow) || this.el.dataset.wood; return s.split('|').map(l => { const a = []; for (let i = 0; i < l.length; i++) { if (l[i] === '@' && this.o.eye) a.push('@o'); else a.push(l[i]); } return a; }); }
+lines() { const s = ((this.o.tall ? VH > VW && VW < 700 || VW < 1100 && VH > VW * 1.1 : VW < 700) && this.el.dataset.narrow) || this.el.dataset.wood; return s.split('|').map(l => { const a = []; for (let i = 0; i < l.length; i++) { if (l[i] === '@' && this.o.eye) a.push('@o'); else a.push(l[i]); } return a; }); }
 layout() {
 const W = this.el.clientWidth, o = this.o; if (!W) return; this.W = W;
 const L = this.lines(), hw = this.el.classList.contains('wood-f') && parseFloat(getComputedStyle(this.el).getPropertyValue('--hw')); let hs = L.map(l => o.fixed ? o.fixed() : hw ? W * hw : woodH(l, W, o.gap));  // wood-f: every line as tall as --hw times the width, whatever it says
@@ -1512,7 +1512,8 @@ i.addEventListener('input', () => { if (i === F.altro) grow(); if (i.type === 'r
 if (i.enterKeyHint === 'next') i.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); F.contatto.focus(); } });
 }
 form.addEventListener('submit', send); $('.tlink', sent).addEventListener('click', fix);
-for (const m of [$('#mail'), $('.btn', form)]) if (m) { m.addEventListener('pointerenter', () => { warm = 1; }); m.addEventListener('pointerleave', () => { warm = 0; }); }
+const wa = $('#wa'); wa.addEventListener('click', () => { const p = picked(); wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(p ? put(S.wa.need, { need: S.need[p.value] }) : S.wa.hi); });
+for (const m of [wa, $('#mail'), $('.btn', form)]) if (m) { m.addEventListener('pointerenter', () => { warm = 1; }); m.addEventListener('pointerleave', () => { warm = 0; }); }
 }
 const clear = () => { $$('[aria-invalid]', form).forEach(i => { i.removeAttribute('aria-invalid'); i.removeAttribute('aria-describedby'); }); $('.brief-e', form).textContent = ''; };
 function fault(why, x) {
@@ -1607,6 +1608,8 @@ if (!vis) return; if (W !== a.clientWidth || H !== a.clientHeight) { W = a.clien
 if (Math.abs(tx - cx) + Math.abs(ty - cy) > .004) { cx = damp(cx, tx, 4, dt); cy = damp(cy, ty, 4, dt); dirty = true; } if (!dirty || (fr = !fr)) return; dirty = false; drawPoster(x, W, H, Object.assign({}, p, { cloud: [cx, cy] }), [], { bare: true });
 });
 });
+const says = RM ? [] : $$('.say p').map(p => { const W = p.textContent.trim().split(/\s+/), s = W.map(w => { const e = mk('span'); e.textContent = w; return e; }); p.textContent = ''; s.forEach((e, i) => { if (i) p.append(' '); p.append(e); }); return { p, s, n: 0 }; });
+if (says.length) pageT.push(() => { for (const q of says) { if (q.n === q.s.length) continue; const r = q.p.getBoundingClientRect(); if (r.top > VH || r.bottom < 0) continue; const n = Math.round(clamp((VH * .9 - r.top) / (VH * .3 + r.height * .7), 0, 1) * q.s.length); for (; q.n < n; q.n++) q.s[q.n].classList.add('on'); } });
 const forming = v => { pageT.push(dt => { if (!v.vis || v.u.melt <= 0) return; v.t0 = (v.t0 || 0) + dt; if (v.t0 > .35) v.u.melt = Math.max(0, v.u.melt - dt / 1.25); }); };
 const lost = (() => {
 const wm = $('#nf-word'); if (!wm) return null; const box = $('.nf-eye', wm), eye = new Eye({ base: .72, shut: !RM }), at = { x: 0, y: 0, r: 40 }; let view = null, wood = null;

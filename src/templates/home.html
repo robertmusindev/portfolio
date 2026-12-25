@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from '_macros.html' import ph, wood, shot, poster_art, faq_list, edge, retini with context %}
+{% from '_macros.html' import ph, wood, shot, poster_art, faq_list, edge, retini, soon, voice with context %}
 {% block main %}
 <section class="intro" id="top" aria-labelledby="hero-h">
   <div class="intro-pin" id="pin">
@@ -9,6 +9,7 @@
       <div class="hero-say">
         <h1 class="hero-h" id="hero-h"><span class="sr">Robert Musin, </span><span class="role px" data-text="{{ home.hero.role }}"><span class="t">{{ home.hero.role }}</span></span></h1>
         <p class="lead">{{ md(home.hero.lead) }}</p>
+        {{ soon(home.hero['from']) }}
       </div>
       <div class="hero-side">
         {{ retini() }}
@@ -85,6 +86,11 @@
     </li>
     {% endfor %}
   </ul>
+  <div class="says">
+    <h3 class="sr">{{ ui.voices }}</h3>
+    {% for q in voices['items'] %}{{ voice(q) }}{% endfor %}
+    <p class="says-n">{{ voices.note }}</p>
+  </div>
 </section>
 
 <section class="method paper" id="{{ ui.id.method }}" aria-labelledby="met-h" data-img="{{ img(home.method.img) }}">
