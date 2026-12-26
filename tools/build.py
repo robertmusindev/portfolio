@@ -239,6 +239,25 @@ def poster(w):
     return json.dumps(w['poster'], ensure_ascii=False, separators=(',', ':'))
 
 
+def contrast(a, b):
+    def lum(h):
+        c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        c = [v / 12.92 if v <= .03928 else ((v + .055) / 1.055) ** 2.4 for v in c]
+        return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+    a, b = sorted((lum(a), lum(b)), reverse=True)
+    return (a + .05) / (b + .05)
+
+
+def inks(w):
+    """I tre inchiostri della scheda di un lavoro, ognuno con il testo che ci si legge sopra (almeno 4,5 a 1)."""
+    p = w['poster'] | (w.get('theme') or {})
+    out = []
+    for i, (bg, likes) in enumerate(((p['paper'], [p['ink']]), (p['ink2'], ['#fdfdfd']), (p['ink'], [p['paper']])), 1):
+        text = next(c for c in likes + ['#0a0a0a', '#fdfdfd'] if contrast(bg, c) >= 4.5)
+        out.append(f'--c{i}:{bg};--t{i}:{text}')
+    return ';'.join(out)
+
+
 pages = []  # (percorso, data dell'ultima modifica, chiave comune alle lingue) per la sitemap
 
 # dati strutturati: un solo grafo per pagina, con la persona e il sito sempre presenti
@@ -300,7 +319,7 @@ def render(tpl, path, ctx, L, key=None):
     html = env.get_template(tpl).render(
         site=C['site'], ui=C['site']['ui'], services=C['services'], cities=C['cities'], sectors=C['sectors'], works=C['works'], work_pages=C['work_pages'], voices=C['voices'], extra=C['extra'], L=L,
         alts=alternates(key) if key else [], langs=others, locales=[O['locale'] for O in LANGS if O['code'] != L['code']],
-        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]), u_sec=lambda x: to(C['P'][('sec', x['id'])]), u_page=lambda k, frag='': to(C['P'][('page', k)], frag), u_svc_id=lambda i: to(C['P'][('svc', i)]), poster=poster, money=lambda k, c, wood=False: money(k, c, L['code'], ' ' if wood else '\u00a0'),
+        link=link, u_svc=lambda s: to(C['P'][('svc', s['id'])]), u_work=lambda w: to(C['P'][('work', w['id'])]), u_city=lambda c: to(C['P'][('city', c['id'])]), u_sec=lambda x: to(C['P'][('sec', x['id'])]), u_page=lambda k, frag='': to(C['P'][('page', k)], frag), u_svc_id=lambda i: to(C['P'][('svc', i)]), poster=poster, inks=inks, money=lambda k, c, wood=False: money(k, c, L['code'], ' ' if wood else '\u00a0'),
         asset=asset, img=img, imgw=imgw, md=md, root=root, path=path, base=BASE, today=TODAY, preview=PREVIEW, **ctx)
     out = OUT / path / 'index.html' if path else OUT / 'index.html'
     if tpl == '404.html':

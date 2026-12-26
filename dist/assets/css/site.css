@@ -825,10 +825,33 @@ html.fine.moved .cur{display:block}
 .w-hero h1 .px{font-size:clamp(30px,2.9vw,44px)}
 .w-hero .h-sub{margin-top:8px;font-size:18px;font-weight:600;line-height:1.3;color:var(--mut)}
 .w-hero .work-sum{margin-top:12px}
-.w-meta{display:flex;flex-wrap:wrap;gap:24px clamp(28px,3.6vw,72px);padding-inline:var(--g)}
-.w-meta div{max-width:27ch}
-.w-meta dt{font-size:14px;font-weight:700;font-stretch:110%;color:var(--dim)}
-.w-meta dd{margin-top:5px;font-size:17px;line-height:1.45}
+.w-ft{position:relative;z-index:1}
+.w-ft dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.w-ft dl>div{padding:15px var(--g) 18px;background:var(--c,var(--c1));color:var(--fg);--fg:var(--t1)}
+.w-ft dl>div:nth-child(3n+2){--c:var(--c2);--fg:var(--t2)}.w-ft dl>div:nth-child(3n){--c:var(--c3);--fg:var(--t3)}
+.w-ft dt{font-size:14px;font-weight:700;font-stretch:110%;line-height:1.3}
+.w-ft dd{margin-top:6px;font-size:19px;font-weight:800;font-stretch:112%;line-height:1.2;text-wrap:balance;overflow-wrap:break-word}
+.w-ft .ft-a dd{display:flex;flex-wrap:wrap;gap:3px 20px;margin-top:3px}.ft-a a{flex:0 0 auto;max-width:100%;padding:3px 0;text-wrap:balance}
+.w-ft .ft-c dd{font-size:17px;font-stretch:106%;line-height:1.24}.ft-r{display:block}
+/* gli strumenti: i nomi lunghi per ultimi, così le righe si riempiono */
+.w-ft .ft-s dd{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:8px;font-size:16px;font-weight:700;font-stretch:100%;line-height:1.22}.ft-s .ft-w{order:1}
+/* l'inchiostro arriva a puntini: la maschera sparisce appena il colore è pieno */
+@property --dot{syntax:"<length>";inherits:false;initial-value:0px}
+html.js .w-ft dl>div:not(.ok){--dot:-1px;--m:radial-gradient(circle,#000 var(--dot),#0000 calc(var(--dot) + .8px));-webkit-mask:var(--m) 0 0/10px 10px,var(--m) 5px 5px/10px 10px;mask:var(--m) 0 0/10px 10px,var(--m) 5px 5px/10px 10px;transition:--dot .62s cubic-bezier(.3,.1,.5,1) calc(var(--n,0)*.1s)}
+html.js .w-ft dl>.in:not(.ok){--dot:5.6px}
+@media (max-width:900px){.w-ft dl>div:nth-child(odd):last-child{grid-column:1/-1}}
+@media (max-width:374px){.w-ft dl>div{padding-inline:14px}.w-ft dd{font-size:17px}.w-ft .ft-c dd{font-size:16px}.w-ft .ft-s dd{font-size:15px}}
+@media (min-width:901px){
+  .w-ft{padding:clamp(40px,5vw,88px) var(--g) 0}
+  .w-ft dl{grid-template-columns:repeat(3,minmax(0,1fr))}.w-ft .n4{grid-template-columns:1fr 1fr 1.2fr 1.5fr}.w-ft .n5>div:last-child{grid-column:span 2}
+  .w-ft dl>div{min-height:clamp(128px,9.4vw,180px);padding:clamp(17px,1.4vw,26px) clamp(18px,1.6vw,30px) clamp(20px,1.7vw,32px)}
+  .w-ft dt{font-size:15px}.w-ft dd{margin-top:8px;font-size:clamp(19px,1.6vw,30px);line-height:1.16}.w-ft .ft-a dd{margin-top:5px}
+  .w-ft .ft-c dd{font-size:clamp(17px,1.38vw,26px)}
+  .w-ft .ft-s dd{gap:7px 18px;margin-top:9px;font-size:clamp(16px,1.12vw,21px)}
+}
+/* su due file nessun colore finisce sopra sé stesso */
+@media (min-width:901px) and (max-width:1199px){.w-ft .n5>div:nth-child(4){--c:var(--c3);--fg:var(--t3)}.w-ft .n5>div:nth-child(5){--c:var(--c1);--fg:var(--t1)}}
+@media (min-width:1200px){.w-ft .n5{grid-template-columns:1.12fr 1fr 1.15fr 1.2fr 1.62fr}.w-ft .n5>div:last-child{grid-column:auto}}
 .edge-f{margin:-119px 0 -1px;transform:scaleY(-1)}
 .w-band{position:relative;z-index:1;padding:clamp(70px,9vw,150px) var(--g);background:var(--pa);overflow:hidden}
 .w-dots{position:absolute;inset:0;width:100%;height:100%}
@@ -851,7 +874,6 @@ html.fine.moved .cur{display:block}
   .w-poster{position:relative;width:100%;aspect-ratio:4/4.6}
   .w-hero .wcard{width:auto;padding:22px var(--g) 34px}
   .w-hero .work-sum{font-size:17px}
-  .w-meta{flex-direction:column;gap:18px}
   .w-next a{height:64vw}
 }
 
@@ -1065,7 +1087,7 @@ html:not(.js) .poster,html:not(.js) .retini,html:not(.js) .edge,html:not(.js) .s
   .foot-wm .t{font-size:clamp(30px,7vw,110px)}.who-o canvas,.q-obj canvas{mix-blend-mode:normal}
   html.js .logo-t{display:block;padding:6px 8px}
   html.fine,html.fine *{cursor:auto}
-  .btn,.menu-btn,.who-a,.who-t,.pz-f,.work-art,.rel-art,.flyer,.tr-i,.kan-k,.or-i{border:1px solid CanvasText}
+  .btn,.menu-btn,.who-a,.who-t,.pz-f,.w-ft dl>div,.work-art,.rel-art,.flyer,.tr-i,.kan-k,.or-i{border:1px solid CanvasText}
   .opts input:checked+span,.sws input:checked+i,.chk input:checked+i,.steps li.on::before,.flow-l li.on::before,.wdots button.on,.retini input:checked+canvas{forced-color-adjust:none;background-color:Highlight;color:HighlightText;outline:3px solid Highlight;outline-offset:2px}
   .sws i,.cmyk li::before,.wdots button,.pz-t li::before,.qa summary i::before,.qa summary i::after,.ba-bar{forced-color-adjust:none}
   .qa summary i::before,.qa summary i::after,.pz-t li::before,.nav-sub-btn i,.tlink.ext::after,.kan-b button::before{background-color:CanvasText}
@@ -1093,6 +1115,7 @@ html:not(.js) .poster,html:not(.js) .retini,html:not(.js) .edge,html:not(.js) .s
   .about-say,.about-say span,.about-say.seq span{color:#000!important;font-size:19pt;letter-spacing:0}
   .who-a,.who-t{position:static!important;display:block;height:auto!important;aspect-ratio:auto!important;max-width:none!important;padding:4px 0!important;background:none!important;color:#000!important}.who-w{display:none}.who-c{top:0!important}.who-s{color:#333}
   .svc-list{padding:0}.svc-list a{padding:8px 0}.svc-list .s{max-width:none}
+  .w-ft{padding:14px 0 0!important}.w-ft dl{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px 24px}.w-ft dl>div{grid-column:auto!important;min-height:0!important;padding:0!important;background:none!important;color:#000!important;-webkit-mask:none!important;mask:none!important}.w-ft dd{font-size:11pt!important}
   .print{width:100%!important;margin:0 0 18px!important;transform:none!important}.w-band,.q-band,.q-hero{padding:14px 0!important;background:none!important}.q-band-h{padding:0;background:none;color:#000}.q-case-t p{color:#333}
   .cmyk,.cmyk-3,.cmyk-4,.pay.cmyk{grid-template-columns:repeat(3,1fr);gap:16px}.cmyk li{min-height:0!important;padding:0!important}.cmyk li::before{display:none}.cmyk h3{margin-top:0;font-size:14pt!important}
   .inc{margin-top:12px;grid-template-columns:repeat(2,1fr);gap:14px 28px}.pts{gap:10px;margin-top:10px}.pts>div{grid-template-columns:3fr 7fr;padding-top:0}.inc dd,.pts dd,.prose p,.cmyk p,.qa-a{max-width:none;font-size:11pt}

@@ -14,15 +14,18 @@
   </div>
 </section>
 
-<div class="paper w-body">
-<dl class="w-meta">
-  <div><dt>{{ ui.what }}</dt><dd>{{ w.kind }}</dd></div>
-  {% if svc %}<div><dt>{{ ui.services }}</dt><dd>{% for s in svc %}<a class="ilink" href="{{ u_svc(s) }}">{{ s.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
-  {% if sec %}<div><dt>{{ ui.sectors }}</dt><dd>{% for x_ in sec %}<a class="ilink" href="{{ u_sec(x_) }}">{{ x_.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
-  {% if w.credits %}<div><dt>{{ w.credits.t }}</dt><dd>{{ md(w.credits.d) }}</dd></div>{% endif %}
-  {% if w.stack %}<div><dt>{{ ui.tools }}</dt><dd>{{ w.stack | join(', ') }}</dd></div>{% endif %}
+{# la scheda del lavoro: la base del manifesto, un riquadro pieno per ogni dato, negli inchiostri del lavoro #}
+<div class="paper w-ft" style="{{ inks(w) }}">
+<dl class="n{{ 1 + (1 if sec else 0) + (1 if svc else 0) + (1 if w.credits else 0) + (1 if w.stack else 0) }}">
+  <div class="ft-k"><dt>{{ ui.what }}</dt><dd>{{ w.kind }}</dd></div>
+  {% if sec %}<div class="ft-a"><dt>{{ ui.sectors }}</dt><dd>{% for x_ in sec %}<a class="ilink" href="{{ u_sec(x_) }}">{{ x_.name }}</a>{% if not loop.last %}<span class="sr">, </span>{% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if svc %}<div class="ft-a"><dt>{{ ui.services }}</dt><dd>{% for s in svc %}<a class="ilink" href="{{ u_svc(s) }}">{{ s.name }}</a>{% if not loop.last %}<span class="sr">, </span>{% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if w.credits %}<div class="ft-c"><dt>{{ w.credits.t }}</dt><dd>{% for f in w.credits.d.split('. ') %}<span class="ft-r">{{ md(f if loop.last else f ~ '.') }}</span>{% if not loop.last %} {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if w.stack %}<div class="ft-s"><dt>{{ ui.tools }}</dt><dd>{% for t in w.stack %}<span{% if t | length > 24 %} class="ft-w"{% endif %}>{{ t }}</span>{% if not loop.last %}<span class="sr">, </span> {% endif %}{% endfor %}</dd></div>{% endif %}
 </dl>
+</div>
 
+<div class="paper w-body">
 <section class="p-sec p-split" aria-labelledby="ctx-h">
   {{ ph('h2', w.context.title, 'ctx-h', 'h-m') }}
   <div class="prose">{% for t in w.context.text %}<p>{{ md(t) }}</p>{% endfor %}</div>

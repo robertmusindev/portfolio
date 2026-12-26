@@ -1600,6 +1600,8 @@ const c = $('.w-dots', el), o = { w: 0, h: 0 }; o.fit = () => { const W = el.cli
 const one = el.dataset.cloud && !el.classList.contains('w-band') && el.dataset.cloud.split(',').map(Number); if (one) { const k = Math.min(1, W / H), q = Math.min(1, H / W), fall = !el.classList.contains('q-hero') ? 1.3 : W > 900 ? 1.75 : 2.5; halftone(x, W, H, el.dataset.ink2, (u, v) => 1.02 - fall * Math.hypot((u - one[0]) * k, (v - one[1]) * q), Math.max(8, W / 100)); return; }
 halftone(x, W, H, el.dataset.ink2, (u, v) => { let a = 0; for (let i = 0; i <= n; i++) a = Math.max(a, 1.04 - 1.9 * Math.hypot((u - (i & 1 ? -.04 : 1.04)) * .9, (v - i / n) * H / W * .9)); return low ? a * clamp((1 - v) * H / 260 - .12, 0, 1) : a; }, Math.max(9, W / 100)); }; return o;
 });
+const inked = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { inked.unobserve(e.target); e.target.classList.add('in'); } }, { rootMargin: '0px 0px -5% 0px' });
+$$('.w-ft dl>div').forEach((e, i) => { const end = () => e.classList.add('ok'); if (RM) { end(); return; } e.style.setProperty('--n', VW > 900 ? i : i % 2); e.addEventListener('transitionend', v => { if (v.target === e) end(); }); inked.observe(e); });
 $$('.rel-art').forEach(b => new Card(b));
 $$('.w-poster').forEach(b => new Card(b, { get top() { return VW > 900 ? undefined : 72; } }));
 $$('.w-next a').forEach(a => {
